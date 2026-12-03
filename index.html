@@ -28,6 +28,10 @@ h1,h2,p{margin:0}
 .logo{font-family:var(--f-display);font-weight:700;font-size:2.3rem;line-height:1;letter-spacing:.02em}
 .tag{height:48px;border-radius:14px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.25);display:inline-flex;align-items:center;gap:10px;padding:0 18px;color:var(--teal-fg);text-decoration:none;font-weight:600}
 .tag svg{height:22px;width:auto}
+.socials{display:flex;gap:8px}
+.tag.icon{width:48px;padding:0;justify-content:center}
+.tag.icon svg{width:22px;height:22px}
+.tag.icon:hover{border-color:rgba(54,227,178,.6)}
 .tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hero{padding:44px 36px;display:grid;gap:14px}
 .hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
@@ -61,10 +65,7 @@ footer a{color:var(--teal-fg)}
 
 <header class="panel topbar">
   <div class="logo">CSMENT</div>
-  <a class="tag" href="https://t.me/csmentgg" target="_blank" rel="noopener">
-    <svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg>
-    csmentgg
-  </a>
+  <nav class="socials" aria-label="Соцмережі"><a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a><a class="tag icon" href="https://x.com/csmentgg" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></a><a class="tag icon" href="https://www.youtube.com/@csmentgg" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a></nav>
 </header>
 
 <section class="panel hero">
