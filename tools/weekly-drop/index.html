@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 html,body{margin:0}
+[hidden]{display:none!important}
 .crumbs{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--fg-3)}
 .crumbs a{color:var(--teal-fg);text-decoration:none;font-weight:600}
 .crumbs a:hover{text-decoration:underline}
@@ -137,6 +138,38 @@ button:hover{border-color:rgba(54,227,178,.5)}
 footer{display:grid;gap:6px;font-size:.8rem;color:var(--fg-3);max-width:90ch;padding:0 6px}
 footer a{color:var(--teal-fg)}
 
+
+/* history chart */
+.chart-panel{overflow:hidden}
+.ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:22px 26px 0}
+.ch-src{display:flex;align-items:center;gap:10px;color:var(--fg-3);font-size:.72rem;line-height:1.1}
+.ch-src b{font-size:1.25rem;font-weight:700;color:rgba(255,255,255,.28);letter-spacing:-.01em}
+.ch-title{display:grid;justify-items:end;gap:2px;text-align:right}
+.ch-title .kicker{font-size:1.2rem}
+.ch-big{font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#3df0a6 0%,var(--green) 45%,var(--green-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 26px 0}
+.demo{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;background:rgba(240,112,44,.16);color:var(--orange);font-weight:700;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.ranges{display:inline-flex;gap:4px;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:4px}
+.ranges button{border:0;background:transparent;padding:6px 12px;border-radius:8px;color:var(--fg-2);font-weight:600;font-size:.82rem}
+.ranges button[aria-pressed="true"]{background:var(--teal-bg);color:var(--teal-fg)}
+.ch-plot{position:relative;margin:8px 26px 0;height:340px}
+.ch-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ch-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:clamp(70px,13vw,170px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:.02em}
+.ch-tip{position:absolute;pointer-events:none;background:#0d0d0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ch-tip b{display:block;font-size:1rem}
+.ch-tip span{color:var(--fg-3)}
+.ch-x{display:flex;gap:8px;padding:14px 26px 22px 70px}
+.ch-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg-2);font-size:.82rem;white-space:nowrap;overflow:hidden}
+.ch-x span.cal{flex:0 0 54px;color:var(--fg-3)}
+.chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.chg .tile{padding:16px 20px}
+.chg .tile .v{font-size:2rem;white-space:nowrap}
+.chg .tile .v sup{font-size:.95rem;font-weight:600;margin-left:6px;vertical-align:.9em}
+.chg .tile .ghost{font-size:4.4rem;top:-10px}
+.neg{--edge:var(--pink)} .neg sup{color:var(--red)}
+.pos{--edge:var(--green)} .pos sup{color:var(--green)}
+@media (max-width:900px){.chg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ch-plot{height:240px;margin:8px 12px 0}.ch-head,.ch-tools{padding-left:16px;padding-right:16px}.ch-x{padding:12px 12px 18px 52px;gap:4px}.ch-x span{font-size:.7rem;height:28px}.ch-x span.cal{display:none}.ch-x span:nth-child(even){display:none}.ch-title{justify-items:start;text-align:left}.chg .tile .v{font-size:1.4rem}.chg .tile .v sup{display:block;margin:2px 0 0;vertical-align:0;font-size:.8rem}}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-main{border-right:none;border-bottom:1px solid var(--line)}
@@ -191,6 +224,27 @@ footer a{color:var(--teal-fg)}
     <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s">2 найдорожчі можливі предмети</span></div>
   </div>
 </section>
+
+
+<section class="panel chart-panel" aria-label="Історія середньої вартості дропу">
+  <div class="ch-head">
+    <div class="ch-src"><span>Data<br>Source</span><b>Steam Market</b></div>
+    <div class="ch-title">
+      <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Історія вартості Weekly Drop</div>
+      <div class="ch-big" id="chNow">…</div>
+    </div>
+  </div>
+  <div class="ch-tools">
+    <span class="demo">Демо: випадкові дані</span>
+    <div class="ranges" role="group" aria-label="Період">
+      <button type="button" data-r="30">30Д</button><button type="button" data-r="90">90Д</button><button type="button" data-r="180">6М</button><button type="button" data-r="365" aria-pressed="true">1Р</button>
+    </div>
+  </div>
+  <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
+  <div class="ch-x" id="chX"></div>
+</section>
+
+<div class="chg" id="chChg"></div>
 
 <section class="panel">
   <div class="panel-head"><h2>Кейси в пулі</h2><span class="muted">слот кейса · 1 з 4</span></div>
@@ -424,5 +478,65 @@ setTimeout(run,30);
 }).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent='Не вдалося завантажити ціни. Онови сторінку пізніше.';});
 </script>
 
+
+<script>
+// History chart: DEMO data (seeded random walk) until real daily history is collected.
+(function(){
+const $=id=>document.getElementById(id);
+let series=[];
+function demo(){let seed=20261204;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;
+const DAYS=400,end=new Date(Date.UTC(2026,11,3));let v=0.46;const s=[];
+for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:new Date(end-i*864e5),v})}return s}
+// pull the last point to today's calculated value range
+const MON=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
+const money=x=>'$'+x.toFixed(3);
+let range=365;
+function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
+function draw(){
+  const data=series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const L=W<500?40:56,R=12,T=10,B=8;
+  let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);
+  const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>T+(H-T-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
+  let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
+  for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(2)}</text>`}
+  const pts=data.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
+  g+=`<path d="M${pts.join('L')}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
+  g+=`<path d="M${pts.join('L')}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+  const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
+  g+=`<g id="chHover" visibility="hidden"><line id="chHl" y1="${T}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
+  svg.innerHTML=g;
+  // x chips
+  const n=W<500?6:9;let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
+  for(let k=0;k<n;k++){const i=Math.round(k*(data.length-1)/(n-1));xs+=`<span>${fd(data[i].d)}</span>`}
+  $('chX').innerHTML=xs+'<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
+  $('chNow').textContent=money(last.v);
+  const hit=$('chHit'),tip=$('chTip');
+  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))));const p=data[i];
+    $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
+    tip.hidden=false;tip.style.left=x(i)+'px';tip.style.top=y(p.v)+'px';tip.innerHTML=`<b>${money(p.v)}</b><span>${fd(p.d)}</span>`});
+  hit.addEventListener('pointerleave',()=>{$('chHover').setAttribute('visibility','hidden');tip.hidden=true});
+}
+function changes(){
+  const now=series[series.length-1].v;
+  const n=series.length-1;const per=[['24h','24 год',1],['7d','7 днів',7],['30d','30 днів',30],n>=365?['1y','1 рік',365]:['all','весь час',n]];
+  $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">Зміна за ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(3)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
+}
+document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
+fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
+  series=h.points.map(p=>({d:new Date(p.d+'T00:00:00Z'),v:p.ev}));
+  document.querySelector('.demo').hidden=true;
+  // hide ranges longer than the history
+  document.querySelectorAll('.ranges button').forEach(b=>{if(+b.dataset.r>series.length+20)b.hidden=true});
+  range=Math.min(range,series.length);
+  document.querySelectorAll('.ranges button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  const all=document.querySelector('.ranges');const bt=document.createElement('button');bt.type='button';bt.dataset.r=series.length;bt.textContent='Все';bt.setAttribute('aria-pressed','true');all.appendChild(bt);
+  bt.addEventListener('click',()=>{range=series.length;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===bt?'true':'false'));draw()});
+  range=series.length;
+}).catch(()=>{series=demo()}).finally(()=>{draw();changes()});
+})();
+</script>
 </body>
 </html>
