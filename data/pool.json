@@ -5,9 +5,7 @@
   "Revolution Case",
   "Dreams & Nightmares Case",
   "Sealed Dead Hand Terminal",
-  "Sealed Genesis Terminal",
-  "Recoil Case",
-  "Fracture Case"
+  "Sealed Genesis Terminal"
  ],
  "collections": [
   "The Harlequin Collection",
@@ -891,14 +889,10 @@
   "Revolution Case": 72358,
   "Dreams & Nightmares Case": 85995,
   "Sealed Dead Hand Terminal": 52657,
-  "Sealed Genesis Terminal": 34663,
-  "Recoil Case": 11973,
-  "Fracture Case": 13496
+  "Sealed Genesis Terminal": 34663
  },
  "img": {
-  "Fracture Case": "assets/img/c_c4cd8d43.webp",
   "Dreams & Nightmares Case": "assets/img/c_670ab336.webp",
-  "Recoil Case": "assets/img/c_370397dc.webp",
   "Revolution Case": "assets/img/c_6c3f6b3e.webp",
   "Kilowatt Case": "assets/img/c_66304f52.webp",
   "Sealed Genesis Terminal": "assets/img/c_b8b550d6.webp",

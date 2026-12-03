@@ -192,7 +192,7 @@ footer a{color:var(--teal-fg)}
 <section class="panel">
   <div class="panel-head"><h2>Кейси в пулі</h2><span class="muted">слот кейса · 1 з 4</span></div>
   <div class="panel-body">
-    <p class="hint">Вага означає, як часто кейс трапляється у слоті кейса. Recoil і Fracture вимкнені: їх продають у кілька разів менше, ніж активні кейси, що збігається з даними трекерів про ротацію.</p>
+    <p class="hint">Вага означає, як часто кейс трапляється у слоті кейса. Вимкни кейс, якщо Valve прибере його з пулу.</p>
     <div class="grid-cases" id="caseGrid"></div>
   </div>
 </section>
@@ -254,7 +254,7 @@ const RAR_VAR={'Consumer Grade':'--r-consumer','Industrial Grade':'--r-industria
 const WEARS={'Factory New':[0,.07],'Minimal Wear':[.07,.15],'Field-Tested':[.15,.38],'Well-Worn':[.38,.45],'Battle-Scarred':[.45,1]};
 const WEAR_UA={'Factory New':'FN','Minimal Wear':'MW','Field-Tested':'FT','Well-Worn':'WW','Battle-Scarred':'BS'};
 const COL_UA=n=>n.replace(/^The /,'').replace(/ Collection$/,'');
-const DEF_CASES={'Kilowatt Case':[1,20],'Revolution Case':[1,20],'Dreams & Nightmares Case':[1,20],'Sealed Dead Hand Terminal':[1,20],'Sealed Genesis Terminal':[1,20],'Recoil Case':[0,20],'Fracture Case':[0,20]};
+const DEF_CASES={'Kilowatt Case':[1,20],'Revolution Case':[1,20],'Dreams & Nightmares Case':[1,20],'Sealed Dead Hand Terminal':[1,20],'Sealed Genesis Terminal':[1,20]};
 const DEF_RAR={'Consumer Grade':80,'Industrial Grade':16,'Mil-Spec Grade':3.2,'Restricted':0.64,'Classified':0.128,'Covert':0.0256};
 const cols=[...new Set(DATA.skins.map(s=>s.collection))];
 const S={};
