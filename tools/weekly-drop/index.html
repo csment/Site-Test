@@ -374,7 +374,7 @@ function renderCases(){
   const tw=Object.values(S.cases).reduce((a,c)=>a+(c.on?+c.w||0:0),0);
   $('caseGrid').innerHTML=Object.keys(S.cases).map((k,i)=>{const c=S.cases[k],d=DATA.containers[k]||{};const p=price(d);
     const share=c.on&&tw?(c.w/tw*100).toFixed(0)+'%':'вимк.';
-    return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k)}</div><div class="pic">${img(k)}</div>
+    return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k.replace(/^Sealed /,''))}</div><div class="pic">${img(k)}</div>
     <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}">${share}</span></div>
     <div class="muted">${(d.volume||0).toLocaleString('uk-UA')} продажів за 24 год</div>
     <div class="ctrl"><label class="switch" for="cOn${i}"><input type="checkbox" id="cOn${i}" data-k="${esc(k)}" data-f="on" ${c.on?'checked':''}>У пулі</label>
