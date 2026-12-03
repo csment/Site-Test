@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<title>Weekly Drop Calculator · CSMENT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+html,body{margin:0}
+.crumbs{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--fg-3)}
+.crumbs a{color:var(--teal-fg);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+/* Layout: CSMENT infographic language. Dark topo ground, header bar, hero panel with big green number + stat tiles, then card grids. Single dark look by design (brand). */
+:root{
+  color-scheme:dark;
+  --ground:#121213; --panel:#1d1d1f; --panel-2:#252528; --chip:#2b2b2e; --line:rgba(255,255,255,.08);
+  --fg:#f4f4f5; --fg-2:rgba(255,255,255,.72); --fg-3:rgba(255,255,255,.48);
+  --green:#22d18b; --green-2:#0f9a63; --teal-bg:#0f3a31; --teal-fg:#36e3b2;
+  --red:#ff5d5d; --pink:#f0838a; --orange:#f0702c; --yellow:#f1c75b;
+  --r-consumer:#b0c3d9; --r-industrial:#5e98d9; --r-milspec:#4b69ff; --r-restricted:#8847ff; --r-classified:#d32ce6; --r-covert:#eb4b4b;
+  --f-display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --radius:22px;
+}
+*{box-sizing:border-box}
+body{background:var(--ground) url("../../assets/img/topo.svg") center top/1600px auto repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px;position:relative}
+.watermark{position:absolute;left:0;right:0;top:330px;text-align:center;font-family:var(--f-display);font-size:clamp(120px,22vw,300px);line-height:1;color:rgba(255,255,255,.025);pointer-events:none;user-select:none;letter-spacing:.02em;overflow:hidden;white-space:nowrap}
+h1,h2,h3,p{margin:0}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);position:relative;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.panel-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.panel-body{padding:20px 24px;display:grid;gap:16px}
+.hint{font-size:.85rem;color:var(--fg-3);max-width:70ch}
+
+/* header */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 22px 18px 32px}
+.topbar h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.brand{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.brand .tag{height:48px;border-radius:14px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.25);display:flex;align-items:center;justify-content:center;color:var(--teal-fg);text-decoration:none}
+.brand .tag.word{padding:0 18px}
+.brand .tag.word svg{height:22px;width:auto}
+.brand .tag.icon{width:48px}
+.brand .tag.icon svg{width:24px;height:24px}
+.brand .date{padding:0 16px;gap:10px;font-weight:600;font-size:1.15rem;letter-spacing:.02em}
+.brand a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0}
+.hero-main{padding:26px 30px;display:grid;gap:10px;align-content:start;border-right:1px solid var(--line)}
+.kicker{display:flex;gap:10px;align-items:center;font-size:1.15rem;font-weight:500;color:var(--fg)}
+.kicker svg{width:20px;height:20px;color:var(--fg)}
+.bignum{font-weight:800;font-size:clamp(3.4rem,9vw,6.2rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#3df0a6 0%,var(--green) 45%,var(--green-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.uah{font-size:1.5rem;font-weight:700;color:var(--fg)}
+.uah span{color:var(--fg-3);font-weight:500;font-size:1rem;margin-left:6px}
+.rule{color:var(--fg-2);font-size:.92rem;max-width:52ch}
+.mix{display:grid;gap:8px;margin-top:10px}
+.mix-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--chip)}
+.mix-bar div{display:flex;align-items:center;justify-content:flex-end;padding:0 8px;font-weight:700;font-size:.82rem;color:#10130f;min-width:0;white-space:nowrap;overflow:hidden}
+.mix-legend{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--fg-2);flex-wrap:wrap}
+.mix-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:grid;gap:4px;position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 var(--edge,var(--green))}
+.tile .k{font-size:.92rem;color:var(--fg-2)}
+.tile .v{font-size:1.9rem;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.tile .s{font-size:.8rem;color:var(--fg-3)}
+.tile .ghost{position:absolute;right:10px;top:-6px;font-weight:800;font-size:3.6rem;color:rgba(255,255,255,.035);pointer-events:none}
+
+/* cards */
+.grid-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:8px;position:relative;overflow:hidden;align-content:start}
+.card.on{background:linear-gradient(180deg,var(--panel) 45%,rgba(34,209,139,.16));box-shadow:inset 0 -3px 0 var(--green)}
+.card.off{opacity:.55}
+.card .name{font-weight:600;font-size:.92rem;line-height:1.25;min-height:2.5em;overflow-wrap:anywhere}
+.card .pic{height:118px;display:flex;align-items:center;justify-content:center}
+.card .pic img{max-height:118px;width:100%;object-fit:contain;transform:scale(1.45);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.row2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.price{font-weight:800;font-size:1.35rem}
+.muted{color:var(--fg-3);font-size:.8rem}
+.pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:8px;background:var(--orange);color:#fff;font-weight:600;font-size:.82rem;white-space:nowrap}
+.pill.dark{background:var(--chip);color:var(--fg)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.switch{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.82rem;color:var(--fg-2)}
+.switch input{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:999px;background:var(--chip);border:1px solid var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--fg-3);transition:transform .2s,background .2s}
+.switch input:checked{background:var(--teal-bg);border-color:rgba(54,227,178,.4)}
+.switch input:checked::after{transform:translateX(16px);background:var(--teal-fg)}
+.num-in{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--fg-3)}
+input[type=number]{width:64px;font:600 .9rem var(--f-body);padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--ground);color:var(--fg);font-variant-numeric:tabular-nums}
+select{font:500 .9rem var(--f-body);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--ground);color:var(--fg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.grid-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.col-card{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.col-card .ctrl{grid-column:1/-1}
+.col-card .pic{height:auto;justify-content:flex-start;flex:none}
+.col-card .pic img{width:46px;height:46px;transform:none}
+.col-head{display:flex;gap:12px;align-items:center}
+
+.rar{display:grid;gap:10px}
+.rar-row{display:grid;grid-template-columns:minmax(0,1fr) 80px 92px;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:inset 4px 0 0 var(--c)}
+.rar-row .n{font-weight:600;font-size:.9rem}
+.rar-row .p{text-align:right;font-weight:700}
+.rar-row .chance{font-size:.78rem;color:var(--fg-3);font-weight:500}
+
+.settings{display:grid;gap:18px}
+.steppers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stepper{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.stepper label{font-size:.82rem;color:var(--fg-2)}
+.stepper input{width:100%;font-size:1.2rem;font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.opts label{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--fg-2)}
+.warn{color:var(--red);font-size:.85rem;font-weight:600}
+button{font:600 .88rem var(--f-body);padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--fg);cursor:pointer;justify-self:start}
+button:hover{border-color:rgba(54,227,178,.5)}
+
+.grid-top{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1000px){.grid-top{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.skin{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid}
+.skin .top{padding:12px 14px 10px;background:#2e2e31;display:grid;gap:2px}
+.skin .nm{font-size:.86rem;color:var(--fg-2);display:flex;align-items:center;gap:7px;min-width:0}
+.skin .nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skin .nm i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.skin .pr{font-size:1.6rem;font-weight:800;line-height:1.15}
+.skin .img{height:118px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
+.skin .img img{max-height:118px;max-width:100%;transform:scale(1.15)}
+.skin .ft{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--fg-3)}
+.skin .ft b{color:var(--fg);font-weight:600}
+
+footer{display:grid;gap:6px;font-size:.8rem;color:var(--fg-3);max-width:90ch;padding:0 6px}
+footer a{color:var(--teal-fg)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-main{border-right:none;border-bottom:1px solid var(--line)}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .topbar{padding:16px 18px}
+  .hero-main{padding:22px 20px}
+  .tiles{padding:16px;gap:10px}
+  .tile .v{font-size:1.5rem}
+  .panel-head,.panel-body{padding-left:16px;padding-right:16px}
+  .steppers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-cases,.grid-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rar-row{grid-template-columns:minmax(0,1fr) 64px 70px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div class="watermark" aria-hidden="true">CSMENTGG</div>
+<nav class="crumbs" aria-label="Навігація"><a href="../../">← CSMENT інструменти</a><span>/</span><span>Weekly Drop</span></nav>
+
+<header class="panel topbar">
+  <h1>Weekly Drop Overview</h1>
+  <div class="brand">
+    <a class="tag word" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="csmentgg у Telegram"><svg viewBox="25 23 202 27" fill="currentColor" aria-hidden="true"><path d="M36.8099 44.86C28.4099 44.86 25.9799 42.88 25.9799 36.25V35.35C25.9799 28.72 28.3799 26.74 36.8099 26.74C45.3899 26.74 47.3399 28.54 47.3399 33.85L44.3699 33.94C44.3699 30.88 43.1699 29.53 36.8099 29.53C30.3299 29.53 29.0399 30.79 29.0399 35.65V35.95C29.0399 40.81 30.3299 42.07 36.8099 42.07C43.1699 42.07 44.4299 40.78 44.4299 37.66L47.3999 37.75C47.3999 42.91 45.3599 44.86 36.8099 44.86ZM60.5835 44.86C51.9135 44.86 50.3535 43.87 50.3535 38.83L53.3835 38.74V39.22C53.3835 41.65 54.3135 42.34 60.7035 42.34C66.7335 42.34 67.3635 41.65 67.3635 40.03C67.3635 38.35 66.8235 37.78 59.8635 37.21C51.8835 36.55 50.5635 35.41 50.5635 31.87C50.5635 28.21 52.1235 26.74 60.1335 26.74C68.2635 26.74 69.7335 28.15 69.7335 32.32L66.6435 32.41V31.96C66.6435 30.13 65.7435 29.44 60.0135 29.44C54.3735 29.44 53.4435 30.07 53.4435 31.66C53.4435 33.16 53.8935 33.7 60.3435 34.24C69.3435 34.99 70.4235 36.31 70.4235 39.88C70.4235 43.48 69.3135 44.86 60.5835 44.86ZM74.5816 39.7V31.57C74.5816 29.35 74.5816 28.27 74.5516 27.1H77.3416L77.4016 29.68C78.6616 27.7 80.9716 26.74 84.6316 26.74C89.0116 26.74 91.0216 27.61 91.7716 29.86C93.0316 27.76 95.3716 26.74 99.1516 26.74C105.092 26.74 106.622 28.36 106.622 32.74C106.622 33.97 106.592 35.5 106.592 38.2V39.76C106.592 41.35 106.592 42.67 106.622 44.5H103.562C103.592 43.03 103.592 42.1 103.592 39.76V33.64C103.592 30.55 102.392 29.53 98.2516 29.53C93.5416 29.53 92.0716 30.94 92.0716 35.5V39.7C92.0716 41.35 92.0716 42.67 92.1016 44.5H89.0416C89.0716 43.03 89.0716 42.1 89.0716 39.79V33.64C89.0716 30.55 87.8716 29.53 83.7316 29.53C78.9916 29.53 77.5816 30.94 77.5816 35.5V39.7C77.5816 42.13 77.5816 43.24 77.6116 44.5H74.5516C74.5816 43.24 74.5816 42.07 74.5816 39.7ZM121.864 44.86C113.104 44.86 110.824 42.88 110.824 36.25V35.35C110.824 28.72 113.104 26.74 121.654 26.74C130.204 26.74 132.184 28.72 132.274 35.35C132.304 35.83 132.274 36.46 132.274 36.97H113.914C114.064 41.02 115.504 42.19 121.894 42.19C128.494 42.19 129.304 41.08 129.304 38.83L132.274 38.95C132.274 43.12 130.624 44.86 121.864 44.86ZM121.654 29.35C115.624 29.35 114.124 30.43 113.914 34.39H129.094C128.974 30.55 127.804 29.35 121.654 29.35ZM136.574 39.7V31.57C136.574 29.35 136.574 28.27 136.544 27.1H139.334L139.394 29.65C140.804 27.7 143.414 26.74 147.674 26.74C155.594 26.74 157.124 28.87 157.124 34.15C157.124 35.38 157.094 36.1 157.094 37.9V39.73C157.094 41.89 157.094 43.09 157.124 44.5H154.064C154.094 43.15 154.094 42.28 154.094 39.73V35.05C154.094 31.06 152.954 29.53 146.864 29.53C140.984 29.53 139.574 30.94 139.574 35.5V39.7C139.574 42.13 139.574 43.24 139.604 44.5H136.544C136.574 43.24 136.574 42.07 136.574 39.7ZM163.461 33.7V29.83H160.311V27.1C161.541 27.13 162.501 27.1 163.461 27.1C163.461 26.11 163.461 25.12 163.431 23.74L166.491 23.68C166.461 24.4 166.461 25.6 166.461 27.1H175.431V29.83H166.461V37.78C166.461 41.41 167.661 41.86 172.251 41.86C173.601 41.86 174.291 41.83 175.431 41.77L175.461 44.5C174.531 44.59 173.421 44.65 172.101 44.65C165.021 44.65 163.431 43.36 163.431 38.2C163.431 36.88 163.461 35.17 163.461 33.7ZM188.824 42.76C181.384 42.76 178.294 41.29 178.294 34.9V34.6C178.294 28.21 181.234 26.74 188.794 26.74C193.264 26.74 195.904 27.67 197.344 29.41L197.374 27.1H200.164C200.134 28.39 200.134 29.53 200.134 31V35.5C200.134 38.05 200.164 39.85 200.164 42.19C200.164 47.29 197.944 49.06 188.824 49.06C180.784 49.06 178.774 47.8 178.774 43.84L181.684 43.72C181.684 45.49 182.734 46.33 188.824 46.33C195.964 46.33 197.104 44.89 197.164 41.8L197.194 40.09C195.754 41.8 193.144 42.76 188.824 42.76ZM181.354 34.9C181.354 38.74 182.764 40.03 189.364 40.03C195.634 40.03 197.134 38.44 197.134 34.6C197.104 30.73 195.754 29.47 189.334 29.47C183.064 29.47 181.354 30.76 181.354 34.6V34.9ZM214.957 42.76C207.517 42.76 204.427 41.29 204.427 34.9V34.6C204.427 28.21 207.367 26.74 214.927 26.74C219.397 26.74 222.037 27.67 223.477 29.41L223.507 27.1H226.297C226.267 28.39 226.267 29.53 226.267 31V35.5C226.267 38.050 226.297 39.85 226.297 42.19C226.297 47.29 224.077 49.06 214.957 49.06C206.917 49.06 204.907 47.8 204.907 43.84L207.817 43.72C207.817 45.49 208.867 46.33 214.957 46.33C222.097 46.33 223.237 44.89 223.297 41.8L223.327 40.09C221.887 41.8 219.277 42.76 214.957 42.76ZM207.487 34.9C207.487 38.74 208.897 40.03 215.497 40.03C221.767 40.03 223.267 38.44 223.267 34.6C223.237 30.73 221.887 29.47 215.467 29.47C209.197 29.47 207.487 30.76 207.487 34.6V34.9Z"/></svg></a>
+    <a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a>
+    <span class="tag icon" aria-label="X"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></span>
+    <span class="tag date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dateTag"></span></span>
+  </div>
+</header>
+
+<section class="panel hero" aria-live="polite">
+  <div class="hero-main">
+    <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Середня вартість дропу за тиждень</div>
+    <div class="bignum" id="ev">…</div>
+    <div class="uah" id="evUah"></div>
+    <p class="rule" id="evNote"></p>
+    <div class="mix">
+      <div class="mix-bar" id="mixBar"></div>
+      <div class="mix-legend" id="mixLegend"></div>
+    </div>
+  </div>
+  <div class="tiles">
+    <div class="tile" style="--edge:var(--green)"><span class="ghost">50</span><span class="k">Медіана</span><span class="v" id="sMed">…</span><span class="s">половина тижнів дешевша</span></div>
+    <div class="tile" style="--edge:var(--green)"><span class="ghost">10</span><span class="k">Топ-10% тижнів</span><span class="v" id="sP90">…</span><span class="s">і дорожче</span></div>
+    <div class="tile" style="--edge:var(--orange)"><span class="ghost">?</span><span class="k">Якщо брати навмання</span><span class="v" id="sRand">…</span><span class="s">2 з 4 без вибору</span></div>
+    <div class="tile" style="--edge:var(--yellow)"><span class="ghost">52</span><span class="k">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
+    <div class="tile" style="--edge:var(--pink)"><span class="ghost">$1</span><span class="k">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
+    <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s">2 найдорожчі можливі предмети</span></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Кейси в пулі</h2><span class="muted">слот кейса · 1 з 4</span></div>
+  <div class="panel-body">
+    <p class="hint">Вага означає, як часто кейс трапляється у слоті кейса. Recoil і Fracture вимкнені: їх продають у кілька разів менше, ніж активні кейси, що збігається з даними трекерів про ротацію.</p>
+    <div class="grid-cases" id="caseGrid"></div>
+  </div>
+</section>
+
+<div class="two">
+  <section class="panel">
+    <div class="panel-head"><h2>Колекції скінів</h2><span class="muted">слоти скінів</span></div>
+    <div class="panel-body">
+      <p class="hint">Колекцію для слота скіна обрано з цими вагами. Сер. скін означає середню вартість одного скіна з колекції.</p>
+      <div class="grid-cols" id="colGrid"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Шанси рідкісності</h2><span class="muted">вага · сер. ціна</span></div>
+    <div class="panel-body">
+      <p class="hint">Класична схема дропів CS: кожна наступна рідкісність у 5 разів рідша. Шанси нормуються всередині колекції.</p>
+      <div class="rar" id="rarRows"></div>
+    </div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Налаштування пакета</h2><button type="button" id="resetBtn">Скинути все</button></div>
+  <div class="panel-body settings">
+    <p class="hint">Скільки слотів із 4 займає кожен тип. Valve не публікує точний розподіл, тому за замовчуванням стоїть типовий пакет: 1 кейс, 2 скіни і 1 графіті.</p>
+    <div class="steppers">
+      <div class="stepper"><label for="nCase">Кейси</label><input type="number" id="nCase" min="0" max="4" step="1" value="1"></div>
+      <div class="stepper"><label for="nSkin">Скіни</label><input type="number" id="nSkin" min="0" max="4" step="1" value="2"></div>
+      <div class="stepper"><label for="nGraf">Графіті</label><input type="number" id="nGraf" min="0" max="4" step="1" value="1"></div>
+      <div class="stepper"><label for="nPick">Забираєш</label><input type="number" id="nPick" min="1" max="4" step="1" value="2"></div>
+    </div>
+    <p class="warn" id="slotWarn" hidden>Сума слотів має дорівнювати 4.</p>
+    <div class="opts">
+      <label for="priceType">Ціна <select id="priceType"><option value="d7">Середня за 7 днів</option><option value="d24">Середня за 24 год</option><option value="d30">Середня за 30 днів</option></select></label>
+      <label class="switch" for="netFee"><input type="checkbox" id="netFee" checked> Мінус комісія Steam</label>
+      <label for="grafPrice">Графіті, $ <input type="number" id="grafPrice" min="0" step="0.01" value="0.03"></label>
+      <label for="uah">Курс, ₴ за $ <input type="number" id="uah" min="1" step="0.1" value="42"></label>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Найдорожчі скіни з дропу</h2><span class="muted">шанс за тиждень</span></div>
+  <div class="panel-body"><div class="grid-top" id="topGrid"></div></div>
+</section>
+
+<footer>
+  <p id="fetchedAt"></p>
+  <p>Пул кейсів і колекцій зібрано з <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a> і <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Valve не публікує шанси дропу, тому ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважається рівномірним у межах float кожного скіна. Старий рідкісний пул (~1%) не враховано: за даними більшості трекерів, його вимкнули в січні 2026.</p>
+</footer>
+</div>
+
+<script>
+fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(function(DATA){
+const IMG={};for(const k in (DATA.img||{}))IMG[k]='../../'+DATA.img[k];
+const RAR=['Consumer Grade','Industrial Grade','Mil-Spec Grade','Restricted','Classified','Covert'];
+const RAR_UA={'Consumer Grade':'Ширпотреб','Industrial Grade':'Промислове','Mil-Spec Grade':'Армійське','Restricted':'Заборонене','Classified':'Засекречене','Covert':'Таємне'};
+const RAR_VAR={'Consumer Grade':'--r-consumer','Industrial Grade':'--r-industrial','Mil-Spec Grade':'--r-milspec','Restricted':'--r-restricted','Classified':'--r-classified','Covert':'--r-covert'};
+const WEARS={'Factory New':[0,.07],'Minimal Wear':[.07,.15],'Field-Tested':[.15,.38],'Well-Worn':[.38,.45],'Battle-Scarred':[.45,1]};
+const WEAR_UA={'Factory New':'FN','Minimal Wear':'MW','Field-Tested':'FT','Well-Worn':'WW','Battle-Scarred':'BS'};
+const COL_UA=n=>n.replace(/^The /,'').replace(/ Collection$/,'');
+const DEF_CASES={'Kilowatt Case':[1,20],'Revolution Case':[1,20],'Dreams & Nightmares Case':[1,20],'Sealed Dead Hand Terminal':[1,20],'Sealed Genesis Terminal':[1,20],'Recoil Case':[0,20],'Fracture Case':[0,20]};
+const DEF_RAR={'Consumer Grade':80,'Industrial Grade':16,'Mil-Spec Grade':3.2,'Restricted':0.64,'Classified':0.128,'Covert':0.0256};
+const cols=[...new Set(DATA.skins.map(s=>s.collection))];
+const S={};
+function defaults(){
+  S.cases={};for(const k in DEF_CASES)S.cases[k]={on:!!DEF_CASES[k][0],w:DEF_CASES[k][1]};
+  S.cols={};cols.forEach(c=>S.cols[c]={on:true,w:1});
+  S.rar={...DEF_RAR};
+}
+defaults();
+const $=id=>document.getElementById(id);
+const fmt=v=>'$'+(v<1?v.toFixed(3):v.toFixed(2));
+const fmt2=v=>'$'+v.toFixed(2);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const img=k=>IMG[k]?`<img src="${esc(IMG[k])}" alt="" loading="lazy">`:'';
+
+function net(p){
+  if(!$('netFee').checked)return p;
+  const c=Math.round(p*100);let x=c;
+  while(x>0 && x+Math.max(1,Math.floor(x*.05))+Math.max(1,Math.floor(x*.10))>c)x--;
+  return x/100;
+}
+function price(rec){
+  if(!rec)return null;
+  const v=rec[$('priceType').value]??rec.d7??rec.d24??rec.d30;
+  return v==null?null:v;
+}
+function skinWearPrice(s,w){
+  let v=price(s.prices[w]);
+  if(v!=null)return v;
+  const order=Object.keys(WEARS);const i=order.indexOf(w);
+  for(let d=1;d<5;d++)for(const j of [i-d,i+d]){if(order[j]&&s.prices[order[j]]){const p=price(s.prices[order[j]]);if(p!=null)return p;}}
+  return 0;
+}
+
+function build(){
+  const cv=[],cp=[];let tw=0;
+  for(const k in S.cases){if(S.cases[k].on&&S.cases[k].w>0)tw+=S.cases[k].w}
+  for(const k in S.cases){const c=S.cases[k];if(c.on&&c.w>0){cv.push(net(price(DATA.containers[k])||0));cp.push(c.w/tw)}}
+  const sv=[],sp=[],meta=[];let cw=0;
+  cols.forEach(c=>{if(S.cols[c].on&&S.cols[c].w>0)cw+=S.cols[c].w});
+  const colAvg={},rarAgg={};
+  cols.forEach(c=>{
+    const skins=DATA.skins.filter(s=>s.collection===c);
+    const present=RAR.filter(r=>skins.some(s=>s.rarity===r));
+    const rw=present.reduce((a,r)=>a+(+S.rar[r]||0),0);
+    const active=S.cols[c].on&&S.cols[c].w>0;
+    const pc=active?S.cols[c].w/cw:0;
+    let ca=0;
+    present.forEach(r=>{
+      const inR=skins.filter(s=>s.rarity===r);const pr=rw>0?(+S.rar[r]||0)/rw:0;
+      inR.forEach(s=>{
+        const span=s.max-s.min;
+        for(const w in WEARS){const [a,b]=WEARS[w];const ov=Math.max(0,Math.min(b,s.max)-Math.max(a,s.min));if(ov<=0)continue;
+          const local=pr*(1/inR.length)*(ov/span);const v=net(skinWearPrice(s,w));
+          ca+=local*v;
+          if(!active)continue;
+          const p=pc*local;
+          sv.push(v);sp.push(p);meta.push({s,w,p,v});
+          rarAgg[r]=rarAgg[r]||{p:0,pv:0};rarAgg[r].p+=p;rarAgg[r].pv+=p*v;}
+      });
+    });
+    colAvg[c]=ca;
+  });
+  return {cv,cp,sv,sp,meta,colAvg,rarAgg};
+}
+function cdf(p){const c=new Float64Array(p.length);let a=0;for(let i=0;i<p.length;i++){a+=p[i];c[i]=a}return c}
+function draw(c,r){r*=c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m}return lo}
+
+let timer=null;
+function schedule(ms){clearTimeout(timer);timer=setTimeout(run,ms||120)}
+function run(){
+  const nC=+$('nCase').value|0,nS=+$('nSkin').value|0,nG=+$('nGraf').value|0;let k=+$('nPick').value|0;
+  const N=nC+nS+nG;$('slotWarn').hidden=(N===4);
+  if(N<1)return;k=Math.max(1,Math.min(k,N));
+  const g=net(+$('grafPrice').value||0);
+  const D=build();
+  renderCases();renderCols(D.colAvg);renderRar(D.rarAgg);renderTop(D.meta,nS);
+  if(nC&&!D.cv.length||nS&&!D.sv.length){$('ev').textContent='—';$('evNote').textContent='Увімкни хоча б один кейс і одну колекцію.';return}
+  const cc=D.cv.length?cdf(D.cp):null,sc=D.sv.length?cdf(D.sp):null;
+  const ITER=200000;const res=new Float64Array(ITER);const slot=new Float64Array(N);const typ=new Array(N);const idx=[...Array(N).keys()];
+  const contrib={c:0,s:0,g:0};let over=0;
+  for(let it=0;it<ITER;it++){
+    let n=0;
+    for(let i=0;i<nC;i++){slot[n]=D.cv[draw(cc,Math.random())];typ[n++]='c'}
+    for(let i=0;i<nS;i++){slot[n]=D.sv[draw(sc,Math.random())];typ[n++]='s'}
+    for(let i=0;i<nG;i++){slot[n]=g;typ[n++]='g'}
+    idx.sort((a,b)=>slot[b]-slot[a]);
+    let t=0;for(let j=0;j<k;j++){t+=slot[idx[j]];contrib[typ[idx[j]]]+=slot[idx[j]]}
+    res[it]=t;if(t>1)over++;
+  }
+  let sum=0;for(let i=0;i<ITER;i++)sum+=res[i];const ev=sum/ITER;
+  const sorted=Float64Array.from(res).sort();
+  const evCase=D.cv.reduce((a,v,i)=>a+v*D.cp[i],0),evSkin=D.sv.reduce((a,v,i)=>a+v*D.sp[i],0);
+  const rand=(nC*evCase+nS*evSkin+nG*g)*k/N;
+  const maxSkin=Math.max(0,...D.sv),maxCase=Math.max(0,...D.cv);
+  const vals=[...Array(nC).fill(maxCase),...Array(nS).fill(maxSkin),...Array(nG).fill(g)].sort((a,b)=>b-a);
+  const mx=vals.slice(0,k).reduce((a,b)=>a+b,0);
+  const rate=+$('uah').value||0;
+  $('ev').textContent=fmt(ev);
+  $('evUah').innerHTML=rate?`≈ ${(ev*rate).toFixed(2)} ₴<span>за курсом ${esc(rate)}</span>`:'';
+  $('evNote').textContent=`Пакет пропонує ${N} предмети, ти забираєш ${k} найдорожчі. ${$('netFee').checked?'Сума після комісії Steam.':'Ціна покупця на Steam Market.'} Розіграно ${ITER.toLocaleString('uk-UA')} пакетів.`;
+  $('sMed').textContent=fmt(sorted[ITER>>1]);
+  $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
+  $('sRand').textContent=fmt(rand);
+  $('sYear').textContent=fmt2(ev*52);
+  $('sYearUah').textContent=rate?'≈ '+Math.round(ev*52*rate).toLocaleString('uk-UA')+' ₴':'';
+  const po=over/ITER;
+  $('sOver').textContent=(po*100).toFixed(2)+'%';
+  $('sOverS').textContent=po>0?'приблизно раз на '+Math.round(1/po)+' тиж.':'не трапляється';
+  $('sMax').textContent=fmt2(mx);
+  const tot=contrib.c+contrib.s+contrib.g||1;
+  const parts=[['Кейси',contrib.c,'var(--green)'],['Скіни',contrib.s,'var(--yellow)'],['Графіті',contrib.g,'var(--pink)']];
+  $('mixBar').innerHTML=parts.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}">${w>=8?w.toFixed(0)+'%':''}</div>`:''}).join('');
+  $('mixLegend').innerHTML=parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${(v/tot*100).toFixed(1)}%</span>`).join('');
+}
+function renderCases(){
+  const tw=Object.values(S.cases).reduce((a,c)=>a+(c.on?+c.w||0:0),0);
+  $('caseGrid').innerHTML=Object.keys(S.cases).map((k,i)=>{const c=S.cases[k],d=DATA.containers[k]||{};const p=price(d);
+    const share=c.on&&tw?(c.w/tw*100).toFixed(0)+'%':'вимк.';
+    return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k)}</div><div class="pic">${img(k)}</div>
+    <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}">${share}</span></div>
+    <div class="muted">${(d.volume||0).toLocaleString('uk-UA')} продажів за 24 год</div>
+    <div class="ctrl"><label class="switch" for="cOn${i}"><input type="checkbox" id="cOn${i}" data-k="${esc(k)}" data-f="on" ${c.on?'checked':''}>У пулі</label>
+    <label class="num-in" for="cW${i}">вага <input type="number" id="cW${i}" data-k="${esc(k)}" data-f="w" min="0" step="1" value="${c.w}"></label></div></div>`}).join('');
+}
+function renderCols(avg){
+  $('colGrid').innerHTML=cols.map((c,i)=>{const o=S.cols[c];
+    return `<div class="card col-card ${o.on?'on':'off'}"><div class="col-head"><div class="pic">${img(c)}</div><div><div class="name" style="min-height:0">${esc(COL_UA(c))}</div><div class="muted">${DATA.skins.filter(s=>s.collection===c).length} скінів</div></div></div>
+    <div class="row2" style="flex-direction:column;align-items:flex-end;gap:0"><span class="muted">сер. скін</span><span class="price">${avg[c]!=null?fmt(avg[c]):'—'}</span></div>
+    <div class="ctrl"><label class="switch" for="kOn${i}"><input type="checkbox" id="kOn${i}" data-c="${esc(c)}" data-f="on" ${o.on?'checked':''}>У пулі</label>
+    <label class="num-in" for="kW${i}">вага <input type="number" id="kW${i}" data-c="${esc(c)}" data-f="w" min="0" step="0.1" value="${o.w}"></label></div></div>`}).join('');
+}
+function renderRar(agg){
+  const present=RAR.filter(r=>DATA.skins.some(s=>s.rarity===r));
+  const tot=present.reduce((a,r)=>a+(+S.rar[r]||0),0)||1;
+  $('rarRows').innerHTML=present.map((r,i)=>{const a=agg[r];
+    return `<div class="rar-row" style="--c:var(${RAR_VAR[r]})"><div><div class="n">${esc(RAR_UA[r])}</div><div class="chance">≈ ${((+S.rar[r]||0)/tot*100).toPrecision(2)}% скінів</div></div>
+    <input type="number" id="rW${i}" data-r="${esc(r)}" min="0" step="0.01" value="${S.rar[r]}" aria-label="Вага: ${esc(RAR_UA[r])}"><div class="p">${a&&a.p?fmt(a.pv/a.p):'—'}</div></div>`}).join('');
+}
+function renderTop(meta,nS){
+  const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,10);
+  $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS);const once=pw>0?Math.round(1/pw):Infinity;
+    return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
+    <div class="img">${img(m.s.name)}</div>
+    <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>раз на <b>${isFinite(once)?once.toLocaleString('uk-UA'):'—'}</b> тиж.</span></div></div>`}).join('');
+}
+// Re-render rebuilds the cards, so keep focus on the field being edited.
+function runKeepFocus(){const a=document.activeElement&&document.activeElement.id;run();if(a&&$(a)&&document.activeElement!==$(a)){const el=$(a);el.focus();if(el.type==='number'){try{const l=el.value.length;el.setSelectionRange&&el.setSelectionRange(l,l)}catch(e){}}}}
+let qt=null;
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){S.cases[t.dataset.k][t.dataset.f]=t.type==='checkbox'?t.checked:+t.value;}
+  else if(t.dataset.c){S.cols[t.dataset.c][t.dataset.f]=t.type==='checkbox'?t.checked:+t.value;}
+  else if(t.dataset.r){S.rar[t.dataset.r]=+t.value;}
+  clearTimeout(qt);qt=setTimeout(runKeepFocus,t.type==='number'?450:60);
+});
+$('resetBtn').addEventListener('click',()=>{defaults();['nCase','nSkin','nGraf','nPick','grafPrice','uah'].forEach(id=>{$(id).value=$(id).defaultValue});$('priceType').value='d7';$('netFee').checked=true;schedule(10)});
+$('dateTag').textContent=DATA.fetched.replace(/^(\d\d)\.(\d\d)\.\d\d(\d\d)$/,'$1.$2.$3');
+$('fetchedAt').textContent='Ціни Steam Market у USD (середні ціни продажу, дані csgotrader.app) станом на '+DATA.fetched+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.';
+setTimeout(run,30);
+}).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent='Не вдалося завантажити ціни. Онови сторінку пізніше.';});
+</script>
+
+</body>
+</html>

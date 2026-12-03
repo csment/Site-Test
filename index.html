@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CSMENT · інструменти для ринку CS2</title>
+<meta name="description" content="CSMENT: аналітика ринку скінів CS2 та інструменти. Калькулятор вартості Weekly Drop за цінами Steam Market.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --ground:#121213; --panel:#1d1d1f; --panel-2:#252528; --chip:#2b2b2e; --line:rgba(255,255,255,.08);
+  --fg:#f4f4f5; --fg-2:rgba(255,255,255,.72); --fg-3:rgba(255,255,255,.48);
+  --green:#22d18b; --green-2:#0f9a63; --teal-bg:#0f3a31; --teal-fg:#36e3b2; --orange:#f0702c;
+  --f-display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground) url("assets/img/topo.svg") center top/1600px auto repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px;position:relative}
+.watermark{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:var(--f-display);font-size:clamp(120px,22vw,300px);line-height:1;color:rgba(255,255,255,.025);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
+h1,h2,p{margin:0}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:22px;position:relative;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 22px 18px 32px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:2.3rem;line-height:1;letter-spacing:.02em}
+.tag{height:48px;border-radius:14px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.25);display:inline-flex;align-items:center;gap:10px;padding:0 18px;color:var(--teal-fg);text-decoration:none;font-weight:600}
+.tag svg{height:22px;width:auto}
+.tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+.hero{padding:44px 36px;display:grid;gap:14px}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#3df0a6,var(--green) 45%,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--fg-2);max-width:60ch;font-size:1.05rem}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px}
+.section-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.section-head span{color:var(--fg-3);font-size:.85rem}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;position:relative;overflow:hidden;min-height:190px}
+.tool.live{background:linear-gradient(180deg,var(--panel) 40%,rgba(34,209,139,.16));box-shadow:inset 0 -3px 0 var(--green)}
+.tool.live:hover{border-color:rgba(54,227,178,.45)}
+.tool.soon{opacity:.6}
+.tool .t{font-weight:700;font-size:1.35rem}
+.tool .d{color:var(--fg-2);font-size:.92rem;margin-top:6px}
+.tool .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--chip);font-weight:600;font-size:.8rem}
+.pill.on{background:var(--teal-bg);color:var(--teal-fg)}
+.pill.or{background:var(--orange);color:#fff}
+.tool img{width:150px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.tool .ico{font-family:var(--f-display);font-size:4.4rem;color:rgba(255,255,255,.08);text-align:center}
+footer{font-size:.82rem;color:var(--fg-3);padding:0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--teal-fg)}
+@media (max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.tool{grid-template-columns:minmax(0,1fr) 96px;padding:18px}.tool img{width:96px}.tool .ico{font-size:2.6rem;overflow:hidden}.hero{padding:30px 20px}.topbar{padding:16px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="watermark" aria-hidden="true">CSMENTGG</div>
+
+<header class="panel topbar">
+  <div class="logo">CSMENT</div>
+  <a class="tag" href="https://t.me/csmentgg" target="_blank" rel="noopener">
+    <svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg>
+    csmentgg
+  </a>
+</header>
+
+<section class="panel hero">
+  <h1>Ринок скінів CS2 <em>в цифрах</em></h1>
+  <p>Інструменти від каналу CSMENT: рахуємо, скільки насправді коштують дропи, кейси і пропуски, за реальними цінами Steam Market.</p>
+</section>
+
+<div class="section-head"><h2>Інструменти</h2><span id="updated"></span></div>
+<div class="tools">
+  <a class="tool live" href="tools/weekly-drop/">
+    <div>
+      <div class="t">Weekly Drop Calculator</div>
+      <p class="d">Скільки в середньому приносить щотижневий дроп, якщо забирати 2 найдорожчі предмети з 4.</p>
+      <div class="meta"><span class="pill on">Працює</span><span class="pill">Ціни оновлюються щодня</span></div>
+    </div>
+    <img src="assets/img/c_670ab336.webp" alt="">
+  </a>
+  <div class="tool soon">
+    <div>
+      <div class="t">Market Cap Overview</div>
+      <p class="d">Капіталізація ринку скінів CS2 і зміни за день, тиждень, місяць і рік.</p>
+      <div class="meta"><span class="pill or">Скоро</span></div>
+    </div>
+    <div class="ico" aria-hidden="true">$5B</div>
+  </div>
+  <div class="tool soon">
+    <div>
+      <div class="t">Armory Pass Overview</div>
+      <p class="d">Окупність Armory Pass і кожної колекції за поточними цінами.</p>
+      <div class="meta"><span class="pill or">Скоро</span></div>
+    </div>
+    <div class="ico" aria-hidden="true">−40%</div>
+  </div>
+  <div class="tool soon">
+    <div>
+      <div class="t">Кейс місяця</div>
+      <p class="d">Ціна, відкриття і динаміка кейса, який найбільше виріс за місяць.</p>
+      <div class="meta"><span class="pill or">Скоро</span></div>
+    </div>
+    <div class="ico" aria-hidden="true">1M</div>
+  </div>
+</div>
+
+<footer>
+  <span>© CSMENT. Не є фінансовою порадою.</span>
+  <span>Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a></span>
+</footer>
+</div>
+<script>
+fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent='Ціни станом на '+d.fetched}).catch(()=>{});
+</script>
+</body>
+</html>
