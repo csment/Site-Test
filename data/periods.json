@@ -163,7 +163,12 @@
     "The Safehouse Collection"
    ],
    "rare": false,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
+    }
+   ],
    "changes": [
     {
      "t": "Рідкісний пул вимкнено",
@@ -171,7 +176,8 @@
      "t_en": "Rare pool switched off"
     }
    ],
-   "show": false
+   "show": true,
+   "rareOff": "2025-12-17"
   },
   {
    "n": 6,
@@ -296,6 +302,14 @@
  ],
  "img": {
   "Recoil Case": "assets/img/c_370397dc.webp",
-  "Fracture Case": "assets/img/c_c4cd8d43.webp"
+  "Fracture Case": "assets/img/c_c4cd8d43.webp",
+  "The Dust 2 Collection": "assets/img/set_dust_2.png",
+  "The Train Collection": "assets/img/set_train.png",
+  "The Italy Collection": "assets/img/set_italy.png",
+  "The Lake Collection": "assets/img/set_lake.png",
+  "The Safehouse Collection": "assets/img/set_safehouse.png",
+  "The Bank Collection": "assets/img/set_bank.png",
+  "The 2018 Nuke Collection": "assets/img/set_nuke_2.png",
+  "The 2018 Inferno Collection": "assets/img/set_inferno_2.png"
  }
 }
