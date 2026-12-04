@@ -396,7 +396,8 @@ function defaults(){
 }
 defaults();
 const $=id=>document.getElementById(id);
-const fmt=v=>'$'+(v<1?v.toFixed(3):v.toFixed(2));
+// Site rule: money is always shown with exactly 2 decimals.
+const fmt=v=>'$'+v.toFixed(2);
 const fmt2=v=>'$'+v.toFixed(2);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const img=k=>IMG[k]?`<img src="${esc(IMG[k])}" alt="" loading="lazy">`:'';
@@ -596,18 +597,18 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 // pull the last point to today's calculated value range
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
-const money=x=>'$'+x.toFixed(3);
+const money=x=>'$'+x.toFixed(2);
 let range=365;
-function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
+function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=Math.max(0.01,[1,2,5,10].map(m=>m*mag).find(s=>s>=step0));return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
 function draw(){
   const data=series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const L=W<500?40:56,R=12,T=vis.length?38:10,B=8;
-  let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);
+  let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>T+(H-T-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
-  const dp=Math.min(4,Math.max(2,Math.ceil(-Math.log10(ns.step)-1e-9)));for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
+  const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
   // event lines (under the series)
   vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
   // stack badges that would overlap
@@ -654,7 +655,7 @@ function changes(){
   const now=series[series.length-1].v;
   const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
-    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(3)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(2)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
 document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
