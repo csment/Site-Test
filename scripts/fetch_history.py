@@ -80,8 +80,13 @@ def fetch(name, cookie):
 def main():
     cookie = os.environ.get("STEAM_LOGIN_SECURE", "").strip()
     cookie_file = os.path.expanduser("~/.csment_steam_cookie")
-    if not cookie and os.path.exists(cookie_file):
-        cookie = open(cookie_file, encoding="utf-8").read().strip()
+    if not cookie and os.path.isdir(cookie_file):
+        # cookie saved as a file inside a folder of that name (Windows folder sharing)
+        files = sorted(f for f in os.listdir(cookie_file) if os.path.isfile(os.path.join(cookie_file, f)))
+        if files:
+            cookie_file = os.path.join(cookie_file, files[0])
+    if not cookie and os.path.isfile(cookie_file):
+        cookie = open(cookie_file, encoding="utf-8-sig").read().strip()
     if not cookie:
         sys.exit("Put the value of your steamLoginSecure cookie into ~/.csment_steam_cookie (or STEAM_LOGIN_SECURE).")
     os.makedirs(RAW, exist_ok=True)
