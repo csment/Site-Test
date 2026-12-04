@@ -558,7 +558,8 @@ const fd=s=>s.split('-').reverse().join('.');
 const tr=src=>src==='community'?'<b class="tr" title="Дані трекерів спільноти">~</b>':'';
 const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/ Case$/,'');
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
-  const img=(n,c)=>D.img&&D.img[n]?`<img src="../../${esc(D.img[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
+  const IM=Object.assign({},P.img||{},D.img||{});
+  const img=(n,c)=>IM[n]?`<img src="../../${esc(IM[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
   const tile=(n,c,unsure)=>`<div class="tile-i" title="${esc(n)}">${img(n,c)}<span>${esc(short(n))}${unsure?tr('community'):''}</span></div>`;
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
