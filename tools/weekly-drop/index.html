@@ -525,7 +525,7 @@ function draw(){
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>T+(H-T-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
-  for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(2)}</text>`}
+  const dp=Math.min(4,Math.max(2,Math.ceil(-Math.log10(ns.step)-1e-9)));for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
   // event lines (under the series)
   vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
   // stack badges that would overlap
@@ -539,7 +539,7 @@ function draw(){
   vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});
   svg.innerHTML=g;
   // x chips
-  const n=W<500?6:9;let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
+  const n=Math.min(W<500?6:9,data.length);let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
   for(let k=0;k<n;k++){const i=Math.round(k*(data.length-1)/(n-1));xs+=`<span>${fd(data[i].d)}</span>`}
   $('chX').innerHTML=xs+'<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
   $('chNow').textContent=money(last.v);
@@ -570,7 +570,7 @@ function draw(){
 }
 function changes(){
   const now=series[series.length-1].v;
-  const n=series.length-1;const per=[['24h','24 год',1],['7d','7 днів',7],['30d','30 днів',30],n>=365?['1y','1 рік',365]:['all','весь час',n]];
+  const n=series.length-1;const per=[['24h','24 год',1],['7d','7 днів',7],['30d','30 днів',30],n>=365?['1y','1 рік',365]:['all','весь час',n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
     return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">Зміна за ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(3)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
@@ -578,6 +578,7 @@ document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,xx:e.x,x:undefined}))}).catch(()=>{});
 fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
+  if(!h.points||h.points.length<2)throw 0;
   series=h.points.map(p=>({d:new Date(p.d+'T00:00:00Z'),v:p.ev}));
   document.querySelector('.demo').hidden=true;
   // hide ranges longer than the history
