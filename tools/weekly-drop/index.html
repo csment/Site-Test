@@ -147,6 +147,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .col-card .pic img{width:46px;height:46px;transform:none}
 .col-name{display:flex;align-items:center;gap:8px}
 .col-name img{width:26px;height:26px;flex:none;transform:none!important;filter:none!important}
+.card .pic img.set-logo{width:auto;height:96px;max-width:100%;transform:none;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+.plabel{font-size:.72rem;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:-4px}
+.pill-share{display:inline-flex;align-items:center;gap:4px}
 #colGrid .pic img{transform:scale(1.05)}
 .col-head{display:flex;gap:12px;align-items:center}
 
@@ -507,7 +510,8 @@ function renderCases(){
   $('caseGrid').innerHTML=Object.keys(S.cases).map((k,i)=>{const c=S.cases[k],d=DATA.containers[k]||{};const p=price(d);
     const share=c.on&&tw?(c.w/tw*100).toFixed(0)+'%':T('вимк.','off');
     return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k.replace(/^Sealed /,''))}</div><div class="pic">${img(k)}</div>
-    <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}">${share}</span></div>
+    <div class="plabel">${T('Ціна на Steam','Steam price')}</div>
+    <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}" title="${T('Шанс у слоті кейса','Chance in the case slot')}">${share}</span></div>
     <div class="muted">${(d.volume||0).toLocaleString(LOC)} ${T('продажів за 24 год','sales in 24 h')}</div></div>`}).join('');
 }
 function renderCols(avg){
@@ -516,9 +520,11 @@ function renderCols(avg){
     const skins=DATA.skins.filter(s=>s.collection===c);
     const top=RAR.slice().reverse().map(r=>skins.find(s=>s.rarity===r)).find(Boolean);
     const share=o.on&&tw?(o.w/tw*100).toFixed(0)+'%':T('вимк.','off');
-    return `<div class="card ${o.on?'on':'off'}"><div class="name col-name">${img(c)}<span>${esc(COL_UA(c))}</span></div><div class="pic">${top?img(top.name):''}</div>
-    <div class="row2"><span class="price">${avg[c]!=null?fmt(avg[c]):'—'}</span><span class="pill${o.on?'':' dark'}">${share}</span></div>
-    <div class="muted">${T('середній скін','avg skin')} · ${skins.length} ${T('скінів','skins')}</div></div>`}).join('');
+    const logo=IMG[c]?`<img class="set-logo" src="${esc(IMG[c])}" alt="" loading="lazy">`:'';
+    return `<div class="card ${o.on?'on':'off'}"><div class="name">${esc(COL_UA(c))}</div><div class="pic">${logo}</div>
+    <div class="plabel">${T('Середній скін з дропу','Average skin you get')}</div>
+    <div class="row2"><span class="price">${avg[c]!=null?fmt(avg[c]):'—'}</span><span class="pill${o.on?'':' dark'}" title="${T('Частка слотів скінів','Share of skin slots')}">${share}</span></div>
+    <div class="muted">${T('з урахуванням шансів рідкісності','weighted by rarity odds')} · ${skins.length} ${T('скінів','skins')}</div></div>`}).join('');
 }
 function renderRar(agg){
   const present=RAR.filter(r=>DATA.skins.some(s=>s.rarity===r));
