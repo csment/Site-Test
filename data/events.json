@@ -1,0 +1,19 @@
+{
+  "note": "Події, що змінювали Weekly Drop. Дати за київським часом. src: valve = патчноти Valve, community = трекери спільноти, mixed = частково підтверджено.",
+  "events": [
+    {"d": "2018-12-06", "src": "valve", "t": "CS:GO free-to-play", "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу."},
+    {"d": "2018-12-31", "src": "community", "approx": true, "t": "2018 Inferno і 2018 Nuke", "x": "У пул колекцій додано 2018 Inferno і 2018 Nuke (точний день невідомий)."},
+    {"d": "2021-06-03", "src": "valve", "t": "Кінець дропу для non-prime", "x": "Дропи для non-prime гравців припинено, non-prime пул кейсів прибрано (його кейси перейшли в рідкісний пул)."},
+    {"d": "2023-04-08", "src": "community", "approx": true, "t": "Clutch → рідкісний пул", "x": "Clutch Case переходить з активного пулу в рідкісний (за іншими джерелами в лютому)."},
+    {"d": "2023-06-10", "src": "community", "t": "Кейс за перший рівень тижня", "x": "Кейс можна отримати лише за перше підвищення рівня за тиждень, а не за випадковий час гри."},
+    {"d": "2023-09-28", "src": "valve", "t": "Реліз CS2: Weekly Care Package", "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Recoil, Revolution; 8 колекцій; ~30 старих кейсів у рідкісному пулі."},
+    {"d": "2024-02-07", "src": "mixed", "t": "+ Kilowatt Case", "x": "Kilowatt Case додано в активний пул (Valve); Snakebite Case → рідкісний пул (трекери)."},
+    {"d": "2024-10-03", "src": "valve", "t": "Armory Pass", "x": "Вийшов Armory Pass; Gallery Case лише через Armory, у Weekly Drop його немає."},
+    {"d": "2025-04-01", "src": "valve", "t": "+ Ascent, Boreal, Radiant", "x": "Додано колекції Ascent, Boreal, Radiant; прибрано Bank, Italy, Lake і стару Train."},
+    {"d": "2025-09-17", "src": "mixed", "t": "+ Genesis Terminal", "x": "Sealed Genesis Terminal додано в дроп (Valve); Fracture Case → рідкісний пул (трекери)."},
+    {"d": "2025-12-17", "src": "community", "t": "Рідкісний пул вимкнено", "x": "Valve без оголошення вимикає рідкісний пул: ~30 старих кейсів перестають випадати. Після цього ціни на старі кейси пішли вгору."},
+    {"d": "2026-01-22", "src": "valve", "t": "+ Harlequin, Achroma", "x": "Додано колекції Harlequin і Achroma; прибрано Safehouse, Dust 2, 2018 Nuke, 2018 Inferno."},
+    {"d": "2026-03-12", "src": "mixed", "t": "+ Dead Hand Terminal", "x": "Sealed Dead Hand Terminal додано в дроп (Valve); Recoil Case прибрано (трекери)."},
+    {"d": "2026-09-23", "src": "community", "t": "Брелоки й курячі предмети", "x": "У Weekly Care Package з'являються Charm Detachments, Chicken Egg і Chicken Feed."}
+  ]
+}
