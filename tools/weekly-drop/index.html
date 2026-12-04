@@ -84,7 +84,7 @@ h1,h2,h3,p{margin:0}
 .card .name{font-weight:600;font-size:.92rem;line-height:1.25;min-height:2.5em;overflow-wrap:anywhere}
 .card .pic{height:118px;display:flex;align-items:center;justify-content:center}
 .card .pic img{max-height:118px;width:100%;object-fit:contain;transform:scale(1.45);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
-.row2{display:flex;justify-content:flex-start;align-items:center;gap:10px}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .price{font-weight:800;font-size:1.35rem}
 .muted{color:var(--fg-3);font-size:.8rem}
 .pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:8px;background:var(--orange);color:#fff;font-weight:600;font-size:.82rem;white-space:nowrap}
@@ -388,7 +388,8 @@ const RAR_VAR={'Consumer Grade':'--r-consumer','Industrial Grade':'--r-industria
 const WEARS={'Factory New':[0,.07],'Minimal Wear':[.07,.15],'Field-Tested':[.15,.38],'Well-Worn':[.38,.45],'Battle-Scarred':[.45,1]};
 const WEAR_UA={'Factory New':'FN','Minimal Wear':'MW','Field-Tested':'FT','Well-Worn':'WW','Battle-Scarred':'BS'};
 const COL_UA=n=>n.replace(/^The /,'').replace(/ Collection$/,'');
-const DEF_CASES={'Kilowatt Case':[1,20],'Revolution Case':[1,20],'Dreams & Nightmares Case':[1,20],'Sealed Dead Hand Terminal':[1,20],'Sealed Genesis Terminal':[1,20]};
+// In order of release: Dreams & Nightmares (Jan 2022), Revolution (Feb 2023), Kilowatt (Feb 2024), Genesis (Sep 2025), Dead Hand (Mar 2026).
+const DEF_CASES={'Dreams & Nightmares Case':[1,20],'Revolution Case':[1,20],'Kilowatt Case':[1,20],'Sealed Genesis Terminal':[1,20],'Sealed Dead Hand Terminal':[1,20]};
 const DEF_RAR={'Consumer Grade':80,'Industrial Grade':16,'Mil-Spec Grade':3.2,'Restricted':0.64,'Classified':0.128,'Covert':0.0256};
 const cols=[...new Set(DATA.skins.map(s=>s.collection))];
 const S={};

@@ -6,11 +6,11 @@
    "from": "2023-09-28",
    "to": "2024-02-06",
    "cases": [
-    "Revolution Case",
+    "Fracture Case",
+    "Snakebite Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
-    "Fracture Case",
-    "Snakebite Case"
+    "Revolution Case"
    ],
    "casesUnsure": [
     "Fracture Case",
@@ -42,11 +42,11 @@
    "from": "2024-02-07",
    "to": "2025-03-31",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
+    "Fracture Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
-    "Fracture Case"
+    "Revolution Case",
+    "Kilowatt Case"
    ],
    "collections": [
     "The 2018 Inferno Collection",
@@ -78,11 +78,11 @@
    "from": "2025-04-01",
    "to": "2025-09-16",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
+    "Fracture Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
-    "Fracture Case"
+    "Revolution Case",
+    "Kilowatt Case"
    ],
    "collections": [
     "The Ascent Collection",
@@ -112,10 +112,10 @@
    "from": "2025-09-17",
    "to": "2025-12-16",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
+    "Revolution Case",
+    "Kilowatt Case",
     "Sealed Genesis Terminal"
    ],
    "collections": [
@@ -152,10 +152,10 @@
    "from": "2025-12-17",
    "to": "2026-01-21",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
+    "Revolution Case",
+    "Kilowatt Case",
     "Sealed Genesis Terminal"
    ],
    "collections": [
@@ -189,10 +189,10 @@
    "from": "2026-01-22",
    "to": "2026-03-11",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
+    "Revolution Case",
+    "Kilowatt Case",
     "Sealed Genesis Terminal"
    ],
    "collections": [
@@ -226,9 +226,9 @@
    "from": "2026-03-12",
    "to": "2026-09-22",
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
     "Dreams & Nightmares Case",
+    "Revolution Case",
+    "Kilowatt Case",
     "Sealed Genesis Terminal",
     "Sealed Dead Hand Terminal"
    ],
@@ -263,9 +263,9 @@
    "from": "2026-09-23",
    "to": null,
    "cases": [
-    "Kilowatt Case",
-    "Revolution Case",
     "Dreams & Nightmares Case",
+    "Revolution Case",
+    "Kilowatt Case",
     "Sealed Genesis Terminal",
     "Sealed Dead Hand Terminal"
    ],
