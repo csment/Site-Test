@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CSMENT · інструменти для ринку CS2</title>
-<meta name="description" content="CSMENT: аналітика ринку скінів CS2 та інструменти. Калькулятор вартості Weekly Drop за цінами Steam Market.">
+<meta name="description" content="CSMENT: аналітика ринку скінів CS2 та інструменти. Калькулятор вартості Weekly Drop за цінами Steam Market." data-en-content="CSMENT: CS2 skin market analytics and tools. Weekly Drop value calculator based on Steam Market prices.">
+<meta name="title-en" content="CSMENT · CS2 skin market tools">
+<script src="assets/i18n.js"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -31,6 +33,10 @@ h1,h2,p{margin:0}
 .socials{display:flex;gap:8px}
 .tag.icon{width:48px;padding:0;justify-content:center}
 .tag.icon svg{width:22px;height:22px}
+.lang-sw{display:inline-flex;gap:2px;height:48px;padding:4px;border-radius:14px;background:var(--ground);border:1px solid var(--line)}
+.lang-sw button{border:0;background:transparent;color:var(--fg-2);font:700 .85rem var(--f-body);padding:0 12px;border-radius:10px;cursor:pointer}
+.lang-sw button[aria-pressed="true"]{background:var(--teal-bg);color:var(--teal-fg)}
+.lang-sw button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
 .tag.icon:hover{border-color:rgba(54,227,178,.6)}
 .tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hero{padding:44px 36px;display:grid;gap:14px}
@@ -65,57 +71,57 @@ footer a{color:var(--teal-fg)}
 
 <header class="panel topbar">
   <div class="logo">CSMENT</div>
-  <nav class="socials" aria-label="Соцмережі"><a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a><a class="tag icon" href="https://x.com/csmentgg" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></a><a class="tag icon" href="https://www.youtube.com/@CSMENT" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a></nav>
+  <nav class="socials" aria-label="Соцмережі" data-en-aria="Social links"><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div><a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a><a class="tag icon" href="https://x.com/csmentgg" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></a><a class="tag icon" href="https://www.youtube.com/@CSMENT" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a></nav>
 </header>
 
 <section class="panel hero">
-  <h1>Ринок скінів CS2 <em>в цифрах</em></h1>
-  <p>Інструменти від каналу CSMENT: рахуємо, скільки насправді коштують дропи, кейси і пропуски, за реальними цінами Steam Market.</p>
+  <h1 data-en="CS2 skin market <em>in numbers</em>">Ринок скінів CS2 <em>в цифрах</em></h1>
+  <p data-en="Tools from the CSMENT channel: we work out what drops, cases and passes are really worth, using real Steam Market prices.">Інструменти від каналу CSMENT: рахуємо, скільки насправді коштують дропи, кейси і пропуски, за реальними цінами Steam Market.</p>
 </section>
 
-<div class="section-head"><h2>Інструменти</h2><span id="updated"></span></div>
+<div class="section-head"><h2 data-en="Tools">Інструменти</h2><span id="updated"></span></div>
 <div class="tools">
   <a class="tool live" href="tools/weekly-drop/">
     <div>
       <div class="t">Weekly Drop Calculator</div>
-      <p class="d">Скільки в середньому приносить щотижневий дроп, якщо забирати 2 найдорожчі предмети з 4.</p>
-      <div class="meta"><span class="pill on">Працює</span><span class="pill">Ціни оновлюються щодня</span></div>
+      <p class="d" data-en="What the weekly drop is worth on average if you keep the 2 most valuable of 4 items.">Скільки в середньому приносить щотижневий дроп, якщо забирати 2 найдорожчі предмети з 4.</p>
+      <div class="meta"><span class="pill on" data-en="Live">Працює</span><span class="pill" data-en="Prices update daily">Ціни оновлюються щодня</span></div>
     </div>
     <img src="assets/img/c_670ab336.webp" alt="">
   </a>
   <div class="tool soon">
     <div>
       <div class="t">Market Cap Overview</div>
-      <p class="d">Капіталізація ринку скінів CS2 і зміни за день, тиждень, місяць і рік.</p>
-      <div class="meta"><span class="pill or">Скоро</span></div>
+      <p class="d" data-en="CS2 skin market capitalisation and its change over a day, week, month and year.">Капіталізація ринку скінів CS2 і зміни за день, тиждень, місяць і рік.</p>
+      <div class="meta"><span class="pill or" data-en="Soon">Скоро</span></div>
     </div>
     <div class="ico" aria-hidden="true">$5B</div>
   </div>
   <div class="tool soon">
     <div>
       <div class="t">Armory Pass Overview</div>
-      <p class="d">Окупність Armory Pass і кожної колекції за поточними цінами.</p>
-      <div class="meta"><span class="pill or">Скоро</span></div>
+      <p class="d" data-en="Whether the Armory Pass and each collection pay off at current prices.">Окупність Armory Pass і кожної колекції за поточними цінами.</p>
+      <div class="meta"><span class="pill or" data-en="Soon">Скоро</span></div>
     </div>
     <div class="ico" aria-hidden="true">−40%</div>
   </div>
   <div class="tool soon">
     <div>
-      <div class="t">Кейс місяця</div>
-      <p class="d">Ціна, відкриття і динаміка кейса, який найбільше виріс за місяць.</p>
-      <div class="meta"><span class="pill or">Скоро</span></div>
+      <div class="t" data-en="Case of the month">Кейс місяця</div>
+      <p class="d" data-en="Price, openings and trend of the case that grew the most this month.">Ціна, відкриття і динаміка кейса, який найбільше виріс за місяць.</p>
+      <div class="meta"><span class="pill or" data-en="Soon">Скоро</span></div>
     </div>
     <div class="ico" aria-hidden="true">1M</div>
   </div>
 </div>
 
 <footer>
-  <span>© CSMENT. Не є фінансовою порадою.</span>
+  <span data-en="© CSMENT. Not financial advice.">© CSMENT. Не є фінансовою порадою.</span>
   <span>Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a></span>
 </footer>
 </div>
 <script>
-fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent='Ціни станом на '+d.fetched}).catch(()=>{});
+fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent=T('Ціни станом на ','Prices as of ')+d.fetched}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT.">
+<meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop is worth on average, calculated from Steam Market prices by CSMENT.">
+<meta name="title-en" content="Weekly Drop Calculator · CSMENT">
+<script src="../../assets/i18n.js"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <title>Weekly Drop Calculator · CSMENT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +49,10 @@ h1,h2,h3,p{margin:0}
 .brand .tag.icon{width:48px}
 .brand .tag.icon svg{width:24px;height:24px}
 .brand .date{padding:0 16px;gap:10px;font-weight:600;font-size:1.15rem;letter-spacing:.02em}
+.lang-sw{display:inline-flex;gap:2px;height:48px;padding:4px;border-radius:14px;background:var(--ground);border:1px solid var(--line)}
+.lang-sw button{border:0;background:transparent;color:var(--fg-2);font:700 .85rem var(--f-body);padding:0 12px;border-radius:10px;cursor:pointer}
+.lang-sw button[aria-pressed="true"]{background:var(--teal-bg);color:var(--teal-fg)}
+.lang-sw button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
 .brand a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 
 /* hero */
@@ -249,12 +255,12 @@ footer a{color:var(--teal-fg)}
 <body>
 <div class="wrap">
 <div class="watermark" aria-hidden="true">CSMENTGG</div>
-<nav class="crumbs" aria-label="Навігація"><a href="../../">← CSMENT інструменти</a><span>/</span><span>Weekly Drop</span></nav>
+<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs"><a href="../../" data-en="← CSMENT tools">← CSMENT інструменти</a><span>/</span><span>Weekly Drop</span></nav>
 
 <header class="panel topbar">
   <h1>Weekly Drop Overview</h1>
   <div class="brand">
-    <a class="tag word" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="csmentgg у Telegram"><svg viewBox="25 23 202 27" fill="currentColor" aria-hidden="true"><path d="M36.8099 44.86C28.4099 44.86 25.9799 42.88 25.9799 36.25V35.35C25.9799 28.72 28.3799 26.74 36.8099 26.74C45.3899 26.74 47.3399 28.54 47.3399 33.85L44.3699 33.94C44.3699 30.88 43.1699 29.53 36.8099 29.53C30.3299 29.53 29.0399 30.79 29.0399 35.65V35.95C29.0399 40.81 30.3299 42.07 36.8099 42.07C43.1699 42.07 44.4299 40.78 44.4299 37.66L47.3999 37.75C47.3999 42.91 45.3599 44.86 36.8099 44.86ZM60.5835 44.86C51.9135 44.86 50.3535 43.87 50.3535 38.83L53.3835 38.74V39.22C53.3835 41.65 54.3135 42.34 60.7035 42.34C66.7335 42.34 67.3635 41.65 67.3635 40.03C67.3635 38.35 66.8235 37.78 59.8635 37.21C51.8835 36.55 50.5635 35.41 50.5635 31.87C50.5635 28.21 52.1235 26.74 60.1335 26.74C68.2635 26.74 69.7335 28.15 69.7335 32.32L66.6435 32.41V31.96C66.6435 30.13 65.7435 29.44 60.0135 29.44C54.3735 29.44 53.4435 30.07 53.4435 31.66C53.4435 33.16 53.8935 33.7 60.3435 34.24C69.3435 34.99 70.4235 36.31 70.4235 39.88C70.4235 43.48 69.3135 44.86 60.5835 44.86ZM74.5816 39.7V31.57C74.5816 29.35 74.5816 28.27 74.5516 27.1H77.3416L77.4016 29.68C78.6616 27.7 80.9716 26.74 84.6316 26.74C89.0116 26.74 91.0216 27.61 91.7716 29.86C93.0316 27.76 95.3716 26.74 99.1516 26.74C105.092 26.74 106.622 28.36 106.622 32.74C106.622 33.97 106.592 35.5 106.592 38.2V39.76C106.592 41.35 106.592 42.67 106.622 44.5H103.562C103.592 43.03 103.592 42.1 103.592 39.76V33.64C103.592 30.55 102.392 29.53 98.2516 29.53C93.5416 29.53 92.0716 30.94 92.0716 35.5V39.7C92.0716 41.35 92.0716 42.67 92.1016 44.5H89.0416C89.0716 43.03 89.0716 42.1 89.0716 39.79V33.64C89.0716 30.55 87.8716 29.53 83.7316 29.53C78.9916 29.53 77.5816 30.94 77.5816 35.5V39.7C77.5816 42.13 77.5816 43.24 77.6116 44.5H74.5516C74.5816 43.24 74.5816 42.07 74.5816 39.7ZM121.864 44.86C113.104 44.86 110.824 42.88 110.824 36.25V35.35C110.824 28.72 113.104 26.74 121.654 26.74C130.204 26.74 132.184 28.72 132.274 35.35C132.304 35.83 132.274 36.46 132.274 36.97H113.914C114.064 41.02 115.504 42.19 121.894 42.19C128.494 42.19 129.304 41.08 129.304 38.83L132.274 38.95C132.274 43.12 130.624 44.86 121.864 44.86ZM121.654 29.35C115.624 29.35 114.124 30.43 113.914 34.39H129.094C128.974 30.55 127.804 29.35 121.654 29.35ZM136.574 39.7V31.57C136.574 29.35 136.574 28.27 136.544 27.1H139.334L139.394 29.65C140.804 27.7 143.414 26.74 147.674 26.74C155.594 26.74 157.124 28.87 157.124 34.15C157.124 35.38 157.094 36.1 157.094 37.9V39.73C157.094 41.89 157.094 43.09 157.124 44.5H154.064C154.094 43.15 154.094 42.28 154.094 39.73V35.05C154.094 31.06 152.954 29.53 146.864 29.53C140.984 29.53 139.574 30.94 139.574 35.5V39.7C139.574 42.13 139.574 43.24 139.604 44.5H136.544C136.574 43.24 136.574 42.07 136.574 39.7ZM163.461 33.7V29.83H160.311V27.1C161.541 27.13 162.501 27.1 163.461 27.1C163.461 26.11 163.461 25.12 163.431 23.74L166.491 23.68C166.461 24.4 166.461 25.6 166.461 27.1H175.431V29.83H166.461V37.78C166.461 41.41 167.661 41.86 172.251 41.86C173.601 41.86 174.291 41.83 175.431 41.77L175.461 44.5C174.531 44.59 173.421 44.65 172.101 44.65C165.021 44.65 163.431 43.36 163.431 38.2C163.431 36.88 163.461 35.17 163.461 33.7ZM188.824 42.76C181.384 42.76 178.294 41.29 178.294 34.9V34.6C178.294 28.21 181.234 26.74 188.794 26.74C193.264 26.74 195.904 27.67 197.344 29.41L197.374 27.1H200.164C200.134 28.39 200.134 29.53 200.134 31V35.5C200.134 38.05 200.164 39.85 200.164 42.19C200.164 47.29 197.944 49.06 188.824 49.06C180.784 49.06 178.774 47.8 178.774 43.84L181.684 43.72C181.684 45.49 182.734 46.33 188.824 46.33C195.964 46.33 197.104 44.89 197.164 41.8L197.194 40.09C195.754 41.8 193.144 42.76 188.824 42.76ZM181.354 34.9C181.354 38.74 182.764 40.03 189.364 40.03C195.634 40.03 197.134 38.44 197.134 34.6C197.104 30.73 195.754 29.47 189.334 29.47C183.064 29.47 181.354 30.76 181.354 34.6V34.9ZM214.957 42.76C207.517 42.76 204.427 41.29 204.427 34.9V34.6C204.427 28.21 207.367 26.74 214.927 26.74C219.397 26.74 222.037 27.67 223.477 29.41L223.507 27.1H226.297C226.267 28.39 226.267 29.53 226.267 31V35.5C226.267 38.050 226.297 39.85 226.297 42.19C226.297 47.29 224.077 49.06 214.957 49.06C206.917 49.06 204.907 47.8 204.907 43.84L207.817 43.72C207.817 45.49 208.867 46.33 214.957 46.33C222.097 46.33 223.237 44.89 223.297 41.8L223.327 40.09C221.887 41.8 219.277 42.76 214.957 42.76ZM207.487 34.9C207.487 38.74 208.897 40.03 215.497 40.03C221.767 40.03 223.267 38.44 223.267 34.6C223.237 30.73 221.887 29.47 215.467 29.47C209.197 29.47 207.487 30.76 207.487 34.6V34.9Z"/></svg></a>
+    <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
     <a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a>
     <a class="tag icon" href="https://x.com/csmentgg" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></a><a class="tag icon" href="https://www.youtube.com/@CSMENT" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a>
     <span class="tag date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dateTag"></span></span>
@@ -263,7 +269,7 @@ footer a{color:var(--teal-fg)}
 
 <section class="panel hero" aria-live="polite">
   <div class="hero-main">
-    <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Середня вартість дропу за тиждень</div>
+    <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Average weekly drop value">Середня вартість дропу за тиждень</span></div>
     <div class="bignum" id="ev">…</div>
     <div class="uah" id="evUah"></div>
     <p class="rule" id="evNote"></p>
@@ -273,34 +279,34 @@ footer a{color:var(--teal-fg)}
     </div>
   </div>
   <div class="tiles">
-    <div class="tile" style="--edge:var(--green)"><span class="ghost">50</span><span class="k">Медіана</span><span class="v" id="sMed">…</span><span class="s">половина тижнів дешевша</span></div>
-    <div class="tile" style="--edge:var(--green)"><span class="ghost">10</span><span class="k">Топ-10% тижнів</span><span class="v" id="sP90">…</span><span class="s">і дорожче</span></div>
-    <div class="tile" style="--edge:var(--orange)"><span class="ghost">?</span><span class="k">Якщо брати навмання</span><span class="v" id="sRand">…</span><span class="s">2 з 4 без вибору</span></div>
-    <div class="tile" style="--edge:var(--yellow)"><span class="ghost">52</span><span class="k">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
-    <div class="tile" style="--edge:var(--pink)"><span class="ghost">$1</span><span class="k">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
-    <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s">2 найдорожчі можливі предмети</span></div>
+    <div class="tile" style="--edge:var(--green)"><span class="ghost">50</span><span class="k" data-en="Median">Медіана</span><span class="v" id="sMed">…</span><span class="s" data-en="half of the weeks are cheaper">половина тижнів дешевша</span></div>
+    <div class="tile" style="--edge:var(--green)"><span class="ghost">10</span><span class="k" data-en="Top 10% of weeks">Топ-10% тижнів</span><span class="v" id="sP90">…</span><span class="s" data-en="and above">і дорожче</span></div>
+    <div class="tile" style="--edge:var(--orange)"><span class="ghost">?</span><span class="k" data-en="If picked at random">Якщо брати навмання</span><span class="v" id="sRand">…</span><span class="s" data-en="2 of 4, no choosing">2 з 4 без вибору</span></div>
+    <div class="tile" style="--edge:var(--yellow)"><span class="ghost">52</span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
+    <div class="tile" style="--edge:var(--pink)"><span class="ghost">$1</span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
+    <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
   </div>
 </section>
 
 
-<section class="panel chart-panel" aria-label="Історія середньої вартості дропу">
+<section class="panel chart-panel" aria-label="Історія середньої вартості дропу" data-en-aria="Average drop value history">
   <div class="ch-head">
     <div class="ch-src"><span>Data<br>Source</span><b>Steam Market</b></div>
     <div class="ch-title">
-      <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Історія вартості Weekly Drop</div>
+      <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Weekly Drop value history">Історія вартості Weekly Drop</span></div>
       <div class="ch-big" id="chNow">…</div>
     </div>
   </div>
   <div class="ch-tools">
-    <span class="demo">Демо: випадкові дані</span>
-    <div class="ranges" role="group" aria-label="Період">
-      <button type="button" data-r="30">30Д</button><button type="button" data-r="90">90Д</button><button type="button" data-r="180">6М</button><button type="button" data-r="365" aria-pressed="true">1Р</button>
+    <span class="demo" data-en="Demo: random data">Демо: випадкові дані</span>
+    <div class="ranges" role="group" aria-label="Період" data-en-aria="Range">
+      <button type="button" data-r="30" data-en="30D">30Д</button><button type="button" data-r="90" data-en="90D">90Д</button><button type="button" data-r="180" data-en="6M">6М</button><button type="button" data-r="365" aria-pressed="true" data-en="1Y">1Р</button>
     </div>
   </div>
   <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
   <div class="ch-x" id="chX"></div>
   <div class="ch-ev" id="chEv" hidden>
-    <div class="ch-ev-head"><b>Події Weekly Drop</b><div class="ch-ev-key"><span style="--c:var(--teal-fg)">Патчноти Valve</span><span style="--c:var(--yellow)">Частково підтверджено</span><span style="--c:var(--orange)">Дані трекерів спільноти</span></div></div>
+    <div class="ch-ev-head"><b data-en="Weekly Drop events">Події Weekly Drop</b><div class="ch-ev-key"><span style="--c:var(--teal-fg)" data-en="Valve patch notes">Патчноти Valve</span><span style="--c:var(--yellow)" data-en="Partly confirmed">Частково підтверджено</span><span style="--c:var(--orange)" data-en="Community tracker data">Дані трекерів спільноти</span></div></div>
     <ol id="chEvList"></ol>
   </div>
 </section>
@@ -308,23 +314,23 @@ footer a{color:var(--teal-fg)}
 <div class="chg" id="chChg"></div>
 
 <section class="panel pool-hist" id="poolHist" hidden>
-  <div class="panel-head"><h2>Історія пулу Weekly Drop</h2><span class="muted" id="phNote">що можна було отримати в кожен період</span></div>
+  <div class="panel-head"><h2 data-en="Weekly Drop pool history">Історія пулу Weekly Drop</h2><span class="muted" id="phNote" data-en="what you could get in each period">що можна було отримати в кожен період</span></div>
   <div class="ph-wrap"><table class="ph-table">
-    <thead><tr><th>Період</th><th>Кейси і термінали</th><th>Колекції скінів</th><th>Інше</th></tr></thead>
+    <thead><tr><th data-en="Period">Період</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
     <tbody id="phBody"></tbody>
   </table></div>
-  <div class="ph-legend"><span><b class="tr">~</b> дані трекерів спільноти, Valve не оголошувала</span><span>Решта підтверджена патчнотами Valve</span></div>
+  <div class="ph-legend"><span><b class="tr">~</b> <span data-en="community tracker data, not announced by Valve">дані трекерів спільноти, Valve не оголошувала</span></span><span data-en="Everything else is confirmed by Valve patch notes">Решта підтверджена патчнотами Valve</span></div>
 </section>
 
 <section class="panel">
-  <div class="panel-head"><h2>Кейси в пулі</h2><span class="muted">слот кейса · 1 з 4</span></div>
+  <div class="panel-head"><h2 data-en="Cases in the pool">Кейси в пулі</h2><span class="muted" data-en="case slot · 1 of 4">слот кейса · 1 з 4</span></div>
   <div class="panel-body">
     <div class="grid-cases" id="caseGrid"></div>
   </div>
 </section>
 
 <section class="panel">
-  <div class="panel-head"><h2>Колекції скінів</h2><span class="muted">слоти скінів · 2 з 4</span></div>
+  <div class="panel-head"><h2 data-en="Skin collections">Колекції скінів</h2><span class="muted" data-en="skin slots · 2 of 4">слоти скінів · 2 з 4</span></div>
   <div class="panel-body">
     <div class="grid-cases" id="colGrid"></div>
   </div>
@@ -332,41 +338,41 @@ footer a{color:var(--teal-fg)}
 
 <div class="two">
   <section class="panel">
-    <div class="panel-head"><h2>Шанси рідкісності</h2><span class="muted">вага · сер. ціна</span></div>
+    <div class="panel-head"><h2 data-en="Rarity odds">Шанси рідкісності</h2><span class="muted" data-en="weight · avg price">вага · сер. ціна</span></div>
     <div class="panel-body">
-      <p class="hint">Класична схема дропів CS: кожна наступна рідкісність у 5 разів рідша. Шанси нормуються всередині колекції.</p>
+      <p class="hint" data-en="The classic CS drop scheme: each rarity is 5 times rarer than the one below. Odds are normalised within each collection.">Класична схема дропів CS: кожна наступна рідкісність у 5 разів рідша. Шанси нормуються всередині колекції.</p>
       <div class="rar" id="rarRows"></div>
     </div>
   </section>
 <section class="panel">
-    <div class="panel-head"><h2>Налаштування пакета</h2><button type="button" id="resetBtn">Скинути все</button></div>
+    <div class="panel-head"><h2 data-en="Package settings">Налаштування пакета</h2><button type="button" id="resetBtn" data-en="Reset all">Скинути все</button></div>
     <div class="panel-body settings">
-      <p class="hint">Скільки слотів із 4 займає кожен тип. Valve не публікує точний розподіл, тому за замовчуванням стоїть типовий пакет: 1 кейс, 2 скіни і 1 графіті.</p>
+      <p class="hint" data-en="How many of the 4 slots each type takes. Valve does not publish the exact split, so the default is the typical package: 1 case, 2 skins and 1 graffiti.">Скільки слотів із 4 займає кожен тип. Valve не публікує точний розподіл, тому за замовчуванням стоїть типовий пакет: 1 кейс, 2 скіни і 1 графіті.</p>
       <div class="steppers">
-        <div class="stepper"><label for="nCase">Кейси</label><input type="number" id="nCase" min="0" max="4" step="1" value="1"></div>
-        <div class="stepper"><label for="nSkin">Скіни</label><input type="number" id="nSkin" min="0" max="4" step="1" value="2"></div>
-        <div class="stepper"><label for="nGraf">Графіті</label><input type="number" id="nGraf" min="0" max="4" step="1" value="1"></div>
-        <div class="stepper"><label for="nPick">Забираєш</label><input type="number" id="nPick" min="1" max="4" step="1" value="2"></div>
+        <div class="stepper"><label for="nCase" data-en="Cases">Кейси</label><input type="number" id="nCase" min="0" max="4" step="1" value="1"></div>
+        <div class="stepper"><label for="nSkin" data-en="Skins">Скіни</label><input type="number" id="nSkin" min="0" max="4" step="1" value="2"></div>
+        <div class="stepper"><label for="nGraf" data-en="Graffiti">Графіті</label><input type="number" id="nGraf" min="0" max="4" step="1" value="1"></div>
+        <div class="stepper"><label for="nPick" data-en="You keep">Забираєш</label><input type="number" id="nPick" min="1" max="4" step="1" value="2"></div>
       </div>
-      <p class="warn" id="slotWarn" hidden>Сума слотів має дорівнювати 4.</p>
+      <p class="warn" id="slotWarn" hidden data-en="Slots must add up to 4.">Сума слотів має дорівнювати 4.</p>
       <div class="opts">
-        <label for="priceType">Ціна <select id="priceType"><option value="d7">Середня за 7 днів</option><option value="d24">Середня за 24 год</option><option value="d30">Середня за 30 днів</option></select></label>
-        <label class="switch" for="netFee"><input type="checkbox" id="netFee" checked> Мінус комісія Steam</label>
-        <label for="grafPrice">Графіті, $ <input type="number" id="grafPrice" min="0" step="0.01" value="0.03"></label>
-        <label for="uah">Курс, ₴ за $ <input type="number" id="uah" min="1" step="0.1" value="42"></label>
+        <label for="priceType"><span data-en="Price">Ціна</span> <select id="priceType"><option value="d7" data-en="7-day average">Середня за 7 днів</option><option value="d24" data-en="24-hour average">Середня за 24 год</option><option value="d30" data-en="30-day average">Середня за 30 днів</option></select></label>
+        <label class="switch" for="netFee"><input type="checkbox" id="netFee" checked> <span data-en="Minus Steam fee">Мінус комісія Steam</span></label>
+        <label for="grafPrice"><span data-en="Graffiti, $">Графіті, $</span> <input type="number" id="grafPrice" min="0" step="0.01" value="0.03"></label>
+        <label for="uah" id="uahLbl"><span data-en="Rate, ₴ per $">Курс, ₴ за $</span> <input type="number" id="uah" min="1" step="0.1" value="42"></label>
       </div>
     </div>
   </section>
 </div>
 
 <section class="panel">
-  <div class="panel-head"><h2>Найдорожчі скіни з дропу</h2><span class="muted">шанс за тиждень</span></div>
+  <div class="panel-head"><h2 data-en="Most valuable skins in the drop">Найдорожчі скіни з дропу</h2><span class="muted" data-en="odds per week">шанс за тиждень</span></div>
   <div class="panel-body"><div class="grid-top" id="topGrid"></div></div>
 </section>
 
 <footer>
   <p id="fetchedAt"></p>
-  <p>Пул кейсів і колекцій зібрано з <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a> і <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Valve не публікує шанси дропу, тому ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважається рівномірним у межах float кожного скіна. Старий рідкісний пул (~1%) не враховано: за даними трекерів, його вимкнули 17 грудня 2025.</p>
+  <p data-en="The case and collection pool is compiled from <a href=&quot;https://steamdb.com/en/skins/cs2/drop-pool&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SteamDB</a>, <a href=&quot;https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>cs2central</a> and <a href=&quot;https://skin.land/blog/cs2-rare-drop-pool-explained/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>skin.land</a>. Valve does not publish drop odds, so case weights, package makeup and rarity odds are community estimates. Wear is assumed uniform within each skin&#39;s float range. The old rare pool (~1%) is not included: according to trackers it was switched off on 17 December 2025.">Пул кейсів і колекцій зібрано з <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a> і <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Valve не публікує шанси дропу, тому ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважається рівномірним у межах float кожного скіна. Старий рідкісний пул (~1%) не враховано: за даними трекерів, його вимкнули 17 грудня 2025.</p>
 </footer>
 </div>
 
@@ -374,7 +380,7 @@ footer a{color:var(--teal-fg)}
 fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(function(DATA){
 const IMG={};for(const k in (DATA.img||{}))IMG[k]='../../'+DATA.img[k];
 const RAR=['Consumer Grade','Industrial Grade','Mil-Spec Grade','Restricted','Classified','Covert'];
-const RAR_UA={'Consumer Grade':'Ширпотреб','Industrial Grade':'Промислове','Mil-Spec Grade':'Армійське','Restricted':'Заборонене','Classified':'Засекречене','Covert':'Таємне'};
+const RAR_UA=EN?{'Consumer Grade':'Consumer Grade','Industrial Grade':'Industrial Grade','Mil-Spec Grade':'Mil-Spec','Restricted':'Restricted','Classified':'Classified','Covert':'Covert'}:{'Consumer Grade':'Ширпотреб','Industrial Grade':'Промислове','Mil-Spec Grade':'Армійське','Restricted':'Заборонене','Classified':'Засекречене','Covert':'Таємне'};
 const RAR_VAR={'Consumer Grade':'--r-consumer','Industrial Grade':'--r-industrial','Mil-Spec Grade':'--r-milspec','Restricted':'--r-restricted','Classified':'--r-classified','Covert':'--r-covert'};
 const WEARS={'Factory New':[0,.07],'Minimal Wear':[.07,.15],'Field-Tested':[.15,.38],'Well-Worn':[.38,.45],'Battle-Scarred':[.45,1]};
 const WEAR_UA={'Factory New':'FN','Minimal Wear':'MW','Field-Tested':'FT','Well-Worn':'WW','Battle-Scarred':'BS'};
@@ -457,7 +463,7 @@ function run(){
   const g=net(+$('grafPrice').value||0);
   const D=build();
   renderCases();renderCols(D.colAvg);renderRar(D.rarAgg);renderTop(D.meta,nS);
-  if(nC&&!D.cv.length||nS&&!D.sv.length){$('ev').textContent='—';$('evNote').textContent='Увімкни хоча б один кейс і одну колекцію.';return}
+  if(nC&&!D.cv.length||nS&&!D.sv.length){$('ev').textContent='—';$('evNote').textContent=T('Увімкни хоча б один кейс і одну колекцію.','Turn on at least one case and one collection.');return}
   const cc=D.cv.length?cdf(D.cp):null,sc=D.sv.length?cdf(D.sp):null;
   const ITER=200000;const res=new Float64Array(ITER);const slot=new Float64Array(N);const typ=new Array(N);const idx=[...Array(N).keys()];
   const contrib={c:0,s:0,g:0};let over=0;
@@ -477,10 +483,10 @@ function run(){
   const maxSkin=Math.max(0,...D.sv),maxCase=Math.max(0,...D.cv);
   const vals=[...Array(nC).fill(maxCase),...Array(nS).fill(maxSkin),...Array(nG).fill(g)].sort((a,b)=>b-a);
   const mx=vals.slice(0,k).reduce((a,b)=>a+b,0);
-  const rate=+$('uah').value||0;
+  const rate=EN?0:(+$('uah').value||0);
   $('ev').textContent=fmt(ev);
   $('evUah').innerHTML=rate?`≈ ${(ev*rate).toFixed(2)} ₴<span>за курсом ${esc(rate)}</span>`:'';
-  $('evNote').textContent=`Пакет пропонує ${N} предмети, ти забираєш ${k} найдорожчі. ${$('netFee').checked?'Сума після комісії Steam.':'Ціна покупця на Steam Market.'} Розіграно ${ITER.toLocaleString('uk-UA')} пакетів.`;
+  $('evNote').textContent=EN?`The package offers ${N} items and you keep the ${k} most valuable. ${$('netFee').checked?'Value after the Steam fee.':'Buyer price on the Steam Market.'} ${ITER.toLocaleString(LOC)} packages simulated.`:`Пакет пропонує ${N} предмети, ти забираєш ${k} найдорожчі. ${$('netFee').checked?'Сума після комісії Steam.':'Ціна покупця на Steam Market.'} Розіграно ${ITER.toLocaleString('uk-UA')} пакетів.`;
   $('sMed').textContent=fmt(sorted[ITER>>1]);
   $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
   $('sRand').textContent=fmt(rand);
@@ -488,48 +494,48 @@ function run(){
   $('sYearUah').textContent=rate?'≈ '+Math.round(ev*52*rate).toLocaleString('uk-UA')+' ₴':'';
   const po=over/ITER;
   $('sOver').textContent=(po*100).toFixed(2)+'%';
-  $('sOverS').textContent=po>0?'приблизно раз на '+Math.round(1/po)+' тиж.':'не трапляється';
+  $('sOverS').textContent=po>0?T('приблизно раз на '+Math.round(1/po)+' тиж.','about once every '+Math.round(1/po)+' weeks'):T('не трапляється','never happens');
   $('sMax').textContent=fmt2(mx);
   const tot=contrib.c+contrib.s+contrib.g||1;
-  const parts=[['Кейси',contrib.c,'var(--green)'],['Скіни',contrib.s,'var(--yellow)'],['Графіті',contrib.g,'var(--pink)']];
+  const parts=[[T('Кейси','Cases'),contrib.c,'var(--green)'],[T('Скіни','Skins'),contrib.s,'var(--yellow)'],[T('Графіті','Graffiti'),contrib.g,'var(--pink)']];
   $('mixBar').innerHTML=parts.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}">${w>=8?w.toFixed(0)+'%':''}</div>`:''}).join('');
   $('mixLegend').innerHTML=parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${(v/tot*100).toFixed(1)}%</span>`).join('');
 }
 function renderCases(){
   const tw=Object.values(S.cases).reduce((a,c)=>a+(c.on?+c.w||0:0),0);
   $('caseGrid').innerHTML=Object.keys(S.cases).map((k,i)=>{const c=S.cases[k],d=DATA.containers[k]||{};const p=price(d);
-    const share=c.on&&tw?(c.w/tw*100).toFixed(0)+'%':'вимк.';
+    const share=c.on&&tw?(c.w/tw*100).toFixed(0)+'%':T('вимк.','off');
     return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k.replace(/^Sealed /,''))}</div><div class="pic">${img(k)}</div>
     <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}">${share}</span></div>
-    <div class="muted">${(d.volume||0).toLocaleString('uk-UA')} продажів за 24 год</div>
-    <div class="ctrl"><label class="switch" for="cOn${i}"><input type="checkbox" id="cOn${i}" data-k="${esc(k)}" data-f="on" ${c.on?'checked':''}>У пулі</label>
-    <label class="num-in" for="cW${i}">вага <input type="number" id="cW${i}" data-k="${esc(k)}" data-f="w" min="0" step="1" value="${c.w}"></label></div></div>`}).join('');
+    <div class="muted">${(d.volume||0).toLocaleString(LOC)} ${T('продажів за 24 год','sales in 24 h')}</div>
+    <div class="ctrl"><label class="switch" for="cOn${i}"><input type="checkbox" id="cOn${i}" data-k="${esc(k)}" data-f="on" ${c.on?'checked':''}>${T('У пулі','In pool')}</label>
+    <label class="num-in" for="cW${i}">${T('вага','weight')} <input type="number" id="cW${i}" data-k="${esc(k)}" data-f="w" min="0" step="1" value="${c.w}"></label></div></div>`}).join('');
 }
 function renderCols(avg){
   const tw=cols.reduce((a,c)=>a+(S.cols[c].on?+S.cols[c].w||0:0),0);
   $('colGrid').innerHTML=cols.map((c,i)=>{const o=S.cols[c];
     const skins=DATA.skins.filter(s=>s.collection===c);
     const top=RAR.slice().reverse().map(r=>skins.find(s=>s.rarity===r)).find(Boolean);
-    const share=o.on&&tw?(o.w/tw*100).toFixed(0)+'%':'вимк.';
+    const share=o.on&&tw?(o.w/tw*100).toFixed(0)+'%':T('вимк.','off');
     return `<div class="card ${o.on?'on':'off'}"><div class="name col-name">${img(c)}<span>${esc(COL_UA(c))}</span></div><div class="pic">${top?img(top.name):''}</div>
     <div class="row2"><span class="price">${avg[c]!=null?fmt(avg[c]):'—'}</span><span class="pill${o.on?'':' dark'}">${share}</span></div>
-    <div class="muted">середній скін · ${skins.length} скінів</div>
-    <div class="ctrl"><label class="switch" for="kOn${i}"><input type="checkbox" id="kOn${i}" data-c="${esc(c)}" data-f="on" ${o.on?'checked':''}>У пулі</label>
-    <label class="num-in" for="kW${i}">вага <input type="number" id="kW${i}" data-c="${esc(c)}" data-f="w" min="0" step="0.1" value="${o.w}"></label></div></div>`}).join('');
+    <div class="muted">${T('середній скін','avg skin')} · ${skins.length} ${T('скінів','skins')}</div>
+    <div class="ctrl"><label class="switch" for="kOn${i}"><input type="checkbox" id="kOn${i}" data-c="${esc(c)}" data-f="on" ${o.on?'checked':''}>${T('У пулі','In pool')}</label>
+    <label class="num-in" for="kW${i}">${T('вага','weight')} <input type="number" id="kW${i}" data-c="${esc(c)}" data-f="w" min="0" step="0.1" value="${o.w}"></label></div></div>`}).join('');
 }
 function renderRar(agg){
   const present=RAR.filter(r=>DATA.skins.some(s=>s.rarity===r));
   const tot=present.reduce((a,r)=>a+(+S.rar[r]||0),0)||1;
   $('rarRows').innerHTML=present.map((r,i)=>{const a=agg[r];
-    return `<div class="rar-row" style="--c:var(${RAR_VAR[r]})"><div><div class="n">${esc(RAR_UA[r])}</div><div class="chance">≈ ${((+S.rar[r]||0)/tot*100).toPrecision(2)}% скінів</div></div>
-    <input type="number" id="rW${i}" data-r="${esc(r)}" min="0" step="0.01" value="${S.rar[r]}" aria-label="Вага: ${esc(RAR_UA[r])}"><div class="p">${a&&a.p?fmt(a.pv/a.p):'—'}</div></div>`}).join('');
+    return `<div class="rar-row" style="--c:var(${RAR_VAR[r]})"><div><div class="n">${esc(RAR_UA[r])}</div><div class="chance">≈ ${((+S.rar[r]||0)/tot*100).toPrecision(2)}% ${T('скінів','of skins')}</div></div>
+    <input type="number" id="rW${i}" data-r="${esc(r)}" min="0" step="0.01" value="${S.rar[r]}" aria-label="${T('Вага','Weight')}: ${esc(RAR_UA[r])}"><div class="p">${a&&a.p?fmt(a.pv/a.p):'—'}</div></div>`}).join('');
 }
 function renderTop(meta,nS){
   const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,10);
   $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS);const once=pw>0?Math.round(1/pw):Infinity;
     return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
     <div class="img">${img(m.s.name)}</div>
-    <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>раз на <b>${isFinite(once)?once.toLocaleString('uk-UA'):'—'}</b> тиж.</span></div></div>`}).join('');
+    <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>${T('раз на','once per')} <b>${isFinite(once)?once.toLocaleString(LOC):'—'}</b> ${T('тиж.','wks')}</span></div></div>`}).join('');
 }
 // Re-render rebuilds the cards, so keep focus on the field being edited.
 function runKeepFocus(){const a=document.activeElement&&document.activeElement.id;run();if(a&&$(a)&&document.activeElement!==$(a)){const el=$(a);el.focus();if(el.type==='number'){try{const l=el.value.length;el.setSelectionRange&&el.setSelectionRange(l,l)}catch(e){}}}}
@@ -543,9 +549,10 @@ document.addEventListener('input',e=>{
 });
 $('resetBtn').addEventListener('click',()=>{defaults();['nCase','nSkin','nGraf','nPick','grafPrice','uah'].forEach(id=>{$(id).value=$(id).defaultValue});$('priceType').value='d7';$('netFee').checked=true;schedule(10)});
 $('dateTag').textContent=DATA.fetched.replace(/^(\d\d)\.(\d\d)\.\d\d(\d\d)$/,'$1.$2.$3');
-$('fetchedAt').textContent='Ціни Steam Market у USD (середні ціни продажу, дані csgotrader.app) станом на '+DATA.fetched+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.';
+$('fetchedAt').textContent=T('Ціни Steam Market у USD (середні ціни продажу, дані csgotrader.app) станом на '+DATA.fetched+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.','Steam Market prices in USD (average sale prices, data by csgotrader.app) as of '+DATA.fetched+'. Skins in the pool: '+DATA.skins.length+', collections: '+cols.length+'. Images: Steam.');
+if(EN){$('uahLbl').hidden=true;$('sYearUah').hidden=true;}
 setTimeout(run,30);
-}).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent='Не вдалося завантажити ціни. Онови сторінку пізніше.';});
+}).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent=T('Не вдалося завантажити ціни. Онови сторінку пізніше.','Could not load prices. Please refresh later.');});
 </script>
 
 
@@ -555,7 +562,7 @@ setTimeout(run,30);
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=s=>s.split('-').reverse().join('.');
-const tr=src=>src==='community'?'<b class="tr" title="Дані трекерів спільноти">~</b>':'';
+const tr=src=>src==='community'?`<b class="tr" title="${T('Дані трекерів спільноти','Community tracker data')}">~</b>`:'';
 const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/ Case$/,'');
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
@@ -564,13 +571,13 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
   $('phBody').innerHTML=rows.map(p=>{
-    const chg=(p.changes||[]).map(c=>{const t=esc(c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}${tr(c.src)}</div>`}).join('');
+    const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}${tr(c.src)}</div>`}).join('');
     const unsure=p.casesUnsure||[];
     return `<tr class="${p.to?'':'now'}">
-      <td class="ph-per"><div class="d">з ${fd(p.from)}<small>${p.to?'по '+fd(p.to):'дотепер'}</small></div>${p.to?'':'<span class="tagnow">Зараз</span>'}${chg?`<div class="ph-chg">${chg}</div>`:''}</td>
-      <td data-l="Кейси і термінали"><div class="ph-tiles">${p.cases.map(c=>tile(c,1,unsure.includes(c))).join('')}</div></td>
-      <td data-l="Колекції скінів"><div class="ph-tiles">${p.collections.map(c=>tile(c,0)).join('')}</div></td>
-      <td><div class="ph-sub">Рідкісний пул</div><div class="chips">${p.rare?'<span class="chip on">Увімкнено</span>':`<span class="chip off">Вимкнено${tr('community')}</span>`}</div>${(p.extras||[]).length?`<div class="ph-sub">Також у пакеті</div><div class="chips">${p.extras.map(e=>`<span class="chip">${esc(e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
+      <td class="ph-per"><div class="d">${T('з','from')} ${fd(p.from)}<small>${p.to?T('по ','to ')+fd(p.to):T('дотепер','to date')}</small></div>${p.to?'':`<span class="tagnow">${T('Зараз','Now')}</span>`}${chg?`<div class="ph-chg">${chg}</div>`:''}</td>
+      <td data-l="${T('Кейси і термінали','Cases and terminals')}"><div class="ph-tiles">${p.cases.map(c=>tile(c,1,unsure.includes(c))).join('')}</div></td>
+      <td data-l="${T('Колекції скінів','Skin collections')}"><div class="ph-tiles">${p.collections.map(c=>tile(c,0)).join('')}</div></td>
+      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}${tr('community')}</span>`}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip">${esc(EN&&e.t_en||e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
     </tr>`}).join('');
   $('poolHist').hidden=false;
 }).catch(()=>{});
@@ -587,7 +594,7 @@ function demo(){let seed=20261204;const rnd=()=>(seed=(seed*1664525+1013904223)%
 const DAYS=400,end=new Date(Date.UTC(2026,11,3));let v=0.46;const s=[];
 for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:new Date(end-i*864e5),v})}return s}
 // pull the last point to today's calculated value range
-const MON=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const money=x=>'$'+x.toFixed(3);
 let range=365;
@@ -625,9 +632,9 @@ function draw(){
   hit.addEventListener('pointerleave',()=>{$('chHover').setAttribute('visibility','hidden');tip.hidden=true});
   hit.addEventListener('pointerenter',()=>{if(evPin<0&&!tip.classList.contains('ev-tip'))return;evPin=-1;tip.hidden=true;tip.classList.remove('ev-tip');tip.style.transform='';syncList()});
   // events: tooltip + legend
-  const MONF=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
-  const fdl=e=>e.approx?String(e.dd.getUTCFullYear())+' (дата приблизна)':e.dd.getUTCDate()+' '+MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCFullYear();
-  const SRC={valve:'Патчноти Valve',mixed:'Частково підтверджено Valve',community:'Дані трекерів спільноти'};
+  const MONF=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  const fdl=e=>e.approx?String(e.dd.getUTCFullYear())+T(' (дата приблизна)',' (approximate date)'):(EN?MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCDate()+', '+e.dd.getUTCFullYear():e.dd.getUTCDate()+' '+MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCFullYear());
+  const SRC=EN?{valve:'Valve patch notes',mixed:'Partly confirmed by Valve',community:'Community tracker data'}:{valve:'Патчноти Valve',mixed:'Частково підтверджено Valve',community:'Дані трекерів спільноти'};
   function showEv(k){const e=vis[k];if(!e)return;$('chHover').setAttribute('visibility','hidden');tip.classList.add('ev-tip');tip.hidden=false;
     tip.innerHTML=`<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
     const tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(W-tw/2,e.x))+'px';tip.style.top=(12+e.row*22+16)+'px';tip.style.transform='translate(-50%,0)'}
@@ -645,13 +652,13 @@ function draw(){
 }
 function changes(){
   const now=series[series.length-1].v;
-  const n=series.length-1;const per=[['24h','24 год',1],['7d','7 днів',7],['30d','30 днів',30],n>=365?['1y','1 рік',365]:['all','весь час',n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
+  const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
-    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">Зміна за ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(3)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(3)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
 document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
-const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,xx:e.x,x:undefined}))}).catch(()=>{});
+const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});
 fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
   if(!h.points||h.points.length<2)throw 0;
   series=h.points.map(p=>({d:new Date(p.d+'T00:00:00Z'),v:p.ev}));
@@ -660,7 +667,7 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
   document.querySelectorAll('.ranges button').forEach(b=>{if(+b.dataset.r>series.length+20)b.hidden=true});
   range=Math.min(range,series.length);
   document.querySelectorAll('.ranges button').forEach(b=>b.setAttribute('aria-pressed','false'));
-  const all=document.querySelector('.ranges');const bt=document.createElement('button');bt.type='button';bt.dataset.r=series.length;bt.textContent='Все';bt.setAttribute('aria-pressed','true');all.appendChild(bt);
+  const all=document.querySelector('.ranges');const bt=document.createElement('button');bt.type='button';bt.dataset.r=series.length;bt.textContent=T('Все','All');bt.setAttribute('aria-pressed','true');all.appendChild(bt);
   bt.addEventListener('click',()=>{range=series.length;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===bt?'true':'false'));draw()});
   range=series.length;
 }).catch(()=>{series=demo()}).finally(()=>evP.then(()=>{draw();changes()}));

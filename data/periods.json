@@ -31,7 +31,8 @@
    "changes": [
     {
      "t": "Реліз CS2: Weekly Care Package з вибором винагороди",
-     "src": "valve"
+     "src": "valve",
+     "t_en": "CS2 release: Weekly Care Package with a choice of rewards"
     }
    ],
    "show": false
@@ -66,7 +67,8 @@
     },
     {
      "t": "Snakebite → рідкісний пул",
-     "src": "community"
+     "src": "community",
+     "t_en": "Snakebite → rare pool"
     }
    ],
    "show": false
@@ -134,7 +136,8 @@
     },
     {
      "t": "Fracture → рідкісний пул",
-     "src": "community"
+     "src": "community",
+     "t_en": "Fracture → rare pool"
     }
    ],
    "show": false
@@ -164,7 +167,8 @@
    "changes": [
     {
      "t": "Рідкісний пул вимкнено",
-     "src": "community"
+     "src": "community",
+     "t_en": "Rare pool switched off"
     }
    ],
    "show": false
@@ -190,7 +194,8 @@
    "rare": false,
    "extras": [
     {
-     "t": "Графіті"
+     "t": "Графіті",
+     "t_en": "Graffiti"
     }
    ],
    "changes": [
@@ -226,7 +231,8 @@
    "rare": false,
    "extras": [
     {
-     "t": "Графіті"
+     "t": "Графіті",
+     "t_en": "Graffiti"
     }
    ],
    "changes": [
@@ -263,7 +269,8 @@
    "rareOff": "2025-12-17",
    "extras": [
     {
-     "t": "Графіті"
+     "t": "Графіті",
+     "t_en": "Graffiti"
     },
     {
      "t": "Charm Detachments",
