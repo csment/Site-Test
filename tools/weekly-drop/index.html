@@ -94,6 +94,27 @@ input[type=number]{width:64px;font:600 .9rem var(--f-body);padding:5px 8px;borde
 select{font:500 .9rem var(--f-body);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--ground);color:var(--fg)}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
 
+.pool-now .panel-body{display:grid;gap:18px}
+.pn-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pn-period{font-weight:800;font-size:1.45rem;letter-spacing:-.01em}
+.pn-period span{color:var(--fg-3);font-weight:600;font-size:1rem;margin-left:8px}
+.pill.on{background:var(--teal-bg);color:var(--teal-fg)}
+.pn-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pn-group h3{margin:0 0 10px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3)}
+.pn-list{display:grid;gap:8px}
+.pn-item{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:.92rem;line-height:1.25}
+.pn-item img{width:52px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.pn-item img.case{transform:scale(1.5)}
+.pn-item .ph{width:52px;height:40px;flex:none;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--fg-3);font-size:1.1rem}
+.pn-item .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.src{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:.68rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;flex:none}
+.src.valve{background:var(--teal-bg);color:var(--teal-fg)}
+.src.community{background:rgba(240,112,44,.16);color:var(--orange)}
+.pn-foot{display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--fg-2)}
+.pn-foot b{color:var(--fg);font-weight:600}
+.pn-foot .it{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media (max-width:900px){.pn-groups{grid-template-columns:minmax(0,1fr)}.pn-list{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media (max-width:480px){.pn-item{min-height:50px;padding:6px 10px;gap:8px;font-size:.85rem}.pn-item img,.pn-item .ph{width:40px;height:34px}}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .grid-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .col-card{grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -267,6 +288,19 @@ footer a{color:var(--teal-fg)}
 </section>
 
 <div class="chg" id="chChg"></div>
+
+<section class="panel pool-now" id="poolNow" hidden>
+  <div class="panel-head"><h2>Що випадає зараз</h2><span class="pill on" id="pnBadge">Актуальний пул</span></div>
+  <div class="panel-body">
+    <div class="pn-head"><div class="pn-period" id="pnPeriod"></div></div>
+    <div class="pn-groups">
+      <div class="pn-group"><h3>Кейси і термінали</h3><div class="pn-list" id="pnCases"></div></div>
+      <div class="pn-group"><h3>Колекції скінів</h3><div class="pn-list" id="pnCols"></div></div>
+      <div class="pn-group"><h3>Також у пакеті</h3><div class="pn-list" id="pnExtras"></div></div>
+    </div>
+    <div class="pn-foot" id="pnFoot"></div>
+  </div>
+</section>
 
 <section class="panel">
   <div class="panel-head"><h2>Кейси в пулі</h2><span class="muted">слот кейса · 1 з 4</span></div>
@@ -501,6 +535,31 @@ setTimeout(run,30);
 </script>
 
 
+<script>
+// Current pool period (data/periods.json)
+(function(){
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MONF=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const fd=s=>{const [y,m,d]=s.split('-').map(Number);return d+' '+MONF[m-1]+' '+y};
+const SRC={valve:['Valve','Підтверджено патчнотами Valve'],community:['трекери','За даними трекерів спільноти, Valve не оголошувала']};
+const tag=k=>k&&SRC[k]?`<span class="src ${k}" title="${SRC[k][1]}">${SRC[k][0]}</span>`:'';
+const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'');
+Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
+  const per=P.periods.find(p=>!p.to)||P.periods[P.periods.length-1];
+  const img=(n,c)=>D.img&&D.img[n]?`<img src="../../${esc(D.img[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'<span class="ph" aria-hidden="true">✦</span>';
+  $('pnPeriod').innerHTML=`Період ${per.n}<span>з ${fd(per.from)} — дотепер</span>`;
+  $('pnCases').innerHTML=per.cases.map(c=>`<div class="pn-item">${img(c,1)}<span class="nm">${esc(short(c))}</span></div>`).join('');
+  $('pnCols').innerHTML=per.collections.map(c=>`<div class="pn-item">${img(c)}<span class="nm">${esc(short(c))}</span></div>`).join('');
+  $('pnExtras').innerHTML=(per.extras||[]).map(e=>`<div class="pn-item"><span class="ph" aria-hidden="true">✦</span><span class="nm">${esc(e.t)}</span>${tag(e.src)}</div>`).join('');
+  const foot=[];
+  foot.push(`<span class="it">Рідкісний пул: <b>${per.rare?'увімкнено':'вимкнено'+(per.rareOff?' з '+fd(per.rareOff):'')}</b>${per.rare?'':tag('community')}</span>`);
+  if(per.changes&&per.changes.length)foot.push(`<span class="it">Що змінилось ${fd(per.from)}: ${per.changes.map(c=>`<b>${esc(c.t)}</b> ${tag(c.src)}`).join(' ')}</span>`);
+  $('pnFoot').innerHTML=foot.join('');
+  $('poolNow').hidden=false;
+}).catch(()=>{});
+})();
+</script>
 <script>
 // History chart: DEMO data (seeded random walk) until real daily history is collected.
 (function(){
