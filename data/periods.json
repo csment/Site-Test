@@ -66,9 +66,9 @@
      "src": "valve"
     },
     {
-     "t": "Snakebite → рідкісний пул",
+     "t": "− Snakebite → рідкісний пул",
      "src": "community",
-     "t_en": "Snakebite → rare pool"
+     "t_en": "− Snakebite → rare pool"
     }
    ],
    "show": false
@@ -128,19 +128,24 @@
     "The Safehouse Collection"
    ],
    "rare": true,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
+    }
+   ],
    "changes": [
     {
      "t": "+ Genesis Terminal",
      "src": "valve"
     },
     {
-     "t": "Fracture → рідкісний пул",
+     "t": "− Fracture → рідкісний пул",
      "src": "community",
-     "t_en": "Fracture → rare pool"
+     "t_en": "− Fracture → rare pool"
     }
    ],
-   "show": false
+   "show": true
   },
   {
    "n": 5,
