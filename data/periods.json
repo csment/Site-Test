@@ -61,11 +61,11 @@
    "extras": [],
    "changes": [
     {
-     "t": "+ Kilowatt Case",
+     "t": "+ Kilowatt",
      "src": "valve"
     },
     {
-     "t": "Snakebite Case → рідкісний пул",
+     "t": "Snakebite → рідкісний пул",
      "src": "community"
     }
    ],
@@ -125,11 +125,11 @@
    "extras": [],
    "changes": [
     {
-     "t": "+ Sealed Genesis Terminal",
+     "t": "+ Genesis Terminal",
      "src": "valve"
     },
     {
-     "t": "Fracture Case → рідкісний пул",
+     "t": "Fracture → рідкісний пул",
      "src": "community"
     }
    ],
@@ -212,18 +212,22 @@
     "The Achroma Collection"
    ],
    "rare": false,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті"
+    }
+   ],
    "changes": [
     {
-     "t": "+ Sealed Dead Hand Terminal",
+     "t": "+ Dead Hand Terminal",
      "src": "valve"
     },
     {
-     "t": "− Recoil Case",
+     "t": "− Recoil",
      "src": "community"
     }
    ],
-   "show": false
+   "show": true
   },
   {
    "n": 8,
