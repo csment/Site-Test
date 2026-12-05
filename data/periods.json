@@ -27,7 +27,12 @@
     "The Train Collection"
    ],
    "rare": true,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
+    }
+   ],
    "changes": [
     {
      "t": "Реліз CS2: Weekly Care Package з вибором винагороди",
@@ -35,7 +40,7 @@
      "t_en": "CS2 release: Weekly Care Package with a choice of rewards"
     }
    ],
-   "show": false
+   "show": true
   },
   {
    "n": 2,
@@ -59,7 +64,12 @@
     "The Train Collection"
    ],
    "rare": true,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
+    }
+   ],
    "changes": [
     {
      "t": "+ Kilowatt",
@@ -71,7 +81,7 @@
      "t_en": "− Snakebite → rare pool"
     }
    ],
-   "show": false
+   "show": true
   },
   {
    "n": 3,
@@ -94,7 +104,12 @@
     "The Safehouse Collection"
    ],
    "rare": true,
-   "extras": [],
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
+    }
+   ],
    "changes": [
     {
      "t": "+ Ascent, Boreal, Radiant",
@@ -105,7 +120,7 @@
      "src": "valve"
     }
    ],
-   "show": false
+   "show": true
   },
   {
    "n": 4,
@@ -315,6 +330,40 @@
   "The Safehouse Collection": "assets/img/set_safehouse.png",
   "The Bank Collection": "assets/img/set_bank.png",
   "The 2018 Nuke Collection": "assets/img/set_nuke_2.png",
-  "The 2018 Inferno Collection": "assets/img/set_inferno_2.png"
- }
+  "The 2018 Inferno Collection": "assets/img/set_inferno_2.png",
+  "Snakebite Case": "assets/img/c_snakebite.webp"
+ },
+ "earlier": [
+  {
+   "d": "2023-06-10",
+   "src": "community",
+   "t": "Кейс лише за перше підвищення рівня за тиждень, а не за випадковий час гри",
+   "t_en": "A case drops only for the first level-up of the week, not for random playtime"
+  },
+  {
+   "d": "2023-04-08",
+   "src": "community",
+   "approx": true,
+   "t": "Clutch Case → рідкісний пул (за іншими джерелами в лютому 2023)",
+   "t_en": "Clutch Case → rare pool (other sources say February 2023)"
+  },
+  {
+   "d": "2021-06-03",
+   "src": "valve",
+   "t": "Дропи для non-prime припинено, non-prime пул прибрано (його кейси пішли в рідкісний пул)",
+   "t_en": "Drops for non-prime stop; the non-prime pool is removed (its cases move to the rare pool)"
+  },
+  {
+   "d": "2018",
+   "src": "community",
+   "t": "+ колекції 2018 Inferno і 2018 Nuke (точний день невідомий)",
+   "t_en": "+ 2018 Inferno and 2018 Nuke collections (exact day unknown)"
+  },
+  {
+   "d": "2018-12-06",
+   "src": "valve",
+   "t": "CS:GO стає free-to-play, з'являється окремий non-prime пул дропу",
+   "t_en": "CS:GO goes free-to-play; a separate non-prime drop pool appears"
+  }
+ ]
 }
