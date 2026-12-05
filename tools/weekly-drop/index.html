@@ -544,7 +544,7 @@ function renderRar(agg){
     <input type="number" id="rW${i}" data-r="${esc(r)}" min="0" step="0.01" value="${S.rar[r]}" aria-label="${T('Вага','Weight')}: ${esc(RAR_UA[r])}"><div class="p">${a&&a.p?fmt(a.pv/a.p):'—'}</div></div>`}).join('');
 }
 function renderTop(meta,nS){
-  const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,10);
+  const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,5);
   $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS);const once=pw>0?Math.round(1/pw):Infinity;
     return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
     <div class="img">${img(m.s.name)}</div>
