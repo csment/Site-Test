@@ -22,7 +22,7 @@ POOL = os.path.join(ROOT, "data", "pool.json")
 def price(rec):
     if not rec:
         return None
-    for k in ("d7", "d24", "d30"):
+    for k in ("d24", "d7", "d30"):
         if rec.get(k) is not None:
             return rec[k]
     return None

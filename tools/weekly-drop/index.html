@@ -366,7 +366,7 @@ footer a{color:var(--teal-fg)}
       </div>
       <p class="warn" id="slotWarn" hidden data-en="Slots must add up to 4.">Сума слотів має дорівнювати 4.</p>
       <div class="opts">
-        <label for="priceType"><span data-en="Price">Ціна</span> <select id="priceType"><option value="d7" data-en="7-day average">Середня за 7 днів</option><option value="d24" data-en="24-hour average">Середня за 24 год</option><option value="d30" data-en="30-day average">Середня за 30 днів</option></select></label>
+        <label for="priceType"><span data-en="Price">Ціна</span> <select id="priceType"><option value="d24" data-en="24-hour average">Середня за 24 год</option><option value="d7" data-en="7-day average">Середня за 7 днів</option><option value="d30" data-en="30-day average">Середня за 30 днів</option></select></label>
         <label class="switch" for="netFee"><input type="checkbox" id="netFee" checked> <span data-en="Minus Steam fee">Мінус комісія Steam</span></label>
         <label for="grafPrice"><span data-en="Graffiti, $">Графіті, $</span> <input type="number" id="grafPrice" min="0" step="0.01" value="0.03"></label>
         <label for="uah" id="uahLbl"><span data-en="Rate, ₴ per $">Курс, ₴ за $</span> <input type="number" id="uah" min="1" step="0.1" value="42"></label>
@@ -421,7 +421,7 @@ function net(p){
 }
 function price(rec){
   if(!rec)return null;
-  const v=rec[$('priceType').value]??rec.d7??rec.d24??rec.d30;
+  const v=rec[$('priceType').value]??rec.d24??rec.d7??rec.d30;
   return v==null?null:v;
 }
 function skinWearPrice(s,w){
@@ -560,7 +560,7 @@ document.addEventListener('input',e=>{
   else if(t.dataset.r){S.rar[t.dataset.r]=+t.value;}
   clearTimeout(qt);qt=setTimeout(runKeepFocus,t.type==='number'?450:60);
 });
-$('resetBtn').addEventListener('click',()=>{defaults();['nCase','nSkin','nGraf','nPick','grafPrice','uah'].forEach(id=>{$(id).value=$(id).defaultValue});$('priceType').value='d7';$('netFee').checked=true;schedule(10)});
+$('resetBtn').addEventListener('click',()=>{defaults();['nCase','nSkin','nGraf','nPick','grafPrice','uah'].forEach(id=>{$(id).value=$(id).defaultValue});$('priceType').value='d24';$('netFee').checked=true;schedule(10)});
 $('dateTag').textContent=DATA.fetched.replace(/^(\d\d)\.(\d\d)\.\d\d(\d\d)$/,'$1.$2.$3');
 $('fetchedAt').textContent=T('Ціни Steam Market у USD (середні ціни продажу, дані csgotrader.app) станом на '+DATA.fetched+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.','Steam Market prices in USD (average sale prices, data by csgotrader.app) as of '+DATA.fetched+'. Skins in the pool: '+DATA.skins.length+', collections: '+cols.length+'. Images: Steam.');
 if(EN){$('uahLbl').hidden=true;$('sYearUah').hidden=true;}
