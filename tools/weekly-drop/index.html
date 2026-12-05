@@ -477,12 +477,14 @@ function run(){
   renderCases();renderCols(D.colAvg);renderRar(D.rarAgg);renderTop(D.meta,nS);
   if(nC&&!D.cv.length||nS&&!D.sv.length){$('ev').textContent='—';$('evNote').textContent=T('Увімкни хоча б один кейс і одну колекцію.','Turn on at least one case and one collection.');return}
   const cc=D.cv.length?cdf(D.cp):null,sc=D.sv.length?cdf(D.sp):null;
+  // Fixed seed: same prices give the same result on every page load.
+  let sd=20261205;const rnd=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const ITER=200000;const res=new Float64Array(ITER);const slot=new Float64Array(N);const typ=new Array(N);const idx=[...Array(N).keys()];
   const contrib={c:0,s:0,g:0};let over=0;
   for(let it=0;it<ITER;it++){
     let n=0;
-    for(let i=0;i<nC;i++){slot[n]=D.cv[draw(cc,Math.random())];typ[n++]='c'}
-    for(let i=0;i<nS;i++){slot[n]=D.sv[draw(sc,Math.random())];typ[n++]='s'}
+    for(let i=0;i<nC;i++){slot[n]=D.cv[draw(cc,rnd())];typ[n++]='c'}
+    for(let i=0;i<nS;i++){slot[n]=D.sv[draw(sc,rnd())];typ[n++]='s'}
     for(let i=0;i<nG;i++){slot[n]=g;typ[n++]='g'}
     idx.sort((a,b)=>slot[b]-slot[a]);
     let t=0;for(let j=0;j<k;j++){t+=slot[idx[j]];contrib[typ[idx[j]]]+=slot[idx[j]]}
