@@ -124,14 +124,16 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ph-sub{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);margin:0 0 6px}
 .ph-sub+.chips{margin-bottom:14px}
 .chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:8px;background:var(--chip);font-size:.8rem;font-weight:600;white-space:nowrap}
+.pool-hist .chip.long{height:auto;min-height:28px;padding:5px 10px;white-space:normal;line-height:1.35}
 .chip.off{background:rgba(255,93,93,.12);color:var(--red)}
 .chip.on{background:var(--teal-bg);color:var(--teal-fg)}
 .tr{color:var(--orange);font-weight:800;margin-left:2px}
 .ph-table tr.era td{padding:22px 14px 10px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
-.ph-table tr.old td{padding:12px 14px}
-.ph-table tr.old .d{font-weight:800;font-size:.98rem;white-space:nowrap}
-.ph-table tr.old .x{font-size:.88rem;color:var(--fg-2);line-height:1.4}
+.ph-era-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .82rem Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.ph-era-btn:hover{border-color:var(--teal-fg)}
+.ph-table tr.csgo[hidden]{display:none}
+.ph-unk{font-size:.82rem;color:var(--fg-3);line-height:1.4}
 .ph-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:.76rem;color:var(--fg-3)}
 @media (max-width:760px){
   .ph-table thead{display:none}
@@ -572,25 +574,28 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=s=>s.split('-').reverse().join('.');
 const tr=src=>src==='community'?`<b class="tr" title="${T('Дані трекерів спільноти','Community tracker data')}">~</b>`:'';
-const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/ Case$/,'');
+const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/^Operation /,'').replace(/( Weapon)? Case$/,'').replace(/^CS:GO Weapon( Case)?/,'Weapon Case').replace(/^CS:GO$/,'Weapon Case');
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
   const img=(n,c)=>IM[n]?`<img src="../../${esc(IM[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
   const tile=(n,c,unsure)=>`<div class="tile-i" title="${esc(n)}">${img(n,c)}<span>${esc(short(n))}${unsure?tr('community'):''}</span></div>`;
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
-  $('phBody').innerHTML=rows.map(p=>{
+  const row=p=>{
     const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}${tr(c.src)}</div>`}).join('');
-    const unsure=p.casesUnsure||[];
-    return `<tr class="${p.to?'':'now'}">
+    const unsure=p.casesUnsure||[],cu=p.collectionsUnsure||[];
+    const rare=p.rare==null?`<span class="chip">${T('Ще не було','Not yet')}</span>`:p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}${tr('community')}</span>`;
+    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:`<div class="ph-tiles">${p.collections.map(c=>tile(c,0,cu.includes(c))).join('')}</div>`;
+    return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
       <td class="ph-per"><div class="d">${T('з','from')} ${fd(p.from)}<small>${p.to?T('по ','to ')+fd(p.to):T('дотепер','to date')}</small></div>${p.to?'':`<span class="tagnow">${T('Зараз','Now')}</span>`}${chg?`<div class="ph-chg">${chg}</div>`:''}</td>
       <td data-l="${T('Кейси і термінали','Cases and terminals')}"><div class="ph-tiles">${p.cases.map(c=>tile(c,1,unsure.includes(c))).join('')}</div></td>
-      <td data-l="${T('Колекції скінів','Skin collections')}"><div class="ph-tiles">${p.collections.map(c=>tile(c,0)).join('')}</div></td>
-      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}${tr('community')}</span>`}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip">${esc(EN&&e.t_en||e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
-    </tr>`}).join('')+((P.earlier||[]).length?`<tr class="era"><td colspan="4">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')}<small>${T('Відомі дати змін. Повний склад пулу на ці періоди ще уточнюємо.','Known dates of changes. The full pool for these periods is still being verified.')}</small></td></tr>`+P.earlier.map(e=>{
-    const t=esc(EN&&e.t_en||e.t).replace(/^\+ /,'<span class="plus">+</span> ');
-    const dd=/^\d{4}$/.test(e.d)?e.d:fd(e.d);
-    return `<tr class="old"><td class="ph-per"><div class="d">${e.approx?'~':''}${dd}</div></td><td colspan="3"><div class="x ph-chg" style="margin:0">${`<div>${t}${tr(e.src)}</div>`}</div></td></tr>`}).join(''):'');
+      <td data-l="${T('Колекції скінів','Skin collections')}">${cols}</td>
+      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${rare}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip${(e.t||'').length>24?' long':''}">${esc(EN&&e.t_en||e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
+    </tr>`};
+  const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
+  $('phBody').innerHTML=cs2.map(row).join('')+(old.length?`<tr class="era"><td colspan="4">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено з блогу Valve і трекерів спільноти. Виходи кейсів з активного пулу Valve не оголошувала, тому вони позначені ~.','Reconstructed from the Valve blog and community trackers. Valve did not announce cases leaving the active pool, so those are marked ~.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
+  const btn=$('phEraBtn');
+  if(btn)btn.onclick=()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',open);document.querySelectorAll('#phBody tr.csgo').forEach(r=>r.hidden=!open);btn.textContent=open?T('Сховати періоди CS:GO','Hide CS:GO periods'):T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')};
   $('poolHist').hidden=false;
 }).catch(()=>{});
 })();

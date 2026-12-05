@@ -2,6 +2,1291 @@
  "note": "Періоди пулу Weekly Care Package (CS2). Дати за київським часом, to = останній день періоду (null = триває). src: valve = патчноти Valve / SteamDB, community = трекери спільноти. Джерело: документ «Історія пулу Weekly Drop». show = показувати в таблиці на сайті (вмикаємо по мірі перевірки періоду).",
  "periods": [
   {
+   "n": 1000,
+   "era": "csgo",
+   "from": "2013-08-14",
+   "to": "2013-11-07",
+   "cases": [
+    "CS:GO Weapon Case",
+    "eSports 2013 Case"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": null,
+   "changes": [
+    {
+     "t": "Arms Deal: дропи кейсів за час гри",
+     "src": "valve",
+     "t_en": "Arms Deal: case drops for playtime"
+    },
+    {
+     "t": "+ Weapon Case, eSports 2013",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1001,
+   "era": "csgo",
+   "from": "2013-11-08",
+   "to": "2013-11-27",
+   "cases": [
+    "CS:GO Weapon Case",
+    "eSports 2013 Case",
+    "CS:GO Weapon Case 2"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": null,
+   "changes": [
+    {
+     "t": "+ Weapon Case 2",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1002,
+   "era": "csgo",
+   "from": "2013-11-28",
+   "to": "2013-12-17",
+   "cases": [
+    "eSports 2013 Case",
+    "CS:GO Weapon Case 2"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "− Weapon Case → рідкісний пул",
+     "src": "community",
+     "t_en": "− Weapon Case → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1003,
+   "era": "csgo",
+   "from": "2013-12-18",
+   "to": "2014-02-11",
+   "cases": [
+    "CS:GO Weapon Case 2",
+    "Winter Offensive Weapon Case",
+    "eSports 2013 Winter Case"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Winter Offensive, eSports 2013 Winter",
+     "src": "valve"
+    },
+    {
+     "t": "− eSports 2013",
+     "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1004,
+   "era": "csgo",
+   "from": "2014-02-12",
+   "to": "2014-04-30",
+   "cases": [
+    "Winter Offensive Weapon Case",
+    "eSports 2013 Winter Case",
+    "CS:GO Weapon Case 3"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Weapon Case 3",
+     "src": "valve"
+    },
+    {
+     "t": "− Weapon Case 2 → рідкісний пул",
+     "src": "community",
+     "t_en": "− Weapon Case 2 → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1005,
+   "era": "csgo",
+   "from": "2014-05-01",
+   "to": "2014-06-10",
+   "cases": [
+    "Winter Offensive Weapon Case",
+    "eSports 2013 Winter Case",
+    "CS:GO Weapon Case 3",
+    "Huntsman Weapon Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Huntsman",
+     "src": "valve"
+    },
+    {
+     "t": "+ Bank",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1006,
+   "era": "csgo",
+   "from": "2014-06-11",
+   "to": "2014-07-09",
+   "cases": [
+    "Winter Offensive Weapon Case",
+    "eSports 2013 Winter Case",
+    "CS:GO Weapon Case 3",
+    "Huntsman Weapon Case",
+    "Operation Phoenix Weapon Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Phoenix (тепер для всіх гравців)",
+     "src": "valve",
+     "t_en": "+ Phoenix (now for all players)"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1007,
+   "era": "csgo",
+   "from": "2014-07-10",
+   "to": "2014-09-30",
+   "cases": [
+    "Winter Offensive Weapon Case",
+    "CS:GO Weapon Case 3",
+    "Huntsman Weapon Case",
+    "Operation Phoenix Weapon Case",
+    "eSports 2014 Summer Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ eSports 2014 Summer",
+     "src": "valve"
+    },
+    {
+     "t": "− eSports 2013 Winter",
+     "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1008,
+   "era": "csgo",
+   "from": "2014-10-01",
+   "to": "2015-01-07",
+   "cases": [
+    "CS:GO Weapon Case 3",
+    "Huntsman Weapon Case",
+    "Operation Phoenix Weapon Case",
+    "eSports 2014 Summer Case",
+    "Operation Breakout Weapon Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case",
+    "Operation Breakout Weapon Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Breakout (для всіх гравців з 02.10)",
+     "src": "valve",
+     "t_en": "+ Breakout (for all players from 02.10)"
+    },
+    {
+     "t": "− Winter Offensive → рідкісний пул",
+     "src": "community",
+     "t_en": "− Winter Offensive → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1009,
+   "era": "csgo",
+   "from": "2015-01-08",
+   "to": "2015-04-14",
+   "cases": [
+    "CS:GO Weapon Case 3",
+    "Huntsman Weapon Case",
+    "Operation Phoenix Weapon Case",
+    "eSports 2014 Summer Case",
+    "Operation Breakout Weapon Case",
+    "Chroma Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case",
+    "Operation Breakout Weapon Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Chroma",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1010,
+   "era": "csgo",
+   "from": "2015-04-15",
+   "to": "2015-09-16",
+   "cases": [
+    "Operation Phoenix Weapon Case",
+    "eSports 2014 Summer Case",
+    "Operation Breakout Weapon Case",
+    "Chroma Case",
+    "Chroma 2 Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case",
+    "Operation Breakout Weapon Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Chroma 2",
+     "src": "valve"
+    },
+    {
+     "t": "− Weapon Case 3, Huntsman → рідкісний пул",
+     "src": "community",
+     "t_en": "− Weapon Case 3, Huntsman → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1011,
+   "era": "csgo",
+   "from": "2015-09-17",
+   "to": "2015-12-07",
+   "cases": [
+    "Operation Phoenix Weapon Case",
+    "Operation Breakout Weapon Case",
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Falchion Case"
+   ],
+   "casesUnsure": [
+    "Operation Phoenix Weapon Case",
+    "Operation Breakout Weapon Case",
+    "Falchion Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Shadow",
+     "src": "valve"
+    },
+    {
+     "t": "+ Falchion (після Operation Bloodhound)",
+     "src": "community",
+     "t_en": "+ Falchion (after Operation Bloodhound)"
+    },
+    {
+     "t": "− Chroma → рідкісний пул",
+     "src": "community",
+     "t_en": "− Chroma → rare pool"
+    },
+    {
+     "t": "− eSports 2014 Summer",
+     "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1012,
+   "era": "csgo",
+   "from": "2015-12-08",
+   "to": "2016-04-19",
+   "cases": [
+    "Operation Breakout Weapon Case",
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Falchion Case",
+    "Revolver Case"
+   ],
+   "casesUnsure": [
+    "Operation Breakout Weapon Case",
+    "Falchion Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The Mirage Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Revolver",
+     "src": "valve"
+    },
+    {
+     "t": "− Phoenix → рідкісний пул",
+     "src": "community",
+     "t_en": "− Phoenix → rare pool"
+    },
+    {
+     "t": "− Mirage (до березня 2016)",
+     "src": "community",
+     "t_en": "− Mirage (by March 2016)"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1013,
+   "era": "csgo",
+   "from": "2016-04-20",
+   "to": "2016-04-26",
+   "cases": [
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Falchion Case",
+    "Revolver Case"
+   ],
+   "casesUnsure": [
+    "Falchion Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "− Breakout → рідкісний пул",
+     "src": "community",
+     "t_en": "− Breakout → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1014,
+   "era": "csgo",
+   "from": "2016-04-27",
+   "to": "2016-06-14",
+   "cases": [
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Falchion Case",
+    "Revolver Case",
+    "Chroma 3 Case"
+   ],
+   "casesUnsure": [
+    "Falchion Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Chroma 3",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1015,
+   "era": "csgo",
+   "from": "2016-06-15",
+   "to": "2016-08-17",
+   "cases": [
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Chroma 3 Case",
+    "Gamma Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Gamma",
+     "src": "valve"
+    },
+    {
+     "t": "− Falchion, Revolver → рідкісний пул",
+     "src": "community",
+     "t_en": "− Falchion, Revolver → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1016,
+   "era": "csgo",
+   "from": "2016-08-18",
+   "to": "2016-11-27",
+   "cases": [
+    "Chroma 2 Case",
+    "Chroma 3 Case",
+    "Gamma Case",
+    "Gamma 2 Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Gamma 2",
+     "src": "valve"
+    },
+    {
+     "t": "− Shadow → рідкісний пул",
+     "src": "community",
+     "t_en": "− Shadow → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1017,
+   "era": "csgo",
+   "from": "2016-11-28",
+   "to": "2017-03-14",
+   "cases": [
+    "Chroma 2 Case",
+    "Chroma 3 Case",
+    "Gamma Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Operation Wildfire Case"
+   ],
+   "casesUnsure": [
+    "Operation Wildfire Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Glove",
+     "src": "valve"
+    },
+    {
+     "t": "+ Wildfire (після завершення операції)",
+     "src": "community",
+     "t_en": "+ Wildfire (after the operation ended)"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1018,
+   "era": "csgo",
+   "from": "2017-03-15",
+   "to": "2017-09-13",
+   "cases": [
+    "Chroma 3 Case",
+    "Gamma Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Operation Wildfire Case",
+    "Spectrum Case"
+   ],
+   "casesUnsure": [
+    "Operation Wildfire Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Spectrum",
+     "src": "valve"
+    },
+    {
+     "t": "− Chroma 2 → рідкісний пул",
+     "src": "community",
+     "t_en": "− Chroma 2 → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1019,
+   "era": "csgo",
+   "from": "2017-09-14",
+   "to": "2018-02-13",
+   "cases": [
+    "Chroma 3 Case",
+    "Gamma Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Spectrum Case",
+    "Spectrum 2 Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Spectrum 2",
+     "src": "valve"
+    },
+    {
+     "t": "− Wildfire → рідкісний пул",
+     "src": "community",
+     "t_en": "− Wildfire → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1020,
+   "era": "csgo",
+   "from": "2018-02-14",
+   "to": "2018-07-31",
+   "cases": [
+    "Chroma 3 Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Spectrum Case",
+    "Spectrum 2 Case",
+    "Clutch Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Clutch",
+     "src": "valve"
+    },
+    {
+     "t": "− Gamma → рідкісний пул",
+     "src": "community",
+     "t_en": "− Gamma → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1021,
+   "era": "csgo",
+   "from": "2018-08-01",
+   "to": "2018-12-05",
+   "cases": [
+    "Chroma 3 Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Spectrum Case",
+    "Spectrum 2 Case",
+    "Clutch Case",
+    "Horizon Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Horizon",
+     "src": "valve"
+    },
+    {
+     "t": "+ 2018 Inferno, 2018 Nuke (дата в 2018 невідома)",
+     "src": "community",
+     "t_en": "+ 2018 Inferno, 2018 Nuke (exact 2018 date unknown)"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1022,
+   "era": "csgo",
+   "from": "2018-12-06",
+   "to": "2019-03-12",
+   "cases": [
+    "Spectrum Case",
+    "Clutch Case",
+    "Danger Zone Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "CS:GO стає free-to-play, дроп лише для Prime",
+     "src": "valve",
+     "t_en": "CS:GO goes free-to-play, drops for Prime only"
+    },
+    {
+     "t": "+ Danger Zone",
+     "src": "valve"
+    },
+    {
+     "t": "− Glove → рідкісний пул",
+     "src": "community",
+     "t_en": "− Glove → rare pool"
+    },
+    {
+     "t": "− Chroma 3, Gamma 2, Spectrum 2, Horizon → пул non-prime",
+     "src": "community",
+     "t_en": "− Chroma 3, Gamma 2, Spectrum 2, Horizon → non-prime pool"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1023,
+   "era": "csgo",
+   "from": "2019-03-13",
+   "to": "2019-10-17",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Prisma",
+     "src": "valve"
+    },
+    {
+     "t": "− Spectrum → рідкісний пул",
+     "src": "community",
+     "t_en": "− Spectrum → rare pool"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1024,
+   "era": "csgo",
+   "from": "2019-10-18",
+   "to": "2020-03-30",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ CS20 (за даними трекерів, у пул non-prime)",
+     "src": "community",
+     "t_en": "+ CS20 (into the non-prime pool, per trackers)"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1025,
+   "era": "csgo",
+   "from": "2020-03-31",
+   "to": "2020-08-05",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma Case",
+    "Prisma 2 Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Prisma 2",
+     "src": "valve"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1026,
+   "era": "csgo",
+   "from": "2020-08-06",
+   "to": "2021-05-02",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma Case",
+    "Prisma 2 Case",
+    "Fracture Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Fracture",
+     "src": "valve"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1027,
+   "era": "csgo",
+   "from": "2021-05-03",
+   "to": "2021-06-02",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma 2 Case",
+    "Fracture Case",
+    "Snakebite Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Snakebite",
+     "src": "valve"
+    },
+    {
+     "t": "− Prisma → рідкісний пул",
+     "src": "community",
+     "t_en": "− Prisma → rare pool"
+    }
+   ],
+   "extras": [
+    {
+     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
+     "src": "community"
+    }
+   ],
+   "show": true
+  },
+  {
+   "n": 1028,
+   "era": "csgo",
+   "from": "2021-06-03",
+   "to": "2022-01-19",
+   "cases": [
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma 2 Case",
+    "Fracture Case",
+    "Snakebite Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "Пул non-prime прибрано, його кейси → рідкісний пул",
+     "src": "valve",
+     "t_en": "Non-prime pool removed, its cases → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1029,
+   "era": "csgo",
+   "from": "2022-01-20",
+   "to": "2022-06-30",
+   "cases": [
+    "Clutch Case",
+    "Prisma 2 Case",
+    "Fracture Case",
+    "Snakebite Case",
+    "Dreams & Nightmares Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Dreams & Nightmares",
+     "src": "valve"
+    },
+    {
+     "t": "− Danger Zone → рідкісний пул",
+     "src": "community",
+     "t_en": "− Danger Zone → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1030,
+   "era": "csgo",
+   "from": "2022-07-01",
+   "to": "2023-02-08",
+   "cases": [
+    "Clutch Case",
+    "Fracture Case",
+    "Snakebite Case",
+    "Dreams & Nightmares Case",
+    "Recoil Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Recoil",
+     "src": "valve"
+    },
+    {
+     "t": "− Prisma 2 → рідкісний пул",
+     "src": "community",
+     "t_en": "− Prisma 2 → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1031,
+   "era": "csgo",
+   "from": "2023-02-09",
+   "to": "2023-06-09",
+   "cases": [
+    "Clutch Case",
+    "Fracture Case",
+    "Snakebite Case",
+    "Dreams & Nightmares Case",
+    "Recoil Case",
+    "Revolution Case"
+   ],
+   "casesUnsure": [
+    "Clutch Case"
+   ],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Revolution",
+     "src": "valve"
+    },
+    {
+     "t": "− Clutch → рідкісний пул (10.02 або 08.04)",
+     "src": "community",
+     "t_en": "− Clutch → rare pool (10.02 or 08.04)"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1032,
+   "era": "csgo",
+   "from": "2023-06-10",
+   "to": "2023-09-27",
+   "cases": [
+    "Fracture Case",
+    "Snakebite Case",
+    "Dreams & Nightmares Case",
+    "Recoil Case",
+    "Revolution Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection"
+   ],
+   "rare": true,
+   "changes": [
+    {
+     "t": "Кейс лише за перше підвищення рівня за тиждень",
+     "src": "community",
+     "t_en": "A case only for the first level-up of the week"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
    "n": 1,
    "from": "2023-09-28",
    "to": "2024-02-06",
@@ -331,39 +1616,35 @@
   "The Bank Collection": "assets/img/set_bank.png",
   "The 2018 Nuke Collection": "assets/img/set_nuke_2.png",
   "The 2018 Inferno Collection": "assets/img/set_inferno_2.png",
-  "Snakebite Case": "assets/img/c_snakebite.webp"
- },
- "earlier": [
-  {
-   "d": "2023-06-10",
-   "src": "community",
-   "t": "Кейс лише за перше підвищення рівня за тиждень, а не за випадковий час гри",
-   "t_en": "A case drops only for the first level-up of the week, not for random playtime"
-  },
-  {
-   "d": "2023-04-08",
-   "src": "community",
-   "approx": true,
-   "t": "Clutch Case → рідкісний пул (за іншими джерелами в лютому 2023)",
-   "t_en": "Clutch Case → rare pool (other sources say February 2023)"
-  },
-  {
-   "d": "2021-06-03",
-   "src": "valve",
-   "t": "Дропи для non-prime припинено, non-prime пул прибрано (його кейси пішли в рідкісний пул)",
-   "t_en": "Drops for non-prime stop; the non-prime pool is removed (its cases move to the rare pool)"
-  },
-  {
-   "d": "2018",
-   "src": "community",
-   "t": "+ колекції 2018 Inferno і 2018 Nuke (точний день невідомий)",
-   "t_en": "+ 2018 Inferno and 2018 Nuke collections (exact day unknown)"
-  },
-  {
-   "d": "2018-12-06",
-   "src": "valve",
-   "t": "CS:GO стає free-to-play, з'являється окремий non-prime пул дропу",
-   "t_en": "CS:GO goes free-to-play; a separate non-prime drop pool appears"
-  }
- ]
+  "Snakebite Case": "assets/img/c_snakebite.webp",
+  "CS:GO Weapon Case": "assets/img/c_f96f34ba.webp",
+  "eSports 2013 Case": "assets/img/c_9a7979bc.webp",
+  "CS:GO Weapon Case 2": "assets/img/c_3f55522f.webp",
+  "Winter Offensive Weapon Case": "assets/img/c_dc4249b0.webp",
+  "eSports 2013 Winter Case": "assets/img/c_eaac3fbd.webp",
+  "CS:GO Weapon Case 3": "assets/img/c_0cf45c72.webp",
+  "Operation Phoenix Weapon Case": "assets/img/c_5d60506d.webp",
+  "Huntsman Weapon Case": "assets/img/c_825461f0.webp",
+  "Operation Breakout Weapon Case": "assets/img/c_8bd79801.webp",
+  "eSports 2014 Summer Case": "assets/img/c_f482f7ab.webp",
+  "Chroma Case": "assets/img/c_1aa73ef0.webp",
+  "Chroma 2 Case": "assets/img/c_ee5ee5c4.webp",
+  "Falchion Case": "assets/img/c_383066f9.webp",
+  "Shadow Case": "assets/img/c_6daf08f5.webp",
+  "Revolver Case": "assets/img/c_09219493.webp",
+  "Operation Wildfire Case": "assets/img/c_41481fa2.webp",
+  "Chroma 3 Case": "assets/img/c_c652cce4.webp",
+  "Gamma Case": "assets/img/c_563aab85.webp",
+  "Gamma 2 Case": "assets/img/c_bc9d90b9.webp",
+  "Glove Case": "assets/img/c_ead2b52b.webp",
+  "Spectrum Case": "assets/img/c_08a232f2.webp",
+  "Spectrum 2 Case": "assets/img/c_b982d55f.webp",
+  "Clutch Case": "assets/img/c_2bf29603.webp",
+  "Horizon Case": "assets/img/c_e0adf9c1.webp",
+  "Danger Zone Case": "assets/img/c_e24c6c56.webp",
+  "Prisma Case": "assets/img/c_dbf3c869.webp",
+  "CS20 Case": "assets/img/c_35026f0e.webp",
+  "Prisma 2 Case": "assets/img/c_310ebd29.webp",
+  "The Mirage Collection": "assets/img/set_mirage.png"
+ }
 }
