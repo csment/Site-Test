@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 Wrapped 2026</title>
+<meta name="claude:search" content="Підсумки 2026 року на ринку скінів CS2 від CSMENT у форматі довгої стрічки, як Spotify Wrapped. Вісім блоків по черзі: капіталізація ринку, оновлення, Armory Pass, мейджори, кейси, смішні ціни, організації, що пішли, і фінал. Темний фон із топографічними лініями, великі цифри, анімації при прокрутці та режим автоскролу для запису відео.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: гучний річний підсумок для ком'юніті, жарти і великі цифри
+   IDEA: довга стрічка Wrapped, кожен екран як окремий шаблон CSMENT
+   PICTURE: величезні числа і плашки предметів на топографічному фоні
+   COLOUR and TYPE: графіт, бірюза CSMENT, кейсовий жовтий, червоний для мінусів; Unbounded + Rubik
+   LAYOUT: секції по 100vh у 16:9, контент до 1240px, автоскрол для запису */
+:root{color-scheme:dark;--bg:#111315;--bg2:#181b1e;--card:#1d2226;--ink:#eef2f1;--mut:#9aa6a3;--teal:#2fc9a0;--teal2:#14564b;--gold:#f2b632;--red:#ff4d4d;--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;background-image:repeating-radial-gradient(circle at 18% 22%,transparent 0 26px,rgba(255,255,255,.028) 27px 28px),repeating-radial-gradient(circle at 82% 70%,transparent 0 34px,rgba(255,255,255,.022) 35px 36px);background-attachment:fixed}
+h1,h2,.big{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,52px)}
+.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--teal);margin-bottom:18px}
+.kick b{font-family:Unbounded,sans-serif;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--teal);display:grid;place-items:center;font-size:13px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.grid{display:grid;gap:14px;margin-top:32px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tile .big{font-size:clamp(24px,3vw,34px);display:block;margin-bottom:6px}
+.tile span{color:var(--mut);font-size:15px}
+.neg{color:var(--red)}.pos{color:var(--teal)}.gold{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{text-align:left;position:relative}
+.hero .t1{font-size:clamp(20px,2.4vw,28px);color:var(--teal);font-family:Unbounded,sans-serif;font-weight:500}
+.hero h1{font-size:clamp(56px,11vw,150px);margin:10px 0 6px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--mut);font-size:clamp(17px,1.8vw,22px);max-width:34em}
+.down{margin-top:40px;color:var(--mut);font-size:14px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+</style>
+<section class="sec hero" id="top">
+  <a class="t1" href="../" style="text-decoration:none">← CSMENT</a>
+  <h1>CS2 Wrapped <em>2026</em></h1>
+  <p>Ринок скінів за рік: що змінилося, хто заробив і хто втратив гроші, і чим запам'ятався рік. Дані з постів каналу t.me/csmentgg.</p>
+  <div class="down">Гортай вниз ↓</div>
+</section>
+
+<style>
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px;align-items:end;height:min(46vh,380px)}
+.bar{background:var(--teal2);border-radius:14px 14px 4px 4px;display:flex;flex-direction:column;justify-content:flex-start;padding:18px;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.b2{background:#3a1d1f}
+.bar .big{font-size:clamp(28px,4vw,48px)}
+.bar span{color:var(--mut);font-size:15px}
+.loss{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline}
+.loss .big{font-size:clamp(44px,7vw,88px);color:var(--red)}
+</style>
+<section class="sec" id="market">
+  <div class="kick rv"><b>1</b>Ринок за рік</div>
+  <h2 class="rv">Ринок скінів схуд на кілька мільярдів</h2>
+  <div class="cap rv">
+    <div class="bar" data-h="100"><span class="big">$10.4B</span><span>Пік, жовтень 2025</span></div>
+    <div class="bar b2" data-h="68"><span class="big">$7.03B</span><span>Вересень 2026</span></div>
+  </div>
+  <div class="loss rv"><span class="big" data-count="3.5" data-pre="−$" data-suf="B">−$3.5B</span><span style="color:var(--mut)">ринок втратив за рік після оновлення з крафтом ножів</span></div>
+</section>
+
+<style>
+.upd{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.upd .tile{border-top:3px solid var(--teal)}
+</style>
+<section class="sec" id="updates">
+  <div class="kick rv"><b>2</b>Оновлення року</div>
+  <h2 class="rv">Valve за рік багато чого поміняла</h2>
+  <div class="grid upd" id="updGrid"></div>
+</section>
+
+<style>
+.arm{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.arm .tile{background:linear-gradient(160deg,#17423b,#152420)}
+.coin{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.coin .c{width:clamp(90px,12vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,3vw,34px)}
+.c1{background:var(--gold);color:#3b2a00}.c2{background:#5a4a20;color:var(--gold);transform:scale(.7)}
+.coin .ar{font-size:36px;color:var(--mut)}
+</style>
+<section class="sec" id="armory">
+  <div class="kick rv"><b>3</b>Armory Pass</div>
+  <h2 class="rv">Армора принесла нові предмети, але не гроші</h2>
+  <div class="grid arm rv">
+    <div class="tile"><span class="big gold">AK-47 | Aphrodite</span><span>LTD за 125 зірок, за тиждень мінус 47%</span></div>
+    <div class="tile"><span class="big">Arabesque, Spy Tech</span><span>Нові колекції скінів</span></div>
+    <div class="tile"><span class="big">Fruits &amp; Vegetables, Auto Racing</span><span>Нові колекції стікерів</span></div>
+    <div class="tile"><span class="big neg" data-count="77" data-pre="−" data-suf="%">−77%</span><span>Індекс армори від піку жовтня 2025</span></div>
+  </div>
+  <div class="coin rv"><div class="c c1">$1</div><div class="ar">→</div><div class="c c2">$0.48</div><span style="color:var(--mut);max-width:20em">Стільки в середньому повертається з кожного долара, вкладеного в армору</span></div>
+</section>
+
+<style>
+.maj{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.maj .tile h3{font-family:Unbounded,sans-serif;font-size:22px;margin:0 0 12px;color:var(--gold)}
+.maj ul{margin:0;padding-left:18px;color:var(--ink)}
+.maj li{margin:6px 0}
+.letter{margin-top:16px;background:#2a1416;border:1px solid #5a2328;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.letter .big{font-size:clamp(34px,5vw,56px);color:var(--red)}
+</style>
+<section class="sec" id="majors">
+  <div class="kick rv"><b>4</b>Мейджори</div>
+  <h2 class="rv">Капсул більше нема, тепер є Major Shop</h2>
+  <div class="grid maj rv">
+    <div class="tile"><h3>Кельн 2026</h3><ul><li>Капсули й сувенірні набори замінив Major Shop</li><li>Стікери купуються напряму за токени</li><li>Найдорожчий: Gold Team Spirit, приблизно <b class="gold">$590</b></li><li>61 хайлайт-чарм у грі</li></ul></div>
+    <div class="tile"><h3>Сінгапур 2026</h3><ul><li>Автографи в чотирьох фінішах: Paper, Foil, Holo, Gold</li><li>Фіксовані ціни на стікери і сувеніри</li><li>Апгрейд медалі дає 300 токенів</li><li>Бренди, пов'язані з беттингом, мусили змінити назви</li></ul></div>
+  </div>
+  <div class="letter rv"><span class="big">13 команд</span><span style="color:var(--mut)">написали Valve, що нинішня модель доходів від мейджорів нежиттєздатна</span></div>
+</section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:center}
+.box{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(150deg,#f6c64a,#c9861b);position:relative;display:grid;place-items:center;color:#3b2500;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,4vw,48px);text-align:center;padding:20px;box-shadow:inset 0 -14px 0 rgba(0,0,0,.18)}
+.box small{display:block;font-size:14px;font-weight:500;margin-top:8px}
+.cs{display:grid;gap:14px}
+@media(max-width:700px){.case{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="cases">
+  <div class="kick rv"><b>5</b>Кейси року</div>
+  <h2 class="rv">Кейс року: Dreams &amp; Nightmares</h2>
+  <div class="case rv">
+    <div class="box">Dreams &amp; Nightmares<small>Найчастіше відкривали весь рік</small></div>
+    <div class="cs">
+      <div class="tile"><span class="big gold" data-count="4.76" data-suf="M">4.76M</span><span>Відкриттів D&amp;N лише за серпень</span></div>
+      <div class="tile"><span class="big" data-count="14.7" data-suf="M">14.7M</span><span>Кейсів відкрили за листопад, і D&amp;N знову перший</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.fun{background:#f4c21c;color:#2a1a00;border-radius:22px;padding:clamp(22px,3vw,36px);margin-top:28px;border:4px solid #d4261f}
+.fun h3{font-family:Unbounded,sans-serif;font-size:clamp(26px,3.6vw,42px);margin:0 0 18px;color:#d4261f}
+.fl{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:16px;align-items:baseline;background:#fff3c4;border-radius:12px;padding:12px 16px}
+.fi b{font-family:Unbounded,sans-serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
+.fi b.m{color:#c41c16}
+@media(max-width:560px){.fi{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="sec" id="funny">
+  <div class="kick rv"><b>6</b>Смішні ціни</div>
+  <h2 class="rv">Найсмішніші ціни року</h2>
+  <div class="fun rv"><h3>Смішні ціни 2026</h3><div class="fl" id="funList"></div></div>
+</section>
+
+<style>
+.rip{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.rip .tile{text-align:center;border-radius:80px 80px 14px 14px;padding:34px 18px 22px;background:#202326;filter:grayscale(1)}
+.rip .big{font-size:clamp(24px,3vw,32px)}
+</style>
+<section class="sec" id="rip">
+  <div class="kick rv"><b>7</b>Ті, хто пішов</div>
+  <h2 class="rv">Організації, які пішли зі сцени</h2>
+  <div class="grid rip rv">
+    <div class="tile"><span class="big">EG</span><span>Evil Geniuses, закриття назавжди</span></div>
+    <div class="tile"><span class="big">ENCE</span><span>Банкрутство</span></div>
+    <div class="tile"><span class="big">Complexity</span><span>Закриття організації</span></div>
+    <div class="tile"><span class="big">Fluxo</span><span>Вихід з CS2 після чотирьох років</span></div>
+  </div>
+  <p class="rv" style="color:var(--mut);margin-top:18px">Ціни на їхні стікери після кожної такої новини на якийсь час підскакували.</p>
+</section>
+
+<style>
+.end{text-align:center;align-items:center}
+.end h2{font-size:clamp(44px,8vw,110px)}
+.end h2 span{color:var(--teal)}
+.end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
+</style>
+<section class="sec end" id="end">
+  <div class="kick rv" style="justify-content:center"><b>8</b>Фінал</div>
+  <h2 class="rv">До зустрічі в <span>2027</span></h2>
+  <p class="rv" style="color:var(--mut);max-width:30em">Дякуємо, що були з CSMENT цього року. Підписуйтесь, далі буде ще цікавіше.</p>
+  <a class="rv" href="https://t.me/csmentgg">t.me/csmentgg</a>
+</section>
+
+<style>
+.rec{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:8px}
+.rec button{font:500 14px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:#1d2226e6;color:var(--ink);cursor:pointer}
+.rec button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+body.recording .rec{opacity:0;pointer-events:none}
+</style>
+<div class="rec"><button id="play" title="Плавно прокрутити всю стрічку для запису">▶ Автоскрол</button></div>
+
+<script>
+{
+const upd=[["Dead Hand Terminal","17 скінів з воркшопу і 22 пари рукавиць"],["X-Ray Scanner","У Німеччині й Нідерландах кейси відкривають тільки через нього"],["de_Cache","Повернувся в Casual і Competitive"],["Новий Steam Market","Згенеровані зображення скінів, плитки, новий пошук"],["Rush 3v3","Новий режим, стікери на C4, повернення клан-тегів"],["Курчата","Яйця у Weekly Drop і фотоальбом для стікерів"]];
+document.getElementById('updGrid').innerHTML=upd.map(([a,b],i)=>`<div class="tile rv" style="transition-delay:${i*80}ms"><span class="big" style="font-size:clamp(20px,2.2vw,26px)">${a}</span><span>${b}</span></div>`).join('');
+const fun=[["−$2.4M","m","Китайський гравець на 600 AK-47 Hydroponic після падіння ціни на 66%"],["−$40K","m","Відомий ютубер на скінах з Armory Pass"],["$21K","","Sport Gloves | Ultra Violent, хоча зазвичай близько $10K"],["₴700 → ₴5000","","Сувенірний MP5-SD після оновлення сувенірів"],["0.799997","","ohnePixel витягнув SG 553 | Ultraviolet з найвищим флоатом у світі"]];
+document.getElementById('funList').innerHTML=fun.map(([a,c,b])=>`<div class="fi"><b class="${c}">${a}</b><span>${b}</span></div>`).join('');
+
+const fmt=(el,v)=>{const t=el.dataset.count,d=(t.split('.')[1]||'').length;el.textContent=(el.dataset.pre||'')+v.toFixed(d)+(el.dataset.suf||'')};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const count=el=>{if(reduce||el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200),e=1-Math.pow(1-p,3);fmt(el,to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('on');el.querySelectorAll('[data-count]').forEach(count);if(el.matches('[data-count]'))count(el);el.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h+'%');io.unobserve(el)}},{threshold:.25});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+let raf=null;const btn=document.getElementById('play');
+const stop=()=>{cancelAnimationFrame(raf);raf=null;document.body.classList.remove('recording');document.documentElement.style.scrollBehavior='';btn.textContent='▶ Автоскрол'};
+btn.addEventListener('click',()=>{
+  if(raf){stop();return}
+  document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);
+  document.body.classList.add('recording');btn.textContent='■ Стоп';
+  const speed=Math.max(60,innerHeight/7);let last=null,y=0;
+  const go=t=>{if(last===null){last=t;raf=requestAnimationFrame(go);return}
+    y+=speed*(t-last)/1000;last=t;window.scrollTo(0,y);
+    if(y>=document.documentElement.scrollHeight-innerHeight){stop();return}
+    raf=requestAnimationFrame(go)};
+  setTimeout(()=>{raf=requestAnimationFrame(go)},1500);
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
+}
+</script>
+</body>
+</html>
