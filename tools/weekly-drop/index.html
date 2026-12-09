@@ -207,6 +207,9 @@ footer a{color:var(--teal-fg)}
 .ranges{display:inline-flex;gap:4px;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:4px}
 .ranges button{border:0;background:transparent;padding:6px 12px;border-radius:8px;color:var(--fg-2);font-weight:600;font-size:.82rem}
 .ranges button[aria-pressed="true"]{background:var(--teal-bg);color:var(--teal-fg)}
+.ranges button.era:first-of-type{margin-left:6px;position:relative}
+.ranges button.era:first-of-type::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.ranges{flex-wrap:wrap}
 .ch-plot{position:relative;margin:8px 26px 0;height:340px}
 .ch-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ch-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:clamp(70px,13vw,170px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:.02em}
@@ -616,10 +619,10 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const money=x=>'$'+x.toFixed(2);
-let range=365;
+let range=365,win=null;
 function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=Math.max(0.01,[1,2,5,10].map(m=>m*mag).find(s=>s>=step0));return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
 function draw(){
-  const data=series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const data=win||series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const L=W<500?40:56,R=12,PT=vis.length?38:10,B=8;
@@ -635,7 +638,7 @@ function draw(){
   // CS:GO era: one item per week, shaded so it is not compared 1:1 with CS2 (2 of 4)
   const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;
   if(data[0].csgo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/><text x="${L+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week')}</text>`;
-    if(ci>0)g+=`<text x="${x(ci)+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS2 · 2 з 4','CS2 · 2 of 4')}</text>`}
+    if(ci>0&&W>=500)g+=`<text x="${x(ci)+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS2 · 2 з 4','CS2 · 2 of 4')}</text>`}
   const pts=data.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
   g+=`<path d="M${pts.join('L')}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
   g+=`<path d="M${pts.join('L')}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
@@ -647,7 +650,7 @@ function draw(){
   const n=Math.min(W<500?6:9,data.length);let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
   for(let k=0;k<n;k++){const i=Math.round(k*(data.length-1)/(n-1));xs+=`<span>${fd(data[i].d)}</span>`}
   $('chX').innerHTML=xs+'<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
-  $('chNow').textContent=money(last.v);
+  $('chNow').textContent=money(series[series.length-1].v);
   const hit=$('chHit'),tip=$('chTip');
   hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))));const p=data[i];
     $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
@@ -679,7 +682,7 @@ function changes(){
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
     return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(2)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
-document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
+document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;win=null;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});
 fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
@@ -691,7 +694,11 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
   range=Math.min(range,series.length);
   document.querySelectorAll('.ranges button').forEach(b=>b.setAttribute('aria-pressed','false'));
   const all=document.querySelector('.ranges');const bt=document.createElement('button');bt.type='button';bt.dataset.r=series.length;bt.textContent=T('Все','All');bt.setAttribute('aria-pressed','true');all.appendChild(bt);
-  bt.addEventListener('click',()=>{range=series.length;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===bt?'true':'false'));draw()});
+  bt.addEventListener('click',()=>{range=series.length;win=null;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===bt?'true':'false'));draw()});
+  // era views: only CS:GO, only CS2
+  const go=series.filter(p=>p.csgo),cs2=series.filter(p=>!p.csgo);
+  if(go.length>1&&cs2.length>1)[['CS:GO',go],['CS2',cs2]].forEach(([lbl,sub])=>{const b=document.createElement('button');b.type='button';b.textContent=lbl;b.className='era';b.setAttribute('aria-pressed','false');all.appendChild(b);
+    b.addEventListener('click',()=>{win=sub;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()})});
   range=series.length;
 }).catch(()=>{series=demo()}).finally(()=>evP.then(()=>{draw();changes()}));
 })();
