@@ -16,11 +16,11 @@
    LAYOUT: секції по 100vh у 16:9, контент до 1240px, автоскрол для запису */
 :root{color-scheme:dark;--bg:#111315;--bg2:#181b1e;--card:#1d2226;--ink:#eef2f1;--mut:#9aa6a3;--teal:#2fc9a0;--teal2:#14564b;--gold:#f2b632;--red:#ff4d4d;--line:rgba(255,255,255,.08)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;background-image:repeating-radial-gradient(circle at 18% 22%,transparent 0 26px,rgba(255,255,255,.028) 27px 28px),repeating-radial-gradient(circle at 82% 70%,transparent 0 34px,rgba(255,255,255,.022) 35px 36px);background-attachment:fixed}
 h1,h2,.big{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(30px,4.4vw,52px)}
-.sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.sec{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vh,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
 .kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--teal);margin-bottom:18px}
 .kick b{font-family:Unbounded,sans-serif;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--teal);display:grid;place-items:center;font-size:13px}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
@@ -52,8 +52,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </section>
 
 <style>
-.mcw{margin-top:8px;border-radius:22px;overflow:hidden}
-.mc{display:block;width:100%;height:auto}
+.mcw{margin-top:8px;display:flex;justify-content:center}
+.mc{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - 170px);border-radius:22px;overflow:hidden}
 .mcw [class^="a-"]{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
 .mcw:not(.on) .a-head{opacity:0;transform:translateY(-30px)}
 .mcw:not(.on) .a-panel,.mcw:not(.on) .a-grid,.mcw:not(.on) .a-src,.mcw:not(.on) .a-dates,.mcw:not(.on) .a-wm{opacity:0}
@@ -665,8 +665,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
 <style>
 .case{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:8px;align-items:center}
-.cmw{border-radius:18px;overflow:hidden}
-.cm{display:block;width:100%;height:auto}
+.cmw{display:flex;justify-content:center}
+.cm{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100svh - 170px);border-radius:18px;overflow:hidden}
 .cs{display:grid;gap:14px}
 .cs h2{margin-bottom:10px}
 @media(max-width:800px){.case{grid-template-columns:1fr}}
@@ -1210,7 +1210,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .rec button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 body.recording .rec{opacity:0;pointer-events:none}
 </style>
-<div class="rec"><button id="play" title="Плавно прокрутити всю стрічку для запису">▶ Автоскрол</button></div>
+<div class="rec"><button id="play" title="Показати всі екрани по черзі для запису">▶ Автоскрол</button></div>
 
 <script>
 {
@@ -1226,18 +1226,28 @@ const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)c
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 let raf=null;const btn=document.getElementById('play');
-const stop=()=>{cancelAnimationFrame(raf);raf=null;document.body.classList.remove('recording');document.documentElement.style.scrollBehavior='';btn.textContent='▶ Автоскрол'};
+const secs=[...document.querySelectorAll('.sec')];
+const stop=()=>{clearTimeout(raf);raf=null;document.body.classList.remove('recording');btn.textContent='▶ Автоскрол'};
 btn.addEventListener('click',()=>{
   if(raf){stop();return}
-  document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);
   document.body.classList.add('recording');btn.textContent='■ Стоп';
-  const speed=Math.max(60,innerHeight/7);let last=null,y=0;
-  const go=t=>{if(last===null){last=t;raf=requestAnimationFrame(go);return}
-    y+=speed*(t-last)/1000;last=t;window.scrollTo(0,y);
-    if(y>=document.documentElement.scrollHeight-innerHeight){stop();return}
-    raf=requestAnimationFrame(go)};
-  setTimeout(()=>{raf=requestAnimationFrame(go)},1500);
+  let i=0;secs[0].scrollIntoView({behavior:'smooth'});
+  const next=()=>{i++;if(i>=secs.length){stop();return}secs[i].scrollIntoView({behavior:'smooth'});raf=setTimeout(next,i===1||secs[i].id==='cases'?6000:4500)};
+  raf=setTimeout(next,2500);
 });
+// один рух колеса = один екран
+let lock=0;
+const cur=()=>secs.reduce((best,s,i)=>Math.abs(s.offsetTop-scrollY)<Math.abs(secs[best].offsetTop-scrollY)?i:best,0);
+addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  const i=cur(),s=secs[i];
+  // якщо екран вищий за вікно (мобільний), даємо дочитати його звичайним скролом
+  if(s.offsetHeight>innerHeight+4){const top=s.offsetTop,bot=top+s.offsetHeight-innerHeight;if((e.deltaY>0&&scrollY<bot-2)||(e.deltaY<0&&scrollY>top+2))return}
+  e.preventDefault();
+  const now=performance.now();if(now<lock||Math.abs(e.deltaY)<4){if(now<lock)lock=Math.max(lock,now+250);return}
+  const j=Math.max(0,Math.min(secs.length-1,i+(e.deltaY>0?1:-1)));
+  if(j!==i){secs[j].scrollIntoView({behavior:'smooth'});lock=now+900}
+},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 }
 </script>
