@@ -622,9 +622,9 @@ function draw(){
   const data=series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
-  const L=W<500?40:56,R=12,T=vis.length?38:10,B=8;
+  const L=W<500?40:56,R=12,PT=vis.length?38:10,B=8;
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
-  const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>T+(H-T-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
+  const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>PT+(H-PT-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
   const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
   // event lines (under the series)
@@ -632,11 +632,15 @@ function draw(){
   // stack badges that would overlap
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
   vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
+  // CS:GO era: one item per week, shaded so it is not compared 1:1 with CS2 (2 of 4)
+  const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;
+  if(data[0].csgo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/><text x="${L+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week')}</text>`;
+    if(ci>0)g+=`<text x="${x(ci)+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS2 · 2 з 4','CS2 · 2 of 4')}</text>`}
   const pts=data.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
   g+=`<path d="M${pts.join('L')}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
   g+=`<path d="M${pts.join('L')}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
   const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
-  g+=`<g id="chHover" visibility="hidden"><line id="chHl" y1="${T}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
+  g+=`<g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
   vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});
   svg.innerHTML=g;
   // x chips
@@ -680,7 +684,7 @@ let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});
 fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
   if(!h.points||h.points.length<2)throw 0;
-  series=h.points.map(p=>({d:new Date(p.d+'T00:00:00Z'),v:p.ev}));
+  series=h.points.map(p=>({d:new Date(p.d+'T00:00:00Z'),v:p.ev,csgo:p.era==='csgo'}));
   document.querySelector('.demo').hidden=true;
   // hide ranges longer than the history
   document.querySelectorAll('.ranges button').forEach(b=>{if(+b.dataset.r>series.length+20)b.hidden=true});
