@@ -79,10 +79,10 @@
     el.innerHTML = '<div class="sf-wm" aria-hidden="true">CSMENTGG</div><div class="sf-cols">'
       + '<div><div class="sf-logo">CSMENT</div><p class="sf-tl">' + T('Аналітика ринку скінів CS2 за реальними цінами Steam Market.', 'CS2 skin market analytics based on real Steam Market prices.') + '</p>'
       + '<div class="sf-soc">' + ICONS + '</div></div>'
-      + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'wrapped-2026/">CS2 Wrapped 2026</a></li></ul></div>'
+      + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'wrapped-2026/">CS2 Wrapped 2026</a></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li></ul></div>'
       + '<div><h3>' + T('Співпраця та реклама', 'Partnerships and ads') + '</h3><p>' + T('Інтеграції, банери на сайті, спільні проєкти.', 'Sponsored content, site banners, joint projects.') + '</p>'
       + '<a class="sf-mail" href="mailto:' + MAIL + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>' + MAIL + '</a></div>'
-      + '</div><div class="sf-legal"><span>© 2026 CSMENT. ' + T('Не є фінансовою порадою. Ціни: Steam Market.', 'Not financial advice. Prices: Steam Market.') + '</span>'
+      + '</div><div class="sf-legal"><span>© 2026 CSMENT. ' + T('Не є фінансовою порадою. Ціни: Steam Market. Не повʼязаний з Valve Corporation.', 'Not financial advice. Prices: Steam Market. Not affiliated with Valve Corporation.') + '</span>'
       + '<span><a href="' + ROOT + 'privacy/' + (en() ? '?lang=en' : '') + '">' + T('Конфіденційність', 'Privacy') + '</a> · <a href="#" data-consent-open>Cookie</a></span></div>';
   }
 

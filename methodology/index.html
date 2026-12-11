@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<!-- Consent Mode v2: denied by default in EEA/UK/CH, granted elsewhere; saved choice from the cookie banner (assets/site.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+(function(){var c=null;try{c=localStorage.getItem('csment-consent')}catch(e){}if(c){var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g})}})();
+(function(){try{var q=new URLSearchParams(location.search).get('notrack');if(q==='1')localStorage.setItem('csment-notrack','1');if(q==='0')localStorage.removeItem('csment-notrack');if(localStorage.getItem('csment-notrack'))window['ga-disable-G-EMGVG7DSPL']=true}catch(e){}})();
+gtag('js',new Date());</script>
+<!-- Google tag (GTM-PGC8P4H5). Owner's own devices: open any page with ?notrack=1 to stop counting them (?notrack=0 undoes) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PGC8P4H5"></script>
+<meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSMENT">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://csment.github.io/Site-Test/methodology/">
+<meta property="og:title" content="Як ми рахуємо · CSMENT">
+<meta property="og:description" content="Як CSMENT рахує середню вартість Weekly Drop: пул, шанси, ціни Steam і історія з 2014 року.">
+<meta property="og:image" content="https://csment.github.io/Site-Test/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@csmentgg">
+<link rel="canonical" href="https://csment.github.io/Site-Test/methodology/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Як ми рахуємо · CSMENT</title>
+<meta name="description" content="Як CSMENT рахує середню вартість Weekly Drop: пул, шанси, ціни Steam і історія з 2014 року." data-en-content="How CSMENT calculates the average Weekly Drop value: pool, odds, Steam prices and history since 2014.">
+<meta name="title-en" content="How we calculate · CSMENT">
+<script src="../assets/i18n.js"></script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --ground:#121213; --panel:#1d1d1f; --panel-2:#252528; --chip:#2b2b2e; --line:rgba(255,255,255,.08);
+  --fg:#f4f4f5; --fg-2:rgba(255,255,255,.72); --fg-3:rgba(255,255,255,.48);
+  --green:#22d18b; --green-2:#0f9a63; --teal-bg:#0f3a31; --teal-fg:#36e3b2; --orange:#f0702c;
+  --f-display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground) url("../assets/img/topo.svg") center top/1600px auto repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px;position:relative}
+.watermark{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:var(--f-display);font-size:clamp(120px,22vw,300px);line-height:1;color:rgba(255,255,255,.025);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
+h1,h2,p{margin:0}
+.panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:22px;position:relative;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 22px 18px 32px}
+.logo{font-family:var(--f-display);font-weight:700;font-size:2.3rem;line-height:1;letter-spacing:.02em}
+.tag{height:48px;border-radius:14px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.25);display:inline-flex;align-items:center;gap:10px;padding:0 18px;color:var(--teal-fg);text-decoration:none;font-weight:600}
+.tag svg{height:22px;width:auto}
+.socials{display:flex;gap:8px}
+.tag.icon{width:48px;padding:0;justify-content:center}
+.tag.icon svg{width:22px;height:22px}
+.lang-sw{display:inline-flex;gap:2px;height:48px;padding:4px;border-radius:14px;background:var(--ground);border:1px solid var(--line)}
+.lang-sw button{border:0;background:transparent;color:var(--fg-2);font:700 .85rem var(--f-body);padding:0 12px;border-radius:10px;cursor:pointer}
+.lang-sw button[aria-pressed="true"]{background:var(--teal-bg);color:var(--teal-fg)}
+.lang-sw button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
+.tag.icon:hover{border-color:rgba(54,227,178,.6)}
+.tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+.hero{padding:44px 36px;display:grid;gap:14px}
+.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#3df0a6,var(--green) 45%,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--fg-2);max-width:60ch;font-size:1.05rem}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px}
+.section-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.section-head span{color:var(--fg-3);font-size:.85rem}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;position:relative;overflow:hidden;min-height:190px}
+.tool.live{background:linear-gradient(180deg,var(--panel) 40%,rgba(34,209,139,.16));box-shadow:inset 0 -3px 0 var(--green)}
+.tool.live:hover{border-color:rgba(54,227,178,.45)}
+.tool.soon{opacity:.6}
+.tool .t{font-weight:700;font-size:1.35rem}
+.tool .d{color:var(--fg-2);font-size:.92rem;margin-top:6px}
+.tool .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--chip);font-weight:600;font-size:.8rem}
+.pill.on{background:var(--teal-bg);color:var(--teal-fg)}
+.pill.or{background:var(--orange);color:#fff}
+.tool img{width:150px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.tool .ico{font-family:var(--f-display);font-size:4.4rem;color:rgba(255,255,255,.08);text-align:center}
+footer{font-size:.82rem;color:var(--fg-3);padding:0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--teal-fg)}
+@media (max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.tool{grid-template-columns:minmax(0,1fr) 96px;padding:18px}.tool img{width:96px}.tool .ico{font-size:2.6rem;overflow:hidden}.hero{padding:30px 20px}.topbar{padding:16px 18px}}
+.doc{padding:36px;display:grid;gap:18px;max-width:none}
+.doc[hidden]{display:none}
+.doc h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;text-transform:uppercase}
+.doc h2{font-size:1.1rem;font-weight:700;margin-top:10px}
+.doc p,.doc li{color:var(--fg-2);max-width:75ch}
+.doc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.doc a{color:var(--teal-fg)}
+.doc code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.9em}
+.btn{justify-self:start;height:44px;padding:0 18px;border-radius:12px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.4);color:var(--teal-fg);font:700 .95rem var(--f-body);cursor:pointer}
+.crumbs a{color:var(--teal-fg);text-decoration:none;font-weight:600}
+@media (max-width:480px){.doc{padding:24px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></nav>
+<section class="panel doc" lang="uk" data-l="uk">
+<h1>Як ми рахуємо</h1>
+<p>Оновлено 11 грудня 2026 року. Тут описано, звідки беруться цифри в <a href="../tools/weekly-drop/">калькуляторі Weekly Drop</a>, що з них точні дані, а що оцінка.</p>
+<h2>1. Що випадає: пул дропу</h2>
+<p>Список кейсів і колекцій, які зараз випадають, ми ведемо в таблиці періодів на сторінці калькулятора. Кожна зміна має дату і джерело: оновлення Valve, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, гайди та трекери спільноти. Періоди CS:GO (2013–2023) відновлені за архівними гайдами Steam, і там, де дата чи склад неточні, ми це позначаємо.</p>
+<p>Valve не публікує шанси дропу. Тому ваги кейсів, склад пакета і шанси рідкісності нижче є оцінками спільноти, а не офіційними даними.</p>
+<h2>2. Як рахуємо вартість пакета</h2>
+<ul>
+<li>Пакет складається з 4 предметів: 1 кейс, 2 скіни з колекцій і 1 графіті (графіті рахуємо за $0.03).</li>
+<li>Кожен активний кейс і кожна колекція випадають з однаковою ймовірністю.</li>
+<li>Рідкісність скіна всередині колекції: Ширпотреб 80%, Промислове 16%, Армійське 3.2%, Заборонене 0.64%, Засекречене 0.128%, Таємне 0.0256%.</li>
+<li>Зношення (float) рівномірне в межах діапазону кожного скіна, і від нього залежить ціна.</li>
+<li>Ти забираєш 2 найдорожчі предмети з 4. Окремо показуємо, скільки вийде, якщо брати навмання.</li>
+<li>Ми розігруємо 200 000 пакетів і беремо середнє. Розіграш має фіксований початок, тому цифра не стрибає при оновленні сторінки.</li>
+</ul>
+<h2>3. Ціни</h2>
+<p>Ціни беремо зі Steam Market: середня ціна продажу за останню добу (через публічний файл <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a>). Від неї віднімаємо комісію Steam, близько 13%, тобто рахуємо, скільки ти реально отримаєш, якщо продаси. Ціни оновлюються щодня близько 07:20 за Києвом. Гривні рахуємо за курсом, вказаним біля цифри.</p>
+<h2>4. Історія з 2014 року</h2>
+<ul>
+<li>Історичні ціни: щоденні ціни Steam Market для кожного предмета пулу.</li>
+<li>Одиничні дивні продажі (коли скін за $0.03 раптом продали за $10) відсіюємо: для кожного предмета беремо медіану за попередні 7 днів.</li>
+<li>CS:GO (до 27 вересня 2023): гравець отримував один предмет на тиждень, тому рахуємо середню вартість одного предмета з тодішнього пулу.</li>
+<li>CS2 (з 28 вересня 2023): пакет «2 з 4», як описано вище.</li>
+<li>З грудня 2026 року точки графіка додаються щодня з тих самих цін, що й головна цифра.</li>
+</ul>
+<h2>5. Обмеження</h2>
+<ul>
+<li>Шанси дропу є оцінками спільноти. Якщо Valve змінить їх або склад пакета, цифра може відрізнятися від реальної.</li>
+<li>Ціни дешевих предметів на Steam коливаються на 1–2 центи, а дорогі скіни продаються рідко, тому їхня ціна менш точна.</li>
+<li>Склад пулу в ранні роки CS:GO відомий не повністю.</li>
+<li>Ми не враховуємо старий рідкісний пул (~1%), який за даними трекерів вимкнули 17 грудня 2025.</li>
+</ul>
+<p>Знайшли помилку? Пишіть на <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> або в <a href="https://t.me/csmentgg" target="_blank" rel="noopener">Telegram</a>.</p>
+<p>CSMENT не повʼязаний з Valve Corporation. Counter-Strike і Steam є торговими марками Valve.</p>
+</section>
+<section class="panel doc" lang="en" data-l="en" hidden>
+<h1>How we calculate</h1>
+<p>Updated 11 December 2026. This page explains where the numbers in the <a href="../tools/weekly-drop/?lang=en">Weekly Drop calculator</a> come from, which of them are hard data and which are estimates.</p>
+<h2>1. What drops: the pool</h2>
+<p>We keep the list of cases and collections that currently drop in the period table on the calculator page. Each change has a date and a source: Valve updates, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, community guides and trackers. CS:GO periods (2013–2023) are reconstructed from archived Steam guides, and we flag dates or contents that are uncertain.</p>
+<p>Valve does not publish drop odds. So the case weights, package makeup and rarity odds below are community estimates, not official data.</p>
+<h2>2. How we value a package</h2>
+<ul>
+<li>A package has 4 items: 1 case, 2 skins from collections and 1 graffiti (graffiti counted at $0.03).</li>
+<li>Every active case and every collection is equally likely.</li>
+<li>Skin rarity within a collection: Consumer 80%, Industrial 16%, Mil-Spec 3.2%, Restricted 0.64%, Classified 0.128%, Covert 0.0256%.</li>
+<li>Wear (float) is uniform within each skin's range, and the price depends on it.</li>
+<li>You keep the 2 most valuable of the 4 items. We also show what you get if you pick at random.</li>
+<li>We simulate 200,000 packages and take the average. The simulation has a fixed seed, so the number does not jump when you reload.</li>
+</ul>
+<h2>3. Prices</h2>
+<p>Prices come from the Steam Market: the average sale price over the last 24 hours (via the public <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a> file). We subtract the Steam fee, about 13%, so the value is what you would actually receive if you sold. Prices update daily at about 05:20 UTC.</p>
+<h2>4. History since 2014</h2>
+<ul>
+<li>Historical prices: daily Steam Market prices for every item in the pool.</li>
+<li>We filter out one-off odd sales (a $0.03 skin suddenly selling for $10) by using each item's median over the previous 7 days.</li>
+<li>CS:GO (until 27 September 2023): players got one item a week, so we use the average value of one item from the pool at the time.</li>
+<li>CS2 (from 28 September 2023): the "keep 2 of 4" package described above.</li>
+<li>Since December 2026, a new point is added every day from the same prices as the headline number.</li>
+</ul>
+<h2>5. Limitations</h2>
+<ul>
+<li>Drop odds are community estimates. If Valve changes them or the package makeup, the real value may differ.</li>
+<li>Steam prices of cheap items move by 1–2 cents, and expensive skins sell rarely, so their prices are less precise.</li>
+<li>The pool in the early CS:GO years is not fully known.</li>
+<li>We do not include the old rare pool (~1%), which trackers report was switched off on 17 December 2025.</li>
+</ul>
+<p>Found a mistake? Email <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> or message us on <a href="https://t.me/csmentgg" target="_blank" rel="noopener">Telegram</a>.</p>
+<p>CSMENT is not affiliated with Valve Corporation. Counter-Strike and Steam are trademarks of Valve.</p>
+</section>
+<footer data-site-footer></footer>
+</div>
+<script>if(EN){document.querySelector('[data-l=uk]').hidden=true;document.querySelector('[data-l=en]').hidden=false}</script>
+<script src="../assets/site.js" data-root="../" defer></script>
+</body>
+</html>
