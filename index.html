@@ -1,10 +1,27 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<!-- Consent Mode v2: denied by default in EEA/UK/CH, granted elsewhere; saved choice from the cookie banner (assets/site.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+(function(){var c=null;try{c=localStorage.getItem('csment-consent')}catch(e){}if(c){var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g})}})();
+gtag('js',new Date());</script>
 <!-- Google tag (GTM-PGC8P4H5) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PGC8P4H5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSMENT">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://csment.github.io/Site-Test/">
+<meta property="og:title" content="CSMENT · ринок скінів CS2 в цифрах">
+<meta property="og:description" content="Інструменти від каналу CSMENT: скільки насправді коштують дропи, кейси і пропуски за реальними цінами Steam Market.">
+<meta property="og:image" content="https://csment.github.io/Site-Test/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@csmentgg">
+<link rel="canonical" href="https://csment.github.io/Site-Test/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CSMENT · інструменти для ринку CS2</title>
 <meta name="description" content="CSMENT: аналітика ринку скінів CS2 та інструменти. Калькулятор вартості Weekly Drop за цінами Steam Market." data-en-content="CSMENT: CS2 skin market analytics and tools. Weekly Drop value calculator based on Steam Market prices.">
@@ -82,6 +99,8 @@ footer a{color:var(--teal-fg)}
   <p data-en="Tools from the CSMENT channel: we work out what drops, cases and passes are really worth, using real Steam Market prices.">Інструменти від каналу CSMENT: рахуємо, скільки насправді коштують дропи, кейси і пропуски, за реальними цінами Steam Market.</p>
 </section>
 
+<aside class="ad-slot" data-ad-slot="home-banner" aria-label="Реклама" data-en-aria="Advertisement"></aside>
+
 <div class="section-head"><h2 data-en="Tools">Інструменти</h2><span id="updated"></span></div>
 <div class="tools">
   <a class="tool live" href="tools/weekly-drop/">
@@ -128,11 +147,12 @@ footer a{color:var(--teal-fg)}
 
 <footer>
   <span data-en="© CSMENT. Not financial advice.">© CSMENT. Не є фінансовою порадою.</span>
-  <span>Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a></span>
+  <span>Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a> · <span data-en="<a href=&quot;privacy/&quot;>Privacy</a> · <a href=&quot;#&quot; data-consent-open>Cookies</a>"><a href="privacy/">Конфіденційність</a> · <a href="#" data-consent-open>Cookie</a></span></span>
 </footer>
 </div>
 <script>
 fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent=T('Ціни станом на ','Prices as of ')+d.fetched}).catch(()=>{});
 </script>
+<script src="assets/site.js" data-root="./" defer></script>
 </body>
 </html>

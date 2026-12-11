@@ -1,10 +1,27 @@
 <!doctype html>
 <html lang="uk">
 <head>
+<!-- Consent Mode v2: denied by default in EEA/UK/CH, granted elsewhere; saved choice from the cookie banner (assets/site.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
+gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+(function(){var c=null;try{c=localStorage.getItem('csment-consent')}catch(e){}if(c){var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g})}})();
+gtag('js',new Date());</script>
 <!-- Google tag (GTM-PGC8P4H5) -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PGC8P4H5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <meta charset="utf-8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CSMENT">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://csment.github.io/Site-Test/tools/weekly-drop/">
+<meta property="og:title" content="Середня вартість Weekly Drop · CSMENT">
+<meta property="og:description" content="Скільки в середньому приносить щотижневий дроп CS2, якщо забирати 2 найдорожчі предмети з 4. Ціни Steam оновлюються щодня, графік з 2014 року.">
+<meta property="og:image" content="https://csment.github.io/Site-Test/assets/og/weekly-drop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@csmentgg">
+<link rel="canonical" href="https://csment.github.io/Site-Test/tools/weekly-drop/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop is worth on average, calculated from Steam Market prices by CSMENT.">
 <meta name="title-en" content="Weekly Drop Calculator · CSMENT">
@@ -305,6 +322,8 @@ footer a{color:var(--teal-fg)}
 </section>
 
 
+<aside class="ad-slot" data-ad-slot="weekly-drop-banner" aria-label="Реклама" data-en-aria="Advertisement"></aside>
+
 <section class="panel chart-panel" aria-label="Історія середньої вартості дропу" data-en-aria="Average drop value history">
   <div class="ch-head">
     <div class="ch-src"><span>Data<br>Source</span><b>Steam Market</b></div>
@@ -388,6 +407,7 @@ footer a{color:var(--teal-fg)}
 
 <footer>
   <p id="fetchedAt"></p>
+  <p data-en="<a href=&quot;../../privacy/&quot;>Privacy</a> · <a href=&quot;#&quot; data-consent-open>Cookies</a>"><a href="../../privacy/">Конфіденційність</a> · <a href="#" data-consent-open>Cookie</a></p>
   <p data-en="The case and collection pool is compiled from <a href=&quot;https://steamdb.com/en/skins/cs2/drop-pool&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SteamDB</a>, <a href=&quot;https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>cs2central</a> and <a href=&quot;https://skin.land/blog/cs2-rare-drop-pool-explained/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>skin.land</a>. Valve does not publish drop odds, so case weights, package makeup and rarity odds are community estimates. Wear is assumed uniform within each skin&#39;s float range. The old rare pool (~1%) is not included: according to trackers it was switched off on 17 December 2025.">Пул кейсів і колекцій зібрано з <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a> і <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Valve не публікує шанси дропу, тому ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважається рівномірним у межах float кожного скіна. Старий рідкісний пул (~1%) не враховано: за даними трекерів, його вимкнули 17 грудня 2025.</p>
 </footer>
 </div>
@@ -706,5 +726,6 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
 }).catch(()=>{series=demo()}).finally(()=>evP.then(()=>{draw();changes()}));
 })();
 </script>
+<script src="../../assets/site.js" data-root="../../" defer></script>
 </body>
 </html>
