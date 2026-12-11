@@ -149,6 +149,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .chip.off{background:rgba(255,93,93,.12);color:var(--red)}
 .chip.on{background:var(--teal-bg);color:var(--teal-fg)}
 .tr{color:var(--orange);font-weight:800;margin-left:2px}
+.ph-table tr.ph-more-row td{padding:18px 14px;text-align:center}
 .ph-table tr.era td{padding:22px 14px 10px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
 .ph-era-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .82rem Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
@@ -799,7 +800,10 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
       <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${rare}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip${(e.t||'').length>24?' long':''}">${esc(EN&&e.t_en||e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
     </tr>`};
   const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
-  $('phBody').innerHTML=cs2.map(row).join('')+(old.length?`<tr class="era"><td colspan="4">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено з блогу Valve і трекерів спільноти. Виходи кейсів з активного пулу Valve не оголошувала, тому вони позначені ~.','Reconstructed from the Valve blog and community trackers. Valve did not announce cases leaving the active pool, so those are marked ~.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
+  const SHOW=2,more=cs2.length-SHOW;
+  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(more>0?`<tr class="ph-more-row"><td colspan="4"><button type="button" class="ph-era-btn" id="phMoreBtn">${T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)')}</button></td></tr>`:'')+(old.length?`<tr class="era"${more>0?' hidden':''}><td colspan="4">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено з блогу Valve і трекерів спільноти. Виходи кейсів з активного пулу Valve не оголошувала, тому вони позначені ~.','Reconstructed from the Valve blog and community trackers. Valve did not announce cases leaving the active pool, so those are marked ~.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
+  const mb=$('phMoreBtn');
+  if(mb)mb.onclick=()=>{document.querySelectorAll('#phBody tr.older,#phBody tr.era').forEach(r=>r.hidden=false);mb.closest('tr').remove()};
   const btn=$('phEraBtn');
   if(btn)btn.onclick=()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',open);document.querySelectorAll('#phBody tr.csgo').forEach(r=>r.hidden=!open);btn.textContent=open?T('Сховати періоди CS:GO','Hide CS:GO periods'):T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')};
   $('poolHist').hidden=false;
