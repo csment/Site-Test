@@ -98,7 +98,7 @@ footer a{color:var(--teal-fg)}
 </head>
 <body>
 <div class="wrap">
-<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a></nav>
+<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></nav>
 <section class="panel doc" lang="uk" data-l="uk">
 <h1>Політика конфіденційності</h1>
 <p>Оновлено 11 грудня 2026 року. Сайт CSMENT (csment.github.io/Site-Test) належить каналу CSMENT. Тут коротко і чесно: що ми збираємо, навіщо і як від цього відмовитися.</p>
@@ -151,10 +151,7 @@ footer a{color:var(--teal-fg)}
 <h2>Contact</h2>
 <p>For questions or requests about your data, message us on Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a>.</p>
 </section>
-<footer>
-  <span data-en="© CSMENT. Not financial advice.">© CSMENT. Не є фінансовою порадою.</span>
-  <span><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></span>
-</footer>
+<footer data-site-footer></footer>
 </div>
 <script>if(EN){document.querySelector('[data-l=uk]').hidden=true;document.querySelector('[data-l=en]').hidden=false}</script>
 <script src="../assets/site.js" data-root="../" defer></script>

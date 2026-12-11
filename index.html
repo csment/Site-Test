@@ -146,10 +146,7 @@ footer a{color:var(--teal-fg)}
   </div>
 </div>
 
-<footer>
-  <span data-en="© CSMENT. Not financial advice.">© CSMENT. Не є фінансовою порадою.</span>
-  <span>Telegram: <a href="https://t.me/csmentgg" target="_blank" rel="noopener">t.me/csmentgg</a> · <span data-en="<a href=&quot;privacy/&quot;>Privacy</a> · <a href=&quot;#&quot; data-consent-open>Cookies</a>"><a href="privacy/">Конфіденційність</a> · <a href="#" data-consent-open>Cookie</a></span></span>
-</footer>
+<footer data-site-footer></footer>
 </div>
 <script>
 fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent=T('Ціни станом на ','Prices as of ')+d.fetched}).catch(()=>{});
