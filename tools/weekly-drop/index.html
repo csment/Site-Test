@@ -292,6 +292,15 @@ footer a{color:var(--teal-fg)}
 .faq-i[open] summary::after{content:"−"}
 .faq-i summary:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px;border-radius:6px}
 .faq-i p{margin:0 0 16px;color:var(--fg-2);max-width:80ch}
+.earned .panel-head{flex-wrap:wrap}
+.er-year{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--fg-2)}
+.er-year select{font:700 1rem var(--f-body);background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.er-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.er-tiles .tile .v{font-size:clamp(1.8rem,4vw,2.6rem)}
+.er-verdict{margin:16px 0 0;font-weight:600;font-size:1.05rem}
+.er-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.er-row .muted{font-size:.82rem;max-width:70ch}
+@media (max-width:560px){.er-tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 </head>
@@ -357,6 +366,56 @@ footer a{color:var(--teal-fg)}
 </section>
 
 <div class="chg" id="chChg"></div>
+
+<section class="panel earned" id="earned" aria-labelledby="erTitle">
+  <div class="panel-head"><h2 id="erTitle" data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop</h2>
+    <label class="er-year"><span data-en="I play since">Граю з</span> <select id="erYear"></select></label></div>
+  <div class="panel-body">
+    <div class="er-tiles">
+      <div class="tile" style="--edge:var(--green)"><span class="k" data-en="If you sold every drop right away">Якби продавав кожен дроп одразу</span><span class="v" id="erSold">…</span><span class="s" id="erSoldS"></span></div>
+      <div class="tile" style="--edge:var(--yellow)"><span class="k" data-en="If you kept everything until today">Якби тримав усе досі</span><span class="v" id="erHeld">…</span><span class="s" id="erHeldS"></span></div>
+    </div>
+    <p class="er-verdict" id="erVerdict"></p>
+    <div class="er-row"><button type="button" id="erShare" data-en="Copy result to share">Скопіювати результат</button><span class="muted" id="erNote" data-en="One drop a week at Steam Market prices after the fee, i.e. Steam wallet money. “Kept” is the value of those items at today’s prices (estimate).">Один дроп на тиждень за цінами Steam Market після комісії, тобто гроші в гаманці Steam. «Тримав» означає вартість цих предметів за сьогоднішніми цінами (оцінка).</span></div>
+  </div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/history/weekly-drop-held.json',{cache:'no-cache'}).then(r=>r.json())]).then(([H,K])=>{
+  const ev=new Map(H.points.map(p=>[p.d,p.ev]));
+  const per=K.periods;
+  const held=d=>{for(const p of per){if(p.from<=d&&(!p.to||d<=p.to))return p.v}return 0};
+  const last=H.points[H.points.length-1].d;
+  const first=H.points[0].d;
+  const y0=+first.slice(0,4),y1=+last.slice(0,4);
+  const sel=$('erYear');for(let y=y0;y<=y1;y++){const o=document.createElement('option');o.value=y;o.textContent=y;sel.appendChild(o)}
+  sel.value=2020;
+  const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const rate=()=>EN?0:(+(document.getElementById('uah')||{}).value||0);
+  const uah=v=>rate()?'≈ '+Math.round(v*rate()).toLocaleString('uk-UA')+' ₴':'';
+  let res=null;
+  function calc(){
+    const y=+sel.value;let d=new Date(Math.max(Date.parse(y+'-01-01'),Date.parse(first))+0);const end=Date.parse(last);
+    let s=0,h=0,n=0;
+    for(let t=d.getTime();t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(ev.has(k)){s+=ev.get(k);h+=held(k);n++}}
+    res={y,s,h,n};
+    $('erSold').textContent=money(s);$('erHeld').textContent=money(h);
+    const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';const w=n.toLocaleString(LOC)+' '+T(pl,'weeks');
+    $('erSoldS').textContent=[w,uah(s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[w,uah(h)].filter(Boolean).join(' · ');
+    const r=h/s;
+    $('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
+  }
+  sel.addEventListener('change',calc);calc();
+  const u=document.getElementById('uah');if(u)u.addEventListener('input',calc);
+  $('erShare').addEventListener('click',()=>{if(!res)return;const url=location.origin+location.pathname+'#earned';
+    const txt=T(`Граю в CS з ${res.y}. Якби забирав Weekly Drop щотижня, заробив би ${money(res.s)}, продаючи одразу, або ${money(res.h)}, якби тримав усе досі. Порахуй свій: ${url}`,`Playing CS since ${res.y}. Claiming the Weekly Drop every week would have made me ${money(res.s)} selling right away, or ${money(res.h)} keeping everything until today. Check yours: ${url}`);
+    const done=()=>{const b=$('erShare');const o=b.textContent;b.textContent=T('Скопійовано ✓','Copied ✓');setTimeout(()=>b.textContent=o,1800)};
+    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt('',txt));else prompt('',txt);
+    if(typeof gtag==='function')gtag('event','earned_share',{year:res.y});});
+}).catch(()=>{const e=document.getElementById('earned');if(e)e.hidden=true});
+})();
+</script>
 
 <section class="panel">
   <div class="panel-head"><h2 data-en="Cases in the pool">Кейси в пулі</h2><span class="muted" data-en="case slot · 1 of 4">слот кейса · 1 з 4</span></div>
