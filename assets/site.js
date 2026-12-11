@@ -63,7 +63,7 @@
     d.setAttribute('aria-label', T('Файли cookie', 'Cookies'));
     d.innerHTML = '<p>' + T(
       'Ми використовуємо cookie Google Analytics, щоб рахувати відвідування і бачити, які інструменти корисні. Реєстрації немає, і ми не знаємо, хто саме заходить. <a href="' + ROOT + 'privacy/">Докладніше</a>',
-      'We use Google Analytics cookies to count visits and see which tools are useful. There is no sign-up and we don't know who you are. <a href="' + ROOT + 'privacy/?lang=en">Learn more</a>'
+      'We use Google Analytics cookies to count visits and see which tools are useful. There is no sign-up and we don\'t know who you are. <a href="' + ROOT + 'privacy/?lang=en">Learn more</a>'
     ) + '</p><div class="b"><button type="button" class="ok">' + T('Прийняти', 'Accept') + '</button><button type="button" class="no">' + T('Відхилити', 'Decline') + '</button></div>';
     d.querySelector('.ok').addEventListener('click', function () { choose('granted'); });
     d.querySelector('.no').addEventListener('click', function () { choose('denied'); });
