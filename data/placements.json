@@ -1,0 +1,4 @@
+{
+  "_help": "Ad slots. Key = data-place on the page. Without an entry the slot shows the house ad 'Тут може бути ваша реклама'. Entry: {campaign, url, img (desktop, 1200x150, path from site root; keep images in assets/img/partners, never a folder or file name with "ad"/"banner" because ad blockers hide those), img_mobile (optional, 640x200), alt, alt_en}. Set \"off\": true to hide a slot. UTM tags are added to url automatically. GA4 events: banner_view, banner_click (params banner_slot, banner_campaign).",
+  "slots": {}
+}

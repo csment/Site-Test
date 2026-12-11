@@ -6,8 +6,8 @@
    in localStorage "csment-consent" ("granted" | "denied") and sends gtag('consent','update').
    Any element with [data-consent-open] reopens the banner.
 
-   Ad slots: <aside class="ad-slot" data-ad-slot="home-banner"></aside>. Content comes from
-   data/ads.json ({"slots":{"home-banner":{...}}}); without an entry the slot shows a house ad.
+   Ad slots: <aside class="pl-box" data-place="home-banner"></aside>. Content comes from
+   data/placements.json ({"slots":{"home-banner":{...}}}); without an entry the slot shows a house ad.
    Each slot sends GA4 events banner_view (once per page view, >=50% visible for 1 s) and
    banner_click, with parameters banner_slot and banner_campaign. */
 (function () {
@@ -30,17 +30,17 @@
     + '.cs-consent button{height:42px;padding:0 18px;border-radius:12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:#2b2b2e;color:#f4f4f5}'
     + '.cs-consent button.ok{background:#0f3a31;border-color:rgba(54,227,178,.45);color:#36e3b2}'
     + '.cs-consent button:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}'
-    + '.ad-slot{display:block;position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#1d1d1f}'
-    + '.ad-slot:empty{display:none}'
-    + '.ad-slot .ad-mark{position:absolute;top:8px;right:10px;z-index:1;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55);background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}'
-    + '.ad-slot a.ad-img{display:block}'
-    + '.ad-slot a.ad-img img{display:block;width:100%;height:auto}'
-    + '.ad-house{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;text-decoration:none;color:#f4f4f5;'
+    + '.pl-box{display:block;position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#1d1d1f}'
+    + '.pl-box:empty{display:none}'
+    + '.pl-box .pl-mark{position:absolute;top:8px;right:10px;z-index:1;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55);background:rgba(0,0,0,.45);padding:2px 7px;border-radius:6px}'
+    + '.pl-box a.pl-img{display:block}'
+    + '.pl-box a.pl-img img{display:block;width:100%;height:auto}'
+    + '.pl-house{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 24px;text-decoration:none;color:#f4f4f5;'
     + 'background:linear-gradient(90deg,rgba(34,209,139,.10),transparent 60%)}'
-    + '.ad-house b{font:700 1.05rem Inter,system-ui,sans-serif;display:block}'
-    + '.ad-house span{color:rgba(255,255,255,.6);font-size:.9rem}'
-    + '.ad-house i{font-style:normal;height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:#0f3a31;color:#36e3b2;font-weight:700;font-size:.9rem;border:1px solid rgba(54,227,178,.3)}'
-    + '.ad-house:hover i{border-color:rgba(54,227,178,.7)}'
+    + '.pl-house b{font:700 1.05rem Inter,system-ui,sans-serif;display:block}'
+    + '.pl-house span{color:rgba(255,255,255,.6);font-size:.9rem}'
+    + '.pl-house i{font-style:normal;height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:#0f3a31;color:#36e3b2;font-weight:700;font-size:.9rem;border:1px solid rgba(54,227,178,.3)}'
+    + '.pl-house:hover i{border-color:rgba(54,227,178,.7)}'
     + '@media (max-width:520px){.cs-consent{left:10px;right:10px;bottom:10px}.cs-consent button{flex:1}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -85,18 +85,18 @@
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
   function render(el, ad) {
-    var slot = el.getAttribute('data-ad-slot');
+    var slot = el.getAttribute('data-place');
     var camp, html;
     if (ad && ad.url && (ad.img || ad.img_mobile)) {
       camp = ad.campaign || 'unnamed';
       var alt = en() ? (ad.alt_en || ad.alt || '') : (ad.alt || ad.alt_en || '');
       var src = ROOT + (ad.img || ad.img_mobile), srcM = ROOT + (ad.img_mobile || ad.img);
-      html = '<span class="ad-mark">' + T('Реклама', 'Ad') + '</span>'
-        + '<a class="ad-img" href="' + esc(utm(ad.url, slot, camp)) + '" target="_blank" rel="noopener sponsored">'
+      html = '<span class="pl-mark">' + T('Реклама', 'Ad') + '</span>'
+        + '<a class="pl-img" href="' + esc(utm(ad.url, slot, camp)) + '" target="_blank" rel="noopener sponsored">'
         + '<picture><source media="(max-width:640px)" srcset="' + esc(srcM) + '"><img src="' + esc(src) + '" alt="' + esc(alt) + '" loading="lazy"></picture></a>';
     } else {
       camp = 'house';
-      html = '<a class="ad-house" href="https://t.me/csmentgg" target="_blank" rel="noopener">'
+      html = '<a class="pl-house" href="https://t.me/csmentgg" target="_blank" rel="noopener">'
         + '<div><b>' + T('Тут може бути ваша реклама', 'Your ad could be here') + '</b><span>'
         + T('Аудиторія CSMENT: гравці і трейдери CS2. Пишіть нам у Telegram.', 'The CSMENT audience: CS2 players and traders. Message us on Telegram.')
         + '</span></div><i>' + T('Написати', 'Contact us') + '</i></a>';
@@ -117,14 +117,14 @@
     io.observe(el);
   }
   function initAds() {
-    var els = document.querySelectorAll('.ad-slot[data-ad-slot]');
+    var els = document.querySelectorAll('.pl-box[data-place]');
     if (!els.length) return;
-    fetch(ROOT + 'data/ads.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+    fetch(ROOT + 'data/placements.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
       .then(function (cfg) {
         var slots = (cfg && cfg.slots) || {};
         els.forEach(function (el) {
-          var ad = slots[el.getAttribute('data-ad-slot')];
+          var ad = slots[el.getAttribute('data-place')];
           if (ad && ad.off) { el.remove(); return; }
           render(el, ad);
         });
