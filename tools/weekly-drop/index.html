@@ -15,7 +15,7 @@ gtag('js',new Date());</script>
 <meta property="og:site_name" content="CSMENT">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://csment.github.io/Site-Test/tools/weekly-drop/">
-<meta property="og:title" content="Середня вартість Weekly Drop · CSMENT">
+<meta property="og:title" content="Weekly Drop Index · CSMENT">
 <meta property="og:description" content="Скільки в середньому приносить щотижневий дроп CS2, якщо забирати 2 найдорожчі предмети з 4. Ціни Steam оновлюються щодня, графік з 2014 року.">
 <meta property="og:image" content="https://csment.github.io/Site-Test/assets/og/weekly-drop.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@ gtag('js',new Date());</script>
 <link rel="canonical" href="https://csment.github.io/Site-Test/tools/weekly-drop/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop is worth on average, calculated from Steam Market prices by CSMENT.">
-<meta name="title-en" content="Weekly Drop Calculator · CSMENT">
+<meta name="title-en" content="Weekly Drop Index · CSMENT">
 <script src="../../assets/i18n.js"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<title>Weekly Drop Calculator · CSMENT</title>
+<title>Weekly Drop Index · CSMENT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -347,7 +347,7 @@ footer a{color:var(--teal-fg)}
 <nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs"><a href="../../" data-en="← CSMENT tools">← CSMENT інструменти</a><span>/</span><span>Weekly Drop</span></nav>
 
 <header class="panel topbar">
-  <h1>Weekly Drop Overview</h1>
+  <h1>Weekly Drop Index</h1>
   <div class="brand">
     <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
     <a class="tag icon" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a>
@@ -382,7 +382,7 @@ footer a{color:var(--teal-fg)}
 
 <section class="panel chart-panel" aria-label="Історія середньої вартості дропу" data-en-aria="Average drop value history">
   <div class="ch-head">
-    <div class="ch-src"><span>Data<br>Source</span><b>Steam Market</b></div>
+    <div class="ch-src"><span data-en="Data<br>Source">Джерело<br>даних</span><b>Steam Market</b></div>
     <div class="ch-title">
       <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Weekly Drop value history">Історія вартості Weekly Drop</span></div>
       <div class="ch-big" id="chNow">…</div>
@@ -705,8 +705,9 @@ function run(){
   $('sMax').textContent=fmt2(mx);
   const tot=contrib.c+contrib.s+contrib.g||1;
   const parts=[[T('Кейси','Cases'),contrib.c,'var(--green)'],[T('Скіни','Skins'),contrib.s,'var(--yellow)'],[T('Графіті','Graffiti'),contrib.g,'var(--pink)']];
-  $('mixBar').innerHTML=parts.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}">${w>=8?w.toFixed(0)+'%':''}</div>`:''}).join('');
-  $('mixLegend').innerHTML=parts.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${(v/tot*100).toFixed(1)}%</span>`).join('');
+  const shown=parts.filter(p=>p[1]/tot>=0.005);
+  $('mixBar').innerHTML=shown.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}">${w>=8?w.toFixed(0)+'%':''}</div>`:''}).join('');
+  $('mixLegend').innerHTML=shown.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${(v/tot*100).toFixed(1)}%</span>`).join('');
 }
 function renderCases(){
   const tw=Object.values(S.cases).reduce((a,c)=>a+(c.on?+c.w||0:0),0);
