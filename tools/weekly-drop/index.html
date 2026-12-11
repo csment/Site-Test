@@ -283,6 +283,15 @@ footer a{color:var(--teal-fg)}
   .rar-row{grid-template-columns:minmax(0,1fr) 64px 70px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.faq .panel-body{display:grid;gap:0;padding-top:6px;padding-bottom:6px}
+.faq-i{border-bottom:1px solid var(--line)}
+.faq-i:last-child{border-bottom:0}
+.faq-i summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:16px 0;font-weight:600;font-size:1rem}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-i summary::after{content:"+";color:var(--teal-fg);font-size:1.4rem;line-height:1;flex:none}
+.faq-i[open] summary::after{content:"−"}
+.faq-i summary:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px;border-radius:6px}
+.faq-i p{margin:0 0 16px;color:var(--fg-2);max-width:80ch}
 </style>
 
 </head>
@@ -405,6 +414,30 @@ footer a{color:var(--teal-fg)}
   <div class="panel-head"><h2 data-en="Most valuable skins in the drop">Найдорожчі скіни з дропу</h2><span class="muted" data-en="odds per week">шанс за тиждень</span></div>
   <div class="panel-body"><div class="grid-top" id="topGrid"></div></div>
 </section>
+
+<section class="panel faq" id="faq">
+  <div class="panel-head"><h2 data-en="FAQ">Часті питання</h2></div>
+  <div class="panel-body">
+<details class="faq-i"><summary data-en="What is the Weekly Drop?">Що таке Weekly Drop?</summary><p data-en="A weekly CS2 reward for Prime accounts. After your first level-up of the week, the game offers a package of 4 items and you keep 2.">Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2.</p></details>
+<details class="faq-i"><summary data-en="How do I get the Weekly Drop?">Як отримати Weekly Drop?</summary><p data-en="You need Prime. Earn enough XP to reach a new level in any mode that gives XP. The week resets every Wednesday at 00:00 GMT.">Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється щосереди о 02:00 за Києвом.</p></details>
+<details class="faq-i"><summary data-en="What drops right now?">Що випадає зараз?</summary><p data-en="<span id=&quot;faqPool&quot;>5 active cases, skins from 5 collections and graffiti.</span> See the period table above for the full history of changes."><span id="faqPool">5 активних кейсів, скіни з 5 колекцій і графіті.</span> Повну історію змін дивись у таблиці періодів вище.</p></details>
+<details class="faq-i"><summary data-en="What is the average drop worth?">Скільки в середньому коштує дроп?</summary><p data-en="<span id=&quot;faqEv&quot;>We recalculate it daily at Steam prices: see the big number at the top of the page.</span>"><span id="faqEv">Ми перераховуємо це щодня за цінами Steam: дивись велику цифру вгорі сторінки.</span></p></details>
+<details class="faq-i"><summary data-en="Why do other sites show a different amount?">Чому на інших сайтах інша сума?</summary><p data-en="Other sites often count one item or all 4, skip the Steam fee or use prices from other marketplaces. We count the 2 most valuable of 4 items at Steam Market prices after the fee.">Інші сайти часто рахують один предмет або всі 4, не віднімають комісію Steam чи беруть ціни інших маркетплейсів. Ми рахуємо 2 найдорожчі предмети з 4 за цінами Steam Market після комісії.</p></details>
+<details class="faq-i"><summary data-en="Where do the prices come from?">Звідки ціни?</summary><p data-en="From the Steam Market: the average price over the last 24 hours, minus the Steam fee (about 13%).">Зі Steam Market: середня ціна за останню добу, мінус комісія Steam (близько 13%).</p></details>
+<details class="faq-i"><summary data-en="How often is the data updated?">Як часто оновлюються дані?</summary><p data-en="Every day, at about 05:20 UTC.">Щодня, близько 07:20 за Києвом.</p></details>
+<details class="faq-i"><summary data-en="Can I influence what drops?">Чи можна вплинути на те, що випаде?</summary><p data-en="No, the drop is random. Valve does not publish the odds, so the case and rarity weights on this page are community estimates.">Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти.</p></details>
+  </div>
+</section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Що таке Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2."}}, {"@type": "Question", "name": "Як отримати Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється щосереди о 02:00 за Києвом."}}, {"@type": "Question", "name": "Що випадає зараз?", "acceptedAnswer": {"@type": "Answer", "text": "5 активних кейсів, скіни з 5 колекцій і графіті. Повну історію змін дивись у таблиці періодів вище."}}, {"@type": "Question", "name": "Скільки в середньому коштує дроп?", "acceptedAnswer": {"@type": "Answer", "text": "Ми перераховуємо це щодня за цінами Steam: дивись велику цифру вгорі сторінки."}}, {"@type": "Question", "name": "Чому на інших сайтах інша сума?", "acceptedAnswer": {"@type": "Answer", "text": "Інші сайти часто рахують один предмет або всі 4, не віднімають комісію Steam чи беруть ціни інших маркетплейсів. Ми рахуємо 2 найдорожчі предмети з 4 за цінами Steam Market після комісії."}}, {"@type": "Question", "name": "Звідки ціни?", "acceptedAnswer": {"@type": "Answer", "text": "Зі Steam Market: середня ціна за останню добу, мінус комісія Steam (близько 13%)."}}, {"@type": "Question", "name": "Як часто оновлюються дані?", "acceptedAnswer": {"@type": "Answer", "text": "Щодня, близько 07:20 за Києвом."}}, {"@type": "Question", "name": "Чи можна вплинути на те, що випаде?", "acceptedAnswer": {"@type": "Answer", "text": "Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти."}}]}</script>
+<script>
+// FAQ: fill today's pool and value once the calculator has run
+(function(){let n=0;const t=setInterval(()=>{const ev=document.getElementById('ev'),r=document.getElementById('sRand');
+if(++n>60)return clearInterval(t);if(!ev||!/\d/.test(ev.textContent)||!r||!/\d/.test(r.textContent))return;clearInterval(t);
+document.getElementById('faqEv').textContent=T(`Сьогодні ${ev.textContent}, якщо забирати 2 найдорожчі предмети з 4, і ${r.textContent}, якщо брати навмання. Цифру перераховуємо щодня за цінами Steam.`,`Today ${ev.textContent} if you keep the 2 most valuable of 4 items, and ${r.textContent} if you pick at random. We recalculate it daily at Steam prices.`);},250);
+fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()).then(P=>{const c=P.periods.find(p=>!p.to&&p.era!=='csgo');if(!c)return;const nm=x=>x.replace(/^The /,'').replace(/ Collection$/,'');
+document.getElementById('faqPool').textContent=T(`Кейси: ${c.cases.join(', ')}. Колекції: ${c.collections.map(nm).join(', ')}. Плюс графіті.`,`Cases: ${c.cases.join(', ')}. Collections: ${c.collections.map(nm).join(', ')}. Plus graffiti.`);}).catch(()=>{});
+})();
+</script>
 
 <footer>
   <p id="fetchedAt"></p>
