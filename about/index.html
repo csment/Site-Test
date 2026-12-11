@@ -101,6 +101,7 @@ footer a{color:var(--teal-fg)}
 .ab-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
 .ab-stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px;box-shadow:inset 0 -3px 0 var(--green)}
 .ab-stat b{font-size:2rem;font-weight:800;line-height:1.05}
+@media (max-width:560px){.ab-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-stat b{font-size:1.6rem}}
 .ab-stat span{color:var(--fg-2);font-size:.9rem}
 .ab-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .ab-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -161,8 +162,9 @@ footer a{color:var(--teal-fg)}
 <script>if(EN){document.querySelector('[data-l=uk]').hidden=true;document.querySelector('[data-l=en]').hidden=false}</script>
 <script>
 fetch('../data/about.json',{cache:'no-cache'}).then(r=>r.json()).then(A=>{const fmt=n=>n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.0','')+(EN?'K':' тис.'):n.toLocaleString(LOC);
-const L=[['telegram','Telegram',T('підписників','subscribers')],['youtube','YouTube',T('підписників','subscribers')],['x','X',T('читачів','followers')]];
-const h=L.filter(([k])=>A[k]).map(([k,n,s])=>`<div class="ab-stat"><b>${fmt(A[k])}</b><span>${n} · ${s}</span></div>`).join('');
+const L=[['youtube','YouTube',T('підписників','subscribers')],['telegram','Telegram',T('підписників','subscribers')],['x','X',T('читачів','followers')]];
+const got=L.filter(([k])=>A[k]);const tot=got.reduce((a,[k])=>a+A[k],0);
+const h=(got.length>1?`<div class="ab-stat"><b>${fmt(tot)}</b><span>${T('разом у соцмережах','total across socials')}</span></div>`:'')+got.map(([k,n,s])=>`<div class="ab-stat"><b>${fmt(A[k])}</b><span>${n} · ${s}</span></div>`).join('');
 document.querySelectorAll('[data-stats]').forEach(e=>{e.innerHTML=h;e.hidden=!h})}).catch(()=>document.querySelectorAll('[data-stats]').forEach(e=>e.hidden=true));
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
