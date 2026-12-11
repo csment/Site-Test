@@ -65,6 +65,7 @@ def main():
         containers[name] = r
     data = {
         "fetched": time.strftime("%d.%m.%Y", time.gmtime()),
+        "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "skins": skins,
         "containers": containers,
         "img": pool.get("img", {}),
