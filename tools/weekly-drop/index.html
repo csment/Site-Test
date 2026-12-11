@@ -292,15 +292,35 @@ footer a{color:var(--teal-fg)}
 .faq-i[open] summary::after{content:"−"}
 .faq-i summary:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px;border-radius:6px}
 .faq-i p{margin:0 0 16px;color:var(--fg-2);max-width:80ch}
-.earned .panel-head{flex-wrap:wrap}
-.er-year{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--fg-2)}
-.er-year select{font:700 1rem var(--f-body);background:var(--chip);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.er-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.er-tiles .tile .v{font-size:clamp(1.8rem,4vw,2.6rem)}
-.er-verdict{margin:16px 0 0;font-weight:600;font-size:1.05rem}
-.er-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.er-row .muted{font-size:.82rem;max-width:70ch}
-@media (max-width:560px){.er-tiles{grid-template-columns:minmax(0,1fr)}}
+.earned{overflow:hidden}
+.er-head{padding:24px 24px 8px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.er-head h2{font:800 clamp(1.4rem,3.6vw,2.2rem)/1.1 var(--f-body);text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.er-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+.er-q{font-weight:700;font-size:1.15rem}
+.er-years{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%}
+.er-years::-webkit-scrollbar{display:none}
+.er-years button{flex:none;font:800 1.05rem var(--f-body);padding:11px 16px;border-radius:12px;background:var(--chip);color:var(--fg-2);border:1px solid var(--line);cursor:pointer;justify-self:auto}
+.er-years button:hover{color:var(--fg);border-color:rgba(54,227,178,.45)}
+.er-years button.on{background:linear-gradient(180deg,#3df0a6,var(--green) 55%,var(--green-2));color:#06281b;border-color:transparent;box-shadow:0 6px 18px rgba(34,209,139,.35);transform:translateY(-1px)}
+.er-stage{position:relative;padding:8px 24px 0}
+.er-vals{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end;position:relative;z-index:1}
+.er-val{display:grid;justify-items:end;text-align:right}
+.er-val .k{font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--fg-2)}
+.er-val b{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.er-val.sold b{color:var(--green)}
+.er-val.held b{color:var(--yellow)}
+.er-val .s{font-size:.8rem;color:var(--fg-3);min-height:1.2em}
+.er-chart{position:relative;height:clamp(220px,34vw,340px);margin-top:6px}
+.er-chart canvas{width:100%;height:100%;display:block}
+.er-date{position:absolute;left:12px;top:6px;font-weight:700;font-size:.95rem;color:var(--fg-2);font-variant-numeric:tabular-nums}
+.er-foot{padding:6px 24px 22px;display:grid;gap:12px}
+.er-verdict{margin:0;font-weight:700;font-size:1.15rem;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.er-verdict.on{opacity:1;transform:none}
+.er-btns{display:flex;gap:10px;flex-wrap:wrap}
+.er-share{background:var(--teal-bg)!important;color:var(--teal-fg)!important;border-color:rgba(54,227,178,.35)!important}
+.er-note{margin:0;font-size:.8rem;color:var(--fg-3);max-width:80ch}
+@media (max-width:560px){.er-years{flex-wrap:wrap;overflow:visible}.er-years button{padding:9px 0;width:calc((100% - 24px)/4);font-size:.95rem}.er-head,.er-stage,.er-foot{padding-left:16px;padding-right:16px}.er-vals{justify-content:space-between;gap:12px}.er-val{justify-items:start;text-align:left}.er-val b{font-size:1.7rem}.er-val .k{font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){.er-verdict{transition:none}}
 </style>
 
 </head>
@@ -368,15 +388,21 @@ footer a{color:var(--teal-fg)}
 <div class="chg" id="chChg"></div>
 
 <section class="panel earned" id="earned" aria-labelledby="erTitle">
-  <div class="panel-head"><h2 id="erTitle" data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop</h2>
-    <label class="er-year"><span data-en="I play since">Граю з</span> <select id="erYear"></select></label></div>
-  <div class="panel-body">
-    <div class="er-tiles">
-      <div class="tile" style="--edge:var(--green)"><span class="k" data-en="If you sold every drop right away">Якби продавав кожен дроп одразу</span><span class="v" id="erSold">…</span><span class="s" id="erSoldS"></span></div>
-      <div class="tile" style="--edge:var(--yellow)"><span class="k" data-en="If you kept everything until today">Якби тримав усе досі</span><span class="v" id="erHeld">…</span><span class="s" id="erHeldS"></span></div>
+  <div class="er-head">
+    <h2 id="erTitle" data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop</h2>
+    <div class="er-pick"><span class="er-q" data-en="I play CS since">Граю в CS з</span><div class="er-years" id="erYears" role="radiogroup" aria-label="Рік" data-en-aria="Year"></div></div>
+  </div>
+  <div class="er-stage">
+    <div class="er-vals">
+      <div class="er-val sold"><span class="k" data-en="Sold every drop right away">Продавав кожен дроп одразу</span><b id="erSold">$0.00</b><span class="s" id="erSoldS"></span></div>
+      <div class="er-val held"><span class="k" data-en="Kept everything until today">Тримав усе досі</span><b id="erHeld">$0.00</b><span class="s" id="erHeldS"></span></div>
     </div>
+    <div class="er-chart"><canvas id="erCanvas" aria-hidden="true"></canvas><span class="er-date" id="erDate"></span></div>
+  </div>
+  <div class="er-foot">
     <p class="er-verdict" id="erVerdict"></p>
-    <div class="er-row"><button type="button" id="erShare" data-en="Copy result to share">Скопіювати результат</button><span class="muted" id="erNote" data-en="One drop a week at Steam Market prices after the fee, i.e. Steam wallet money. “Kept” is the value of those items at today’s prices (estimate).">Один дроп на тиждень за цінами Steam Market після комісії, тобто гроші в гаманці Steam. «Тримав» означає вартість цих предметів за сьогоднішніми цінами (оцінка).</span></div>
+    <div class="er-btns"><button type="button" id="erReplay" data-en="▶ Replay">▶ Ще раз</button><button type="button" class="er-share" id="erShare" data-en="Copy result to share">Скопіювати результат</button></div>
+    <p class="er-note" data-en="One drop a week at Steam Market prices after the fee, i.e. Steam wallet money. “Kept” is the value of those items at today’s prices (estimate).">Один дроп на тиждень за цінами Steam Market після комісії, тобто гроші в гаманці Steam. «Тримав» означає вартість цих предметів за сьогоднішніми цінами (оцінка).</p>
   </div>
 </section>
 <script>
@@ -384,35 +410,65 @@ footer a{color:var(--teal-fg)}
 const $=id=>document.getElementById(id);
 Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/history/weekly-drop-held.json',{cache:'no-cache'}).then(r=>r.json())]).then(([H,K])=>{
   const ev=new Map(H.points.map(p=>[p.d,p.ev]));
-  const per=K.periods;
-  const held=d=>{for(const p of per){if(p.from<=d&&(!p.to||d<=p.to))return p.v}return 0};
-  const last=H.points[H.points.length-1].d;
-  const first=H.points[0].d;
+  const held=d=>{for(const p of K.periods){if(p.from<=d&&(!p.to||d<=p.to))return p.v}return 0};
+  const first=H.points[0].d,last=H.points[H.points.length-1].d;
   const y0=+first.slice(0,4),y1=+last.slice(0,4);
-  const sel=$('erYear');for(let y=y0;y<=y1;y++){const o=document.createElement('option');o.value=y;o.textContent=y;sel.appendChild(o)}
-  sel.value=2020;
+  const box=$('erYears');let year=2018;
+  for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.y=y;b.setAttribute('role','radio');b.addEventListener('click',()=>{year=y;mark();build();play()});box.appendChild(b)}
+  function mark(){box.querySelectorAll('button').forEach(b=>{const on=+b.dataset.y===year;b.setAttribute('aria-checked',on);b.classList.toggle('on',on);if(on)box.scrollLeft=Math.max(0,b.offsetLeft-box.clientWidth/2+b.offsetWidth/2)})}
   const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const rate=()=>EN?0:(+(document.getElementById('uah')||{}).value||0);
+  const rate=()=>EN?0:(+(($('uah')||{}).value)||0);
   const uah=v=>rate()?'≈ '+Math.round(v*rate()).toLocaleString('uk-UA')+' ₴':'';
-  let res=null;
-  function calc(){
-    const y=+sel.value;let d=new Date(Math.max(Date.parse(y+'-01-01'),Date.parse(first))+0);const end=Date.parse(last);
-    let s=0,h=0,n=0;
-    for(let t=d.getTime();t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(ev.has(k)){s+=ev.get(k);h+=held(k);n++}}
-    res={y,s,h,n};
-    $('erSold').textContent=money(s);$('erHeld').textContent=money(h);
-    const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';const w=n.toLocaleString(LOC)+' '+T(pl,'weeks');
-    $('erSoldS').textContent=[w,uah(s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[w,uah(h)].filter(Boolean).join(' · ');
-    const r=h/s;
-    $('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
+  const weeks=n=>{const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';return n.toLocaleString(LOC)+' '+T(pl,'weeks')};
+  const fmtD=d=>new Date(d+'T00:00:00Z').toLocaleDateString(LOC,{month:'short',year:'numeric',timeZone:'UTC'});
+  let W=[];// [{d,s,h}] cumulative
+  function build(){W=[];let s=0,h=0;const end=Date.parse(last);
+    for(let t=Math.max(Date.parse(year+'-01-01'),Date.parse(first));t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(ev.has(k)){s+=ev.get(k);h+=held(k);W.push({d:k,s,h})}}}
+  const cv=$('erCanvas'),ctx=cv.getContext('2d');
+  const css=getComputedStyle(document.documentElement);
+  const C={g:css.getPropertyValue('--green').trim()||'#22d18b',y:css.getPropertyValue('--yellow').trim()||'#f2c94c',line:'rgba(255,255,255,.08)',txt:'rgba(255,255,255,.45)'};
+  function draw(k){// k = number of weeks shown (float)
+    const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!W.length)return;
+    const L=8,R=w-8,Tp=14,B=h-26;
+    const max=Math.max(W[W.length-1].s,W[W.length-1].h)*1.08||1;
+    const X=i=>L+(R-L)*(W.length>1?i/(W.length-1):1),Y=v=>B-(B-Tp)*v/max;
+    // grid + axis years
+    ctx.strokeStyle=C.line;ctx.lineWidth=1;for(let g=0;g<=4;g++){const yy=Tp+(B-Tp)*g/4;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke()}
+    ctx.fillStyle=C.txt;ctx.font='600 11px Inter,system-ui,sans-serif';ctx.textAlign='center';
+    const ys=[...new Set(W.map(p=>p.d.slice(0,4)))];const step=Math.ceil(ys.length/(w<500?4:8));
+    ys.forEach((y,n)=>{if(n%step)return;const i=W.findIndex(p=>p.d.startsWith(y));ctx.fillText(y,Math.min(Math.max(X(i),L+14),R-14),h-8)});
+    const n=Math.max(1,Math.min(W.length,k));const full=Math.floor(n);
+    const pt=(key)=>{const out=[];for(let i=0;i<full;i++)out.push([X(i),Y(W[i][key])]);if(full<W.length&&n>full){const a=W[full-1]||W[0],b=W[full],f=n-full;out.push([X(full-1+f),Y(a[key]+(b[key]-a[key])*f)])}return out};
+    for(const [key,col] of [['h',C.y],['s',C.g]]){const P=pt(key);if(!P.length)continue;
+      const gr=ctx.createLinearGradient(0,Tp,0,B);gr.addColorStop(0,col+'40');gr.addColorStop(1,col+'00');
+      ctx.beginPath();ctx.moveTo(P[0][0],B);P.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(P[P.length-1][0],B);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
+      ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
+      const e=P[P.length-1];ctx.beginPath();ctx.arc(e[0],e[1],4.5,0,7);ctx.fillStyle=col;ctx.fill();}
+    const cur=W[Math.min(W.length-1,full-1>=0?full-1:0)];
+    $('erSold').textContent=money(cur.s);$('erHeld').textContent=money(cur.h);$('erDate').textContent=fmtD(cur.d);
   }
-  sel.addEventListener('change',calc);calc();
-  const u=document.getElementById('uah');if(u)u.addEventListener('input',calc);
-  $('erShare').addEventListener('click',()=>{if(!res)return;const url=location.origin+location.pathname+'#earned';
-    const txt=T(`Граю в CS з ${res.y}. Якби забирав Weekly Drop щотижня, заробив би ${money(res.s)}, продаючи одразу, або ${money(res.h)}, якби тримав усе досі. Порахуй свій: ${url}`,`Playing CS since ${res.y}. Claiming the Weekly Drop every week would have made me ${money(res.s)} selling right away, or ${money(res.h)} keeping everything until today. Check yours: ${url}`);
+  let raf=null,shown=0;
+  function finish(){const e=W[W.length-1];if(!e)return;shown=W.length;draw(W.length);
+    $('erSoldS').textContent=[weeks(W.length),uah(e.s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[weeks(W.length),uah(e.h)].filter(Boolean).join(' · ');
+    const r=e.h/e.s;$('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
+    $('erVerdict').classList.add('on')}
+  function play(){cancelAnimationFrame(raf);$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
+    const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
+  mark();build();draw(1);
+  let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(x=>x.isIntersecting)){started=true;play();io.disconnect()}},{threshold:.35});io.observe($('earned'));
+  $('erReplay').addEventListener('click',play);
+  addEventListener('resize',()=>{cv.width=0;draw(shown||W.length)});
+  const u=$('uah');if(u)u.addEventListener('input',finish);
+  $('erShare').addEventListener('click',()=>{const e=W[W.length-1];if(!e)return;const url=location.origin+location.pathname+'#earned';
+    const txt=T(`Граю в CS з ${year}. Якби забирав Weekly Drop щотижня, заробив би ${money(e.s)}, продаючи одразу, або ${money(e.h)}, якби тримав усе досі. Порахуй свій: ${url}`,`Playing CS since ${year}. Claiming the Weekly Drop every week would have made me ${money(e.s)} selling right away, or ${money(e.h)} keeping everything until today. Check yours: ${url}`);
     const done=()=>{const b=$('erShare');const o=b.textContent;b.textContent=T('Скопійовано ✓','Copied ✓');setTimeout(()=>b.textContent=o,1800)};
     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt('',txt));else prompt('',txt);
-    if(typeof gtag==='function')gtag('event','earned_share',{year:res.y});});
+    if(typeof gtag==='function')gtag('event','earned_share',{year});});
 }).catch(()=>{const e=document.getElementById('earned');if(e)e.hidden=true});
 })();
 </script>
