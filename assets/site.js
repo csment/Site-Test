@@ -7,7 +7,7 @@
    Any element with [data-consent-open] reopens the banner.
 
    Ad slots: <aside class="pl-box" data-place="home-banner"></aside>. Content comes from
-   data/placements.json ({"slots":{"home-banner":{...}}}); without an entry the slot shows a house ad.
+   data/placements.json ({"slots":{"home-banner":{...}}}); without an entry the slot is hidden; {"house": true} shows the 'your ad here' block.
    Each slot sends GA4 events banner_view (once per page view, >=50% visible for 1 s) and
    banner_click, with parameters banner_slot and banner_campaign. */
 (function () {
@@ -125,7 +125,7 @@
         var slots = (cfg && cfg.slots) || {};
         els.forEach(function (el) {
           var ad = slots[el.getAttribute('data-place')];
-          if (ad && ad.off) { el.remove(); return; }
+          if (!ad || ad.off) { el.remove(); return; } // no entry = hidden; {"house": true} = 'your ad here' block
           render(el, ad);
         });
       });
