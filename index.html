@@ -16,7 +16,7 @@ gtag('js',new Date());</script>
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://csment.github.io/Site-Test/">
 <meta property="og:title" content="CSMENT · ринок скінів CS2 в цифрах">
-<meta property="og:description" content="Інструменти від каналу CSMENT: скільки насправді коштують дропи, кейси і пропуски за реальними цінами Steam Market.">
+<meta property="og:description" content="Інструменти від CSMENT для гравців і трейдерів: реальні ціни Steam Market, доповнені історією ринку з 2014 року, нашим аналізом і досвідом.">
 <meta property="og:image" content="https://csment.github.io/Site-Test/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -64,6 +64,9 @@ h1,h2,p{margin:0}
 .hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
 .hero h1 em{font-style:normal;background:linear-gradient(180deg,#3df0a6,var(--green) 45%,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--fg-2);max-width:60ch;font-size:1.05rem}
+.hero{overflow:hidden}.hero>*{position:relative;z-index:1}
+.hero .hero-art{position:absolute;right:40px;bottom:0;height:calc(100% - 20px);width:auto;z-index:0;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+@media (max-width:900px){.hero .hero-art{display:none}}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px}
 .section-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .section-head span{color:var(--fg-3);font-size:.85rem}
@@ -96,8 +99,9 @@ footer a{color:var(--teal-fg)}
 </header>
 
 <section class="panel hero">
+  <img class="hero-art" src="assets/img/hero-agent.webp" alt="" aria-hidden="true">
   <h1 data-en="CS2 skin market <em>in numbers</em>">Ринок скінів CS2 <em>в цифрах</em></h1>
-  <p data-en="Tools from the CSMENT channel: we work out what drops, cases and passes are really worth, using real Steam Market prices.">Інструменти від каналу CSMENT: рахуємо, скільки насправді коштують дропи, кейси і пропуски, за реальними цінами Steam Market.</p>
+  <p data-en="Tools from CSMENT for players and traders: real Steam Market prices, backed by market history since 2014, our analysis and experience.">Інструменти від CSMENT для гравців і трейдерів: реальні ціни Steam Market, доповнені історією ринку з 2014 року, нашим аналізом і досвідом.</p>
 </section>
 
 <aside class="pl-box" data-place="home-banner" aria-label="Партнерський блок" data-en-aria="Partner block"></aside>
