@@ -106,7 +106,7 @@ footer a{color:var(--teal-fg)}
 
 <aside class="pl-box" data-place="home-banner" aria-label="Партнерський блок" data-en-aria="Partner block"></aside>
 
-<div class="section-head"><h2 data-en="Tools">Інструменти</h2><span id="updated"></span></div>
+<div class="section-head"><h2 data-en="Tools">Інструменти</h2></div>
 <div class="tools">
   <a class="tool live" href="tools/weekly-drop/">
     <div>
@@ -128,9 +128,6 @@ footer a{color:var(--teal-fg)}
 
 <footer data-site-footer></footer>
 </div>
-<script>
-fetch('data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.fetched)document.getElementById('updated').textContent=T('Ціни станом на ','Prices as of ')+d.fetched}).catch(()=>{});
-</script>
 <script src="assets/site.js" data-root="./" defer></script>
 </body>
 </html>
