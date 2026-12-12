@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://csmentgg.com/sitemap.xml
