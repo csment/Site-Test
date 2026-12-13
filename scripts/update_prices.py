@@ -63,11 +63,14 @@ def main():
         r = rec(steam, name) or {}
         r["volume"] = pool.get("volumes", {}).get(name, 0)
         containers[name] = r
+    # Old cases from the former rare drop pool (switched off 17.12.2025), shown on /tools/rare-pool/
+    rare = {name: rec(steam, name) or {} for name in pool.get("rareCases", {})}
     data = {
         "fetched": time.strftime("%d.%m.%Y", time.gmtime()),
         "updatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "skins": skins,
         "containers": containers,
+        "rare": rare,
         "img": pool.get("img", {}),
     }
     with open(OUT, "w", encoding="utf-8") as f:
