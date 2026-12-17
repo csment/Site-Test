@@ -345,7 +345,11 @@ footer a{color:var(--teal-fg)}
 .hero-main{padding:20px 30px;gap:6px}
 .hero .bignum{font-size:clamp(3.2rem,7vw,5rem)}
 .hero .mix{margin-top:4px}
-.tile .ghost.medal{top:50%;right:14px;transform:translateY(-50%);width:82px;height:100px;background:rgba(255,255,255,.07);-webkit-mask:url(../../assets/img/prime-medal-mask.png) center/contain no-repeat;mask:url(../../assets/img/prime-medal-mask.png) center/contain no-repeat}
+.tile .ghost.pic{top:50%;right:14px;transform:translateY(-50%);width:82px;height:100px;background:rgba(255,255,255,.07);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tile .ghost.medal{--m:url(../../assets/img/prime-medal-mask.png)}
+.tile .ghost.g-case{--m:url(../../assets/img/ghost-case-mask.png);width:110px;right:6px}
+.tile .ghost.g-star{--m:url(../../assets/img/ghost-star-mask.svg);width:84px;height:84px}
+.tile .ghost.g-max{width:200px;height:100px;right:-14px;-webkit-mask-mode:luminance;mask-mode:luminance;background:rgba(255,255,255,.16)}
 </style>
 
 </head>
@@ -375,10 +379,10 @@ footer a{color:var(--teal-fg)}
   </div>
   <div class="tiles">
     <span hidden><span id="sMed"></span><span id="sP90"></span><span id="sRand"></span></span>
-    <div class="tile" style="--edge:var(--yellow)"><span class="ghost">52</span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
-    <div class="tile" style="--edge:var(--green)"><span class="ghost medal" aria-hidden="true"></span><span class="k" data-en="Prime pays for itself in">Prime окупиться за</span><span class="v" id="sPrime">…</span><span class="s" id="sPrimeS"></span></div>
-    <div class="tile" style="--edge:var(--pink)"><span class="ghost">$1</span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
-    <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
+    <div class="tile" style="--edge:var(--yellow)"><span class="ghost pic g-case" aria-hidden="true"></span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
+    <div class="tile" style="--edge:var(--green)"><span class="ghost pic medal" aria-hidden="true"></span><span class="k" data-en="Prime pays for itself in">Prime окупиться за</span><span class="v" id="sPrime">…</span><span class="s" id="sPrimeS"></span></div>
+    <div class="tile" style="--edge:var(--pink)"><span class="ghost pic g-star" aria-hidden="true"></span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
+    <div class="tile" style="--edge:var(--red)"><span class="ghost pic g-max" id="gMax" aria-hidden="true"></span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
   </div>
 </section>
 
@@ -765,6 +769,8 @@ function renderRar(agg){
 }
 function renderTop(meta,nS){
   const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,5);
+  // background silhouette of the most valuable skin in the pool (Максимум tile)
+  if(top[0]&&IMG[top[0].s.name]){const g=$('gMax');if(g)g.style.setProperty('--m',`url("${IMG[top[0].s.name]}")`)}
   $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS);const once=pw>0?Math.round(1/pw):Infinity;
     return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
     <div class="img">${img(m.s.name)}</div>
