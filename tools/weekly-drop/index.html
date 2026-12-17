@@ -713,7 +713,7 @@ function run(){
   const rate=EN?0:(+$('uah').value||0);
   $('ev').textContent=fmt(ev);
   $('evUah').innerHTML=rate?`≈ ${(ev*rate).toFixed(2)} ₴<span>за курсом ${esc(rate)}</span>`:'';
-  $('evNote').textContent=$('netFee').checked?T(`Скільки в середньому коштує один Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ціни Steam Market після комісії.`,`What one Weekly Drop is worth on average if you keep the ${k} most valuable of ${N} items. Steam Market prices after the fee.`):T(`Скільки в середньому коштує один Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ринкові ціни Steam Market.`,`What one Weekly Drop is worth on average if you keep the ${k} most valuable of ${N} items. Steam Market prices.`);
+  $('evNote').textContent=$('netFee').checked?T(`Скільки в середньому коштує один Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ціни Steam Market після комісії.`,`What one Weekly Drop is worth on average if you keep the ${k} most valuable of ${N} items. Steam Market prices after the fee.`):T(`Скільки в середньому коштує один Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ринкові ціни Steam Community Market без врахування комісії.`,`What one Weekly Drop is worth on average if you keep the ${k} most valuable of ${N} items. Steam Community Market prices, before the fee.`);
   $('sMed').textContent=fmt(sorted[ITER>>1]);
   $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
   $('sRand').textContent=fmt(rand);
