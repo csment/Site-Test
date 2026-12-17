@@ -368,10 +368,9 @@ footer a{color:var(--teal-fg)}
     </div>
   </div>
   <div class="tiles">
-    <div class="tile" style="--edge:var(--green)"><span class="ghost">50</span><span class="k" data-en="Median">Медіана</span><span class="v" id="sMed">…</span><span class="s" data-en="half of the weeks are cheaper">половина тижнів дешевша</span></div>
-    <div class="tile" style="--edge:var(--green)"><span class="ghost">10</span><span class="k" data-en="Top 10% of weeks">Топ-10% тижнів</span><span class="v" id="sP90">…</span><span class="s" data-en="and above">і дорожче</span></div>
-    <div class="tile" style="--edge:var(--orange)"><span class="ghost">?</span><span class="k" data-en="If picked at random">Якщо брати навмання</span><span class="v" id="sRand">…</span><span class="s" data-en="2 of 4, no choosing">2 з 4 без вибору</span></div>
+    <span hidden><span id="sMed"></span><span id="sP90"></span><span id="sRand"></span></span>
     <div class="tile" style="--edge:var(--yellow)"><span class="ghost">52</span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
+    <div class="tile" style="--edge:var(--green)"><span class="ghost">P</span><span class="k" data-en="Prime pays for itself in">Prime окупиться за</span><span class="v" id="sPrime">…</span><span class="s" id="sPrimeS"></span></div>
     <div class="tile" style="--edge:var(--pink)"><span class="ghost">$1</span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
     <div class="tile" style="--edge:var(--red)"><span class="ghost">max</span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
   </div>
@@ -698,6 +697,11 @@ function run(){
   $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
   $('sRand').textContent=fmt(rand);
   $('sYear').textContent=fmt2(ev*52);
+  // Prime payback: Steam price of Prime Status Upgrade (UA store 650 ₴, US $14.99)
+  const primeW=EN?14.99/ev:(rate?650/(ev*rate):14.99/ev);
+  $('sPrime').textContent=ev>0?T('~'+Math.round(primeW)+' тиж.','~'+Math.round(primeW)+' weeks'):'—';
+  const primeM=Math.round(primeW*7/30.44);
+  $('sPrimeS').textContent=ev>0?T('≈ '+primeM+' міс. · Prime 650 ₴','≈ '+primeM+' months · Prime $14.99'):'';
   $('sYearUah').textContent=rate?'≈ '+Math.round(ev*52*rate).toLocaleString('uk-UA')+' ₴':'';
   const po=over/ITER;
   $('sOver').textContent=(po*100).toFixed(2)+'%';
