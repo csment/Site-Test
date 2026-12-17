@@ -113,7 +113,7 @@ footer a{color:var(--teal-fg)}
 <li>Рідкісність скіна всередині колекції: Ширпотреб 80%, Промислове 16%, Армійське 3.2%, Заборонене 0.64%, Засекречене 0.128%, Таємне 0.0256%.</li>
 <li>Зношення (float) рівномірне в межах діапазону кожного скіна, і від нього залежить ціна.</li>
 <li>Ти забираєш 2 найдорожчі предмети з 4. Окремо показуємо, скільки вийде, якщо брати навмання.</li>
-<li>Ми розігруємо 200 000 пакетів і беремо середнє. Розіграш має фіксований початок, тому цифра не стрибає при оновленні сторінки.</li>
+<li>Середню вартість рахуємо точно, за ймовірностями всіх предметів, тому вона збігається з графіком історії. Окремо розігруємо 200 000 пакетів, щоб оцінити, як часто трапляються дорогі тижні (шанс дропу дорожче $1).</li>
 </ul>
 <h2>3. Ціни</h2>
 <p>Ціни беремо зі Steam Market: середня ціна продажу за останню добу (через публічний файл <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a>). Від неї віднімаємо комісію Steam, близько 13%, тобто рахуємо, скільки ти реально отримаєш, якщо продаси. Ціни оновлюються щоранку, зазвичай між 7 і 9 годиною за Києвом. Гривні рахуємо за курсом, вказаним біля цифри.</p>
@@ -149,7 +149,7 @@ footer a{color:var(--teal-fg)}
 <li>Skin rarity within a collection: Consumer 80%, Industrial 16%, Mil-Spec 3.2%, Restricted 0.64%, Classified 0.128%, Covert 0.0256%.</li>
 <li>Wear (float) is uniform within each skin's range, and the price depends on it.</li>
 <li>You keep the 2 most valuable of the 4 items. We also show what you get if you pick at random.</li>
-<li>We simulate 200,000 packages and take the average. The simulation has a fixed seed, so the number does not jump when you reload.</li>
+<li>The average value is calculated exactly from the probabilities of every item, so it matches the history chart. Separately we simulate 200,000 packages to estimate how often expensive weeks happen (chance of a drop over $1).</li>
 </ul>
 <h2>3. Prices</h2>
 <p>Prices come from the Steam Market: the average sale price over the last 24 hours (via the public <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a> file). We subtract the Steam fee, about 13%, so the value is what you would actually receive if you sold. Prices update every morning, usually between 05:00 and 07:00 UTC.</p>

@@ -713,7 +713,7 @@ function run(){
   const rate=EN?0:(+$('uah').value||0);
   $('ev').textContent=fmt(ev);
   $('evUah').innerHTML=rate?`≈ ${(ev*rate).toFixed(2)} ₴<span>за курсом ${esc(rate)}</span>`:'';
-  $('evNote').textContent=EN?`The package offers ${N} items and you keep the ${k} most valuable. ${$('netFee').checked?'Value after the Steam fee.':'Buyer price on the Steam Market.'} ${ITER.toLocaleString(LOC)} packages simulated.`:`Пакет пропонує ${N} предмети, ти забираєш ${k} найдорожчі. ${$('netFee').checked?'Сума після комісії Steam.':'Ціна покупця на Steam Market.'} Розіграно ${ITER.toLocaleString('uk-UA')} пакетів.`;
+  $('evNote').textContent=EN?`The package offers ${N} items and you keep the ${k} most valuable. ${$('netFee').checked?'Value after the Steam fee.':'Buyer price on the Steam Market.'} Exact average over all item probabilities.`:`Пакет пропонує ${N} предмети, ти забираєш ${k} найдорожчі. ${$('netFee').checked?'Сума після комісії Steam.':'Ціна покупця на Steam Market.'} Точне середнє за шансами всіх предметів.`;
   $('sMed').textContent=fmt(sorted[ITER>>1]);
   $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
   $('sRand').textContent=fmt(rand);
