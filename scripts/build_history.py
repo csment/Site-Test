@@ -43,8 +43,19 @@ SMOOTH = 7
 NUM = re.compile(r"[-\d.,]+")
 
 
+# Martyn 2026-12-17: the site shows market prices (what buyers pay), not seller proceeds.
+# Set APPLY_FEE = True to go back to values net of the Steam fee.
+APPLY_FEE = False
+
+
 def net(p):
-    """Steam seller proceeds for a buyer price p (5% Steam + 10% CS2 fee, min 1 cent each)."""
+    """Value used for an item with Steam buyer price p.
+
+    With APPLY_FEE: seller proceeds (5% Steam + 10% CS2 fee, min 1 cent each).
+    Without: the market price itself.
+    """
+    if not APPLY_FEE:
+        return p
     c = round(p * 100)
     x = c
     while x > 0 and x + max(1, x * 5 // 100) + max(1, x * 10 // 100) > c:
