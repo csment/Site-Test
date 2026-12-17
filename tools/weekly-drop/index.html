@@ -338,6 +338,12 @@ footer a{color:var(--teal-fg)}
 .lp-n{font-size:.8rem;color:var(--fg-2);line-height:1.45;margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
 @media (max-width:560px){.live-pop{left:0;right:auto}.live-pop::before{left:28px;right:auto}}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+
+/* compact hero (4 tiles): tiles keep their natural height, left side tightened to match */
+.hero .tiles{align-content:center;grid-auto-rows:min-content}
+.hero-main{padding:20px 30px;gap:6px}
+.hero .bignum{font-size:clamp(3.2rem,7vw,5rem)}
+.hero .mix{margin-top:4px}
 </style>
 
 </head>
