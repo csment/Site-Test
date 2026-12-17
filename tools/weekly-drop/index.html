@@ -218,14 +218,13 @@ footer a{color:var(--teal-fg)}
 
 /* history chart */
 .chart-panel{overflow:hidden}
-.ch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:22px 26px 0}
+.ch-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 26px 0}
 .ch-src{display:flex;align-items:center;gap:10px;color:var(--fg-3);font-size:.72rem;line-height:1.1}
 .ch-src>span{text-align:right}
 .ch-src b{display:inline-flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:.06em;text-transform:uppercase}
 .ch-src b svg{width:28px;height:28px;fill:currentColor;flex:none}
-.ch-title{display:grid;justify-items:end;gap:2px;text-align:right}
+.ch-title{display:grid;gap:2px}
 .ch-title .kicker{font-size:1.2rem}
-.ch-big{font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#3df0a6 0%,var(--green) 45%,var(--green-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ch-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 26px 0}
 .demo{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;background:rgba(240,112,44,.16);color:var(--orange);font-weight:700;font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
 .ranges{display:inline-flex;gap:4px;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:4px}
@@ -269,7 +268,7 @@ footer a{color:var(--teal-fg)}
 .neg{--edge:var(--pink)} .neg sup{color:var(--red)}
 .pos{--edge:var(--green)} .pos sup{color:var(--green)}
 @media (max-width:900px){.chg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.ch-plot{height:240px;margin:8px 12px 0}.ch-head,.ch-tools,.ch-ev{padding-left:16px;padding-right:16px}.ch-x{padding:12px 12px 18px 52px;gap:4px}.ch-x span{font-size:.7rem;height:28px}.ch-x span.cal{display:none}.ch-x span:nth-child(even){display:none}.ch-title{justify-items:start;text-align:left}.chg .tile .v{font-size:1.4rem}.chg .tile .v sup{display:block;margin:2px 0 0;vertical-align:0;font-size:.8rem}}
+@media (max-width:560px){.ch-plot{height:240px;margin:8px 12px 0}.ch-head,.ch-tools,.ch-ev{padding-left:16px;padding-right:16px}.ch-x{padding:12px 12px 18px 52px;gap:4px}.ch-x span{font-size:.7rem;height:28px}.ch-x span.cal{display:none}.ch-x span:nth-child(even){display:none}.chg .tile .v{font-size:1.4rem}.chg .tile .v sup{display:block;margin:2px 0 0;vertical-align:0;font-size:.8rem}}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-main{border-right:none;border-bottom:1px solid var(--line)}
@@ -393,11 +392,10 @@ footer a{color:var(--teal-fg)}
 
 <section class="panel chart-panel" aria-label="Історія середньої вартості дропу" data-en-aria="Average drop value history">
   <div class="ch-head">
-    <div class="ch-src"><span data-en="Data<br>Source">Джерело<br>даних</span><b aria-label="Steam Market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
     <div class="ch-title">
       <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Weekly Drop Index history">Історія Weekly Drop Index</span></div>
-      <div class="ch-big" id="chNow">…</div>
     </div>
+    <div class="ch-src"><span data-en="Data<br>Source">Джерело<br>даних</span><b aria-label="Steam Market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
   </div>
   <div class="ch-tools">
     <span class="demo" data-en="Demo: random data">Демо: випадкові дані</span>
@@ -888,7 +886,6 @@ function draw(){
   const n=Math.min(W<500?6:9,data.length);let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
   for(let k=0;k<n;k++){const i=Math.round(k*(data.length-1)/(n-1));xs+=`<span>${fd(data[i].d)}</span>`}
   $('chX').innerHTML=xs+'<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
-  $('chNow').textContent=money(series[series.length-1].v);
   const hit=$('chHit'),tip=$('chTip');
   hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))));const p=data[i];
     $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
