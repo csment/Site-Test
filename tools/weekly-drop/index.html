@@ -660,6 +660,19 @@ function build(){
   });
   return {cv,cp,sv,sp,meta,colAvg,rarAgg};
 }
+function evTopK(slots,k){
+  const xs=[...new Set([0,...slots.flatMap(([v])=>v)])].sort((a,b)=>a-b);
+  // per slot: values sorted descending with running probability, to read P(slot > x) quickly
+  const S2=slots.map(([v,p])=>{const o=v.map((x,i)=>[x,p[i]]).sort((a,b)=>b[0]-a[0]);let c=0;return o.map(([x,q])=>[x,c+=q])});
+  const tail=(sl,x)=>{let lo=0,hi=sl.length;while(lo<hi){const m=(lo+hi)>>1;if(sl[m][0]>x)lo=m+1;else hi=m}return lo?sl[lo-1][1]:0};
+  let tot=0;
+  for(let i=0;i<xs.length-1;i++){
+    const x=xs[i],w=xs[i+1]-x;let dist=[1];
+    for(const sl of S2){const q=tail(sl,x),nd=new Array(dist.length+1).fill(0);dist.forEach((pj,j)=>{nd[j]+=pj*(1-q);nd[j+1]+=pj*q});dist=nd}
+    let acc=0;for(let m=dist.length-1;m>=1;m--){acc+=dist[m];if(m<=k)tot+=w*acc}
+  }
+  return tot;
+}
 function cdf(p){const c=new Float64Array(p.length);let a=0;for(let i=0;i<p.length;i++){a+=p[i];c[i]=a}return c}
 function draw(c,r){r*=c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m}return lo}
 
@@ -687,7 +700,10 @@ function run(){
     let t=0;for(let j=0;j<k;j++){t+=slot[idx[j]];contrib[typ[idx[j]]]+=slot[idx[j]]}
     res[it]=t;if(t>1)over++;
   }
-  let sum=0;for(let i=0;i<ITER;i++)sum+=res[i];const ev=sum/ITER;
+  // Headline value: exact expectation of the k most valuable slots (same formula as the daily
+  // history in scripts/build_history.py ev_top_k), so the big number matches the chart.
+  // The simulation above still drives the distribution stats (chance over $1, case/skin shares).
+  const ev=evTopK([...Array(nC).fill([D.cv,D.cp]),...Array(nS).fill([D.sv,D.sp]),...Array(nG).fill([[g],[1]])],k);
   const sorted=Float64Array.from(res).sort();
   const evCase=D.cv.reduce((a,v,i)=>a+v*D.cp[i],0),evSkin=D.sv.reduce((a,v,i)=>a+v*D.sp[i],0);
   const rand=(nC*evCase+nS*evSkin+nG*g)*k/N;
