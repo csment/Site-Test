@@ -233,13 +233,14 @@ footer a{color:var(--teal-fg)}
 .ranges button.era:first-of-type{margin-left:6px;position:relative}
 .ranges button.era:first-of-type::before{content:"";position:absolute;left:-6px;top:6px;bottom:6px;width:1px;background:var(--line)}
 .ranges{flex-wrap:wrap}
-.era-sel.rg2{position:absolute;left:64px;top:10px;display:flex;gap:6px;z-index:3}
-.era-sel.rg2 button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(15,17,20,.75);color:var(--fg-2);font-weight:600;font-size:.78rem;padding:5px 10px;border-radius:999px;cursor:pointer}
-.era-sel.rg2 button small{color:var(--fg-3);font-weight:500}
+.era-sel.rg2{position:absolute;left:58px;top:12px;display:flex;gap:14px;z-index:3}
+.era-sel.rg2 button{display:inline-flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a8adb4;font-weight:600;font-size:.76rem;padding:2px 2px 3px;cursor:pointer}
+.era-sel.rg2 button small{margin-left:-1px;font-size:inherit;font-weight:inherit;color:inherit}
 .era-sel.rg2 button i{width:8px;height:8px;border-radius:50%;background:#9aa0a6}
 .era-sel.rg2 button.cs i{background:#22d18b}
-.era-sel.rg2 button:hover{border-color:rgba(255,255,255,.25);color:var(--fg)}
-.era-sel.rg2 button[aria-pressed="true"]{border-color:var(--teal-fg);color:var(--fg)}
+.era-sel.rg2 button:hover{color:var(--fg)}
+.era-sel.rg2 button[aria-pressed="true"]{color:var(--fg);border-bottom-color:#9aa0a6}
+.era-sel.rg2 button.cs[aria-pressed="true"]{border-bottom-color:#22d18b}
 .era-sel.rg3{display:flex;gap:18px;margin-top:10px}
 .era-sel.rg3 button{border:0;background:transparent;padding:4px 0;border-bottom:2px solid transparent;color:var(--fg-2);font-weight:700;font-size:.9rem;cursor:pointer}
 .era-sel.rg3 button small{color:var(--fg-3);font-weight:500;font-size:.75rem;margin-left:4px}
@@ -935,7 +936,7 @@ function draw(){
     const GOC='#9aa0a6';
     if(hasGo){const pg=smoothPath(data.slice(0,Math.min(data.length,ci<0?data.length:ci+1)).map((p,i)=>[x(i),y(p.v)]));g+=`<path d="${pg}L${x(ci<0?data.length-1:ci)},${H-B}L${L},${H-B}Z" fill="rgba(154,160,166,.10)"/><path d="${pg}" fill="none" stroke="${GOC}" stroke-width="2" stroke-linejoin="round"/>`}
     if(hasCs2){const o=Math.max(0,ci);const pc=smoothPath(data.slice(o).map((p,i)=>[x(i+o),y(p.v)]));g+=`<path d="${pc}L${x(data.length-1)},${H-B}L${x(o)},${H-B}Z" fill="url(#chFill)"/><path d="${pc}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`}
-    let lx=L+8;if(['2','3'].includes(new URLSearchParams(location.search).get('rg'))){}else{if(hasGo){g+=`<circle cx="${lx+4}" cy="${PT+10}" r="4" fill="${GOC}"/>`+txt(lx+13,PT+14,LG);lx+=tw(LG)+30}
+    let lx=L+8;if(['2','3'].includes(new URLSearchParams(location.search).get('rg')||'2')){}else{if(hasGo){g+=`<circle cx="${lx+4}" cy="${PT+10}" r="4" fill="${GOC}"/>`+txt(lx+13,PT+14,LG);lx+=tw(LG)+30}
     if(hasCs2){g+=`<circle cx="${lx+4}" cy="${PT+10}" r="4" fill="#22d18b"/>`+txt(lx+13,PT+14,LC)}}
   }else if(ERA===3){// era band along the top of the plot
     g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/><path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
@@ -1079,13 +1080,13 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
   const go=series.filter(p=>p.csgo),cs2=series.filter(p=>!p.csgo);
   const ci=series.findIndex(p=>!p.csgo);
   if(go.length>1&&cs2.length>1){
-    const RG=+(new URLSearchParams(location.search).get('rg')||0);
+    const RG=+(new URLSearchParams(location.search).get('rg')||2);
     const mk=(lbl,v,cls,html)=>{const b=document.createElement('button');b.type='button';if(html)b.innerHTML=html;else b.textContent=lbl;b.className=cls;b.setAttribute('aria-pressed','false');b._v=v;return b};
     const E2=[['CS:GO',[0,ci-1],'go',T('1 предмет на тиждень','1 item per week')],['CS2',[ci,series.length-1],'cs',T('2 з 4','2 of 4')]];
     if(RG===0)E2.forEach(([l,v])=>all.appendChild(mk(l,v,'era')));
     else{const box=document.createElement('div');box.className='era-sel rg'+RG;box.setAttribute('role','group');box.setAttribute('aria-label',T('Епоха','Era'));
       if(RG===1){box.classList.add('ranges');E2.forEach(([l,v])=>box.appendChild(mk(l,v,'')));all.parentNode.insertBefore(box,all)}
-      else if(RG===2){E2.forEach(([l,v,c,sub])=>box.appendChild(mk(l,v,c,`<i></i>${l} <small>· ${sub}</small>`)));$('chPlot').appendChild(box)}
+      else if(RG===2){E2.forEach(([l,v,c,sub])=>box.appendChild(mk(l,v,c,`<i></i><span>${l} · ${sub}</span>`)));$('chPlot').appendChild(box)}
       else{E2.forEach(([l,v,c,sub])=>box.appendChild(mk(l,v,c,`<i></i>${l} <small>${sub}</small>`)));document.querySelector('.ch-title').appendChild(box)}
       box.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b._v)setView(b._v[0],b._v[1])})}
   }
