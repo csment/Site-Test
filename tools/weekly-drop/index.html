@@ -889,7 +889,8 @@ function draw(){
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const EVQ=new URLSearchParams(location.search).get('ev'),EVM=EVQ===null?4:+EVQ;
-  const L=W<500?40:56,R=12,PT=EVM?14:(vis.length?38:10),B=EVM>=2&&vis.length?34:8;
+  const ERA0=+(new URLSearchParams(location.search).get('era')||0);
+  const L=W<500?40:56,R=12,PT=ERA0===3?30:(EVM?14:(vis.length?38:10)),B=EVM>=2&&vis.length?34:8;
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
   geo={L,R,W};
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>PT+(H-PT-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
@@ -900,13 +901,34 @@ function draw(){
   // stack badges that would overlap
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
   if(!EVM)vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
-  // CS:GO era: one item per week, shaded so it is not compared 1:1 with CS2 (2 of 4)
-  const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;
-  if(data[0].csgo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/><text x="${L+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week')}</text>`;
-    if(ci>0&&W>=500)g+=`<text x="${x(ci)+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS2 · 2 з 4','CS2 · 2 of 4')}</text>`}
+  // CS:GO vs CS2 eras (CS:GO: 1 item a week; CS2: 2 of 4) — ?era=0..3 mockups
+  const ERA=+(new URLSearchParams(location.search).get('era')||0);
+  const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;const hasGo=data[0].csgo,hasCs2=ci>=0;
+  const fs=W<500?10:12,tw=t=>t.length*fs*0.56;
+  const LG=T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week'),LC=T('CS2 · 2 з 4','CS2 · 2 of 4');
+  const txt=(x0,y0,t,anchor,fill)=>`<text x="${x0}" y="${y0}" text-anchor="${anchor||'start'}" fill="${fill||'rgba(255,255,255,.5)'}" font-size="${fs}" font-weight="700" font-family="Inter,system-ui">${t}</text>`;
   const line=smoothPath(data.map((p,i)=>[x(i),y(p.v)]));
-  g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
-  g+=`<path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+  if(ERA===0){
+    if(hasGo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/>`+txt(L+8,PT+16,LG);
+      if(ci>0&&W>=500)g+=txt(x(ci)+8,PT+16,LC)}
+    g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/><path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+  }else if(ERA===1){// divider with labels on both sides of it
+    g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/><path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+    if(hasGo&&hasCs2){const xd=x(ci);g+=`<line x1="${xd}" x2="${xd}" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>`;
+      const l1='← '+LG,l2=LC+' →';if(xd-L>tw(l1)+12)g+=txt(xd-8,PT+14,l1,'end');if(W-R-xd>tw(l2)+12)g+=txt(xd+8,PT+14,l2)}
+    else g+=txt(L+8,PT+14,hasGo?LG:LC);
+  }else if(ERA===2){// two line colours + fixed legend
+    const GOC='#9aa0a6';
+    if(hasGo){const pg=smoothPath(data.slice(0,Math.min(data.length,ci<0?data.length:ci+1)).map((p,i)=>[x(i),y(p.v)]));g+=`<path d="${pg}L${x(ci<0?data.length-1:ci)},${H-B}L${L},${H-B}Z" fill="rgba(154,160,166,.10)"/><path d="${pg}" fill="none" stroke="${GOC}" stroke-width="2" stroke-linejoin="round"/>`}
+    if(hasCs2){const o=Math.max(0,ci);const pc=smoothPath(data.slice(o).map((p,i)=>[x(i+o),y(p.v)]));g+=`<path d="${pc}L${x(data.length-1)},${H-B}L${x(o)},${H-B}Z" fill="url(#chFill)"/><path d="${pc}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`}
+    let lx=L+8;if(hasGo){g+=`<circle cx="${lx+4}" cy="${PT+10}" r="4" fill="${GOC}"/>`+txt(lx+13,PT+14,LG);lx+=tw(LG)+30}
+    if(hasCs2){g+=`<circle cx="${lx+4}" cy="${PT+10}" r="4" fill="#22d18b"/>`+txt(lx+13,PT+14,LC)}
+  }else if(ERA===3){// era band along the top of the plot
+    g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/><path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+    const by=PT-2,bh=18,seg=(x0,x1,t,bg,fg)=>{const w=x1-x0;if(w<4)return'';let o=`<rect x="${x0}" y="${by}" width="${w}" height="${bh}" rx="5" fill="${bg}"/>`;if(w>tw(t)+16)o+=txt(x0+(w)/2,by+13,t,'middle',fg);else{const sh=t.split(' · ')[0];if(w>tw(sh)+10)o+=txt(x0+w/2,by+13,sh,'middle',fg)}return o};
+    const xd=hasCs2?x(ci):W-R;if(hasGo)g+=seg(L,hasCs2?xd-2:W-R,LG,'rgba(255,255,255,.08)','rgba(255,255,255,.6)');if(hasCs2)g+=seg(hasGo?xd+2:L,W-R,LC,'rgba(34,209,139,.16)','#36e3b2');
+    if(hasGo&&hasCs2)g+=`<line x1="${xd}" x2="${xd}" y1="${by+bh}" y2="${H-B}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 3"/>`;
+  }
   const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
   g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H-B}" fill="transparent" id="chHit"/>`;
   vis.forEach(e=>{e.cy=null});if(!EVM){vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});vis.forEach(e=>{e.ty=12+e.row*22+16;e.up=false})}
