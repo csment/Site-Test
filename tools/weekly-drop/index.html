@@ -239,7 +239,25 @@ footer a{color:var(--teal-fg)}
 .ch-tip{position:absolute;pointer-events:none;background:#0d0d0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-115%);box-shadow:0 8px 20px rgba(0,0,0,.4)}
 .ch-tip b{display:block;font-size:1rem}
 .ch-tip span{color:var(--fg-3)}
-.ch-x{display:flex;gap:8px;padding:14px 26px 22px 70px}
+.ch-tip b.pos,.ch-tip b.neg{display:inline;font-size:inherit}.ch-tip b.pos{color:var(--green)}.ch-tip b.neg{color:var(--red)}
+.ch-x{display:flex;gap:8px;padding:14px 26px 10px 82px}
+.ch-per{font-size:.86rem;color:var(--fg-3);padding-left:30px;min-height:1.2em}
+.ch-per b{font-weight:700}.ch-per b.pos{color:var(--green)}.ch-per b.neg{color:var(--red)}
+.ch-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch-reset{border:1px solid var(--line);background:var(--panel);color:var(--fg-2);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
+.ch-reset:hover{color:var(--fg)}
+.ch-hint{font-size:.75rem;color:var(--fg-3)}
+.ch-nav{margin:0 26px 20px;padding:0 12px 0 56px}
+.nv-in{position:relative;height:56px;border-radius:10px;background:var(--ground);border:1px solid var(--line);overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.nv-in svg{position:absolute;inset:0;width:100%;height:100%}
+.nv-shade{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.5);pointer-events:none}
+.nv-win{position:absolute;top:0;bottom:0;border:1px solid rgba(54,227,178,.75);background:rgba(54,227,178,.07);border-radius:8px;cursor:grab;box-sizing:border-box}
+.nv-win:active{cursor:grabbing}
+.nv-win:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
+.nv-win .h{position:absolute;top:50%;width:8px;height:26px;margin-top:-13px;border-radius:4px;background:var(--teal-fg);cursor:ew-resize}
+.nv-win .h::before{content:"";position:absolute;inset:-6px -8px}
+.nv-win .h.l{left:3px}.nv-win .h.r{right:3px}
+#chHit{cursor:crosshair}
 .ch-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg-2);font-size:.82rem;white-space:nowrap;overflow:hidden}
 .ch-x span.cal{flex:0 0 54px;color:var(--fg-3)}
 .ev-tip{max-width:min(320px,80vw);white-space:normal;line-height:1.35}
@@ -394,17 +412,20 @@ footer a{color:var(--teal-fg)}
   <div class="ch-head">
     <div class="ch-title">
       <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Weekly Drop Index history">Історія Weekly Drop Index</span></div>
+      <div class="ch-per" id="chPer"></div>
     </div>
     <div class="ch-src"><span data-en="Data<br>Source">Джерело<br>даних</span><b aria-label="Steam Market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
   </div>
   <div class="ch-tools">
     <span class="demo" data-en="Demo: random data">Демо: випадкові дані</span>
-    <div class="ranges" role="group" aria-label="Період" data-en-aria="Range">
+    <div class="ch-left"><div class="ranges" role="group" aria-label="Період" data-en-aria="Range">
       <button type="button" data-r="30" data-en="30D">30Д</button><button type="button" data-r="90" data-en="90D">90Д</button><button type="button" data-r="180" data-en="6M">6М</button><button type="button" data-r="365" aria-pressed="true" data-en="1Y">1Р</button>
-    </div>
+    </div><button type="button" class="ch-reset" id="chReset" hidden data-en="Reset zoom">Скинути зум</button></div>
+    <span class="ch-hint" data-en="Drag the window below or select a stretch on the chart">Тягни віконце внизу або виділи відрізок на графіку</span>
   </div>
   <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
   <div class="ch-x" id="chX"></div>
+  <div class="ch-nav"><div class="nv-in" id="nvIn"><svg id="nvSvg" aria-hidden="true"></svg><div class="nv-shade" id="nvSl"></div><div class="nv-shade" id="nvSr"></div><div class="nv-win" id="nvWin" tabindex="0" role="slider" aria-label="Вибраний період" data-en-aria="Selected range"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div></div>
   <div class="ch-ev" id="chEv" hidden>
     <div class="ch-ev-head"><b data-en="Weekly Drop events">Події Weekly Drop</b><div class="ch-ev-key"><span style="--c:var(--teal-fg)" data-en="Valve patch notes">Патчноти Valve</span><span style="--c:var(--yellow)" data-en="Partly confirmed">Частково підтверджено</span><span style="--c:var(--orange)" data-en="Community tracker data">Дані трекерів спільноти</span></div></div>
     <ol id="chEvList"></ol>
@@ -855,10 +876,15 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const money=x=>'$'+x.toFixed(2);
-let range=365,win=null;
+let va=0,vb=0,raf=0,navKey='';
+const N=()=>series.length;
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+function setView(a,b,side){const n=N(),MIN=Math.min(7,n-1);a=Math.round(a);b=Math.round(b);
+  if(b-a<MIN){if(side==='l')a=b-MIN;else if(side==='r')b=a+MIN;else{a=Math.round((a+b-MIN)/2);b=a+MIN}}
+  if(a<0){b-=a;a=0}if(b>n-1){a-=b-(n-1);b=n-1}va=Math.max(0,a);vb=b;schedule()}
 function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=Math.max(0.01,[1,2,5,10].map(m=>m*mag).find(s=>s>=step0));return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
 function draw(){
-  const data=win||series.slice(-range);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const data=series.slice(va,vb+1);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const L=W<500?40:56,R=12,PT=vis.length?38:10,B=8;
@@ -879,15 +905,23 @@ function draw(){
   g+=`<path d="M${pts.join('L')}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
   g+=`<path d="M${pts.join('L')}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
   const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
-  g+=`<g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
+  g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
   vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});
   svg.innerHTML=g;
   // x chips
-  const n=Math.min(W<500?6:9,data.length);let xs='<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
+  const n=Math.min(W<500?6:9,data.length);let xs='';
   for(let k=0;k<n;k++){const i=Math.round(k*(data.length-1)/(n-1));xs+=`<span>${fd(data[i].d)}</span>`}
-  $('chX').innerHTML=xs+'<span class="cal" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>';
+  $('chX').innerHTML=xs;
   const hit=$('chHit'),tip=$('chTip');
-  hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))));const p=data[i];
+  const idxAt=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))))};
+  let sel=null;
+  hit.addEventListener('pointerdown',e=>{if(e.button)return;sel={i0:idxAt(e),x0:e.clientX,on:false};hit.setPointerCapture(e.pointerId)});
+  hit.addEventListener('pointerup',e=>{if(!sel)return;const s0=sel;sel=null;$('chSel').setAttribute('visibility','hidden');tip.hidden=true;
+    if(s0.on){const i1=idxAt(e);const a=Math.min(s0.i0,i1),b=Math.max(s0.i0,i1);if(b>a)setView(va+a,va+b)}});
+  hit.addEventListener('pointermove',e=>{const i=idxAt(e);const p=data[i];
+    if(sel){if(!sel.on&&Math.abs(e.clientX-sel.x0)>4)sel.on=true;
+      if(sel.on){const a=Math.min(sel.i0,i),b=Math.max(sel.i0,i);const sr=$('chSel');sr.setAttribute('visibility','visible');sr.setAttribute('x',x(a));sr.setAttribute('width',Math.max(1,x(b)-x(a)));
+        $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=perHtml(data[a],data[b]);return}}
     $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
     evPin=-1;tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=x(i)+'px';tip.style.top=y(p.v)+'px';tip.innerHTML=`<b>${money(p.v)}</b><span>${fd(p.d)}</span>`});
   hit.addEventListener('pointerleave',()=>{$('chHover').setAttribute('visibility','hidden');tip.hidden=true});
@@ -910,14 +944,41 @@ function draw(){
   $('chEvList').innerHTML=vis.map((e,k)=>`<li><button type="button" data-k="${k}" style="--c:${EVC[e.src]}" aria-pressed="false"><span class="n">${k+1}</span><span>${esc(e.t)}<span class="dt">${fdl(e)}</span></span></button></li>`).join('');
   $('chEvList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;evPin=evPin===k?-1:k;syncList();evPin<0?hideEv():showEv(k)}));
   if(evPin>=vis.length)evPin=-1;if(evPin>=0){syncList();showEv(evPin)}
+  $('chPer').innerHTML=perHtml(data[0],data[data.length-1]);
+  let any=false;document.querySelectorAll('.ranges button').forEach(b=>{const on=!!b._v&&b._v[0]===va&&b._v[1]===vb&&!any;if(on)any=true;b.setAttribute('aria-pressed',on?'true':'false')});
+  $('chReset').hidden=any;
+  drawNav();
 }
+function perHtml(p0,p1){const pc=(p1.v-p0.v)/p0.v*100;const cls=pc<0?'neg':'pos';const sg=pc<0?'−':'+';
+  return `${fd(p0.d)} → ${fd(p1.d)} · ${money(p0.v)} → ${money(p1.v)} · <b class="${cls}">${sg}${Math.abs(pc).toFixed(1)}%</b>`}
+function drawNav(){const box=$('nvIn'),sv=$('nvSvg');const W=box.clientWidth,H=box.clientHeight,n=N();if(!W||n<2)return;
+  const key=W+'x'+n;if(key!==navKey){navKey=key;
+    const cols=Math.max(2,Math.floor(W/2)),mx=[];for(let c=0;c<cols;c++){const a=Math.floor(c*n/cols),b=Math.max(a+1,Math.floor((c+1)*n/cols));let m=0;for(let i=a;i<b;i++)m=Math.max(m,series[i].v);mx.push(m)}
+    const top=Math.max(...mx)||1;const px=c=>c*(W-1)/(cols-1),py=v=>H-4-(H-10)*Math.sqrt(v/top);
+    const pts=mx.map((v,c)=>px(c).toFixed(1)+','+py(v).toFixed(1));
+    let g=`<path d="M${pts.join('L')}L${W-1},${H}L0,${H}Z" fill="rgba(34,209,139,.18)"/><path d="M${pts.join('L')}" fill="none" stroke="rgba(34,209,139,.7)" stroke-width="1"/>`;
+    let lastX=-99;for(let i=1;i<n;i++){const d=series[i].d;if(d.getUTCFullYear()!==series[i-1].d.getUTCFullYear()){const xx=i/(n-1)*W;g+=`<line x1="${xx}" x2="${xx}" y1="0" y2="${H}" stroke="rgba(255,255,255,.07)"/>`;if(xx-lastX>34&&xx<W-24){g+=`<text x="${xx+4}" y="13" fill="rgba(255,255,255,.4)" font-size="10" font-family="Inter,system-ui">${d.getUTCFullYear()}</text>`;lastX=xx}}}
+    sv.innerHTML=g}
+  const l=va/(n-1)*W,r=vb/(n-1)*W;const w=$('nvWin');w.style.left=l+'px';w.style.width=Math.max(6,r-l)+'px';
+  $('nvSl').style.cssText=`left:0;width:${l}px`;$('nvSr').style.cssText=`left:${r}px;right:0`;
+  w.setAttribute('aria-valuetext',fd(series[va].d)+' – '+fd(series[vb].d))}
+(function nav(){const box=$('nvIn');let mode=null,off=0;
+  const idx=e=>{const r=box.getBoundingClientRect();return Math.max(0,Math.min(N()-1,Math.round((e.clientX-r.left)/r.width*(N()-1))))};
+  box.addEventListener('pointerdown',e=>{if(e.button||N()<2)return;e.preventDefault();const i=idx(e);const h=e.target.dataset&&e.target.dataset.h;
+    if(h)mode=h;else if(e.target.id==='nvWin'){mode='pan';off=i-va}else{const wd=vb-va;mode='pan';off=Math.round(wd/2);setView(i-off,i-off+wd)}
+    box.setPointerCapture(e.pointerId)});
+  box.addEventListener('pointermove',e=>{if(!mode)return;const i=idx(e);if(mode==='l')setView(Math.min(i,vb),vb,'l');else if(mode==='r')setView(va,Math.max(i,va),'r');else{const wd=vb-va;setView(i-off,i-off+wd)}});
+  const end=()=>{mode=null};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end);
+  $('nvWin').addEventListener('keydown',e=>{const wd=vb-va,st=Math.max(1,Math.round(wd/10));if(e.key==='ArrowLeft'){e.preventDefault();setView(va-st,vb-st)}else if(e.key==='ArrowRight'){e.preventDefault();setView(va+st,vb+st)}});
+})();
+document.querySelector('.ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b._v)setView(b._v[0],b._v[1])});
+$('chReset').addEventListener('click',()=>setView(0,N()-1));
 function changes(){
   const now=series[series.length-1].v;
   const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
     return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(2)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
-document.querySelectorAll('.ranges button').forEach(b=>b.addEventListener('click',()=>{range=+b.dataset.r;win=null;document.querySelectorAll('.ranges button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()}));
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});
 fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(h=>{
@@ -926,16 +987,14 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
   document.querySelector('.demo').hidden=true;
   // hide ranges longer than the history
   document.querySelectorAll('.ranges button').forEach(b=>{if(+b.dataset.r>series.length+20)b.hidden=true});
-  range=Math.min(range,series.length);
-  document.querySelectorAll('.ranges button').forEach(b=>b.setAttribute('aria-pressed','false'));
   const all=document.querySelector('.ranges');const bt=document.createElement('button');bt.type='button';bt.dataset.r=series.length;bt.textContent=T('Все','All');bt.setAttribute('aria-pressed','true');all.appendChild(bt);
-  bt.addEventListener('click',()=>{range=series.length;win=null;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===bt?'true':'false'));draw()});
   // era views: only CS:GO, only CS2
   const go=series.filter(p=>p.csgo),cs2=series.filter(p=>!p.csgo);
-  if(go.length>1&&cs2.length>1)[['CS:GO',go],['CS2',cs2]].forEach(([lbl,sub])=>{const b=document.createElement('button');b.type='button';b.textContent=lbl;b.className='era';b.setAttribute('aria-pressed','false');all.appendChild(b);
-    b.addEventListener('click',()=>{win=sub;all.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));draw()})});
-  range=series.length;
-}).catch(()=>{series=demo()}).finally(()=>evP.then(()=>{draw();changes()}));
+  const ci=series.findIndex(p=>!p.csgo);
+  if(go.length>1&&cs2.length>1)[['CS:GO',[0,ci-1]],['CS2',[ci,series.length-1]]].forEach(([lbl,v])=>{const b=document.createElement('button');b.type='button';b.textContent=lbl;b.className='era';b.setAttribute('aria-pressed','false');b._v=v;all.appendChild(b)});
+}).catch(()=>{series=demo()}).finally(()=>evP.then(()=>{const n=N();
+  document.querySelectorAll('.ranges button[data-r]').forEach(b=>{const r=Math.min(+b.dataset.r,n);b._v=[n-r,n-1]});
+  va=0;vb=n-1;draw();changes()}));
 })();
 </script>
 <script src="../../assets/site.js" data-root="../../" defer></script>
