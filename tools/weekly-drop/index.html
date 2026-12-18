@@ -245,7 +245,7 @@ footer a{color:var(--teal-fg)}
 .ch-reset{border:1px solid var(--line);background:var(--panel);color:var(--fg-2);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
 .ch-reset:hover{color:var(--fg)}
 .ch-hint{font-size:.75rem;color:var(--fg-3)}
-.ch-nav{margin:0 26px 20px;padding:0 12px 0 56px}
+.ch-nav{margin:0 26px 24px;padding:0 12px 0 56px}
 .nv-in{position:relative;height:56px;border-radius:10px;background:var(--ground);border:1px solid var(--line);overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .nv-in svg{position:absolute;inset:0;width:100%;height:100%}
 .nv-shade{position:absolute;top:0;bottom:0;background:rgba(0,0,0,.5);pointer-events:none}
@@ -423,10 +423,6 @@ footer a{color:var(--teal-fg)}
   <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
   <div class="ch-x" id="chX"></div>
   <div class="ch-nav"><div class="nv-in" id="nvIn"><svg id="nvSvg" aria-hidden="true"></svg><div class="nv-shade" id="nvSl"></div><div class="nv-shade" id="nvSr"></div><div class="nv-win" id="nvWin" tabindex="0" role="slider" aria-label="Вибраний період" data-en-aria="Selected range"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div></div>
-  <div class="ch-ev" id="chEv" hidden>
-    <div class="ch-ev-head"><b data-en="Weekly Drop events">Події Weekly Drop</b><div class="ch-ev-key"><span style="--c:var(--teal-fg)" data-en="Valve patch notes">Патчноти Valve</span><span style="--c:var(--yellow)" data-en="Partly confirmed">Частково підтверджено</span><span style="--c:var(--orange)" data-en="Community tracker data">Дані трекерів спільноти</span></div></div>
-    <ol id="chEvList"></ol>
-  </div>
 </section>
 
 <div class="chg" id="chChg"></div>
@@ -938,9 +934,6 @@ function draw(){
     m.addEventListener('click',()=>{evPin=evPin===k?-1:k;syncList();evPin<0?hideEv():showEv(k)});
     m.addEventListener('focus',()=>showEv(k));m.addEventListener('blur',hideEv);
     m.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();m.dispatchEvent(new Event('click'))}})});
-  $('chEv').hidden=!vis.length;
-  $('chEvList').innerHTML=vis.map((e,k)=>`<li><button type="button" data-k="${k}" style="--c:${EVC[e.src]}" aria-pressed="false"><span class="n">${k+1}</span><span>${esc(e.t)}<span class="dt">${fdl(e)}</span></span></button></li>`).join('');
-  $('chEvList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;evPin=evPin===k?-1:k;syncList();evPin<0?hideEv():showEv(k)}));
   if(evPin>=vis.length)evPin=-1;if(evPin>=0){syncList();showEv(evPin)}
   let any=false;document.querySelectorAll('.ranges button').forEach(b=>{const on=!!b._v&&b._v[0]===va&&b._v[1]===vb&&!any;if(on)any=true;b.setAttribute('aria-pressed',on?'true':'false')});
   $('chReset').hidden=any;
