@@ -913,7 +913,7 @@ function draw(){
   else{const TY=e=>/кейс|case|clutch|terminal/i.test(e.t_en||e.t)?'case':/^\+|inferno/i.test(e.t)?'col':'rule';
     const ICO={case:'<image href="../../assets/img/ev-case.png" x="-6" y="-4.375" width="12" height="8.75"/>',
       col:'<image href="../../assets/img/ev-ak.png" x="-7.5" y="-3.87" width="15" height="7.73"/>',
-      rule:'<path d="M-3.5 5.5V-5.5" stroke="#0d0d0e" stroke-width="1.6" fill="none"/><path d="M-3.5 -5H4.5L2.8 -2.2 4.5 0.6H-3.5Z"/>'};
+      rule:'<image href="../../assets/img/ev-ct.png" x="-5.75" y="-6.25" width="11.5" height="12.48"/>'};
     const TC={case:'#f1c75b',col:'#36e3b2',rule:'#c9c9cf'};
     const sy=H-B+17;let lastR=-1e9,lastI=-1e9;
     vis.forEach((e,k)=>{const cy=y(data[e.i].v),ty=TY(e);e.cy=cy;const ix=Math.max(e.x,lastI+23);lastI=ix;e.ix=ix;
