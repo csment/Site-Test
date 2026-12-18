@@ -889,7 +889,7 @@ function draw(){
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const EVQ=new URLSearchParams(location.search).get('ev'),EVM=EVQ===null?4:+EVQ;
-  const ERA0=+(new URLSearchParams(location.search).get('era')||0);
+  const ERA0=+(new URLSearchParams(location.search).get('era')||2);
   const L=W<500?40:56,R=12,PT=ERA0===3?30:(EVM?14:(vis.length?38:10)),B=EVM>=2&&vis.length?34:8;
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
   geo={L,R,W};
@@ -902,7 +902,7 @@ function draw(){
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
   if(!EVM)vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
   // CS:GO vs CS2 eras (CS:GO: 1 item a week; CS2: 2 of 4) — ?era=0..3 mockups
-  const ERA=+(new URLSearchParams(location.search).get('era')||0);
+  const ERA=+(new URLSearchParams(location.search).get('era')||2);
   const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;const hasGo=data[0].csgo,hasCs2=ci>=0;
   const fs=W<500?10:12,tw=t=>t.length*fs*0.56;
   const LG=T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week'),LC=T('CS2 · 2 з 4','CS2 · 2 of 4');
