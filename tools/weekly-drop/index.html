@@ -969,8 +969,8 @@ function draw(){
     if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
     const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):T('Оновлення пулу кейсів','Case pool update');
     const one=e.ch.every(c=>c.s===e.ch[0].s);
-    const lines=e.ch.map(c=>{const it=(EN&&c.i_en||c.i).map(esc).join(', ');const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','→'];
-      const tail=c.k==='>'?` <em>${T('у рідкісний пул','to the rare pool')}</em>`:'';
+    const lines=e.ch.map(c=>{const it=(EN&&c.i_en||c.i).map(esc).join(', ');const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
+      const tail=c.k==='>'?` <em>→ Rare Pool</em>`:'';
       return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span>${one?'':`<small>${SRCS[c.s]}</small>`}</div>`}).join('');
     const nt=(EN?e.n_en:e.n);
     return `<b>${title}</b><span>${fdl(e)}</span>${lines}${nt?`<div class="nt">${esc(nt)}</div>`:''}<i>${one?SRC[e.ch[0].s]:SRC[e.src]}</i>`}
