@@ -899,9 +899,9 @@ function draw(){
   const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;
   if(data[0].csgo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/><text x="${L+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week')}</text>`;
     if(ci>0&&W>=500)g+=`<text x="${x(ci)+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS2 · 2 з 4','CS2 · 2 of 4')}</text>`}
-  const pts=data.map((p,i)=>`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`);
-  g+=`<path d="M${pts.join('L')}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
-  g+=`<path d="M${pts.join('L')}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
+  const line=smoothPath(data.map((p,i)=>[x(i),y(p.v)]));
+  g+=`<path d="${line}L${x(data.length-1)},${H-B}L${L},${H-B}Z" fill="url(#chFill)"/>`;
+  g+=`<path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
   const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
   g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
   vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});
@@ -946,6 +946,16 @@ function draw(){
   $('chReset').hidden=any;
   drawNav();
 }
+// Monotone cubic (Fritsch-Carlson): smooth curve through every point, no overshoot above/below real values.
+// Used only when points are sparse; dense series stay as straight segments.
+function smoothPath(P){const n=P.length,f=v=>v.toFixed(1);
+  if(n<3||(P[n-1][0]-P[0][0])/(n-1)<4)return 'M'+P.map(p=>f(p[0])+','+f(p[1])).join('L');
+  const d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));
+  m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue}const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}
+  let s='M'+f(P[0][0])+','+f(P[0][1]);
+  for(let i=0;i<n-1;i++){const dx=(P[i+1][0]-P[i][0])/3;s+=`C${f(P[i][0]+dx)},${f(P[i][1]+m[i]*dx)} ${f(P[i+1][0]-dx)},${f(P[i+1][1]-m[i+1]*dx)} ${f(P[i+1][0])},${f(P[i+1][1])}`}
+  return s}
 function drawNav(){const box=$('nvIn'),sv=$('nvSvg');const W=box.clientWidth,H=box.clientHeight,n=N();if(!W||n<2)return;
   const key=W+'x'+n;if(key!==navKey){navKey=key;
     const cols=Math.max(2,Math.floor(W/2)),mx=[];for(let c=0;c<cols;c++){const a=Math.floor(c*n/cols),b=Math.max(a+1,Math.floor((c+1)*n/cols));let m=0;for(let i=a;i<b;i++)m=Math.max(m,series[i].v);mx.push(m)}
