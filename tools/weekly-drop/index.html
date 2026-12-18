@@ -869,6 +869,7 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 // pull the last point to today's calculated value range
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
+const fdy=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();
 const money=x=>'$'+x.toFixed(2);
 let va=0,vb=0,raf=0,navKey='',geo=null,panning=false;
 const N=()=>series.length;
@@ -939,9 +940,9 @@ function draw(){
   hit.addEventListener('pointermove',e=>{if(panning)return;const i=idxAt(e);const p=data[i];
     if(sel){if(!sel.on&&Math.abs(e.clientX-sel.x0)>4)sel.on=true;
       if(sel.on){const a=Math.min(sel.i0,i),b=Math.max(sel.i0,i);const sr=$('chSel');sr.setAttribute('visibility','visible');sr.setAttribute('x',x(a));sr.setAttribute('width',Math.max(1,x(b)-x(a)));
-        $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=`<span>${fd(data[a].d)} → ${fd(data[b].d)}</span>`;return}}
+        $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=`<span>${fdy(data[a].d)} → ${fdy(data[b].d)}</span>`;return}}
     $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
-    evPin=-1;tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=x(i)+'px';tip.style.top=y(p.v)+'px';tip.innerHTML=`<b>${money(p.v)}</b><span>${fd(p.d)}</span>`});
+    evPin=-1;tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=x(i)+'px';tip.style.top=y(p.v)+'px';tip.innerHTML=`<b>${money(p.v)}</b><span>${fdy(p.d)}</span>`});
   hit.addEventListener('pointerleave',()=>{$('chHover').setAttribute('visibility','hidden');tip.hidden=true});
   hit.addEventListener('pointerenter',()=>{if(evPin<0&&!tip.classList.contains('ev-tip'))return;evPin=-1;tip.hidden=true;tip.classList.remove('ev-tip');tip.style.transform='';syncList()});
   // events: tooltip + legend
