@@ -419,7 +419,7 @@ footer a{color:var(--teal-fg)}
     <div class="ch-left"><div class="ranges" role="group" aria-label="Період" data-en-aria="Range">
       <button type="button" data-r="30" data-en="30D">30Д</button><button type="button" data-r="90" data-en="90D">90Д</button><button type="button" data-r="180" data-en="6M">6М</button><button type="button" data-r="365" aria-pressed="true" data-en="1Y">1Р</button>
     </div><button type="button" class="ch-reset" id="chReset" hidden data-en="Reset zoom">Скинути зум</button></div>
-    <span class="ch-hint" data-en="Scroll to zoom, select a stretch or drag the window below">Крути коліщатко, виділи відрізок або тягни віконце внизу</span>
+    <span class="ch-hint" data-en="Scroll to zoom, drag to move, Shift + drag to select">Коліщатко: зум · ЛКМ: рухати · Shift + ЛКМ: виділити</span>
   </div>
   <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
   <div class="ch-x" id="chX"></div>
@@ -870,7 +870,7 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const money=x=>'$'+x.toFixed(2);
-let va=0,vb=0,raf=0,navKey='',geo=null;
+let va=0,vb=0,raf=0,navKey='',geo=null,panning=false;
 const N=()=>series.length;
 function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function setView(a,b,side){const n=N(),MIN=Math.min(7,n-1);a=Math.round(a);b=Math.round(b);
@@ -926,10 +926,17 @@ function draw(){
   const hit=$('chHit'),tip=$('chTip');
   const idxAt=e=>{const r=svg.getBoundingClientRect();return Math.max(0,Math.min(data.length-1,Math.round((e.clientX-r.left-L)/(W-L-R)*(data.length-1))))};
   let sel=null;
-  hit.addEventListener('pointerdown',e=>{if(e.button)return;sel={i0:idxAt(e),x0:e.clientX,on:false};hit.setPointerCapture(e.pointerId)});
+  const zoomed=vb-va<N()-1;hit.style.cursor=zoomed?'grab':'crosshair';
+  hit.addEventListener('pointerdown',e=>{if(e.button)return;
+    if(zoomed&&!e.shiftKey){e.preventDefault();// drag to pan; listeners on window because the svg is redrawn while panning
+      const x0=e.clientX,a0=va,b0=vb,pw=W-L-R;panning=true;tip.hidden=true;$('chHover').setAttribute('visibility','hidden');document.body.style.cursor='grabbing';
+      const mv=ev=>{const sh=Math.round(-(ev.clientX-x0)/pw*(b0-a0));setView(a0+sh,b0+sh)};
+      const up=()=>{panning=false;document.body.style.cursor='';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up)};
+      window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);return}
+    sel={i0:idxAt(e),x0:e.clientX,on:false};hit.setPointerCapture(e.pointerId)});
   hit.addEventListener('pointerup',e=>{if(!sel)return;const s0=sel;sel=null;$('chSel').setAttribute('visibility','hidden');tip.hidden=true;
     if(s0.on){const i1=idxAt(e);const a=Math.min(s0.i0,i1),b=Math.max(s0.i0,i1);if(b>a)setView(va+a,va+b)}});
-  hit.addEventListener('pointermove',e=>{const i=idxAt(e);const p=data[i];
+  hit.addEventListener('pointermove',e=>{if(panning)return;const i=idxAt(e);const p=data[i];
     if(sel){if(!sel.on&&Math.abs(e.clientX-sel.x0)>4)sel.on=true;
       if(sel.on){const a=Math.min(sel.i0,i),b=Math.max(sel.i0,i);const sr=$('chSel');sr.setAttribute('visibility','visible');sr.setAttribute('x',x(a));sr.setAttribute('width',Math.max(1,x(b)-x(a)));
         $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=`<span>${fd(data[a].d)} → ${fd(data[b].d)}</span>`;return}}
