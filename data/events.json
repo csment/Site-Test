@@ -68,6 +68,14 @@
    "x_en": "Armory Pass released; Gallery Case is Armory-only and not in the Weekly Drop."
   },
   {
+   "d": "2024-10-09",
+   "src": "community",
+   "t": "Брелоки в дропі",
+   "x": "У Weekly Care Package з'являється Charm Detachment Pack (не пізніше 9 жовтня 2024, за постом CSMENT).",
+   "t_en": "Charms in the drop",
+   "x_en": "Charm Detachment Pack appears in the Weekly Care Package (no later than Oct 9, 2024, per a CSMENT post)."
+  },
+  {
    "d": "2025-04-01",
    "src": "valve",
    "t": "+ Ascent, Boreal, Radiant",
@@ -110,10 +118,10 @@
   {
    "d": "2026-09-23",
    "src": "community",
-   "t": "Брелоки й курячі предмети",
-   "x": "У Weekly Care Package з'являються Charm Detachments, Chicken Egg і Chicken Feed.",
-   "t_en": "Charms and chicken items",
-   "x_en": "Charm Detachments, Chicken Egg and Chicken Feed appear in the Weekly Care Package."
+   "t": "Курячі предмети",
+   "x": "У Weekly Care Package з'являються Chicken Egg і Chicken Feed.",
+   "t_en": "Chicken items",
+   "x_en": "Chicken Egg and Chicken Feed appear in the Weekly Care Package."
   }
  ]
 }
