@@ -274,6 +274,7 @@ footer a{color:var(--teal-fg)}
 .ch-ev .n{width:22px;height:22px;border-radius:50%;background:var(--c);color:#0d0d0e;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
 .ch-ev .dt{display:block;color:var(--fg-3);font-size:.72rem}
 .ev-mk{cursor:pointer}
+.ev-mk .ev-l,.ev-mk .ev-pt{opacity:0;transition:opacity .15s}.ev-mk:hover .ev-l,.ev-mk:hover .ev-pt{opacity:.9}
 .ev-mk:focus{outline:none}
 .ev-mk:focus-visible circle{stroke:#fff}
 .chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -880,7 +881,8 @@ function draw(){
   const data=series.slice(va,vb+1);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
-  const L=W<500?40:56,R=12,PT=vis.length?38:10,B=8;
+  const EVQ=new URLSearchParams(location.search).get('ev'),EVM=EVQ===null?4:+EVQ;
+  const L=W<500?40:56,R=12,PT=EVM?14:(vis.length?38:10),B=EVM>=2&&vis.length?34:8;
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
   geo={L,R,W};
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>PT+(H-PT-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
@@ -890,7 +892,7 @@ function draw(){
   vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
   // stack badges that would overlap
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
-  vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
+  if(!EVM)vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
   // CS:GO era: one item per week, shaded so it is not compared 1:1 with CS2 (2 of 4)
   const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;
   if(data[0].csgo){const xe=x(Math.max(0,lastGo));g+=`<rect x="${L}" y="${PT}" width="${Math.max(0,xe-L)}" height="${H-PT-B}" fill="rgba(255,255,255,.05)"/><text x="${L+8}" y="${PT+16}" fill="rgba(255,255,255,.5)" font-size="${W<500?10:12}" font-weight="700" font-family="Inter,system-ui">${T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week')}</text>`;
@@ -900,7 +902,22 @@ function draw(){
   g+=`<path d="${line}" fill="none" stroke="#22d18b" stroke-width="2" stroke-linejoin="round"/>`;
   const last=data[data.length-1];g+=`<circle cx="${x(data.length-1)}" cy="${y(last.v)}" r="5" fill="#22d18b" stroke="#1d1d1f" stroke-width="2"/>`;
   g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H}" fill="transparent" id="chHit"/>`;
-  vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});
+  if(!EVM){vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});vis.forEach(e=>{e.ty=12+e.row*22+16;e.up=false})}
+  else{const TY=e=>/кейс|case|clutch|terminal/i.test(e.t_en||e.t)?'case':/^\+|inferno/i.test(e.t)?'col':'rule';
+    const ICO={case:'<rect x="-5" y="-2.5" width="10" height="7" rx="1.5"/><rect x="-2.5" y="-5" width="5" height="3" rx="1"/>',
+      col:'<polygon points="0,-5.5 1.6,-1.8 5.4,-1.7 2.5,0.8 3.4,4.6 0,2.5 -3.4,4.6 -2.5,0.8 -5.4,-1.7 -1.6,-1.8"/>',
+      rule:'<path d="M-3.5 5.5V-5.5" stroke="#0d0d0e" stroke-width="1.6" fill="none"/><path d="M-3.5 -5H4.5L2.8 -2.2 4.5 0.6H-3.5Z"/>'};
+    const TC={case:'#f1c75b',col:'#36e3b2',rule:'#c9c9cf'};
+    const sy=H-B+17;let lastR=-1e9;
+    vis.forEach((e,k)=>{const cy=y(data[e.i].v),ty=TY(e);
+      if(EVM===1){g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${cy}" r="12" fill="transparent"/><circle cx="${e.x}" cy="${cy}" r="5.5" fill="#1d1d1f" stroke="${EVC[e.src]}" stroke-width="2.5"/></g>`;e.ty=cy-12;e.up=true;return}
+      const col=EVM===2?EVC[e.src]:TC[ty];
+      g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><line class="ev-l" x1="${e.x}" x2="${e.x}" y1="${cy}" y2="${sy-9}" stroke="${col}" stroke-dasharray="3 3"/><circle class="ev-pt" cx="${e.x}" cy="${cy}" r="4" fill="${col}"/>`;
+      if(EVM===2)g+=`<path d="M${e.x-6},${sy-8}L${e.x+6},${sy-8}L${e.x},${sy+2}Z" fill="${col}" stroke="#1d1d1f" stroke-width="1.5"/>`;
+      else g+=`<circle cx="${e.x}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.x},${sy})" fill="#0d0d0e">${ICO[ty]}</g>`;
+      if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?vis[k+1].x-14:W-R;if(e.x+14>lastR&&e.x+14+lw<nx){g+=`<text x="${e.x+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui" pointer-events="none">${esc(lab)}</text>`;lastR=e.x+14+lw}}
+      g+=`</g>`;e.ty=Math.max(cy-12,150);e.up=true});
+    g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="rgba(255,255,255,.08)"/>`}
   svg.innerHTML=g;
   // x chips
   const n=Math.min(W<500?6:9,data.length);let xs='';
@@ -926,7 +943,7 @@ function draw(){
   const SRC=EN?{valve:'Valve patch notes',mixed:'Partly confirmed by Valve',community:'Community tracker data'}:{valve:'Патчноти Valve',mixed:'Частково підтверджено Valve',community:'Дані трекерів спільноти'};
   function showEv(k){const e=vis[k];if(!e)return;$('chHover').setAttribute('visibility','hidden');tip.classList.add('ev-tip');tip.hidden=false;
     tip.innerHTML=`<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
-    const tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(W-tw/2,e.x))+'px';tip.style.top=(12+e.row*22+16)+'px';tip.style.transform='translate(-50%,0)'}
+    const tw=tip.offsetWidth;tip.style.left=Math.max(tw/2,Math.min(W-tw/2,e.x))+'px';tip.style.top=e.ty+'px';tip.style.transform=e.up?'translate(-50%,-100%)':'translate(-50%,0)'}
   function hideEv(){if(evPin<0){tip.hidden=true;tip.classList.remove('ev-tip');tip.style.transform=''}}
   function syncList(){document.querySelectorAll('#chEvList button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===evPin?'true':'false'))}
   svg.querySelectorAll('.ev-mk').forEach(m=>{const k=+m.dataset.k;
