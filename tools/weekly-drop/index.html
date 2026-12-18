@@ -353,6 +353,11 @@ footer a{color:var(--teal-fg)}
 .er-val .s{font-size:.8rem;color:var(--fg-3);min-height:1.2em}
 .er-chart{position:relative;height:clamp(220px,34vw,340px);margin-top:6px}
 .er-chart canvas{width:100%;height:100%;display:block}
+.er-tip{position:absolute;top:8px;z-index:2;pointer-events:none;background:rgba(18,20,24,.94);border:1px solid var(--line);border-radius:10px;padding:8px 11px;display:grid;gap:3px;font-size:.82rem;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.er-tip .d{color:var(--fg-3);font-weight:600;font-size:.75rem}
+.er-tip .r{display:flex;align-items:center;gap:7px;color:var(--fg-2)}
+.er-tip .r b{margin-left:auto;padding-left:14px;color:var(--fg);font-variant-numeric:tabular-nums}
+.er-tip .r i{width:8px;height:8px;border-radius:50%}
 .er-date{position:absolute;left:12px;top:6px;font-weight:700;font-size:.95rem;color:var(--fg-2);font-variant-numeric:tabular-nums}
 .er-foot{padding:6px 24px 22px;display:grid;gap:12px}
 .er-verdict{margin:0;font-weight:700;font-size:1.15rem;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
@@ -460,7 +465,7 @@ footer a{color:var(--teal-fg)}
       <div class="er-val sold"><span class="k" data-en="Sold every drop right away">Продавав кожен дроп одразу</span><b id="erSold">$0.00</b><span class="s" id="erSoldS"></span></div>
       <div class="er-val held"><span class="k" data-en="Kept everything until today">Тримав усе досі</span><b id="erHeld">$0.00</b><span class="s" id="erHeldS"></span></div>
     </div>
-    <div class="er-chart"><canvas id="erCanvas" aria-hidden="true"></canvas><span class="er-date" id="erDate"></span></div>
+    <div class="er-chart"><canvas id="erCanvas" aria-hidden="true"></canvas><div class="er-tip" id="erTip" hidden></div><span class="er-date" id="erDate"></span></div>
   </div>
   <div class="er-foot">
     <p class="er-verdict" id="erVerdict"></p>
@@ -488,6 +493,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   const weeks=n=>{const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';return n.toLocaleString(LOC)+' '+T(pl,'weeks')};
   const fmtD=d=>new Date(d+'T00:00:00Z').toLocaleDateString(LOC,{month:'short',year:'numeric',timeZone:'UTC'});
   let W=[];// [{d,s,h}] cumulative
+  let G=null,hov=null;
   // s: sold right away (sum of each week's value at that week's prices)
   // h: kept everything: every drop received so far, valued at the prices of week k
   function build(){W=[];let s=0;const cnt=new Map(),end=Date.parse(last);
@@ -502,7 +508,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     if(!W.length)return;
-    const L=8,R=w-8,Tp=14,B=h-26;
+    const L=8,R=w-8,Tp=14,B=h-26;G={L,R,n:W.length};
     const max=W.reduce((m,p)=>Math.max(m,p.s,p.h),0)*1.08||1;
     const X=i=>L+(R-L)*(W.length>1?i/(W.length-1):1),Y=v=>B-(B-Tp)*v/max;
     // grid + axis years
@@ -517,6 +523,8 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
       ctx.beginPath();ctx.moveTo(P[0][0],B);P.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(P[P.length-1][0],B);ctx.closePath();ctx.fillStyle=gr;ctx.fill();
       ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();
       const e=P[P.length-1];ctx.beginPath();ctx.arc(e[0],e[1],4.5,0,7);ctx.fillStyle=col;ctx.fill();}
+    if(hov!=null&&hov<W.length&&n>=W.length){const hx=X(hov);ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hx,Tp);ctx.lineTo(hx,B);ctx.stroke();ctx.setLineDash([]);
+      for(const [key,col] of [['h',C.y],['s',C.g]]){ctx.beginPath();ctx.arc(hx,Y(W[hov][key]),5,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#15171b';ctx.stroke()}}
     const cur=W[Math.min(W.length-1,full-1>=0?full-1:0)];
     $('erSold').textContent=money(cur.s);$('erHeld').textContent=money(cur.h);$('erDate').textContent=fmtD(cur.d);
   }
@@ -525,13 +533,22 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     $('erSoldS').textContent=[weeks(W.length),uah(e.s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[weeks(W.length),uah(e.h)].filter(Boolean).join(' · ');
     const r=e.h/e.s;$('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
     $('erVerdict').classList.add('on')}
-  function play(){cancelAnimationFrame(raf);$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
+  function play(){cancelAnimationFrame(raf);shown=0;hov=null;$('erTip').hidden=true;$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
     const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
     const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
   mark();build();draw(1);
   let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(x=>x.isIntersecting)){started=true;play();io.disconnect()}},{threshold:.35});io.observe($('earned'));
   $('erReplay').addEventListener('click',play);
+  // hover: crosshair + values of both lines at that week (only once the animation has finished)
+  const tip=$('erTip');
+  const MO=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+  const fdy=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+MO[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+  cv.addEventListener('pointermove',ev=>{if(!G||shown<W.length||W.length<2)return;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left;
+    const i=Math.max(0,Math.min(W.length-1,Math.round((x-G.L)/(G.R-G.L)*(W.length-1))));if(i===hov)return;hov=i;draw(W.length);
+    const p=W[i];tip.innerHTML=`<span class="d">${fdy(p.d)}</span><span class="r"><i style="background:${C.g}"></i>${T('Продавав одразу','Sold right away')}<b>${money(p.s)}</b></span><span class="r"><i style="background:${C.y}"></i>${T('Тримав','Kept')}<b>${money(p.h)}</b></span>`;
+    tip.hidden=false;const hx=G.L+(G.R-G.L)*i/(W.length-1),tw=tip.offsetWidth;tip.style.left=(hx+14+tw>r.width?hx-14-tw:hx+14)+'px'});
+  cv.addEventListener('pointerleave',()=>{hov=null;tip.hidden=true;if(shown>=W.length)draw(W.length)});
   addEventListener('resize',()=>{cv.width=0;draw(shown||W.length)});
   const u=$('uah');if(u)u.addEventListener('input',finish);
   $('erShare').addEventListener('click',()=>{const e=W[W.length-1];if(!e)return;const url=location.origin+location.pathname+'#earned';
