@@ -16,7 +16,20 @@
    "t": "2018 Inferno і 2018 Nuke",
    "x": "У пул колекцій додано 2018 Inferno і 2018 Nuke (точний день невідомий).",
    "t_en": "2018 Inferno and 2018 Nuke",
-   "x_en": "2018 Inferno and 2018 Nuke are added to the collection pool (exact day unknown)."
+   "x_en": "2018 Inferno and 2018 Nuke are added to the collection pool (exact day unknown).",
+   "kind": "col",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "2018 Inferno",
+      "2018 Nuke"
+     ],
+     "s": "community"
+    }
+   ],
+   "n": "Точний день невідомий.",
+   "n_en": "Exact day unknown."
   },
   {
    "d": "2021-06-03",
@@ -33,7 +46,19 @@
    "t": "Clutch → рідкісний пул",
    "x": "Clutch Case переходить з активного пулу в рідкісний (за іншими джерелами в лютому).",
    "t_en": "Clutch → rare pool",
-   "x_en": "Clutch Case moves from the active pool to the rare pool (other sources say February)."
+   "x_en": "Clutch Case moves from the active pool to the rare pool (other sources say February).",
+   "kind": "case",
+   "ch": [
+    {
+     "k": ">",
+     "i": [
+      "Clutch Case"
+     ],
+     "s": "community"
+    }
+   ],
+   "n": "За іншими джерелами в лютому.",
+   "n_en": "Other sources say February."
   },
   {
    "d": "2023-06-10",
@@ -57,7 +82,24 @@
    "t": "+ Kilowatt Case",
    "x": "Kilowatt Case додано в активний пул (Valve); Snakebite Case → рідкісний пул (трекери).",
    "t_en": "+ Kilowatt Case",
-   "x_en": "Kilowatt Case added to the active pool (Valve); Snakebite Case → rare pool (trackers)."
+   "x_en": "Kilowatt Case added to the active pool (Valve); Snakebite Case → rare pool (trackers).",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Kilowatt Case"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Snakebite Case"
+     ],
+     "s": "community"
+    }
+   ]
   },
   {
    "d": "2024-10-03",
@@ -81,7 +123,35 @@
    "t": "+ Ascent, Boreal, Radiant",
    "x": "Додано колекції Ascent, Boreal, Radiant; прибрано Bank, Italy, Lake і стару Train.",
    "t_en": "+ Ascent, Boreal, Radiant",
-   "x_en": "Ascent, Boreal and Radiant collections added; Bank, Italy, Lake and the old Train removed."
+   "x_en": "Ascent, Boreal and Radiant collections added; Bank, Italy, Lake and the old Train removed.",
+   "kind": "col",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Ascent",
+      "Boreal",
+      "Radiant"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Bank",
+      "Italy",
+      "Lake",
+      "Train (стара)"
+     ],
+     "i_en": [
+      "Bank",
+      "Italy",
+      "Lake",
+      "Train (old)"
+     ],
+     "s": "valve"
+    }
+   ]
   },
   {
    "d": "2025-09-17",
@@ -89,7 +159,24 @@
    "t": "+ Genesis Terminal",
    "x": "Sealed Genesis Terminal додано в дроп (Valve); Fracture Case → рідкісний пул (трекери).",
    "t_en": "+ Genesis Terminal",
-   "x_en": "Sealed Genesis Terminal added to the drop (Valve); Fracture Case → rare pool (trackers)."
+   "x_en": "Sealed Genesis Terminal added to the drop (Valve); Fracture Case → rare pool (trackers).",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Sealed Genesis Terminal"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Fracture Case"
+     ],
+     "s": "community"
+    }
+   ]
   },
   {
    "d": "2025-12-17",
@@ -105,7 +192,28 @@
    "t": "+ Harlequin, Achroma",
    "x": "Додано колекції Harlequin і Achroma; прибрано Safehouse, Dust 2, 2018 Nuke, 2018 Inferno.",
    "t_en": "+ Harlequin, Achroma",
-   "x_en": "Harlequin and Achroma collections added; Safehouse, Dust 2, 2018 Nuke and 2018 Inferno removed."
+   "x_en": "Harlequin and Achroma collections added; Safehouse, Dust 2, 2018 Nuke and 2018 Inferno removed.",
+   "kind": "col",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Harlequin",
+      "Achroma"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Safehouse",
+      "Dust 2",
+      "2018 Nuke",
+      "2018 Inferno"
+     ],
+     "s": "valve"
+    }
+   ]
   },
   {
    "d": "2026-03-12",
@@ -113,7 +221,24 @@
    "t": "+ Dead Hand Terminal",
    "x": "Sealed Dead Hand Terminal додано в дроп (Valve); Recoil Case прибрано (трекери).",
    "t_en": "+ Dead Hand Terminal",
-   "x_en": "Sealed Dead Hand Terminal added to the drop (Valve); Recoil Case removed (trackers)."
+   "x_en": "Sealed Dead Hand Terminal added to the drop (Valve); Recoil Case removed (trackers).",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Sealed Dead Hand Terminal"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Recoil Case"
+     ],
+     "s": "community"
+    }
+   ]
   },
   {
    "d": "2026-09-23",

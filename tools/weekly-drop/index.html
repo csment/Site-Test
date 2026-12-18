@@ -260,6 +260,12 @@ footer a{color:var(--teal-fg)}
 .ch-x span.cal{flex:0 0 54px;color:var(--fg-3)}
 .ev-tip{max-width:min(320px,80vw);white-space:normal;line-height:1.35}
 .ev-tip b{font-size:.92rem;margin-bottom:2px}
+.ev-tip .ln{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.ev-tip .op{flex:none;width:14px;text-align:center;font-weight:800;font-size:.95rem;display:inline}
+.ev-tip .op.add{color:var(--green)}.ev-tip .op.del{color:var(--red)}.ev-tip .op.mv{color:var(--orange)}
+.ev-tip .ln span{flex:1}.ev-tip .ln em{font-style:normal;color:var(--fg-3)}
+.ev-tip .ln small{flex:none;color:var(--fg-3);font-size:.7rem}
+.ev-tip .nt{color:var(--fg-3);font-size:.76rem;margin-top:4px}
 .ev-tip i{display:block;font-style:normal;color:var(--fg-3);font-size:.72rem;margin-top:4px}
 .ch-ev{display:grid;gap:10px;padding:0 26px 22px}
 .ch-ev-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--fg-3);font-size:.75rem}
@@ -421,7 +427,7 @@ footer a{color:var(--teal-fg)}
     </div><button type="button" class="ch-reset" id="chReset" hidden data-en="Reset zoom">Скинути зум</button></div>
     <span class="ch-hint" data-en="Scroll to zoom, drag to move, Shift + drag to select">Коліщатко: зум · ЛКМ: рухати · Shift + ЛКМ: виділити</span>
   </div>
-  <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
+  <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div><div class="ch-tip" id="chPv" hidden></div></div>
   <div class="ch-x" id="chX"></div>
   <div class="ch-nav"><div class="nv-in" id="nvIn"><svg id="nvSvg" aria-hidden="true"></svg><div class="nv-shade" id="nvSl"></div><div class="nv-shade" id="nvSr"></div><div class="nv-win" id="nvWin" tabindex="0" role="slider" aria-label="Вибраний період" data-en-aria="Selected range"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div></div>
 </section>
@@ -909,14 +915,14 @@ function draw(){
       col:'<image href="../../assets/img/ev-ak.png" x="-7.5" y="-3.87" width="15" height="7.73"/>',
       rule:'<path d="M-3.5 5.5V-5.5" stroke="#0d0d0e" stroke-width="1.6" fill="none"/><path d="M-3.5 -5H4.5L2.8 -2.2 4.5 0.6H-3.5Z"/>'};
     const TC={case:'#f1c75b',col:'#36e3b2',rule:'#c9c9cf'};
-    const sy=H-B+17;let lastR=-1e9;
-    vis.forEach((e,k)=>{const cy=y(data[e.i].v),ty=TY(e);e.cy=cy;
+    const sy=H-B+17;let lastR=-1e9,lastI=-1e9;
+    vis.forEach((e,k)=>{const cy=y(data[e.i].v),ty=TY(e);e.cy=cy;const ix=Math.max(e.x,lastI+23);lastI=ix;e.ix=ix;
       if(EVM===1){g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${cy}" r="12" fill="transparent"/><circle cx="${e.x}" cy="${cy}" r="5.5" fill="#1d1d1f" stroke="${EVC[e.src]}" stroke-width="2.5"/></g>`;e.ty=cy-12;e.up=true;return}
       const col=EVM===2?EVC[e.src]:TC[ty];
-      g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><line class="ev-l" x1="${e.x}" x2="${e.x}" y1="${cy}" y2="${sy-9}" stroke="${col}" stroke-dasharray="3 3"/><circle class="ev-pt" cx="${e.x}" cy="${cy}" r="4" fill="${col}"/>`;
+      g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><polyline class="ev-l" points="${e.x},${cy} ${e.x},${H-B} ${e.ix},${sy-9}" fill="none" stroke="${col}" stroke-dasharray="3 3"/><circle class="ev-pt" cx="${e.x}" cy="${cy}" r="4" fill="${col}"/>`;
       if(EVM===2)g+=`<path d="M${e.x-6},${sy-8}L${e.x+6},${sy-8}L${e.x},${sy+2}Z" fill="${col}" stroke="#1d1d1f" stroke-width="1.5"/>`;
-      else g+=`<circle cx="${e.x}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.x},${sy})" fill="#0d0d0e" style="--evc:${col}">${ICO[ty]}</g>`;
-      if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?vis[k+1].x-14:W-R;if(e.x+14>lastR&&e.x+14+lw<nx){g+=`<text x="${e.x+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui">${esc(lab)}</text>`;lastR=e.x+14+lw}}
+      else g+=`<circle cx="${e.ix}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.ix},${sy})" fill="#0d0d0e" style="--evc:${col}">${ICO[ty]}</g>`;
+      if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?Math.max(vis[k+1].x,e.ix+23)-14:W-R;if(e.ix+14>lastR&&e.ix+14+lw<nx){g+=`<text x="${e.ix+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui">${esc(lab)}</text>`;lastR=e.ix+14+lw}}
       g+=`</g>`;e.ty=Math.max(cy-12,150);e.up=true});
     g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="rgba(255,255,255,.08)"/>`}
   svg.innerHTML=g;
@@ -950,12 +956,24 @@ function draw(){
   const fdl=e=>e.approx?String(e.dd.getUTCFullYear())+T(' (дата приблизна)',' (approximate date)'):(EN?MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCDate()+', '+e.dd.getUTCFullYear():e.dd.getUTCDate()+' '+MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCFullYear());
   const SRC=EN?{valve:'Valve patch notes',mixed:'Partly confirmed by Valve',community:'Community tracker data'}:{valve:'Патчноти Valve',mixed:'Частково підтверджено Valve',community:'Дані трекерів спільноти'};
   function showEv(k){const e=vis[k];if(!e)return;$('chHover').setAttribute('visibility','hidden');tip.classList.add('ev-tip');tip.hidden=false;
-    tip.innerHTML=`<b>${esc(e.t)}</b><span>${fdl(e)}${e.cy!=null?' · '+money(data[e.i].v):''}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
+    tip.innerHTML=evHtml(e);if(e.cy!=null)showPv(e);
     const tw=tip.offsetWidth,th=tip.offsetHeight;
     if(e.cy!=null){// below the event icon, over the date chips / navigator, so it never hides the curve
-      tip.style.left=Math.max(0,Math.min(W-tw,e.x-tw/2))+'px';tip.style.top=(H-B+32)+'px';tip.style.transform='none';return}
+      tip.style.left=Math.max(0,Math.min(W-tw,e.ix-tw/2))+'px';tip.style.top=(H-B+32)+'px';tip.style.transform='none';return}
     tip.style.left=Math.max(tw/2,Math.min(W-tw/2,e.x))+'px';tip.style.top=e.ty+'px';tip.style.transform=e.up?'translate(-50%,-100%)':'translate(-50%,0)'}
-  function hideEv(){if(evPin<0){tip.hidden=true;tip.classList.remove('ev-tip');tip.style.transform=''}}
+  function hideEv(){if(evPin<0){tip.hidden=true;tip.classList.remove('ev-tip');tip.style.transform='';$('chPv').hidden=true}}
+  // price at the event day, shown on the line like the normal hover
+  function showPv(e){const p=data[e.i],pv=$('chPv');pv.hidden=false;pv.innerHTML=`<b>${money(p.v)}</b><span>${fdy(p.d)}</span>`;pv.style.left=e.x+'px';pv.style.top=e.cy+'px';pv.style.transform=''}
+  // pool changes use a fixed template: + added / − removed / → moved to the rare pool
+  function evHtml(e){const SRCS=EN?{valve:'Valve',community:'trackers',mixed:'Valve + trackers'}:{valve:'Valve',community:'трекери',mixed:'Valve + трекери'};
+    if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
+    const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):T('Оновлення пулу кейсів','Case pool update');
+    const one=e.ch.every(c=>c.s===e.ch[0].s);
+    const lines=e.ch.map(c=>{const it=(EN&&c.i_en||c.i).map(esc).join(', ');const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','→'];
+      const tail=c.k==='>'?` <em>${T('у рідкісний пул','to the rare pool')}</em>`:'';
+      return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span>${one?'':`<small>${SRCS[c.s]}</small>`}</div>`}).join('');
+    const nt=(EN?e.n_en:e.n);
+    return `<b>${title}</b><span>${fdl(e)}</span>${lines}${nt?`<div class="nt">${esc(nt)}</div>`:''}<i>${one?SRC[e.ch[0].s]:SRC[e.src]}</i>`}
   function syncList(){document.querySelectorAll('#chEvList button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===evPin?'true':'false'))}
   svg.querySelectorAll('.ev-mk').forEach(m=>{const k=+m.dataset.k;
     m.addEventListener('pointerenter',()=>showEv(k));m.addEventListener('pointerleave',hideEv);
