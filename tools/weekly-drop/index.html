@@ -905,7 +905,7 @@ function draw(){
   g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H-B}" fill="transparent" id="chHit"/>`;
   vis.forEach(e=>{e.cy=null});if(!EVM){vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});vis.forEach(e=>{e.ty=12+e.row*22+16;e.up=false})}
   else{const TY=e=>/кейс|case|clutch|terminal/i.test(e.t_en||e.t)?'case':/^\+|inferno/i.test(e.t)?'col':'rule';
-    const ICO={case:'<image href="../../assets/img/ev-case.png" x="-6.6" y="-5.2" width="13.2" height="9.7"/>',
+    const ICO={case:'<image href="../../assets/img/ev-case.png" x="-6" y="-4.375" width="12" height="8.75"/>',
       col:'<polygon points="0,-5.5 1.6,-1.8 5.4,-1.7 2.5,0.8 3.4,4.6 0,2.5 -3.4,4.6 -2.5,0.8 -5.4,-1.7 -1.6,-1.8"/>',
       rule:'<path d="M-3.5 5.5V-5.5" stroke="#0d0d0e" stroke-width="1.6" fill="none"/><path d="M-3.5 -5H4.5L2.8 -2.2 4.5 0.6H-3.5Z"/>'};
     const TC={case:'#f1c75b',col:'#36e3b2',rule:'#c9c9cf'};
