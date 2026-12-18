@@ -274,7 +274,7 @@ footer a{color:var(--teal-fg)}
 .ch-ev .n{width:22px;height:22px;border-radius:50%;background:var(--c);color:#0d0d0e;font-weight:800;font-size:.72rem;display:flex;align-items:center;justify-content:center}
 .ch-ev .dt{display:block;color:var(--fg-3);font-size:.72rem}
 .ev-mk{cursor:pointer}
-.ev-mk .ev-l,.ev-mk .ev-pt{opacity:0;transition:opacity .15s}.ev-mk:hover .ev-l,.ev-mk:hover .ev-pt{opacity:.9}
+.ev-mk .ev-l,.ev-mk .ev-pt{opacity:0;transition:opacity .15s;pointer-events:none}.ev-mk:hover .ev-l,.ev-mk:hover .ev-pt{opacity:.9}
 .ev-mk:focus{outline:none}
 .ev-mk:focus-visible circle{stroke:#fff}
 .chg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -916,7 +916,7 @@ function draw(){
       g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><line class="ev-l" x1="${e.x}" x2="${e.x}" y1="${cy}" y2="${sy-9}" stroke="${col}" stroke-dasharray="3 3"/><circle class="ev-pt" cx="${e.x}" cy="${cy}" r="4" fill="${col}"/>`;
       if(EVM===2)g+=`<path d="M${e.x-6},${sy-8}L${e.x+6},${sy-8}L${e.x},${sy+2}Z" fill="${col}" stroke="#1d1d1f" stroke-width="1.5"/>`;
       else g+=`<circle cx="${e.x}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.x},${sy})" fill="#0d0d0e">${ICO[ty]}</g>`;
-      if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?vis[k+1].x-14:W-R;if(e.x+14>lastR&&e.x+14+lw<nx){g+=`<text x="${e.x+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui" pointer-events="none">${esc(lab)}</text>`;lastR=e.x+14+lw}}
+      if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?vis[k+1].x-14:W-R;if(e.x+14>lastR&&e.x+14+lw<nx){g+=`<text x="${e.x+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui">${esc(lab)}</text>`;lastR=e.x+14+lw}}
       g+=`</g>`;e.ty=Math.max(cy-12,150);e.up=true});
     g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="rgba(255,255,255,.08)"/>`}
   svg.innerHTML=g;
