@@ -465,15 +465,18 @@ footer a{color:var(--teal-fg)}
   <div class="er-foot">
     <p class="er-verdict" id="erVerdict"></p>
     <div class="er-btns"><button type="button" id="erReplay" data-en="▶ Replay">▶ Ще раз</button><button type="button" class="er-share" id="erShare" data-en="Copy result to share">Скопіювати результат</button></div>
-    <p class="er-note" data-en="One drop a week at Steam Market prices (market value, before the Steam fee). “Kept” is the value of those items at today’s prices (estimate).">Один дроп на тиждень за ринковими цінами Steam Market (без урахування комісії). «Тримав» означає вартість цих предметів за сьогоднішніми цінами (оцінка).</p>
+    <p class="er-note" data-en="One drop a week at Steam Market prices (market value, before the Steam fee). “Kept” is the value of all items received so far at the prices of that week (estimate).">Один дроп на тиждень за ринковими цінами Steam Market (без урахування комісії). «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</p>
   </div>
 </section>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/history/weekly-drop-held.json',{cache:'no-cache'}).then(r=>r.json())]).then(([H,K])=>{
+Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/history/weekly-drop-held-series.json',{cache:'no-cache'}).then(r=>r.json())]).then(([H,K])=>{
   const ev=new Map(H.points.map(p=>[p.d,p.ev]));
-  const held=d=>{for(const p of K.periods){if(p.from<=d&&(!p.to||d<=p.to))return p.v}return 0};
+  // value of ONE drop from period j at the prices of week d (K.periods[j].v on a weekly grid from K.t0)
+  const KT0=Date.parse(K.t0),KST=K.step*864e5;
+  const pidx=d=>K.periods.findIndex(p=>p.from<=d&&(!p.to||d<=p.to));
+  const valAt=(j,t)=>{const p=K.periods[j];if(!p.v.length)return 0;const i=Math.floor((t-KT0)/KST)-p.o;return p.v[Math.max(0,Math.min(p.v.length-1,i))]};
   const first=H.points[0].d,last=H.points[H.points.length-1].d;
   const y0=+first.slice(0,4),y1=+last.slice(0,4);
   const box=$('erYears');let year=2018;
@@ -485,8 +488,12 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   const weeks=n=>{const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';return n.toLocaleString(LOC)+' '+T(pl,'weeks')};
   const fmtD=d=>new Date(d+'T00:00:00Z').toLocaleDateString(LOC,{month:'short',year:'numeric',timeZone:'UTC'});
   let W=[];// [{d,s,h}] cumulative
-  function build(){W=[];let s=0,h=0;const end=Date.parse(last);
-    for(let t=Math.max(Date.parse(year+'-01-01'),Date.parse(first));t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(ev.has(k)){s+=ev.get(k);h+=held(k);W.push({d:k,s,h})}}}
+  // s: sold right away (sum of each week's value at that week's prices)
+  // h: kept everything: every drop received so far, valued at the prices of week k
+  function build(){W=[];let s=0;const cnt=new Map(),end=Date.parse(last);
+    for(let t=Math.max(Date.parse(year+'-01-01'),Date.parse(first));t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(!ev.has(k))continue;
+      s+=ev.get(k);const j=pidx(k);if(j>=0)cnt.set(j,(cnt.get(j)||0)+1);
+      let h=0;cnt.forEach((c,jj)=>{h+=c*valAt(jj,t)});W.push({d:k,s,h})}}
   const cv=$('erCanvas'),ctx=cv.getContext('2d');
   const css=getComputedStyle(document.documentElement);
   const C={g:css.getPropertyValue('--green').trim()||'#22d18b',y:css.getPropertyValue('--yellow').trim()||'#f2c94c',line:'rgba(255,255,255,.08)',txt:'rgba(255,255,255,.45)'};
@@ -496,7 +503,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     if(!W.length)return;
     const L=8,R=w-8,Tp=14,B=h-26;
-    const max=Math.max(W[W.length-1].s,W[W.length-1].h)*1.08||1;
+    const max=W.reduce((m,p)=>Math.max(m,p.s,p.h),0)*1.08||1;
     const X=i=>L+(R-L)*(W.length>1?i/(W.length-1):1),Y=v=>B-(B-Tp)*v/max;
     // grid + axis years
     ctx.strokeStyle=C.line;ctx.lineWidth=1;for(let g=0;g<=4;g++){const yy=Tp+(B-Tp)*g/4;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke()}
