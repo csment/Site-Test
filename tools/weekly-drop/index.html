@@ -241,8 +241,6 @@ footer a{color:var(--teal-fg)}
 .ch-tip span{color:var(--fg-3)}
 .ch-tip b.pos,.ch-tip b.neg{display:inline;font-size:inherit}.ch-tip b.pos{color:var(--green)}.ch-tip b.neg{color:var(--red)}
 .ch-x{display:flex;gap:8px;padding:14px 26px 10px 82px}
-.ch-per{font-size:.86rem;color:var(--fg-3);padding-left:30px;min-height:1.2em}
-.ch-per b{font-weight:700}.ch-per b.pos{color:var(--green)}.ch-per b.neg{color:var(--red)}
 .ch-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ch-reset{border:1px solid var(--line);background:var(--panel);color:var(--fg-2);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.82rem;cursor:pointer}
 .ch-reset:hover{color:var(--fg)}
@@ -412,7 +410,6 @@ footer a{color:var(--teal-fg)}
   <div class="ch-head">
     <div class="ch-title">
       <div class="kicker"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg><span data-en="Weekly Drop Index history">Історія Weekly Drop Index</span></div>
-      <div class="ch-per" id="chPer"></div>
     </div>
     <div class="ch-src"><span data-en="Data<br>Source">Джерело<br>даних</span><b aria-label="Steam Market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
   </div>
@@ -921,7 +918,7 @@ function draw(){
   hit.addEventListener('pointermove',e=>{const i=idxAt(e);const p=data[i];
     if(sel){if(!sel.on&&Math.abs(e.clientX-sel.x0)>4)sel.on=true;
       if(sel.on){const a=Math.min(sel.i0,i),b=Math.max(sel.i0,i);const sr=$('chSel');sr.setAttribute('visibility','visible');sr.setAttribute('x',x(a));sr.setAttribute('width',Math.max(1,x(b)-x(a)));
-        $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=perHtml(data[a],data[b]);return}}
+        $('chHover').setAttribute('visibility','hidden');tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=((x(a)+x(b))/2)+'px';tip.style.top=(PT+10)+'px';tip.style.transform='translate(-50%,0)';tip.innerHTML=`<span>${fd(data[a].d)} → ${fd(data[b].d)}</span>`;return}}
     $('chHover').setAttribute('visibility','visible');$('chHl').setAttribute('x1',x(i));$('chHl').setAttribute('x2',x(i));$('chHd').setAttribute('cx',x(i));$('chHd').setAttribute('cy',y(p.v));
     evPin=-1;tip.classList.remove('ev-tip');tip.style.transform='';tip.hidden=false;tip.style.left=x(i)+'px';tip.style.top=y(p.v)+'px';tip.innerHTML=`<b>${money(p.v)}</b><span>${fd(p.d)}</span>`});
   hit.addEventListener('pointerleave',()=>{$('chHover').setAttribute('visibility','hidden');tip.hidden=true});
@@ -944,13 +941,10 @@ function draw(){
   $('chEvList').innerHTML=vis.map((e,k)=>`<li><button type="button" data-k="${k}" style="--c:${EVC[e.src]}" aria-pressed="false"><span class="n">${k+1}</span><span>${esc(e.t)}<span class="dt">${fdl(e)}</span></span></button></li>`).join('');
   $('chEvList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.k;evPin=evPin===k?-1:k;syncList();evPin<0?hideEv():showEv(k)}));
   if(evPin>=vis.length)evPin=-1;if(evPin>=0){syncList();showEv(evPin)}
-  $('chPer').innerHTML=perHtml(data[0],data[data.length-1]);
   let any=false;document.querySelectorAll('.ranges button').forEach(b=>{const on=!!b._v&&b._v[0]===va&&b._v[1]===vb&&!any;if(on)any=true;b.setAttribute('aria-pressed',on?'true':'false')});
   $('chReset').hidden=any;
   drawNav();
 }
-function perHtml(p0,p1){const pc=(p1.v-p0.v)/p0.v*100;const cls=pc<0?'neg':'pos';const sg=pc<0?'−':'+';
-  return `${fd(p0.d)} → ${fd(p1.d)} · ${money(p0.v)} → ${money(p1.v)} · <b class="${cls}">${sg}${Math.abs(pc).toFixed(1)}%</b>`}
 function drawNav(){const box=$('nvIn'),sv=$('nvSvg');const W=box.clientWidth,H=box.clientHeight,n=N();if(!W||n<2)return;
   const key=W+'x'+n;if(key!==navKey){navKey=key;
     const cols=Math.max(2,Math.floor(W/2)),mx=[];for(let c=0;c<cols;c++){const a=Math.floor(c*n/cols),b=Math.max(a+1,Math.floor((c+1)*n/cols));let m=0;for(let i=a;i<b;i++)m=Math.max(m,series[i].v);mx.push(m)}
