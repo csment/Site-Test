@@ -364,6 +364,55 @@ footer a{color:var(--teal-fg)}
 .er-verdict.on{opacity:1;transform:none}
 .er-btns{display:flex;gap:10px;flex-wrap:wrap}
 .er-share{background:var(--teal-bg)!important;color:var(--teal-fg)!important;border-color:rgba(54,227,178,.35)!important}
+/* earned block layout mockups: ?er=1..3 */
+.earned[class*="erv"]{display:grid;gap:14px 28px;padding:26px}
+.earned[class*="erv"] .er-head,.earned[class*="erv"] .er-stage,.earned[class*="erv"] .er-foot{display:contents}
+.earned[class*="erv"] h2{grid-area:title;margin:0}
+.earned[class*="erv"] .er-pick{grid-area:pick}
+.earned[class*="erv"] .er-vals{grid-area:vals}
+.earned[class*="erv"] .er-chart{grid-area:chart;margin:0}
+.earned[class*="erv"] .er-verdict{grid-area:verdict}
+.earned[class*="erv"] .er-btns{grid-area:btns}
+.earned[class*="erv"] .er-note{grid-area:note}
+.earned[class*="erv"] .er-val{justify-items:start;text-align:left;background:var(--panel-2,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:inset 0 -3px 0 var(--edge)}
+.earned[class*="erv"] .er-val.sold{--edge:var(--green)}.earned[class*="erv"] .er-val.held{--edge:var(--yellow)}
+.earned[class*="erv"] .er-val .k{font-size:.78rem}
+.earned[class*="erv"] .er-val b{font-size:2.3rem}
+.earned[class*="erv"] .er-verdict{opacity:1;transform:none}
+/* v1: sidebar */
+.earned.erv1{grid-template-columns:330px minmax(0,1fr);grid-template-areas:"title chart" "pick chart" "vals chart" "verdict chart" "btns chart" "note note";grid-template-rows:auto auto auto auto 1fr auto}
+.erv1 h2{font-size:1.6rem!important}
+.erv1 .er-pick{display:grid;gap:8px}.erv1 .er-q{font-size:.9rem;color:var(--fg-2)}
+.erv1 .er-years{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:visible}
+.erv1 .er-years button{padding:7px 0;font-size:.85rem;border-radius:9px;text-align:center}
+.erv1 .er-years button.on{transform:none;box-shadow:none}
+.erv1 .er-vals{display:grid;gap:10px;justify-content:stretch}
+.erv1 .er-chart{height:430px}
+.erv1 .er-verdict{font-size:1rem;color:var(--fg-2)}
+/* v2: sentence + tiles row */
+.earned.erv2{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title btns" "pick pick" "vals verdict" "chart chart" "note note"}
+.erv2 .er-years{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+.erv2 .er-years button{background:transparent;border:0;padding:6px 11px;font-size:.85rem;border-radius:8px}
+.erv2 .er-years button.on{background:var(--teal-bg);color:var(--teal-fg);box-shadow:none;transform:none}
+.erv2 .er-q{font-size:1rem;color:var(--fg-2)}
+.erv2 .er-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-content:stretch}
+.erv2 .er-verdict{align-self:stretch;display:grid;align-content:center;max-width:260px;font-size:1.05rem;border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:rgba(255,255,255,.03)}
+.erv2 .er-verdict b.x{display:block;font-size:2.3rem;font-weight:800;line-height:1.05;color:var(--fg)}
+.erv2 .er-btns{align-self:center}
+/* v3: numbers inside the chart */
+.earned.erv3{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title btns" "pick pick" "chart chart" "verdict verdict" "note note"}
+.earned.erv3 .er-vals{grid-area:chart;align-self:start;justify-self:start;z-index:2;display:grid;gap:4px;padding:12px 0 0 18px;pointer-events:none}
+.earned.erv3 .er-val{background:none;border:0;box-shadow:none;padding:0}
+.earned.erv3 .er-val b{font-size:2.6rem}
+.earned.erv3 .er-val .k{display:flex;align-items:center;gap:7px}.earned.erv3 .er-val .k::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--edge)}
+.earned.erv3 .er-chart{height:420px}
+.earned.erv3 .er-date{left:auto;right:12px}
+.earned.erv3 .er-years{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px}
+.earned.erv3 .er-years button{background:transparent;border:0;padding:6px 11px;font-size:.85rem;border-radius:8px}
+.earned.erv3 .er-years button.on{background:var(--teal-bg);color:var(--teal-fg);box-shadow:none;transform:none}
+.earned.erv3 .er-q{font-size:1rem;color:var(--fg-2)}
+.earned.erv3 .er-verdict{font-size:1.05rem}
+
 .er-note{margin:0;font-size:.8rem;color:var(--fg-3);max-width:80ch}
 @media (max-width:560px){.er-years{flex-wrap:wrap;overflow:visible}.er-years button{padding:9px 0;width:calc((100% - 24px)/4);font-size:.95rem}.er-head,.er-stage,.er-foot{padding-left:16px;padding-right:16px}.er-vals{justify-content:space-between;gap:12px}.er-val{justify-items:start;text-align:left}.er-val b{font-size:1.7rem}.er-val .k{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.er-verdict{transition:none}}
@@ -537,6 +586,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
     const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
     const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
+  {const v=+(new URLSearchParams(location.search).get('er')||0);if(v)$('earned').classList.add('erv'+v)}
   mark();build();draw(1);
   let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(x=>x.isIntersecting)){started=true;play();io.disconnect()}},{threshold:.35});io.observe($('earned'));
   $('erReplay').addEventListener('click',play);
