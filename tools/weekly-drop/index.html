@@ -418,7 +418,7 @@ footer a{color:var(--teal-fg)}
     <div class="ch-left"><div class="ranges" role="group" aria-label="Період" data-en-aria="Range">
       <button type="button" data-r="30" data-en="30D">30Д</button><button type="button" data-r="90" data-en="90D">90Д</button><button type="button" data-r="180" data-en="6M">6М</button><button type="button" data-r="365" aria-pressed="true" data-en="1Y">1Р</button>
     </div><button type="button" class="ch-reset" id="chReset" hidden data-en="Reset zoom">Скинути зум</button></div>
-    <span class="ch-hint" data-en="Drag the window below or select a stretch on the chart">Тягни віконце внизу або виділи відрізок на графіку</span>
+    <span class="ch-hint" data-en="Scroll to zoom, select a stretch or drag the window below">Крути коліщатко, виділи відрізок або тягни віконце внизу</span>
   </div>
   <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div></div>
   <div class="ch-x" id="chX"></div>
@@ -873,7 +873,7 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const money=x=>'$'+x.toFixed(2);
-let va=0,vb=0,raf=0,navKey='';
+let va=0,vb=0,raf=0,navKey='',geo=null;
 const N=()=>series.length;
 function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function setView(a,b,side){const n=N(),MIN=Math.min(7,n-1);a=Math.round(a);b=Math.round(b);
@@ -886,6 +886,7 @@ function draw(){
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const L=W<500?40:56,R=12,PT=vis.length?38:10,B=8;
   let lo=Math.min(...data.map(p=>p.v)),hi=Math.max(...data.map(p=>p.v));const ns=nice(lo,hi,W<500?4:7);if(ns.hi-ns.lo<ns.step*1.5){ns.lo-=ns.step;ns.hi+=ns.step}
+  geo={L,R,W};
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>PT+(H-PT-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
   const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
@@ -967,6 +968,13 @@ function drawNav(){const box=$('nvIn'),sv=$('nvSvg');const W=box.clientWidth,H=b
 })();
 document.querySelector('.ranges').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b._v)setView(b._v[0],b._v[1])});
 $('chReset').addEventListener('click',()=>setView(0,N()-1));
+// wheel zoom anchored at the cursor; at the zoom limits the page scrolls as usual
+$('chPlot').addEventListener('wheel',e=>{const n=N();if(n<3||!geo)return;const r=$('chSvg').getBoundingClientRect();
+  const fx=(e.clientX-r.left-geo.L)/(geo.W-geo.L-geo.R);if(fx<0||fx>1)return;
+  const d=(e.deltaY||e.deltaX)*(e.deltaMode===1?33:e.deltaMode===2?400:1);if(!d)return;
+  const wd=vb-va,MIN=Math.min(7,n-1);let nw=Math.round(wd*Math.exp(d*0.0025));if(nw===wd)nw+=d>0?1:-1;nw=Math.max(MIN,Math.min(n-1,nw));
+  if(nw===wd)return;e.preventDefault();$('chTip').hidden=true;
+  const a=Math.round(va+fx*wd-fx*nw);setView(a,a+nw)},{passive:false});
 function changes(){
   const now=series[series.length-1].v;
   const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
