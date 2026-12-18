@@ -905,7 +905,7 @@ function draw(){
   g+=`<rect id="chSel" y="${PT}" height="${H-PT-B}" width="0" fill="rgba(54,227,178,.12)" stroke="rgba(54,227,178,.6)" visibility="hidden"/><g id="chHover" visibility="hidden"><line id="chHl" y1="${PT}" y2="${H-B}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/><circle id="chHd" r="5" fill="#22d18b" stroke="#fff" stroke-width="2"/></g><rect x="${L}" y="0" width="${W-L-R}" height="${H-B}" fill="transparent" id="chHit"/>`;
   vis.forEach(e=>{e.cy=null});if(!EVM){vis.forEach((e,k)=>{g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><circle cx="${e.x}" cy="${12+e.row*22}" r="10" fill="${EVC[e.src]}" stroke="#1d1d1f" stroke-width="2"/><text x="${e.x}" y="${12+e.row*22+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d0d0e" font-family="Inter,system-ui" pointer-events="none">${k+1}</text></g>`});vis.forEach(e=>{e.ty=12+e.row*22+16;e.up=false})}
   else{const TY=e=>/кейс|case|clutch|terminal/i.test(e.t_en||e.t)?'case':/^\+|inferno/i.test(e.t)?'col':'rule';
-    const ICO={case:'<rect x="-5" y="-2.5" width="10" height="7" rx="1.5"/><rect x="-2.5" y="-5" width="5" height="3" rx="1"/>',
+    const ICO={case:'<path d="M-6 -1.4L-2.6 -4.6H6V2L2.6 5.2H-6Z"/><path d="M-6 -1.4H2.6L6 -4.6M2.6 -1.4V5.2M-6 0.6H2.6L6 -2.6M-2.8 -1.4L0.6 -4.6M-0.1 -1.4L3.3 -4.6" fill="none" stroke="var(--evc)" stroke-width=".75"/><path d="M-2.2 1.6L-1 2.8L-2.2 4L-3.4 2.8Z" fill="var(--evc)"/>',
       col:'<polygon points="0,-5.5 1.6,-1.8 5.4,-1.7 2.5,0.8 3.4,4.6 0,2.5 -3.4,4.6 -2.5,0.8 -5.4,-1.7 -1.6,-1.8"/>',
       rule:'<path d="M-3.5 5.5V-5.5" stroke="#0d0d0e" stroke-width="1.6" fill="none"/><path d="M-3.5 -5H4.5L2.8 -2.2 4.5 0.6H-3.5Z"/>'};
     const TC={case:'#f1c75b',col:'#36e3b2',rule:'#c9c9cf'};
@@ -915,7 +915,7 @@ function draw(){
       const col=EVM===2?EVC[e.src]:TC[ty];
       g+=`<g class="ev-mk" data-k="${k}" tabindex="0" role="button" aria-label="${esc(e.t)}"><line class="ev-l" x1="${e.x}" x2="${e.x}" y1="${cy}" y2="${sy-9}" stroke="${col}" stroke-dasharray="3 3"/><circle class="ev-pt" cx="${e.x}" cy="${cy}" r="4" fill="${col}"/>`;
       if(EVM===2)g+=`<path d="M${e.x-6},${sy-8}L${e.x+6},${sy-8}L${e.x},${sy+2}Z" fill="${col}" stroke="#1d1d1f" stroke-width="1.5"/>`;
-      else g+=`<circle cx="${e.x}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.x},${sy})" fill="#0d0d0e">${ICO[ty]}</g>`;
+      else g+=`<circle cx="${e.x}" cy="${sy}" r="10" fill="${col}" stroke="#1d1d1f" stroke-width="2"/><g transform="translate(${e.x},${sy})" fill="#0d0d0e" style="--evc:${col}">${ICO[ty]}</g>`;
       if(EVM===4){const lab=(e.t||'').replace(/^\+\s*/,'').slice(0,26);const lw=lab.length*6.4+8;const nx=vis[k+1]?vis[k+1].x-14:W-R;if(e.x+14>lastR&&e.x+14+lw<nx){g+=`<text x="${e.x+14}" y="${sy+4}" fill="rgba(255,255,255,.7)" font-size="11.5" font-weight="600" font-family="Inter,system-ui">${esc(lab)}</text>`;lastR=e.x+14+lw}}
       g+=`</g>`;e.ty=Math.max(cy-12,150);e.up=true});
     g+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="rgba(255,255,255,.08)"/>`}
