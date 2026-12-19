@@ -560,9 +560,11 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     const n0=Math.max(1,Math.min(W.length,k)),live=n0<W.length;
     let vm=0;for(let i=0;i<Math.ceil(n0)&&i<W.length;i++)vm=Math.max(vm,W[i].s,W[i].h);
     const fullMax=W.reduce((m,p)=>Math.max(m,p.s,p.h),0)*1.08||1;
-    if(live){zMax=zMax?Math.max(vm*1.02,zMax+(vm*1.15-zMax)*.12):vm*1.15}
+    const pr=n0/W.length,hr=1.2-.12*Math.min(1,pr*pr);// headroom shrinks to the final 1.08
+    const tSpan=Math.min(W.length-1,Math.max((n0-1)/.72,(W.length-1)*.2));// the line tip stays at ~72% of the width
+    if(live){zMax=zMax?Math.max(vm*1.06,zMax+(vm*hr-zMax)*.09):vm*hr;zSpan=zSpan?Math.max(n0-1,zSpan+(tSpan-zSpan)*.06):tSpan}
     const max=live?Math.max(zMax,fullMax*.01):fullMax;
-    const span=live?Math.max(n0-1,(W.length-1)*.18):W.length-1;
+    const span=live?zSpan:W.length-1;
     const X=i=>L+(R-L)*(W.length>1?i/span:1),Y=v=>B-(B-Tp)*v/max;
     // grid + axis years
     ctx.strokeStyle=C.line;ctx.lineWidth=1;for(let g=0;g<=4;g++){const yy=Tp+(B-Tp)*g/4;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke()}
@@ -581,12 +583,12 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     const cur=W[Math.min(W.length-1,full-1>=0?full-1:0)];
     $('erSold').textContent=money(cur.s);$('erHeld').textContent=money(cur.h);$('erDate').textContent=fmtD(cur.d);
   }
-  let raf=null,shown=0,zMax=0;
+  let raf=null,shown=0,zMax=0,zSpan=0;
   function finish(){const e=W[W.length-1];if(!e)return;shown=W.length;draw(W.length);
     $('erSoldS').textContent=[weeks(W.length),uah(e.s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[weeks(W.length),uah(e.h)].filter(Boolean).join(' · ');
     const r=e.h/e.s;$('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
     $('erVerdict').classList.add('on')}
-  function play(){cancelAnimationFrame(raf);shown=0;zMax=0;hov=null;$('erTip').hidden=true;$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
+  function play(){cancelAnimationFrame(raf);shown=0;zMax=0;zSpan=0;hov=null;$('erTip').hidden=true;$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
     const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
     const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
