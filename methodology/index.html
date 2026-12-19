@@ -102,7 +102,7 @@ footer a{color:var(--teal-fg)}
 <nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></nav>
 <section class="panel doc" lang="uk" data-l="uk">
 <h1>Як ми рахуємо</h1>
-<p>Оновлено 11 грудня 2026 року. Тут описано, звідки беруться цифри у <a href="../tools/weekly-drop/">Weekly Drop Index</a>, що з них точні дані, а що оцінка.</p>
+<p>Оновлено 20 грудня 2026 року. Тут описано, звідки беруться цифри у <a href="../tools/weekly-drop/">Weekly Drop Index</a>, що з них точні дані, а що оцінка.</p>
 <h2>1. Що випадає: пул дропу</h2>
 <p>Список кейсів і колекцій, які зараз випадають, ми ведемо в таблиці періодів на сторінці Weekly Drop Index. Кожна зміна має дату і джерело: оновлення Valve, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, гайди та трекери спільноти. Періоди CS:GO (2013–2023) відновлені за архівними гайдами Steam, і там, де дата чи склад неточні, ми це позначаємо.</p>
 <p>Valve не публікує шанси дропу. Тому ваги кейсів, склад пакета і шанси рідкісності нижче є оцінками спільноти, а не офіційними даними.</p>
@@ -116,7 +116,7 @@ footer a{color:var(--teal-fg)}
 <li>Середню вартість рахуємо точно, за ймовірностями всіх предметів, тому вона збігається з графіком історії. Окремо розігруємо 200 000 пакетів, щоб оцінити, як часто трапляються дорогі тижні (шанс дропу дорожче $1).</li>
 </ul>
 <h2>3. Ціни</h2>
-<p>Ціни беремо зі Steam Market: середня ціна продажу за останню добу (через публічний файл <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a>). Це ринкова вартість предметів: комісію Steam (близько 13%) не віднімаємо, тож якщо продаватимеш, на гаманець прийде приблизно на 13% менше. Віднімати комісію можна в налаштуваннях розрахунку. Ціни оновлюються щоранку, зазвичай між 7 і 9 годиною за Києвом. Гривні рахуємо за курсом, вказаним біля цифри.</p>
+<p>Ціни беремо зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Середні ціни продажу за 24 години, 7 і 30 днів можна обрати в налаштуваннях розрахунку. Це ринкова вартість предметів: комісію Steam (близько 13%) не віднімаємо, тож якщо продаватимеш, на гаманець прийде приблизно на 13% менше. Віднімати комісію можна в налаштуваннях розрахунку. Ціни оновлюються щогодини. Гривні рахуємо за курсом, вказаним біля цифри.</p>
 <h2>4. Історія з 2014 року</h2>
 <ul>
 <li>Історичні ціни: щоденні ціни Steam Market для кожного предмета пулу.</li>
@@ -124,7 +124,7 @@ footer a{color:var(--teal-fg)}
 <li>CS:GO (до 27 вересня 2023): гравець отримував один предмет на тиждень, тому рахуємо середню вартість одного предмета з тодішнього пулу.</li>
 <li>CS2 (з 28 вересня 2023): пакет «2 з 4», як описано вище.</li>
 <li>З грудня 2026 року точки графіка додаються щодня з тих самих цін, що й головна цифра.</li>
-<li>Блок «Скільки ти заробив»: «продавав одразу» — сума середньої вартості дропу кожного тижня на момент дропу; «тримав досі» — вартість дропу кожного періоду за цінами Steam станом на 9 грудня 2026 (для CS2 знову 2 найдорожчі з 4, але вже за сьогоднішніми цінами). Обидва числа є очікуваними значеннями, а не дропом конкретної людини.</li>
+<li>Блок «Скільки ти заробив»: «продавав одразу» — сума середньої вартості дропу кожного тижня на момент дропу; «тримав досі» — вартість усіх отриманих на той момент дропів за цінами Steam того самого тижня (для CS2 знову 2 найдорожчі з 4). Лінія щотижня оновлюється за свіжими цінами, тож рухається разом із ринком. Обидва числа є очікуваними значеннями, а не дропом конкретної людини.</li>
 </ul>
 <h2>5. Обмеження</h2>
 <ul>
@@ -138,7 +138,7 @@ footer a{color:var(--teal-fg)}
 </section>
 <section class="panel doc" lang="en" data-l="en" hidden>
 <h1>How we calculate</h1>
-<p>Updated 11 December 2026. This page explains where the numbers in the <a href="../tools/weekly-drop/?lang=en">Weekly Drop Index</a> come from, which of them are hard data and which are estimates.</p>
+<p>Updated 20 December 2026. This page explains where the numbers in the <a href="../tools/weekly-drop/?lang=en">Weekly Drop Index</a> come from, which of them are hard data and which are estimates.</p>
 <h2>1. What drops: the pool</h2>
 <p>We keep the list of cases and collections that currently drop in the period table on the Weekly Drop Index page. Each change has a date and a source: Valve updates, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, community guides and trackers. CS:GO periods (2013–2023) are reconstructed from archived Steam guides, and we flag dates or contents that are uncertain.</p>
 <p>Valve does not publish drop odds. So the case weights, package makeup and rarity odds below are community estimates, not official data.</p>
@@ -152,7 +152,7 @@ footer a{color:var(--teal-fg)}
 <li>The average value is calculated exactly from the probabilities of every item, so it matches the history chart. Separately we simulate 200,000 packages to estimate how often expensive weeks happen (chance of a drop over $1).</li>
 </ul>
 <h2>3. Prices</h2>
-<p>Prices come from the Steam Market: the average sale price over the last 24 hours (via the public <a href="https://prices.csgotrader.app/latest/steam.json" target="_blank" rel="noopener">CSGO Trader</a> file). This is the market value: we do not subtract the Steam fee (about 13%), so if you sell, your wallet gets roughly 13% less. You can switch the fee on in the calculation settings. Prices update every morning, usually between 05:00 and 07:00 UTC.</p>
+<p>Prices come from the Steam Market: the lowest current listing, i.e. what the item costs to buy right now. 24-hour, 7-day and 30-day average sale prices are available in the calculation settings. This is the market value: we do not subtract the Steam fee (about 13%), so if you sell, your wallet gets roughly 13% less. You can switch the fee on in the calculation settings. Prices update every hour.</p>
 <h2>4. History since 2014</h2>
 <ul>
 <li>Historical prices: daily Steam Market prices for every item in the pool.</li>
@@ -160,7 +160,7 @@ footer a{color:var(--teal-fg)}
 <li>CS:GO (until 27 September 2023): players got one item a week, so we use the average value of one item from the pool at the time.</li>
 <li>CS2 (from 28 September 2023): the "keep 2 of 4" package described above.</li>
 <li>Since December 2026, a new point is added every day from the same prices as the headline number.</li>
-<li>The "How much has the Weekly Drop earned you" block: "sold right away" adds up the average drop value of each week at the time of the drop; "kept until today" values each period's drop at Steam prices as of 9 December 2026 (for CS2 again the 2 most valuable of 4, at today's prices). Both are expected values, not any specific player's drops.</li>
+<li>The "How much has the Weekly Drop earned you" block: "sold right away" adds up the average drop value of each week at the time of the drop; "kept until today" values all drops received so far at the Steam prices of that same week (for CS2 again the 2 most valuable of 4). The line gets a new point every week at fresh prices, so it moves with the market. Both are expected values, not any specific player's drops.</li>
 </ul>
 <h2>5. Limitations</h2>
 <ul>
