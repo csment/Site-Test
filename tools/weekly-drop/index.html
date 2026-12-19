@@ -542,7 +542,9 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   function build(){W=[];let s=0;const cnt=new Map(),end=Date.parse(last);
     for(let t=Math.max(Date.parse(year+'-01-01'),Date.parse(first));t<=end;t+=7*864e5){const k=new Date(t).toISOString().slice(0,10);if(!ev.has(k))continue;
       s+=ev.get(k);const j=pidx(k);if(j>=0)cnt.set(j,(cnt.get(j)||0)+1);
-      let h=0;cnt.forEach((c,jj)=>{h+=c*valAt(jj,t)});W.push({d:k,s,h})}}
+      let h=0;cnt.forEach((c,jj)=>{h+=c*valAt(jj,t)});W.push({d:k,s,h})}
+    // the bigger sum goes on top
+    const e=W[W.length-1],hTop=e&&e.h>e.s;document.querySelector('.er-val.held').style.order=hTop?-1:0}
   const cv=$('erCanvas'),ctx=cv.getContext('2d');
   const css=getComputedStyle(document.documentElement);
   const C={g:css.getPropertyValue('--green').trim()||'#22d18b',y:css.getPropertyValue('--yellow').trim()||'#f2c94c',line:'rgba(255,255,255,.08)',txt:'rgba(255,255,255,.45)'};
