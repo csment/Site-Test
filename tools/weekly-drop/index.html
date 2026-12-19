@@ -561,9 +561,10 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     let vm=0;for(let i=0;i<Math.ceil(n0)&&i<W.length;i++)vm=Math.max(vm,W[i].s,W[i].h);
     const fullMax=W.reduce((m,p)=>Math.max(m,p.s,p.h),0)*1.08||1;
     const pr=n0/W.length,hr=1.2-.12*Math.min(1,pr*pr);// headroom shrinks to the final 1.08
-    const tSpan=Math.min(W.length-1,Math.max((n0-1)/.72,(W.length-1)*.2));// the line tip stays at ~72% of the width
+    const tSpan=Math.min(W.length-1,Math.max((n0-1)/.72,(W.length-1)*.25));// the line tip stays at ~72% of the width
     if(live){zMax=zMax?Math.max(vm*1.06,zMax+(vm*hr-zMax)*.09):vm*hr;zSpan=zSpan?Math.max(n0-1,zSpan+(tSpan-zSpan)*.06):tSpan}
-    const max=live?Math.max(zMax,fullMax*.01):fullMax;
+    let fl=0;for(let i=0,m=Math.round((W.length-1)*.25);i<=m;i++)fl=Math.max(fl,W[i].s,W[i].h);// never zoom in closer than the first quarter of the period
+    const max=live?Math.max(zMax,fl*.8,fullMax*.01):fullMax;
     const span=live?zSpan:W.length-1;
     const X=i=>L+(R-L)*(W.length>1?i/span:1),Y=v=>B-(B-Tp)*v/max;
     // grid + axis years
@@ -590,7 +591,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     $('erVerdict').classList.add('on')}
   function play(){cancelAnimationFrame(raf);shown=0;zMax=0;zSpan=0;hov=null;$('erTip').hidden=true;$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
-    const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
+    const dur=Math.min(6000,3200+W.length*4),t0=performance.now();
     const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
   build();draw(1);
   // gated: show a static blurred chart until the visitor picks a year
