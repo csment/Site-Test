@@ -406,6 +406,20 @@ footer a{color:var(--teal-fg)}
 .earned .er-chart canvas,.earned .er-vals{transition:filter .5s,opacity .5s}
 .earned.gated .er-pick,.earned.gated .er-btns,.earned.gated .er-verdict,.earned.gated .er-date{visibility:hidden}
 .earned.gated .er-chart{pointer-events:none}
+/* gate year picker mockups ?gt=1..3 */
+.gt1 .er-gate-years{display:flex;gap:2px;background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:5px}
+.gt1 .er-gate-years button{background:transparent;border:0;padding:9px 12px;font-size:.95rem}
+.gt1 .er-gate-years button:hover{background:var(--teal-bg)}
+.gt2 .er-gate-years{display:grid;grid-template-columns:auto auto;gap:10px 14px;align-items:center}
+.gt2 .er-gate-years .lab{font:800 .75rem var(--f-body);letter-spacing:.08em;color:var(--fg-3);text-align:right}
+.gt2 .er-gate-years .row{display:flex;gap:6px}
+.gt2 .er-gate-years button{padding:9px 12px;font-size:.95rem}
+.gt3 .er-gate-years{display:grid;grid-template-columns:repeat(13,1fr);width:min(760px,70vw);position:relative;padding-top:6px}
+.gt3 .er-gate-years::before{content:"";position:absolute;left:3.8%;right:3.8%;top:15px;height:2px;background:linear-gradient(90deg,var(--line),rgba(54,227,178,.5))}
+.gt3 .er-gate-years button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:10px;font-size:.9rem;color:var(--fg-2)}
+.gt3 .er-gate-years button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--chip);border:2px solid var(--line);position:relative;z-index:1;transition:.15s}
+.gt3 .er-gate-years button:hover{background:none;color:var(--teal-fg)}
+.gt3 .er-gate-years button:hover::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(34,209,139,.2);transform:scale(1.15)}
 .er-note{margin:0;font-size:.8rem;color:var(--fg-3);max-width:80ch}
 @media (max-width:560px){.er-years{flex-wrap:wrap;overflow:visible}.er-years button{padding:9px 0;width:calc((100% - 24px)/4);font-size:.95rem}.er-head,.er-stage,.er-foot{padding-left:16px;padding-right:16px}.er-vals{justify-content:space-between;gap:12px}.er-val{justify-items:start;text-align:left}.er-val b{font-size:1.7rem}.er-val .k{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.er-verdict{transition:none}}
@@ -585,6 +599,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   build();draw(1);
   // gated: show a static blurred chart until the visitor picks a year
   const gb=$('erGateYears');for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.addEventListener('click',()=>{year=y;$('earned').classList.remove('gated');mark();build();play()});gb.appendChild(b)}
+  {const v=+(new URLSearchParams(location.search).get('gt')||0);if(v)$('earned').classList.add('gt'+v);if(v===2){const bs=[...gb.children];gb.innerHTML='';[['CS:GO',bs.filter(b=>+b.textContent<2023)],['CS2',bs.filter(b=>+b.textContent>=2023)]].forEach(([l,a])=>{const s=document.createElement('span');s.className='lab';s.textContent=l;const r=document.createElement('div');r.className='row';a.forEach(b=>r.appendChild(b));gb.append(s,r)})}}
   box.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-checked',false)});
   draw(W.length);
   $('erReplay').addEventListener('click',play);
