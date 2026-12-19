@@ -605,7 +605,9 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   cv.addEventListener('pointermove',ev=>{if(!G||shown<W.length||W.length<2)return;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left;
     const i=Math.max(0,Math.min(W.length-1,Math.round((x-G.L)/(G.R-G.L)*(W.length-1))));if(i===hov)return;hov=i;draw(W.length);
     const p=W[i];tip.innerHTML=`<span class="d">${fdy(p.d)}</span><span class="r"><i style="background:${C.g}"></i>${T('Продавав одразу','Sold right away')}<b>${money(p.s)}</b></span><span class="r"><i style="background:${C.y}"></i>${T('Тримав','Kept')}<b>${money(p.h)}</b></span>`;
-    tip.hidden=false;const hx=G.L+(G.R-G.L)*i/(W.length-1),tw=tip.offsetWidth;tip.style.left=(hx+14+tw>r.width?hx-14-tw:hx+14)+'px'});
+    tip.hidden=false;const hx=G.L+(G.R-G.L)*i/(W.length-1),tw=tip.offsetWidth;const tl=hx+14+tw>r.width?hx-14-tw:hx+14;tip.style.left=tl+'px';
+    // keep the tooltip clear of the sums in the top-left corner
+    const vb=document.querySelector('.er-vals').getBoundingClientRect(),vr=vb.right-r.left,vbot=vb.bottom-r.top;tip.style.top=(tl<vr+8?vbot+10:8)+'px'});
   cv.addEventListener('pointerleave',()=>{hov=null;tip.hidden=true;if(shown>=W.length)draw(W.length)});
   addEventListener('resize',()=>{cv.width=0;draw(shown||W.length)});
   const u=$('uah');if(u)u.addEventListener('input',finish);
