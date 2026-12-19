@@ -393,6 +393,19 @@ footer a{color:var(--teal-fg)}
 .earned.erv3 .er-q{font-size:1rem;color:var(--fg-2)}
 .earned.erv3 .er-verdict{font-size:1.05rem}
 
+/* gate: blurred chart under a year picker until the visitor picks a year */
+.er-gate{display:none}
+.earned.gated .er-gate{grid-area:chart;z-index:3;display:grid;place-items:center;align-self:stretch;justify-self:stretch}
+.er-gate-card{display:grid;gap:14px;justify-items:center;text-align:center;background:rgba(18,18,20,.82);border:1px solid var(--line);border-radius:20px;padding:26px 30px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+.er-gate-card h3{margin:0;font:800 1.5rem var(--f-head,var(--f-body));color:var(--fg)}
+.er-gate-card p{margin:0;color:var(--fg-2);font-size:.95rem}
+.er-gate-years{display:grid;grid-template-columns:repeat(7,auto);gap:8px}
+.er-gate-years button{font:800 1rem var(--f-body);padding:10px 14px;border-radius:12px;background:var(--chip);color:var(--fg);border:1px solid var(--line);cursor:pointer}
+.er-gate-years button:hover{background:var(--teal-bg);color:var(--teal-fg);border-color:rgba(54,227,178,.45)}
+.earned.gated .er-chart canvas,.earned.gated .er-vals{filter:blur(7px);opacity:.55;transition:filter .5s,opacity .5s}
+.earned .er-chart canvas,.earned .er-vals{transition:filter .5s,opacity .5s}
+.earned.gated .er-pick,.earned.gated .er-btns,.earned.gated .er-verdict,.earned.gated .er-date{visibility:hidden}
+.earned.gated .er-chart{pointer-events:none}
 .er-note{margin:0;font-size:.8rem;color:var(--fg-3);max-width:80ch}
 @media (max-width:560px){.er-years{flex-wrap:wrap;overflow:visible}.er-years button{padding:9px 0;width:calc((100% - 24px)/4);font-size:.95rem}.er-head,.er-stage,.er-foot{padding-left:16px;padding-right:16px}.er-vals{justify-content:space-between;gap:12px}.er-val{justify-items:start;text-align:left}.er-val b{font-size:1.7rem}.er-val .k{font-size:.72rem}}
 @media (prefers-reduced-motion:reduce){.er-verdict{transition:none}}
@@ -484,7 +497,7 @@ footer a{color:var(--teal-fg)}
 
 <div class="chg" id="chChg"></div>
 
-<section class="panel earned erv3" id="earned" aria-labelledby="erTitle">
+<section class="panel earned erv3 gated" id="earned" aria-labelledby="erTitle">
   <div class="er-head">
     <h2 id="erTitle" data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop</h2>
     <div class="er-pick"><span class="er-q" data-en="I play CS since">Граю в CS з</span><div class="er-years" id="erYears" role="radiogroup" aria-label="Рік" data-en-aria="Year"></div></div>
@@ -494,6 +507,7 @@ footer a{color:var(--teal-fg)}
       <div class="er-val sold"><span class="k" data-en="Sold every drop right away">Продавав кожен дроп одразу</span><b id="erSold">$0.00</b><span class="s" id="erSoldS"></span></div>
       <div class="er-val held"><span class="k" data-en="Kept everything until today">Тримав усе досі</span><b id="erHeld">$0.00</b><span class="s" id="erHeldS"></span></div>
     </div>
+    <div class="er-gate" id="erGate"><div class="er-gate-card"><h3 data-en="Since when do you play CS?">З якого року ти граєш у CS?</h3><p data-en="Pick a year and see what one drop a week added up to">Обери рік і подивись, скільки набігло з одного дропу на тиждень</p><div class="er-gate-years" id="erGateYears"></div></div></div>
     <div class="er-chart"><canvas id="erCanvas" aria-hidden="true"></canvas><div class="er-tip" id="erTip" hidden></div><span class="er-date" id="erDate"></span></div>
   </div>
   <div class="er-foot">
@@ -566,8 +580,11 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
     const dur=Math.min(6000,1800+W.length*6),t0=performance.now();
     const tick=t=>{const p=Math.min(1,(t-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(1+e*(W.length-1));if(p<1)raf=requestAnimationFrame(tick);else finish()};raf=requestAnimationFrame(tick)}
-  mark();build();draw(1);
-  let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(x=>x.isIntersecting)){started=true;play();io.disconnect()}},{threshold:.35});io.observe($('earned'));
+  build();draw(1);
+  // gated: show a static blurred chart until the visitor picks a year
+  const gb=$('erGateYears');for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.addEventListener('click',()=>{year=y;$('earned').classList.remove('gated');mark();build();play()});gb.appendChild(b)}
+  box.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-checked',false)});
+  draw(W.length);
   $('erReplay').addEventListener('click',play);
   // hover: crosshair + values of both lines at that week (only once the animation has finished)
   const tip=$('erTip');
