@@ -383,7 +383,7 @@ const fmt2=v=>'$'+v.toFixed(2);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 Promise.all([fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/pool.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json())]).then(([D,P,PR])=>{
   const IM=Object.assign({},PR.img||{},D.img||{});
-  const rows=Object.keys(P.rareCases||{}).map(n=>{const r=(D.rare||{})[n]||{};return {n,p:r.d24??r.d7??r.d30,meta:P.rareCases[n]}}).sort((a,b)=>(b.p||0)-(a.p||0));
+  const rows=Object.keys(P.rareCases||{}).map(n=>{const r=(D.rare||{})[n]||{};return {n,p:r.live??r.d24??r.d7??r.d30,meta:P.rareCases[n]}}).sort((a,b)=>(b.p||0)-(a.p||0));
   $('rpN').textContent=rows.length;
   $('rpSum').textContent=fmt2(rows.reduce((a,r)=>a+(r.p||0),0));
   $('rareGrid').innerHTML=rows.map(r=>`<div class="card on"><div class="name">${esc(/^CS:GO Weapon/.test(r.n)?r.n:r.n.replace(/ Weapon Case$/,'').replace(/ Case$/,''))}${r.meta.unsure?' <span class="muted" title="'+T('Не підтверджено','Unconfirmed')+'">~</span>':''}</div><div class="pic">${IM[r.n]?`<img src="../../${esc(IM[r.n])}" alt="" loading="lazy">`:''}</div>
