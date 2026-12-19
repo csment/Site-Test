@@ -399,9 +399,11 @@ footer a{color:var(--teal-fg)}
 .er-gate-card{display:grid;gap:14px;justify-items:center;text-align:center;background:rgba(18,18,20,.82);border:1px solid var(--line);border-radius:20px;padding:26px 30px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
 .er-gate-card h3{margin:0;font:800 1.5rem var(--f-head,var(--f-body));color:var(--fg)}
 .er-gate-card p{margin:0;color:var(--fg-2);font-size:.95rem}
-.er-gate-years{display:grid;grid-template-columns:repeat(7,auto);gap:8px}
-.er-gate-years button{font:800 1rem var(--f-body);padding:10px 14px;border-radius:12px;background:var(--chip);color:var(--fg);border:1px solid var(--line);cursor:pointer}
-.er-gate-years button:hover{background:var(--teal-bg);color:var(--teal-fg);border-color:rgba(54,227,178,.45)}
+.er-gate-years{display:flex;background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:5px}
+.er-gate-years button{position:relative;font:800 .95rem var(--f-body);padding:9px 13px;border-radius:9px;background:transparent;color:var(--fg);border:0;cursor:pointer;transition:background .15s,color .15s}
+.er-gate-years button+button::before{content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:var(--line)}
+.er-gate-years button:hover{background:var(--teal-bg);color:var(--teal-fg)}
+.er-gate-years button:hover::before,.er-gate-years button:hover+button::before{opacity:0}
 .earned.gated .er-chart canvas,.earned.gated .er-vals{filter:blur(7px);opacity:.55;transition:filter .5s,opacity .5s}
 .earned .er-chart canvas,.earned .er-vals{transition:filter .5s,opacity .5s}
 .earned.gated .er-pick,.earned.gated .er-btns,.earned.gated .er-verdict,.earned.gated .er-date{visibility:hidden}
