@@ -20,6 +20,8 @@ jobs:
         run: python3 scripts/update_prices.py
       - name: Add today's point to the value history
         run: python3 scripts/append_history.py
+      - name: Extend the "kept every drop" line with this week's prices
+        run: python3 scripts/extend_held.py
       - name: Commit if changed
         run: |
           if git diff --quiet data/weekly-drop.json && [ -z "$(git status --porcelain data/history)" ]; then
@@ -28,6 +30,6 @@ jobs:
           fi
           git config user.name "csment-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly-drop.json data/history/weekly-drop.json
+          git add data/weekly-drop.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json
           git commit -m "Update Steam prices $(date -u +%Y-%m-%d)"
           git push
