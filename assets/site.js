@@ -66,7 +66,6 @@
     + '.sf .sf-mail svg{width:20px;height:20px;flex:none}'
     + '.sf .sf-legal{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:.82rem;color:rgba(255,255,255,.48)}'
     + '.sf .sf-legal a{color:rgba(255,255,255,.72);text-decoration:none}'
-    + '.sf .sf-disc{position:relative;margin:0 0 14px;font-size:.78rem;line-height:1.55;color:rgba(255,255,255,.4);max-width:none}'
     + '.sf .sf-legal a:hover{color:#36e3b2}'
     + '.sf a:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}'
     + '@media (max-width:820px){.sf .sf-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sf .sf-cols>:first-child{grid-column:1/-1}}'
@@ -83,8 +82,7 @@
       + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'wrapped-2026/">CS2 Wrapped 2026</a></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li><li><a href="' + ROOT + 'about/' + (en() ? '?lang=en' : '') + '">' + T('Про CSMENT', 'About CSMENT') + '</a></li></ul></div>'
       + '<div><h3>' + T('Співпраця та реклама', 'Partnerships and ads') + '</h3><p>' + T('Інтеграції, банери на сайті, спільні проєкти.', 'Sponsored content, site banners, joint projects.') + '</p>'
       + '<a class="sf-mail" href="mailto:' + MAIL + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>' + MAIL + '</a></div>'
-      + '</div><p class="sf-disc">' + T('Усі кейси, предмети та їхні зображення належать Valve Corporation; CSMENT не повʼязаний з Valve. Valve не публікує шанси дропу, тому ймовірності на сайті є оцінками за даними спільноти й можуть відрізнятися від реальних. Ціни та історичні розрахунки базуються на даних Steam Community Market і є оцінками, а не фінансовою порадою: минулі результати не гарантують майбутніх.', 'All cases, items and their images are the property of Valve Corporation; CSMENT is not affiliated with Valve. Valve does not publish drop odds, so the probabilities on this site are estimates based on community data and may differ from the real ones. Prices and historical calculations are based on Steam Community Market data and are estimates, not financial advice: past performance does not guarantee future results.') + '</p>'
-      + '<div class="sf-legal"><span>© 2026 CSMENT</span>'
+      + '</div><div class="sf-legal"><span>© 2026 CSMENT. ' + T('Не є фінансовою порадою. Ціни: Steam Market. Не повʼязаний з Valve Corporation.', 'Not financial advice. Prices: Steam Market. Not affiliated with Valve Corporation.') + '</span>'
       + '<span><a href="' + ROOT + 'privacy/' + (en() ? '?lang=en' : '') + '">' + T('Конфіденційність', 'Privacy') + '</a> · <a href="#" data-consent-open>Cookie</a></span></div>';
   }
 
