@@ -1550,15 +1550,15 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #armidx{position:relative}
 #armidx>*:not(.aitk){position:relative;z-index:1}
 .aitk{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:0}
-.aitk img{position:absolute;height:auto;--r:0deg;transform:rotate(var(--r));filter:drop-shadow(0 18px 34px rgba(0,0,0,.6)) drop-shadow(0 0 34px rgba(0,235,140,.16));animation:aitkf 7s ease-in-out infinite;opacity:0;transition:opacity .9s ease}
-.aitk.on img{opacity:var(--o,1)}
-.aitk .t1{left:2.5vw;top:9%;width:15vw;--r:-14deg;animation-delay:-1s}
-.aitk .t2{left:5vw;top:42%;width:16.5vw;--r:9deg;animation-delay:-3.5s;transition-delay:.15s}
-.aitk .t3{left:1.5vw;top:74%;width:10vw;--r:24deg;--o:.5;filter:blur(1.5px) drop-shadow(0 12px 24px rgba(0,0,0,.6));animation-delay:-5s;transition-delay:.3s}
-.aitk .t4{right:2vw;top:27%;width:18vw;--r:-10deg;animation-delay:-2s;transition-delay:.1s}
-.aitk .t5{right:10vw;top:6%;width:9vw;--r:18deg;--o:.5;filter:blur(2px) drop-shadow(0 12px 24px rgba(0,0,0,.6));animation-delay:-4.2s;transition-delay:.25s}
-.aitk .t6{right:3.5vw;top:66%;width:13vw;--r:13deg;animation-delay:-6s;transition-delay:.4s}
-@keyframes aitkf{50%{transform:rotate(calc(var(--r) + 2deg)) translateY(-12px)}}
+.aitk img{position:absolute;height:auto;--r:0deg;--ry:0deg;--rx:0deg;transform:perspective(900px) rotateY(var(--ry)) rotateX(var(--rx)) rotateZ(var(--r));filter:saturate(.75) brightness(.78) drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:aitkf 8s ease-in-out infinite;opacity:0;transition:opacity 1.1s ease}
+.aitk.on img{opacity:var(--o,.6)}
+.aitk .t1{left:2.5vw;top:9%;width:15vw;--r:-10deg;--ry:32deg;--rx:8deg;animation-delay:-1s}
+.aitk .t2{left:5vw;top:42%;width:16.5vw;--r:7deg;--ry:-26deg;--rx:-10deg;animation-delay:-3.5s;transition-delay:.15s}
+.aitk .t3{left:1.5vw;top:74%;width:10vw;--r:20deg;--ry:40deg;--rx:14deg;--o:.32;filter:saturate(.6) brightness(.7) blur(1.5px);animation-delay:-5s;transition-delay:.3s}
+.aitk .t4{right:2vw;top:27%;width:18vw;--r:-8deg;--ry:-34deg;--rx:6deg;animation-delay:-2s;transition-delay:.1s}
+.aitk .t5{right:10vw;top:6%;width:9vw;--r:16deg;--ry:28deg;--rx:-16deg;--o:.32;filter:saturate(.6) brightness(.7) blur(2px);animation-delay:-4.2s;transition-delay:.25s}
+.aitk .t6{right:3.5vw;top:66%;width:13vw;--r:11deg;--ry:-22deg;--rx:-12deg;animation-delay:-6s;transition-delay:.4s}
+@keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
 #armidx h2{font-size:clamp(28px,2.7vw,46px)}
 #armidx h2 .neg{color:var(--red)}
 .ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
@@ -2322,7 +2322,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 (async()=>{
   let D;try{D=await (await fetch('../data/history/armory-index.json',{cache:'no-cache'})).json()}catch(e){return}
   const $=id=>document.getElementById(id);
-  const CATS=[['all','Усі предмети','#2fc9a0'],['skin','Скіни колекцій','#7aa2ff'],['ltd','LTD','#f2b632'],['charm','Брелоки','#e879f9'],['sticker','Наліпки','#a7b0b8'],['case','Кейси','#ff8a5b']];
+  const CATS=[['all','Усі предмети','#ff4d4d'],['skin','Скіни колекцій','#7aa2ff'],['ltd','LTD','#f2b632'],['charm','Брелоки','#e879f9'],['sticker','Наліпки','#a7b0b8'],['case','Кейси','#2fc9a0']];
   const t0=new Date(D.start+'T00:00:00Z'),day=864e5,N=D.v.all.length;
   const dt=i=>new Date(t0.getTime()+i*day);
   const MON=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
