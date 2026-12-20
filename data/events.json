@@ -1,22 +1,13 @@
 {
- "note": "Події, що змінювали Weekly Drop. Дати за київським часом. src: valve = патчноти Valve, community = трекери спільноти, mixed = частково підтверджено.",
+ "note": "Згенеровано з data/periods.json скриптом scripts/build_events.py: не редагуйте вручну. Дати за київським часом. src: valve = патчноти Valve, community = трекери спільноти, mixed = частково підтверджено.",
  "events": [
   {
-   "d": "2018-12-06",
+   "d": "2018-10-03",
    "src": "valve",
-   "t": "CS:GO free-to-play",
-   "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу.",
-   "t_en": "CS:GO goes free-to-play",
-   "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
-  },
-  {
-   "d": "2018-12-31",
-   "src": "community",
-   "approx": true,
-   "t": "2018 Inferno і 2018 Nuke",
-   "x": "У пул колекцій додано 2018 Inferno і 2018 Nuke (точний день невідомий).",
-   "t_en": "2018 Inferno and 2018 Nuke",
-   "x_en": "2018 Inferno and 2018 Nuke are added to the collection pool (exact day unknown).",
+   "t": "+ 2018 Inferno, 2018 Nuke",
+   "x": "Колекції 2018 Inferno і 2018 Nuke додано в дроп за підвищення рівня (оновлення 3 жовтня 2018).",
+   "t_en": "+ 2018 Inferno, 2018 Nuke",
+   "x_en": "The 2018 Inferno and 2018 Nuke collections are added to rank-up drops (October 3, 2018 update).",
    "kind": "col",
    "ch": [
     {
@@ -25,11 +16,17 @@
       "2018 Inferno",
       "2018 Nuke"
      ],
-     "s": "community"
+     "s": "valve"
     }
-   ],
-   "n": "Точний день невідомий.",
-   "n_en": "Exact day unknown."
+   ]
+  },
+  {
+   "d": "2018-12-06",
+   "src": "valve",
+   "t": "CS:GO free-to-play",
+   "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу.",
+   "t_en": "CS:GO goes free-to-play",
+   "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
   },
   {
    "d": "2021-06-03",
@@ -40,15 +37,21 @@
    "x_en": "Drops for non-prime players stop; the non-prime case pool is removed (its cases move to the rare pool)."
   },
   {
-   "d": "2023-04-08",
-   "src": "community",
-   "approx": true,
-   "t": "Clutch → рідкісний пул",
-   "x": "Clutch Case переходить з активного пулу в рідкісний (за іншими джерелами в лютому).",
-   "t_en": "Clutch → rare pool",
-   "x_en": "Clutch Case moves from the active pool to the rare pool (other sources say February).",
+   "d": "2023-02-09",
+   "src": "mixed",
+   "t": "+ Revolution, Clutch → рідкісний пул",
+   "x": "Revolution Case додано в дроп (Valve); Clutch Case переходить з активного пулу в рідкісний (трекери спільноти, підтверджено падінням продажів Clutch з лютого 2023).",
+   "t_en": "+ Revolution, Clutch → rare pool",
+   "x_en": "Revolution Case added to the drop (Valve); Clutch Case moves from the active pool to the rare pool (community trackers, confirmed by Clutch sales falling from February 2023).",
    "kind": "case",
    "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Revolution Case"
+     ],
+     "s": "valve"
+    },
     {
      "k": ">",
      "i": [
@@ -56,9 +59,7 @@
      ],
      "s": "community"
     }
-   ],
-   "n": "За іншими джерелами в лютому.",
-   "n_en": "Other sources say February."
+   ]
   },
   {
    "d": "2023-06-10",

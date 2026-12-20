@@ -26,6 +26,8 @@ jobs:
           STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
       - name: Add today's point to the value history
         run: python3 scripts/append_history.py
+      - name: Chart markers from the pool periods
+        run: python3 scripts/build_events.py
       - name: Extend the "kept every drop" line with this week's prices
         run: python3 scripts/extend_held.py
       - name: Commit if changed
@@ -36,6 +38,6 @@ jobs:
           fi
           git config user.name "csment-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly-drop.json data/wrapped-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json
+          git add data/weekly-drop.json data/wrapped-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json data/events.json
           git commit -m "Update Steam prices $(date -u +%Y-%m-%d)"
           git push

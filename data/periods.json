@@ -749,7 +749,7 @@
    "changes": [
     {
      "t": "+ Clutch",
-     "src": "valve"
+     "src": "community"
     },
     {
      "t": "− Gamma → рідкісний пул",
@@ -764,6 +764,40 @@
    "n": 1021,
    "era": "csgo",
    "from": "2018-08-01",
+   "to": "2018-10-02",
+   "cases": [
+    "Chroma 3 Case",
+    "Gamma 2 Case",
+    "Glove Case",
+    "Spectrum Case",
+    "Spectrum 2 Case",
+    "Clutch Case",
+    "Horizon Case"
+   ],
+   "casesUnsure": [],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Horizon",
+     "src": "valve"
+    }
+   ],
+   "extras": [],
+   "show": true
+  },
+  {
+   "n": 1033,
+   "era": "csgo",
+   "from": "2018-10-03",
    "to": "2018-12-05",
    "cases": [
     "Chroma 3 Case",
@@ -785,24 +819,36 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
-     "t": "+ Horizon",
+     "t": "+ 2018 Inferno, 2018 Nuke",
      "src": "valve"
-    },
-    {
-     "t": "+ 2018 Inferno, 2018 Nuke (дата в 2018 невідома)",
-     "src": "community",
-     "t_en": "+ 2018 Inferno, 2018 Nuke (exact 2018 date unknown)"
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ 2018 Inferno, 2018 Nuke",
+     "x": "Колекції 2018 Inferno і 2018 Nuke додано в дроп за підвищення рівня (оновлення 3 жовтня 2018).",
+     "t_en": "+ 2018 Inferno, 2018 Nuke",
+     "x_en": "The 2018 Inferno and 2018 Nuke collections are added to rank-up drops (October 3, 2018 update).",
+     "kind": "col",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "2018 Inferno",
+        "2018 Nuke"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1022,
@@ -825,10 +871,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -858,7 +901,16 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "CS:GO free-to-play",
+     "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу.",
+     "t_en": "CS:GO goes free-to-play",
+     "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
+    }
+   ]
   },
   {
    "n": 1023,
@@ -881,10 +933,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -927,10 +976,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -970,10 +1016,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1013,10 +1056,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1056,10 +1096,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1104,10 +1141,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1117,7 +1151,16 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "Кінець дропу для non-prime",
+     "x": "Дропи для non-prime гравців припинено, non-prime пул кейсів прибрано (його кейси перейшли в рідкісний пул).",
+     "t_en": "Drops end for non-prime",
+     "x_en": "Drops for non-prime players stop; the non-prime case pool is removed (its cases move to the rare pool)."
+    }
+   ]
   },
   {
    "n": 1029,
@@ -1142,10 +1185,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1184,10 +1224,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1209,16 +1246,13 @@
    "from": "2023-02-09",
    "to": "2023-06-09",
    "cases": [
-    "Clutch Case",
     "Fracture Case",
     "Snakebite Case",
     "Dreams & Nightmares Case",
     "Recoil Case",
     "Revolution Case"
    ],
-   "casesUnsure": [
-    "Clutch Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The 2018 Inferno Collection",
     "The 2018 Nuke Collection",
@@ -1229,10 +1263,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1240,13 +1271,39 @@
      "src": "valve"
     },
     {
-     "t": "− Clutch → рідкісний пул (10.02 або 08.04)",
+     "t": "− Clutch → рідкісний пул",
      "src": "community",
-     "t_en": "− Clutch → rare pool (10.02 or 08.04)"
+     "t_en": "− Clutch → rare pool"
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Revolution, Clutch → рідкісний пул",
+     "x": "Revolution Case додано в дроп (Valve); Clutch Case переходить з активного пулу в рідкісний (трекери спільноти, підтверджено падінням продажів Clutch з лютого 2023).",
+     "t_en": "+ Revolution, Clutch → rare pool",
+     "x_en": "Revolution Case added to the drop (Valve); Clutch Case moves from the active pool to the rare pool (community trackers, confirmed by Clutch sales falling from February 2023).",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Revolution Case"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Clutch Case"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1032,
@@ -1271,10 +1328,7 @@
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -1284,7 +1338,16 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "community",
+     "t": "Кейс за перший рівень тижня",
+     "x": "Кейс можна отримати лише за перше підвищення рівня за тиждень, а не за випадковий час гри.",
+     "t_en": "Case for the first level-up",
+     "x_en": "A case can only drop for the first level-up of the week, not for random playtime."
+    }
+   ]
   },
   {
    "n": 1,
@@ -1325,7 +1388,16 @@
      "t_en": "CS2 release: Weekly Care Package with a choice of rewards"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "Реліз CS2: Weekly Care Package",
+     "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Recoil, Revolution; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
+     "t_en": "CS2 release: Weekly Care Package",
+     "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Recoil, Revolution; 8 collections; ~30 old cases in the rare pool."
+    }
+   ]
   },
   {
    "n": 2,
@@ -1366,7 +1438,41 @@
      "t_en": "− Snakebite → rare pool"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Kilowatt Case",
+     "x": "Kilowatt Case додано в активний пул (Valve); Snakebite Case → рідкісний пул (трекери).",
+     "t_en": "+ Kilowatt Case",
+     "x_en": "Kilowatt Case added to the active pool (Valve); Snakebite Case → rare pool (trackers).",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Kilowatt Case"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Snakebite Case"
+       ],
+       "s": "community"
+      }
+     ]
+    },
+    {
+     "d": "2024-10-09",
+     "src": "community",
+     "t": "Брелоки в дропі",
+     "x": "У Weekly Care Package з'являється Charm Detachment Pack (з першим тижневим оновленням дропу після виходу брелоків).",
+     "t_en": "Charms in the drop",
+     "x_en": "Charm Detachment Pack appears in the Weekly Care Package (with the first weekly drop reset after charms were released)."
+    }
+   ]
   },
   {
    "n": 3,
@@ -1405,7 +1511,38 @@
      "src": "valve"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Ascent, Boreal, Radiant",
+     "x": "Додано колекції Ascent, Boreal, Radiant; прибрано Bank, Italy, Lake і стару Train.",
+     "t_en": "+ Ascent, Boreal, Radiant",
+     "x_en": "Ascent, Boreal and Radiant collections added; Bank, Italy, Lake and the old Train removed.",
+     "kind": "col",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Ascent",
+        "Boreal",
+        "Radiant"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Bank",
+        "Italy",
+        "Lake",
+        "Train 2013"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 4,
@@ -1445,7 +1582,33 @@
      "t_en": "− Fracture → rare pool"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Genesis Terminal",
+     "x": "Sealed Genesis Terminal додано в дроп (Valve); Fracture Case → рідкісний пул (трекери).",
+     "t_en": "+ Genesis Terminal",
+     "x_en": "Sealed Genesis Terminal added to the drop (Valve); Fracture Case → rare pool (trackers).",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Sealed Genesis Terminal"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Fracture Case"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 5,
@@ -1482,7 +1645,16 @@
     }
    ],
    "show": true,
-   "rareOff": "2025-12-17"
+   "rareOff": "2025-12-17",
+   "chart": [
+    {
+     "src": "community",
+     "t": "Рідкісний пул вимкнено",
+     "x": "Valve без оголошення вимикає рідкісний пул: ~30 старих кейсів перестають випадати. Після цього ціни на старі кейси пішли вгору.",
+     "t_en": "Rare pool switched off",
+     "x_en": "Valve silently switches off the rare pool: ~30 old cases stop dropping. Old case prices went up afterwards."
+    }
+   ]
   },
   {
    "n": 6,
@@ -1519,7 +1691,37 @@
      "src": "valve"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Harlequin, Achroma",
+     "x": "Додано колекції Harlequin і Achroma; прибрано Safehouse, Dust 2, 2018 Nuke, 2018 Inferno.",
+     "t_en": "+ Harlequin, Achroma",
+     "x_en": "Harlequin and Achroma collections added; Safehouse, Dust 2, 2018 Nuke and 2018 Inferno removed.",
+     "kind": "col",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Harlequin",
+        "Achroma"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Safehouse",
+        "Dust 2",
+        "2018 Nuke",
+        "2018 Inferno"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 7,
@@ -1556,7 +1758,33 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Dead Hand Terminal",
+     "x": "Sealed Dead Hand Terminal додано в дроп (Valve); Recoil Case прибрано (трекери).",
+     "t_en": "+ Dead Hand Terminal",
+     "x_en": "Sealed Dead Hand Terminal added to the drop (Valve); Recoil Case removed (trackers).",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Sealed Dead Hand Terminal"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Recoil Case"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 8,
@@ -1602,7 +1830,16 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "community",
+     "t": "Курячі предмети",
+     "x": "У Weekly Care Package з'являються Chicken Egg і Chicken Feed.",
+     "t_en": "Chicken items",
+     "x_en": "Chicken Egg and Chicken Feed appear in the Weekly Care Package."
+    }
+   ]
   }
  ],
  "img": {
