@@ -916,9 +916,9 @@ const age=at?(Date.now()-at)/36e5:99;const stale=age>30;el.classList.toggle('sta
 const day=at?at.toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}):DATA.fetched;
 const tm=at&&DATA.updatedAt?at.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'';
 const ago=age<1?T('менше години тому','less than an hour ago'):age<24?T(`${Math.floor(age)} год тому`,`${Math.floor(age)} h ago`):T(`${Math.floor(age/24)} дн. тому`,`${Math.floor(age/24)} d ago`);
-pop.innerHTML=`<span class="lp-k">${T('Ціни Steam оновлено','Steam prices updated')}</span><span class="lp-v">${day}${tm?', '+tm:''}</span><span class="lp-s">${ago}</span>`
+pop.innerHTML=`<span class="lp-k">${T('Ціни оновлено','Prices updated')}</span><span class="lp-v">${day}${tm?', '+tm:''}</span><span class="lp-s">${ago}</span>`
  +(stale?`<span class="lp-w">${T('Оновлення затримується. Цифри можуть бути неточними.','Update is delayed. Numbers may be out of date.')}</span>`:'')
- +`<span class="lp-n">${T('Ціни оновлюються щогодини.','Prices update every hour.')}<br>${T('Джерело: Steam Market, мінімальна ціна лоту зараз.','Source: Steam Market, lowest current listing.')}</span>`;
+ +`<span class="lp-n">${T('Ціни оновлюються щогодини.','Prices update every hour.')}<br>${T('Джерело: Steam Community Market','Source: Steam Community Market')}</span>`;
 el.addEventListener('click',e=>{e.stopPropagation();el.classList.toggle('open')});document.addEventListener('click',()=>el.classList.remove('open'));
 el.addEventListener('keydown',e=>{if(e.key==='Escape')el.classList.remove('open')});})();
 $('fetchedAt').textContent=T('Ціни Steam Market у USD ('+(DATA.live?'мінімальна ціна лоту, дані Steam Data API':'середні ціни продажу, дані csgotrader.app')+') станом на '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.','Steam Market prices in USD ('+(DATA.live?'lowest listing, data by Steam Data API':'average sale prices, data by csgotrader.app')+') as of '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+'. Skins in the pool: '+DATA.skins.length+', collections: '+cols.length+'. Images: Steam.');
