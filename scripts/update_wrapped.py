@@ -7,7 +7,7 @@ over 7 and 30 days. The page reads that file and fills the card.
 Current price: Steam Data API live price (lowest Steam listing, same as the Weekly Drop
 calculator), else the csgotrader 24h average.
 Change: from Steam Data API price history when the key works (the history itself is not
-saved); otherwise from our own daily snapshots of the price we show (kept 40 days in the
+saved); otherwise from our own daily snapshots of the price we show (kept 400 days in the
 same file).
 
 Run from the repository root:  python3 scripts/update_wrapped.py
@@ -39,7 +39,7 @@ def fetch_history(name, now):
     key = os.environ.get("STEAMDATA_API_KEY", "").strip()
     if not key:
         return {}
-    q = urllib.parse.urlencode({"source": "steam", "from": day(now - 40 * DAY), "to": day(now)})
+    q = urllib.parse.urlencode({"source": "steam", "from": day(now - 372 * DAY), "to": day(now)})
     req = urllib.request.Request(HIST_URL.format(urllib.parse.quote(name, safe="")) + "?" + q, headers={
         "Authorization": f"Bearer {key}", "Accept": "application/json", "User-Agent": "csment-site-price-updater"})
     try:
@@ -73,7 +73,7 @@ def fetch_history(name, now):
 
 def change(series, now, days, current):
     """% change of current against the price `days` ago (nearest point within 3 days)."""
-    for off in (0, 1, -1, 2, -2, 3, -3):
+    for off in (0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5):
         p = series.get(day(now - (days + off) * DAY))
         if p:
             return round((current - p) / p * 100, 1)
@@ -98,7 +98,7 @@ def main():
         if not price:
             items[name] = prev  # keep the last good values
             continue
-        log = {d: p for d, p in prev.get("log", []) if d >= day(now - 40 * DAY)}
+        log = {d: p for d, p in prev.get("log", []) if d >= day(now - 400 * DAY)}
         log[day(now)] = price
         series = dict(log)
         hist = fetch_history(name, now)
@@ -109,8 +109,8 @@ def main():
             series = {d: p * scale for d, p in hist.items()}
         items[name] = {
             "price": round(price, 2),
-            "d7": change(series, now, 7, price),
             "d30": change(series, now, 30, price),
+            "d365": change(series, now, 365, price),
             "log": sorted(log.items()),
         }
         print(name, {k: v for k, v in items[name].items() if k != "log"}, "history points:", len(hist))
