@@ -1326,6 +1326,21 @@ addEventListener('wheel',e=>{
 addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 }
 </script>
+<script>
+// Кейс року: живі ціни з data/wrapped-cases.json (оновлюється щогодини)
+(async()=>{
+  let d;try{d=await (await fetch('../data/wrapped-cases.json?'+Math.floor(Date.now()/36e5),{cache:'no-cache'})).json()}catch(e){return}
+  await document.fonts.ready;
+  const set=(id,txt,color)=>{const t=document.getElementById(id);if(!t)return;const s=t.querySelector('tspan')||t;
+    if(!t.dataset.r){const b=t.getBBox();t.dataset.r=b.x+b.width}
+    s.setAttribute('x',t.dataset.r);t.setAttribute('text-anchor','end');s.textContent=txt;if(color)t.setAttribute('fill',color)};
+  const money=v=>'$'+(v>=100?v.toFixed(0):v.toFixed(2));
+  const pct=v=>v==null?['—','#ffffff']:[(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'%',v<0?'#FF5A5A':'#00EBB8'];
+  const dn=d.items['Dreams & Nightmares Case'],rt=d.items['Operation Riptide Case'];
+  if(dn&&dn.price){set('$16.45',money(dn.price));set('+8.9%',...pct(dn.d7));set('+34.6%',...pct(dn.d30))}
+  if(rt&&rt.price)set('N/A',money(rt.price));
+})();
+</script>
 <script src="../assets/site.js" data-root="../" defer></script>
 </body>
 </html>

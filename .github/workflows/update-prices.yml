@@ -20,18 +20,22 @@ jobs:
         run: python3 scripts/update_prices.py
         env:
           STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
+      - name: Case of the Year prices for /wrapped-2026/
+        run: python3 scripts/update_wrapped.py || echo "wrapped prices failed, keeping the old file"
+        env:
+          STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
       - name: Add today's point to the value history
         run: python3 scripts/append_history.py
       - name: Extend the "kept every drop" line with this week's prices
         run: python3 scripts/extend_held.py
       - name: Commit if changed
         run: |
-          if git diff --quiet data/weekly-drop.json && [ -z "$(git status --porcelain data/history)" ]; then
+          if git diff --quiet data/weekly-drop.json data/wrapped-cases.json && [ -z "$(git status --porcelain data/history)" ]; then
             echo "No price changes"
             exit 0
           fi
           git config user.name "csment-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly-drop.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json
+          git add data/weekly-drop.json data/wrapped-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json
           git commit -m "Update Steam prices $(date -u +%Y-%m-%d)"
           git push
