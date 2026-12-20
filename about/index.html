@@ -111,10 +111,23 @@ footer a{color:var(--teal-fg)}
 .ab-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:14px;background:var(--teal-bg);border:1px solid rgba(54,227,178,.35);color:var(--teal-fg)!important;font-weight:700;text-decoration:none}
 .ab-btn.alt{background:var(--chip);color:var(--fg)!important;border-color:var(--line)}
 </style>
+<link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
 <div class="wrap">
-<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></nav>
+<header class="panel snav">
+  <a class="lg" href="../" aria-label="CSMENT: головна" data-en-aria="CSMENT: home">CSMENT</a>
+  <span class="sp"></span>
+  <nav class="dd" aria-label="Інструменти" data-en-aria="Tools"><button type="button" class="mi" aria-haspopup="true"><span data-en="Tools">Інструменти</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+    <div class="dd-m">
+      <a href="../tools/weekly-drop/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg></span><b>Weekly Drop Index</b><small data-en="What the weekly drop is worth">Скільки коштує щотижневий дроп</small></a>
+      <a href="../wrapped-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Wrapped 2026</b><small data-en="The skin market year in numbers">Рік ринку скінів у цифрах</small></a>
+    </div>
+  </nav>
+  <a class="mi" href="../methodology/" data-en="How we calculate">Як ми рахуємо</a>
+  <a class="mi" href="../about/" aria-current="page" data-en="About">Про нас</a>
+  <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
+</header>
 <section class="panel doc ab-hero" lang="uk" data-l="uk">
 <h1>Про <em>CSMENT</em></h1>
 <p class="ab-lead">Український канал про ринок скінів CS2 та інвестиції в Steam. З травня 2023 року розбираємо, що відбувається з цінами, кейсами й оновленнями, і перетворюємо це на зрозумілі цифри.</p>
