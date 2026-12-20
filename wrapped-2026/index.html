@@ -653,13 +653,37 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </section>
 
 <style>
+#updates{max-width:none}
+#updates>.kick,#updates>h2{width:min(1740px,94vw);margin-left:auto;margin-right:auto}
+.vc{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;width:min(1740px,94vw);margin:22px auto 0}
+.vc.rv{opacity:1;transform:none}
+.vc .c{--c:#00EBB8;position:relative;height:min(520px,56vh);background:#1E1E1E;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 -3px 0 var(--c);opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.15),border-color .25s;transition-delay:calc(var(--i)*70ms)}
+.vc.on .c{opacity:1;transform:none}
+.vc .c:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent);transform:translateY(-6px);transition-delay:0s}
+.vc .t-g{--c:#8b93a1}.vc .t-s{--c:#00EBB8}.vc .t-m{--c:#f2b632}.vc .t-j{--c:#7aa2ff}
+.vc .dt{padding:14px 14px 0;display:flex;align-items:baseline;gap:6px;font:800 30px/1 Unbounded,sans-serif;color:#fff}
+.vc .dt span{font:600 13px Inter,sans-serif;color:#9aa6a3;text-transform:uppercase;letter-spacing:.06em}
+.vc .dt.nod{font-size:0}.vc .dt.nod span{font-size:15px;color:#fff}
+.vc .art{flex:1;display:grid;place-items:center;position:relative;min-height:0;padding:8px}
+.vc .art::before{content:"";position:absolute;inset:18% 10%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 28%,transparent),transparent);filter:blur(6px)}
+.vc .art>*{position:relative;transition:transform .4s ease}
+.vc .c:hover .art>*{transform:scale(1.08) rotate(-3deg)}
+.vc .art img{max-width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.vc .art img.xr{filter:grayscale(1) contrast(1.2) brightness(1.1) sepia(1) hue-rotate(130deg) saturate(2.5) drop-shadow(0 0 12px rgba(0,235,184,.4))}
+.vc .ty{font:800 30px/1 Unbounded,sans-serif;color:#fff;opacity:.85;text-align:center}.vc .ty.big{font-size:44px;color:var(--c)}
+.vc .ic{width:76px}
+.vc .tx{padding:0 14px 18px;height:150px}
+.vc .tg{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:99px;padding:3px 8px;margin-bottom:8px}
+.vc h4{margin:0 0 6px;font:700 15px/1.15 Unbounded,sans-serif;color:#fff}
+.vc p{margin:0;font:12.5px/1.4 Inter,sans-serif;color:#b6bcc4}
+@media (prefers-reduced-motion:reduce){.vc .c{opacity:1;transform:none}}
 .upd{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .upd .tile{border-top:3px solid var(--teal)}
 </style>
 <section class="sec" id="updates">
   <div class="kick rv"><b>2</b>Оновлення року</div>
-  <h2 class="rv">Valve за рік багато чого поміняла</h2>
-  <div class="grid upd" id="updGrid"></div>
+  <h2 class="rv">2026 рік в оновленнях CS2</h2>
+  <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
 </section>
 
 <style>
@@ -2251,8 +2275,6 @@ body.recording .rec{opacity:0;pointer-events:none}
 
 <script>
 {
-const upd=[["Dead Hand Terminal","17 скінів з воркшопу і 22 пари рукавиць"],["X-Ray Scanner","У Німеччині й Нідерландах кейси відкривають тільки через нього"],["de_Cache","Повернувся в Casual і Competitive"],["Новий Steam Market","Згенеровані зображення скінів, плитки, новий пошук"],["Rush 3v3","Новий режим, стікери на C4, повернення клан-тегів"],["Курчата","Яйця у Weekly Drop і фотоальбом для стікерів"]];
-document.getElementById('updGrid').innerHTML=upd.map(([a,b],i)=>`<div class="tile rv" style="transition-delay:${i*80}ms"><span class="big" style="font-size:clamp(20px,2.2vw,26px)">${a}</span><span>${b}</span></div>`).join('');
 const fun=[["−$2.4M","m","Китайський гравець на 600 AK-47 Hydroponic після падіння ціни на 66%"],["−$40K","m","Відомий ютубер на скінах з Armory Pass"],["$21K","","Sport Gloves | Ultra Violent, хоча зазвичай близько $10K"],["₴700 → ₴5000","","Сувенірний MP5-SD після оновлення сувенірів"],["0.799997","","ohnePixel витягнув SG 553 | Ultraviolet з найвищим флоатом у світі"]];
 document.getElementById('funList').innerHTML=fun.map(([a,c,b])=>`<div class="fi"><b class="${c}">${a}</b><span>${b}</span></div>`).join('');
 
