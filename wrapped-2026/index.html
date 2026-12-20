@@ -1495,6 +1495,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   </div>
 </section>
 <section class="sec" id="armidx">
+  <div class="aitk" aria-hidden="true"><img class="t1" src="img/armory-pass-ticket.webp" alt=""><img class="t2" src="img/armory-pass-ticket.webp" alt=""><img class="t3" src="img/armory-pass-ticket.webp" alt=""><img class="t4" src="img/armory-pass-ticket.webp" alt=""><img class="t5" src="img/armory-pass-ticket.webp" alt=""><img class="t6" src="img/armory-pass-ticket.webp" alt=""></div>
   <div class="kick rv"><b>3</b>Індекс Armory</div>
   <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
   <div class="ai-panel rv">
@@ -1546,6 +1547,18 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .mjt .ol{flex:none;width:1.45em;height:1.45em}
 .mjt .ol.pgl{width:auto;height:.95em}
 
+#armidx{position:relative}
+#armidx>*:not(.aitk){position:relative;z-index:1}
+.aitk{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:0}
+.aitk img{position:absolute;height:auto;--r:0deg;transform:rotate(var(--r));filter:drop-shadow(0 18px 34px rgba(0,0,0,.6)) drop-shadow(0 0 34px rgba(0,235,140,.16));animation:aitkf 7s ease-in-out infinite;opacity:0;transition:opacity .9s ease}
+.aitk.on img{opacity:var(--o,1)}
+.aitk .t1{left:2.5vw;top:9%;width:15vw;--r:-14deg;animation-delay:-1s}
+.aitk .t2{left:5vw;top:42%;width:16.5vw;--r:9deg;animation-delay:-3.5s;transition-delay:.15s}
+.aitk .t3{left:1.5vw;top:74%;width:10vw;--r:24deg;--o:.5;filter:blur(1.5px) drop-shadow(0 12px 24px rgba(0,0,0,.6));animation-delay:-5s;transition-delay:.3s}
+.aitk .t4{right:2vw;top:27%;width:18vw;--r:-10deg;animation-delay:-2s;transition-delay:.1s}
+.aitk .t5{right:10vw;top:6%;width:9vw;--r:18deg;--o:.5;filter:blur(2px) drop-shadow(0 12px 24px rgba(0,0,0,.6));animation-delay:-4.2s;transition-delay:.25s}
+.aitk .t6{right:3.5vw;top:66%;width:13vw;--r:13deg;animation-delay:-6s;transition-delay:.4s}
+@keyframes aitkf{50%{transform:rotate(calc(var(--r) + 2deg)) translateY(-12px)}}
 #armidx h2{font-size:clamp(28px,2.7vw,46px)}
 #armidx h2 .neg{color:var(--red)}
 .ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
@@ -2243,6 +2256,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const count=el=>{if(reduce||el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.count,t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1200),e=1-Math.pow(1-p,3);fmt(el,to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add('on');el.querySelectorAll('[data-count]').forEach(count);if(el.matches('[data-count]'))count(el);el.querySelectorAll('.bar').forEach(b=>b.style.height=b.dataset.h+'%');io.unobserve(el)}},{threshold:.25});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.aitk').forEach(el=>io.observe(el));
 
 let raf=null;const btn=document.getElementById('play');
 const secs=[...document.querySelectorAll('.sec')];
