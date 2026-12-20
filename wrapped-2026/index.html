@@ -1497,12 +1497,15 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
 <style>
 #majors{position:relative}
-.mjv{display:flex;justify-content:center;margin:18px 0 14px}
-.mjc{position:absolute;top:50%;width:clamp(240px,20vw,400px);aspect-ratio:390/384;perspective:1100px;z-index:0;transition:opacity .8s ease,transform 1.1s cubic-bezier(.3,1.3,.5,1)}
-.mjc.l{left:calc((100% - 100vw)/2 + 2.5vw);transform:translateY(-50%)}
-.mjc.r{right:calc((100% - 100vw)/2 + 2.5vw);transform:translateY(-50%);transition-delay:.15s}
-.mjv:not(.on) .mjc.l{opacity:0;transform:translate(-160px,-50%)}
-.mjv:not(.on) .mjc.r{opacity:0;transform:translate(160px,-50%)}
+.mjs{position:relative;width:100%;height:calc(100svh - 32px);max-height:1080px}
+.mjh{position:absolute;left:0;right:0;top:3%;text-align:center;z-index:4}
+.mjh .kick{justify-content:center;margin-bottom:10px}
+.mjh h2{font-size:clamp(32px,2.9vw,54px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.mjv{position:absolute;inset:0}
+.mjc{position:absolute;top:36%;height:47%;aspect-ratio:390/384;perspective:1100px;z-index:1;transition:opacity .8s ease,transform 1.1s cubic-bezier(.3,1.3,.5,1);transform:translate(-50%,-50%)}
+.mjc.l{left:19%}.mjc.r{left:80%;transition-delay:.15s}
+.mjv:not(.on) .mjc.l{opacity:0;transform:translate(calc(-50% - 160px),-50%)}
+.mjv:not(.on) .mjc.r{opacity:0;transform:translate(calc(-50% + 160px),-50%)}
 .c3{position:relative;width:100%;height:100%;transform-style:preserve-3d}
 .mjc.l .c3{transform:rotateY(38deg) rotateZ(-4deg);animation:mjl 6s ease-in-out 1.2s infinite}
 .mjc.r .c3{transform:rotateY(-38deg) rotateZ(4deg);animation:mjr 6s ease-in-out 1.2s infinite}
@@ -1512,15 +1515,21 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .c3 .e{filter:brightness(.55) saturate(.9)}
 .c3 .e:last-of-type{filter:brightness(.3)}
 .c3 .f{transform:translateZ(1px);filter:drop-shadow(0 0 1px rgba(0,0,0,.4))}
-.mjc::after{content:"";position:absolute;left:10%;right:10%;bottom:-14%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
-.mjk{position:relative;height:clamp(200px,30vh,300px);aspect-ratio:479/375;z-index:1}
+.mjc::after{content:"";position:absolute;left:10%;right:10%;bottom:-12%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+.mjk{position:absolute;left:49.4%;top:22%;height:63%;aspect-ratio:286/363;transform:translateX(-50%);z-index:0}
 .mjk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 36px rgba(0,0,0,.6));transition:filter .6s ease 1.1s,opacity .6s ease .3s}
-.mjv.on .mjk img{filter:grayscale(.7) brightness(.75) drop-shadow(0 18px 36px rgba(0,0,0,.6))}
+.mjv.on .mjk img{filter:grayscale(.6) brightness(.7) drop-shadow(0 18px 36px rgba(0,0,0,.6))}
 .mjv:not(.on) .mjk img{opacity:0}
-.mjk i{position:absolute;left:4%;top:50%;width:92%;height:14px;margin-top:-7px;border-radius:7px;background:var(--red,#ff5a5a);box-shadow:0 0 26px rgba(255,90,90,.55);transform:rotate(-34deg) scaleX(1);transition:transform .45s cubic-bezier(.6,0,.4,1) .8s}
-.mjk i+i{transform:rotate(34deg) scaleX(1);transition-delay:1.15s}
-.mjv:not(.on) .mjk i{transform:rotate(-34deg) scaleX(0)}
-.mjv:not(.on) .mjk i+i{transform:rotate(34deg) scaleX(0)}
+.mjk i{position:absolute;left:-14%;top:42%;width:128%;height:16px;margin-top:-8px;border-radius:8px;background:var(--red,#ff5a5a);box-shadow:0 0 26px rgba(255,90,90,.55);transform:rotate(-38deg) scaleX(1);transition:transform .45s cubic-bezier(.6,0,.4,1) .8s}
+.mjk i+i{transform:rotate(38deg) scaleX(1);transition-delay:1.15s}
+.mjv:not(.on) .mjk i{transform:rotate(-38deg) scaleX(0)}
+.mjv:not(.on) .mjk i+i{transform:rotate(38deg) scaleX(0)}
+.mjt{position:absolute;top:63%;width:36%;z-index:3;background:rgba(27,31,35,.94);border:1px solid var(--line);border-radius:14px;padding:22px 26px;backdrop-filter:blur(6px)}
+.mjt.l{left:4.5%}.mjt.r{right:4.5%}
+.mjt h3{font-family:Unbounded,sans-serif;font-size:clamp(20px,1.5vw,28px);margin:0 0 12px;color:var(--gold)}
+.mjt ul{margin:0;padding-left:18px;color:var(--ink);font-size:clamp(15px,1vw,18px)}
+.mjt li{margin:7px 0}
+.mjt.r{transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){.mjv *{animation:none!important;transition:none!important}}
 .maj{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .maj .tile h3{font-family:Unbounded,sans-serif;font-size:22px;margin:0 0 12px;color:var(--gold)}
@@ -1529,19 +1538,17 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .letter{margin-top:16px;background:#2a1416;border:1px solid #5a2328;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
 .letter .big{font-size:clamp(34px,5vw,56px);color:var(--red)}
 </style>
-<section class="sec" id="majors">
-  <div class="kick rv"><b>4</b>Мейджори</div>
-  <h2 class="rv">Капсул більше нема, тепер є Major Shop</h2>
-  <div class="mjv rv" aria-hidden="true">
-    <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
-    <div class="mjk"><img src="img/mj-capsule.webp" alt=""><i></i><i></i></div>
-    <div class="mjc r"><div class="c3"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-singapore.webp" alt=""></div></div>
+<section class="sec wide" id="majors">
+  <div class="mjs">
+    <div class="mjh rv"><div class="kick"><b>4</b>Мейджори</div><h2>Капсул більше нема,<br>тепер є Major Shop</h2></div>
+    <div class="mjv rv" aria-hidden="true">
+      <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
+      <div class="mjk"><img src="img/mj-capsule-dome.webp" alt=""><i></i><i></i></div>
+      <div class="mjc r"><div class="c3"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-singapore.webp" alt=""></div></div>
+    </div>
+    <div class="mjt l rv"><h3>Кельн 2026</h3><ul><li>Капсули й сувенірні набори замінив Major Shop</li><li>Стікери купуються напряму за токени</li><li>Найдорожчий: Gold Team Spirit, приблизно <b class="gold">$590</b></li><li>61 хайлайт-чарм у грі</li></ul></div>
+    <div class="mjt r rv"><h3>Сінгапур 2026</h3><ul><li>Автографи в чотирьох фінішах: Paper, Foil, Holo, Gold</li><li>Фіксовані ціни на стікери і сувеніри</li><li>Апгрейд медалі дає 300 токенів</li><li>Бренди, пов'язані з беттингом, мусили змінити назви</li></ul></div>
   </div>
-  <div class="grid maj rv">
-    <div class="tile"><h3>Кельн 2026</h3><ul><li>Капсули й сувенірні набори замінив Major Shop</li><li>Стікери купуються напряму за токени</li><li>Найдорожчий: Gold Team Spirit, приблизно <b class="gold">$590</b></li><li>61 хайлайт-чарм у грі</li></ul></div>
-    <div class="tile"><h3>Сінгапур 2026</h3><ul><li>Автографи в чотирьох фінішах: Paper, Foil, Holo, Gold</li><li>Фіксовані ціни на стікери і сувеніри</li><li>Апгрейд медалі дає 300 токенів</li><li>Бренди, пов'язані з беттингом, мусили змінити назви</li></ul></div>
-  </div>
-  <div class="letter rv"><span class="big">13 команд</span><span style="color:var(--mut)">написали Valve, що нинішня модель доходів від мейджорів нежиттєздатна</span></div>
 </section>
 
 <style>
