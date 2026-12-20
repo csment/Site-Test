@@ -725,11 +725,14 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #cases{position:relative;overflow:hidden}
 #cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
 #cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.22;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.22);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
+#cases .kvid.show{visibility:visible}
+#cases.kv .kimg{display:none}
 #cases>.kick,#cases .case{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
 <section class="sec wide" id="cases">
-  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true">
+  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" src="img/dn-butterfly-draw.webm" muted playsinline preload="auto" aria-hidden="true"></video><video class="kvid" id="kvLoop" src="img/dn-butterfly-loop.webm" muted playsinline loop preload="auto" aria-hidden="true"></video>
   <div class="kick rv"><b>5</b>Кейси року</div>
   <div class="case">
     <div class="cmw rv">
@@ -1374,5 +1377,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 })();
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
+<script>
+// Кейс року: метелик дістається при вході в секцію, далі "дихає" по колу (WebM з прозорістю; Safari і reduced-motion лишаються з картинкою)
+(()=>{
+  const sec=document.getElementById('cases'),dr=document.getElementById('kvDraw'),lp=document.getElementById('kvLoop');
+  const ua=navigator.userAgent,safari=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua);
+  if(!sec||!dr||safari||matchMedia('(prefers-reduced-motion:reduce)').matches||!dr.canPlayType('video/webm; codecs="vp9"')){dr&&dr.remove();lp&&lp.remove();return}
+  sec.classList.add('kv');
+  dr.addEventListener('ended',()=>{lp.currentTime=0;lp.classList.add('show');lp.play().catch(()=>{});dr.classList.remove('show')});
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){lp.pause();lp.classList.remove('show');dr.currentTime=0;dr.classList.add('show');dr.play().catch(()=>{})}
+    else{dr.pause();lp.pause()}
+  }),{threshold:.45}).observe(sec);
+})();
+</script>
 </body>
 </html>
