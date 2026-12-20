@@ -2343,12 +2343,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const A=D.v.all,y26=pct(A[i26],A[N-1]),tot=A[N-1]-100;
   const best=CATS.slice(1).map(([k,n])=>{const v=D.v[k];return [n,pct(v[i26],v[v.length-1])]}).sort((a,b)=>b[1]-a[1]);
   $('aiYearH').textContent='−'+Math.round(Math.abs(y26))+'%';
-  const T=(g,k,v,sup,sub)=>`<div class="tile neg"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}<sup>${sup}</sup></span><span class="s">${sub}</span></div>`;
+  const T=(g,k,v,sup,sub)=>`<div class="tile neg"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}<sup>${sup}</sup></span></div>`;
   const dv=A[N-1]-A[i26],lo=best[best.length-1];
   $('aiTiles').innerHTML=T('100','Індекс зараз',A[N-1].toFixed(1),sg(pct(100,A[N-1])),'старт Armory = 100')
-   +T('26','Зміна за 2026 рік',(dv<0?'−':'+')+Math.abs(dv).toFixed(1),sg(y26),'з '+A[i26].toFixed(1)+' 1 січня')
-   +T('↘','Найкраще тримались',best[0][0],sg(best[0][1]),'за 2026 рік')
-   +T('↓','Найбільше впали',lo[0],sg(lo[1]),'за 2026 рік');
+   +T('26','Зміна за 2026 рік',(dv<0?'−':'+')+Math.abs(dv).toFixed(1),sg(y26),'')
+   +T('↘','Найкраще тримались у 2026',best[0][0],sg(best[0][1]),'за 2026 рік')
+   +T('↓','Найбільше впали у 2026',lo[0],sg(lo[1]),'за 2026 рік');
   let geo=null;
   function draw(){
     const svg=$('aiSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
