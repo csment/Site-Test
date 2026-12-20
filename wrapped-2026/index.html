@@ -1494,6 +1494,23 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
   </div>
 </section>
+<section class="sec" id="armidx">
+  <div class="kick rv"><b>3</b>Індекс Armory</div>
+  <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
+  <div class="ai-panel rv">
+    <div class="ai-head">
+      <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
+      <div class="ai-src"><span>Джерело<br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
+    </div>
+    <div class="ai-tools">
+      <div class="ai-ranges" role="group" aria-label="Період"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all">Все</button></div>
+      <div class="ai-leg" id="aiLeg"></div>
+    </div>
+    <div class="ai-plot" id="aiPlot"><div class="ai-wm" aria-hidden="true">CSMENTGG</div><svg id="aiSvg" role="img" aria-label="Графік індексу Armory"></svg><div class="ai-tip" id="aiTip" hidden></div></div>
+    <div class="ai-x" id="aiX"></div>
+  </div>
+  <div class="ai-tiles rv" id="aiTiles"></div>
+</section>
 
 <style>
 #majors{position:relative}
@@ -1528,6 +1545,34 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .mjt h3.org{display:flex;align-items:center;gap:14px;font-family:Inter,sans-serif;font-weight:600;color:#fff;font-size:clamp(20px,1.55vw,28px);letter-spacing:.01em}
 .mjt .ol{flex:none;width:1.45em;height:1.45em}
 .mjt .ol.pgl{width:auto;height:.95em}
+
+#armidx h2{font-size:clamp(28px,2.7vw,46px)}
+#armidx h2 .neg{color:var(--red)}
+.ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px 0}
+.ai-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:600}
+.ai-title svg{width:20px;height:20px}.ai-title span{color:var(--mut);font-weight:400;font-size:.9rem}
+.ai-src{display:flex;align-items:center;gap:10px;color:#6f7477;font-size:.72rem;line-height:1.1}.ai-src>span{text-align:right}
+.ai-src b{display:inline-flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:.06em;text-transform:uppercase}
+.ai-src b svg{width:28px;height:28px;fill:currentColor}
+.ai-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px 0;flex-wrap:wrap}
+.ai-ranges{display:inline-flex;gap:4px;background:#111214;border-radius:12px;padding:4px}
+.ai-ranges button{border:0;background:transparent;color:var(--ink);font:600 .9rem Inter,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
+.ai-ranges button[aria-pressed="true"]{background:#14564b;color:#5ff0c8}
+.ai-leg{display:flex;gap:6px;flex-wrap:wrap}
+.ai-leg button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#141517;color:var(--mut);font:500 .82rem Inter,sans-serif;padding:6px 10px;border-radius:9px;cursor:pointer}
+.ai-leg button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ai-leg button[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.ai-plot{position:relative;margin:10px 26px 0 26px;height:min(34vh,360px)}
+.ai-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ai-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(70px,11vw,170px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:.02em}
+.ai-tip{position:absolute;z-index:5;pointer-events:none;background:#0d0d0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-118%);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ai-tip b{display:block;font-size:1rem}.ai-tip span{color:var(--mut)}.ai-tip .r{display:flex;gap:8px;justify-content:space-between;font-size:.78rem;color:var(--mut)}.ai-tip .r em{font-style:normal;color:#fff}
+.ai-x{display:flex;gap:8px;padding:10px 26px 18px 74px}
+.ai-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#1f2022;color:#c9cccd;font-size:.82rem;white-space:nowrap}
+.ai-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.ai-tiles .tile{border-bottom:3px solid var(--teal)}
+.ai-tiles .k{display:block;color:var(--mut);font-size:.9rem}.ai-tiles .v{display:block;font:800 1.7rem Unbounded,sans-serif;margin:4px 0}.ai-tiles .v.neg{color:var(--red)}.ai-tiles .s{color:var(--mut);font-size:.85rem}
 .mjt{position:absolute;top:63%;width:36%;z-index:3;background:rgba(27,31,35,.94);border:1px solid var(--line);border-radius:14px;padding:22px 26px;backdrop-filter:blur(6px)}
 .mjt.l{left:4.5%}.mjt.r{right:4.5%}
 .mjt h3{font-family:Unbounded,sans-serif;font-size:clamp(20px,1.5vw,28px);margin:0 0 12px;color:var(--gold)}
@@ -2256,6 +2301,61 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
     if(e.isIntersecting){lp.pause();lp.classList.remove('show');dr.currentTime=0;dr.classList.add('show');dr.play().catch(()=>{})}
     else{dr.pause();lp.pause()}
   }),{threshold:.45}).observe(sec);
+})();
+</script>
+<script>
+// Індекс Armory: data/history/armory-index.json (похідні значення з csment-data)
+(async()=>{
+  let D;try{D=await (await fetch('../data/history/armory-index.json',{cache:'no-cache'})).json()}catch(e){return}
+  const $=id=>document.getElementById(id);
+  const CATS=[['all','Усі предмети','#2fc9a0'],['skin','Скіни колекцій','#7aa2ff'],['ltd','LTD','#f2b632'],['charm','Брелоки','#e879f9'],['sticker','Наліпки','#a7b0b8'],['case','Кейси','#ff8a5b']];
+  const t0=new Date(D.start+'T00:00:00Z'),day=864e5,N=D.v.all.length;
+  const dt=i=>new Date(t0.getTime()+i*day);
+  const MON=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+  const fmt=(i,full)=>{const d=dt(i);return d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+(full?d.getUTCFullYear():"’"+String(d.getUTCFullYear()).slice(2))};
+  const i26=Math.round((Date.UTC(2026,0,1)-t0)/day);
+  const pct=(a,b)=>(b/a-1)*100, sg=x=>(x>0?'+':'−')+Math.abs(x).toFixed(1)+'%';
+  let on={all:true},range='2026';
+  const leg=$('aiLeg');
+  leg.innerHTML=CATS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}" aria-pressed="${!!on[k]}"><i></i>${n}</button>`).join('');
+  leg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=!on[k];if(!Object.values(on).some(Boolean))on.all=true;leg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!!on[x.dataset.k]));draw()};
+  document.querySelector('.ai-ranges').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;document.querySelectorAll('.ai-ranges button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+  // tiles
+  const A=D.v.all,y26=pct(A[i26],A[N-1]),tot=A[N-1]-100;
+  const best=CATS.slice(1).map(([k,n])=>{const v=D.v[k];return [n,pct(v[i26],v[v.length-1])]}).sort((a,b)=>b[1]-a[1]);
+  $('aiYearH').textContent='−'+Math.round(Math.abs(y26))+'%';
+  $('aiTiles').innerHTML=`<div class="tile"><span class="k">Індекс зараз</span><span class="v">${A[N-1].toFixed(1)}</span><span class="s">старт Armory = 100</span></div>
+   <div class="tile"><span class="k">За 2026 рік</span><span class="v neg">${sg(y26)}</span><span class="s">з ${A[i26].toFixed(1)} 1 січня</span></div>
+   <div class="tile"><span class="k">Найкраще тримались</span><span class="v neg">${sg(best[0][1])}</span><span class="s">${best[0][0]} за 2026</span></div>
+   <div class="tile"><span class="k">Найбільше впали</span><span class="v neg">${sg(best[best.length-1][1])}</span><span class="s">${best[best.length-1][0]} за 2026</span></div>`;
+  let geo=null;
+  function draw(){
+    const svg=$('aiSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+    const a=range==='2026'?i26:0,b=N-1,L=48,T=10,B=8,PW=W-L-4,PH=H-T-B;
+    const ks=CATS.filter(([k])=>on[k]);let mx=0,mn=1e9;
+    ks.forEach(([k])=>{const v=D.v[k];for(let i=a;i<=Math.min(b,v.length-1);i++){mx=Math.max(mx,v[i]);mn=Math.min(mn,v[i])}});
+    if(range==='all'){mn=0;mx=100}else{const pad=(mx-mn)*.12;mn=Math.max(0,Math.floor((mn-pad)/5)*5);mx=Math.ceil((mx+pad)/5)*5}
+    const X=i=>L+PW*(i-a)/(b-a),Y=v=>T+PH*(1-(v-mn)/(mx-mn));
+    let g='';const step=range==='all'?25:5;
+    for(let v=mn;v<=mx+.01;v+=step){g+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".06"/><text x="${L-10}" y="${Y(v)+4}" fill="#8a9099" font-size="12" text-anchor="end">${Math.round(v)}</text>`}
+    if(range==='all'){g+=`<rect x="${X(i26)}" y="${T}" width="${W-X(i26)}" height="${PH}" fill="#2fc9a0" opacity=".05"/><text x="${X(i26)+8}" y="${T+16}" fill="#2fc9a0" font-size="12">2026</text>`}
+    let p='';
+    ks.slice().reverse().forEach(([k,n,c])=>{const v=D.v[k];const e=Math.min(b,v.length-1);let d='';for(let i=a;i<=e;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+','+Y(v[i]).toFixed(1);
+      if(k==='all'&&ks.length===1){p+=`<defs><linearGradient id="aiG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(e)},${T+PH}L${X(a)},${T+PH}Z" fill="url(#aiG)"/>`}
+      p+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='all'?2.6:1.8}" stroke-linejoin="round"/><circle cx="${X(e)}" cy="${Y(v[e])}" r="4.5" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`});
+    svg.innerHTML=g+p+'<g id="aiHv"></g>';geo={a,b,X,Y,L,PW,ks};
+    const xs=$('aiX');const n=range==='2026'?6:7;let s='';for(let j=0;j<n;j++){const i=Math.round(a+(b-a)*j/(n-1));s+=`<span>${fmt(i)}</span>`}xs.innerHTML=s;
+  }
+  const plot=$('aiPlot'),tip=$('aiTip');
+  plot.addEventListener('mousemove',e=>{if(!geo)return;const r=plot.getBoundingClientRect();const {a,b,X,Y,L,PW,ks}=geo;
+    let i=Math.round(a+(e.clientX-r.left-L)/PW*(b-a));i=Math.max(a,Math.min(b,i));
+    let hv=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${r.height}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>`;let rows='';
+    ks.forEach(([k,n,c])=>{const v=D.v[k][i];if(v==null)return;hv+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`;rows+=`<div class="r"><span style="color:${c}">${n}</span><em>${v.toFixed(1)}</em></div>`});
+    $('aiHv').innerHTML=hv;const top=ks.length===1;
+    tip.innerHTML=top?`<b>${D.v[ks[0][0]][i].toFixed(1)}</b><span>${fmt(i,1)}</span>`:`<span>${fmt(i,1)}</span>${rows}`;
+    tip.hidden=false;tip.style.left=X(i)+'px';tip.style.top=Y(D.v[ks[0][0]][i]??D.v.all[i])+'px'});
+  plot.addEventListener('mouseleave',()=>{tip.hidden=true;const h=$('aiHv');if(h)h.innerHTML=''});
+  draw();addEventListener('resize',draw);
 })();
 </script>
 </body>
