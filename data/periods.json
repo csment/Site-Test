@@ -1402,7 +1402,7 @@
   {
    "n": 2,
    "from": "2024-02-07",
-   "to": "2025-03-31",
+   "to": "2024-10-08",
    "cases": [
     "Fracture Case",
     "Dreams & Nightmares Case",
@@ -1463,9 +1463,51 @@
        "s": "community"
       }
      ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "from": "2024-10-09",
+   "to": "2025-03-31",
+   "cases": [
+    "Fracture Case",
+    "Dreams & Nightmares Case",
+    "Recoil Case",
+    "Revolution Case",
+    "Kilowatt Case"
+   ],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "rare": true,
+   "extras": [
+    {
+     "t": "Графіті",
+     "t_en": "Graffiti"
     },
     {
-     "d": "2024-10-09",
+     "t": "Charm Detachments",
+     "src": "community"
+    }
+   ],
+   "changes": [
+    {
+     "t": "+ Charm Detachments",
+     "src": "community",
+     "t_en": "+ Charm Detachments"
+    }
+   ],
+   "show": true,
+   "chart": [
+    {
      "src": "community",
      "t": "Брелоки в дропі",
      "x": "У Weekly Care Package з'являється Charm Detachment Pack (з першим тижневим оновленням дропу після виходу брелоків).",
@@ -1499,6 +1541,10 @@
     {
      "t": "Графіті",
      "t_en": "Graffiti"
+    },
+    {
+     "t": "Charm Detachments",
+     "src": "community"
     }
    ],
    "changes": [
@@ -1569,6 +1615,10 @@
     {
      "t": "Графіті",
      "t_en": "Graffiti"
+    },
+    {
+     "t": "Charm Detachments",
+     "src": "community"
     }
    ],
    "changes": [
@@ -1635,6 +1685,10 @@
     {
      "t": "Графіті",
      "t_en": "Graffiti"
+    },
+    {
+     "t": "Charm Detachments",
+     "src": "community"
     }
    ],
    "changes": [
@@ -1679,6 +1733,10 @@
     {
      "t": "Графіті",
      "t_en": "Graffiti"
+    },
+    {
+     "t": "Charm Detachments",
+     "src": "community"
     }
    ],
    "changes": [
@@ -1746,6 +1804,10 @@
     {
      "t": "Графіті",
      "t_en": "Graffiti"
+    },
+    {
+     "t": "Charm Detachments",
+     "src": "community"
     }
    ],
    "changes": [
@@ -1826,8 +1888,9 @@
    ],
    "changes": [
     {
-     "t": "+ Charm Detachments, Chicken Egg, Chicken Feed",
-     "src": "community"
+     "t": "+ Chicken Egg, Chicken Feed",
+     "src": "community",
+     "t_en": "+ Chicken Egg, Chicken Feed"
     }
    ],
    "show": true,
