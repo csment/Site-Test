@@ -168,7 +168,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Huntsman",
+     "t_en": "+ Huntsman",
+     "x": "+ Huntsman; + Bank",
+     "x_en": "+ Huntsman; + Bank",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Huntsman"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "+",
+       "i": [
+        "Bank"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1006,
@@ -204,7 +230,26 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Phoenix",
+     "t_en": "+ Phoenix",
+     "x": "+ Phoenix (тепер для всіх гравців)",
+     "x_en": "+ Phoenix (now for all players)",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Operation Phoenix"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1007,
@@ -243,7 +288,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ eSports 2014 Summer",
+     "t_en": "+ eSports 2014 Summer",
+     "x": "+ eSports 2014 Summer; − eSports 2013 Winter",
+     "x_en": "+ eSports 2014 Summer; − eSports 2013 Winter",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "eSports 2014 Summer"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "eSports 2013 Winter"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1008,
@@ -285,7 +356,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Breakout",
+     "t_en": "+ Breakout",
+     "x": "+ Breakout (для всіх гравців з 02.10); − Winter Offensive → рідкісний пул",
+     "x_en": "+ Breakout (for all players from 02.10); − Winter Offensive → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Operation Breakout"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Winter Offensive"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1009,
@@ -322,7 +419,26 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Chroma",
+     "t_en": "+ Chroma",
+     "x": "+ Chroma",
+     "x_en": "+ Chroma",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Chroma"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1010,
@@ -363,7 +479,40 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Chroma 2",
+     "t_en": "+ Chroma 2",
+     "x": "+ Chroma 2; − Weapon Case 3, Huntsman → рідкісний пул",
+     "x_en": "+ Chroma 2; − Weapon Case 3, Huntsman → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Chroma 2"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Weapon Case 3"
+       ],
+       "s": "community"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Huntsman"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1011,
@@ -414,7 +563,47 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Shadow",
+     "t_en": "+ Shadow",
+     "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул; − eSports 2014 Summer",
+     "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool; − eSports 2014 Summer",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Shadow"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "+",
+       "i": [
+        "Falchion"
+       ],
+       "s": "community"
+      },
+      {
+       "k": "-",
+       "i": [
+        "eSports 2014 Summer"
+       ],
+       "s": "community"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Chroma"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1012,
@@ -462,7 +651,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Revolver",
+     "t_en": "+ Revolver",
+     "x": "+ Revolver; − Phoenix → рідкісний пул; − Mirage (до березня 2016)",
+     "x_en": "+ Revolver; − Phoenix → rare pool; − Mirage (by March 2016)",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Revolver"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Operation Phoenix"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1013,
@@ -496,7 +711,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "community",
+     "t": "− Breakout → рідкісний пул",
+     "t_en": "− Breakout → rare pool",
+     "x": "− Breakout → рідкісний пул",
+     "x_en": "− Breakout → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": ">",
+       "i": [
+        "Operation Breakout"
+       ],
+       "s": "community"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Mirage"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1014,
@@ -530,7 +771,26 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Chroma 3",
+     "t_en": "+ Chroma 3",
+     "x": "+ Chroma 3",
+     "x_en": "+ Chroma 3",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Chroma 3"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1015,
@@ -566,7 +826,34 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Gamma",
+     "t_en": "+ Gamma",
+     "x": "+ Gamma; − Falchion, Revolver → рідкісний пул",
+     "x_en": "+ Gamma; − Falchion, Revolver → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Gamma"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Falchion",
+        "Revolver"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1016,
@@ -602,7 +889,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Gamma 2",
+     "t_en": "+ Gamma 2",
+     "x": "+ Gamma 2; − Shadow → рідкісний пул",
+     "x_en": "+ Gamma 2; − Shadow → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Gamma 2"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Shadow"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1017,
@@ -642,7 +955,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Glove",
+     "t_en": "+ Glove",
+     "x": "+ Glove; + Wildfire (після завершення операції)",
+     "x_en": "+ Glove; + Wildfire (after the operation ended)",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Glove"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "+",
+       "i": [
+        "Operation Wildfire"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1018,
@@ -682,7 +1021,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Spectrum",
+     "t_en": "+ Spectrum",
+     "x": "+ Spectrum; − Chroma 2 → рідкісний пул",
+     "x_en": "+ Spectrum; − Chroma 2 → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Spectrum"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Chroma 2"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1019,
@@ -720,7 +1085,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Spectrum 2",
+     "t_en": "+ Spectrum 2",
+     "x": "+ Spectrum 2; − Wildfire → рідкісний пул",
+     "x_en": "+ Spectrum 2; − Wildfire → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Spectrum 2"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Operation Wildfire"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1020,
@@ -749,7 +1140,7 @@
    "changes": [
     {
      "t": "+ Clutch",
-     "src": "community"
+     "src": "valve"
     },
     {
      "t": "− Gamma → рідкісний пул",
@@ -758,7 +1149,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Clutch",
+     "t_en": "+ Clutch",
+     "x": "+ Clutch; − Gamma → рідкісний пул",
+     "x_en": "+ Clutch; − Gamma → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Clutch"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Gamma"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1021,
@@ -792,7 +1209,26 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Horizon",
+     "t_en": "+ Horizon",
+     "x": "+ Horizon",
+     "x_en": "+ Horizon",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Horizon"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1033,
@@ -953,7 +1389,33 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Prisma",
+     "t_en": "+ Prisma",
+     "x": "+ Prisma; − Spectrum → рідкісний пул",
+     "x_en": "+ Prisma; − Spectrum → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Prisma"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Spectrum"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1024,
@@ -1031,7 +1493,26 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Prisma 2",
+     "t_en": "+ Prisma 2",
+     "x": "+ Prisma 2",
+     "x_en": "+ Prisma 2",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Prisma 2"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1026,
@@ -1071,7 +1552,26 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "valve",
+     "t": "+ Fracture",
+     "t_en": "+ Fracture",
+     "x": "+ Fracture",
+     "x_en": "+ Fracture",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Fracture"
+       ],
+       "s": "valve"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1027,
@@ -1116,7 +1616,33 @@
      "src": "community"
     }
    ],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Snakebite",
+     "t_en": "+ Snakebite",
+     "x": "+ Snakebite; − Prisma → рідкісний пул",
+     "x_en": "+ Snakebite; − Prisma → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Snakebite"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Prisma"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1028,
@@ -1199,7 +1725,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Dreams & Nightmares",
+     "t_en": "+ Dreams & Nightmares",
+     "x": "+ Dreams & Nightmares; − Danger Zone → рідкісний пул",
+     "x_en": "+ Dreams & Nightmares; − Danger Zone → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Dreams & Nightmares"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Danger Zone"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1030,
@@ -1238,7 +1790,33 @@
     }
    ],
    "extras": [],
-   "show": true
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ Recoil",
+     "t_en": "+ Recoil",
+     "x": "+ Recoil; − Prisma 2 → рідкісний пул",
+     "x_en": "+ Recoil; − Prisma 2 → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Recoil"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Prisma 2"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
   },
   {
    "n": 1031,

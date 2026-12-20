@@ -2,6 +2,425 @@
  "note": "Згенеровано з data/periods.json скриптом scripts/build_events.py: не редагуйте вручну. Дати за київським часом. src: valve = патчноти Valve, community = трекери спільноти, mixed = частково підтверджено.",
  "events": [
   {
+   "d": "2014-05-01",
+   "src": "valve",
+   "t": "+ Huntsman",
+   "t_en": "+ Huntsman",
+   "x": "+ Huntsman; + Bank",
+   "x_en": "+ Huntsman; + Bank",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Huntsman"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "+",
+     "i": [
+      "Bank"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2014-06-11",
+   "src": "valve",
+   "t": "+ Phoenix",
+   "t_en": "+ Phoenix",
+   "x": "+ Phoenix (тепер для всіх гравців)",
+   "x_en": "+ Phoenix (now for all players)",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Operation Phoenix"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2014-07-10",
+   "src": "mixed",
+   "t": "+ eSports 2014 Summer",
+   "t_en": "+ eSports 2014 Summer",
+   "x": "+ eSports 2014 Summer; − eSports 2013 Winter",
+   "x_en": "+ eSports 2014 Summer; − eSports 2013 Winter",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "eSports 2014 Summer"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "eSports 2013 Winter"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2014-10-01",
+   "src": "mixed",
+   "t": "+ Breakout",
+   "t_en": "+ Breakout",
+   "x": "+ Breakout (для всіх гравців з 02.10); − Winter Offensive → рідкісний пул",
+   "x_en": "+ Breakout (for all players from 02.10); − Winter Offensive → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Operation Breakout"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Winter Offensive"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2015-01-08",
+   "src": "valve",
+   "t": "+ Chroma",
+   "t_en": "+ Chroma",
+   "x": "+ Chroma",
+   "x_en": "+ Chroma",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Chroma"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2015-04-15",
+   "src": "mixed",
+   "t": "+ Chroma 2",
+   "t_en": "+ Chroma 2",
+   "x": "+ Chroma 2; − Weapon Case 3, Huntsman → рідкісний пул",
+   "x_en": "+ Chroma 2; − Weapon Case 3, Huntsman → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Chroma 2"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Weapon Case 3"
+     ],
+     "s": "community"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Huntsman"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2015-09-17",
+   "src": "mixed",
+   "t": "+ Shadow",
+   "t_en": "+ Shadow",
+   "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул; − eSports 2014 Summer",
+   "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool; − eSports 2014 Summer",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Shadow"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "+",
+     "i": [
+      "Falchion"
+     ],
+     "s": "community"
+    },
+    {
+     "k": "-",
+     "i": [
+      "eSports 2014 Summer"
+     ],
+     "s": "community"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Chroma"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2015-12-08",
+   "src": "mixed",
+   "t": "+ Revolver",
+   "t_en": "+ Revolver",
+   "x": "+ Revolver; − Phoenix → рідкісний пул; − Mirage (до березня 2016)",
+   "x_en": "+ Revolver; − Phoenix → rare pool; − Mirage (by March 2016)",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Revolver"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Operation Phoenix"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-04-20",
+   "src": "community",
+   "t": "− Breakout → рідкісний пул",
+   "t_en": "− Breakout → rare pool",
+   "x": "− Breakout → рідкісний пул",
+   "x_en": "− Breakout → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": ">",
+     "i": [
+      "Operation Breakout"
+     ],
+     "s": "community"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Mirage"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-04-27",
+   "src": "valve",
+   "t": "+ Chroma 3",
+   "t_en": "+ Chroma 3",
+   "x": "+ Chroma 3",
+   "x_en": "+ Chroma 3",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Chroma 3"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2016-06-15",
+   "src": "mixed",
+   "t": "+ Gamma",
+   "t_en": "+ Gamma",
+   "x": "+ Gamma; − Falchion, Revolver → рідкісний пул",
+   "x_en": "+ Gamma; − Falchion, Revolver → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Gamma"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Falchion",
+      "Revolver"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-08-18",
+   "src": "mixed",
+   "t": "+ Gamma 2",
+   "t_en": "+ Gamma 2",
+   "x": "+ Gamma 2; − Shadow → рідкісний пул",
+   "x_en": "+ Gamma 2; − Shadow → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Gamma 2"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Shadow"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-11-28",
+   "src": "mixed",
+   "t": "+ Glove",
+   "t_en": "+ Glove",
+   "x": "+ Glove; + Wildfire (після завершення операції)",
+   "x_en": "+ Glove; + Wildfire (after the operation ended)",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Glove"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "+",
+     "i": [
+      "Operation Wildfire"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2017-03-15",
+   "src": "mixed",
+   "t": "+ Spectrum",
+   "t_en": "+ Spectrum",
+   "x": "+ Spectrum; − Chroma 2 → рідкісний пул",
+   "x_en": "+ Spectrum; − Chroma 2 → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Spectrum"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Chroma 2"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2017-09-14",
+   "src": "mixed",
+   "t": "+ Spectrum 2",
+   "t_en": "+ Spectrum 2",
+   "x": "+ Spectrum 2; − Wildfire → рідкісний пул",
+   "x_en": "+ Spectrum 2; − Wildfire → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Spectrum 2"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Operation Wildfire"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2018-02-14",
+   "src": "mixed",
+   "t": "+ Clutch",
+   "t_en": "+ Clutch",
+   "x": "+ Clutch; − Gamma → рідкісний пул",
+   "x_en": "+ Clutch; − Gamma → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Clutch"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Gamma"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2018-08-01",
+   "src": "valve",
+   "t": "+ Horizon",
+   "t_en": "+ Horizon",
+   "x": "+ Horizon",
+   "x_en": "+ Horizon",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Horizon"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
    "d": "2018-10-03",
    "src": "valve",
    "t": "+ 2018 Inferno, 2018 Nuke",
@@ -29,12 +448,148 @@
    "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
   },
   {
+   "d": "2019-03-13",
+   "src": "mixed",
+   "t": "+ Prisma",
+   "t_en": "+ Prisma",
+   "x": "+ Prisma; − Spectrum → рідкісний пул",
+   "x_en": "+ Prisma; − Spectrum → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Prisma"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Spectrum"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2020-03-31",
+   "src": "valve",
+   "t": "+ Prisma 2",
+   "t_en": "+ Prisma 2",
+   "x": "+ Prisma 2",
+   "x_en": "+ Prisma 2",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Prisma 2"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2020-08-06",
+   "src": "valve",
+   "t": "+ Fracture",
+   "t_en": "+ Fracture",
+   "x": "+ Fracture",
+   "x_en": "+ Fracture",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Fracture"
+     ],
+     "s": "valve"
+    }
+   ]
+  },
+  {
+   "d": "2021-05-03",
+   "src": "mixed",
+   "t": "+ Snakebite",
+   "t_en": "+ Snakebite",
+   "x": "+ Snakebite; − Prisma → рідкісний пул",
+   "x_en": "+ Snakebite; − Prisma → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Snakebite"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Prisma"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
    "d": "2021-06-03",
    "src": "valve",
    "t": "Кінець дропу для non-prime",
    "x": "Дропи для non-prime гравців припинено, non-prime пул кейсів прибрано (його кейси перейшли в рідкісний пул).",
    "t_en": "Drops end for non-prime",
    "x_en": "Drops for non-prime players stop; the non-prime case pool is removed (its cases move to the rare pool)."
+  },
+  {
+   "d": "2022-01-20",
+   "src": "mixed",
+   "t": "+ Dreams & Nightmares",
+   "t_en": "+ Dreams & Nightmares",
+   "x": "+ Dreams & Nightmares; − Danger Zone → рідкісний пул",
+   "x_en": "+ Dreams & Nightmares; − Danger Zone → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Dreams & Nightmares"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Danger Zone"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2022-07-01",
+   "src": "mixed",
+   "t": "+ Recoil",
+   "t_en": "+ Recoil",
+   "x": "+ Recoil; − Prisma 2 → рідкісний пул",
+   "x_en": "+ Recoil; − Prisma 2 → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Recoil"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Prisma 2"
+     ],
+     "s": "community"
+    }
+   ]
   },
   {
    "d": "2023-02-09",
