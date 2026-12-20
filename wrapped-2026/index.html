@@ -693,7 +693,20 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cmw{display:flex;justify-content:center}
 .cm{display:block;aspect-ratio:1080/1280;height:min(calc(100svh - var(--hd)),calc((100vw - 10vw) * 1280 / 1080));width:auto;max-width:100%;border-radius:18px;overflow:hidden}
 .cs{display:grid;gap:14px}
-.cs h2{margin-bottom:10px}
+.cs h2{margin-bottom:4px}
+.cs h2 .dn{color:#e3907d}
+.why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
+.why b{color:#7ff0d4;font-weight:500}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cg .tile .big{font-size:clamp(26px,2.6vw,40px)}
+.cg .tile span:not(.big){display:block;line-height:1.4}
+.rpx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;gap:10px}
+.rpx .rh{font-size:16px}.rpx .rh b{color:var(--gold);font-weight:500}
+.rb{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
+.rb i{display:block;height:14px;border-radius:7px;background:#e3907d;transition:width 1s ease .3s}
+.rb.rt i{background:#3f4a4f}
+.rb b{color:var(--ink);text-align:right;font-weight:700}
+.rpx .rn{font-size:14px;color:var(--mut)}.rpx .rn b{color:var(--ink);font-weight:500}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .cmw:not(.on) .a-hdr{opacity:0;transform:translateY(-40px)}
@@ -1225,9 +1238,20 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
     </div>
     <div class="cs">
-      <h2 class="rv">Кейс року: Dreams &amp; Nightmares</h2>
-      <div class="tile rv"><span class="big gold" data-count="4.76" data-suf="M">4.76M</span><span>Відкриттів D&amp;N лише за серпень</span></div>
-      <div class="tile rv"><span class="big" data-count="14.7" data-suf="M">14.7M</span><span>Кейсів відкрили за листопад, і D&amp;N знову перший</span></div>
+      <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
+      <p class="why rv">Його відкривають заради мрії: смарагдового метелика, тобто <b>Butterfly Knife | Gamma Doppler Emerald</b>. Навіть якщо ніж не випав, червоні скіни, що випали, можна скрафтити в ніж. А сам кейс майже нічого не коштує.</p>
+      <div class="cg">
+        <div class="tile rv"><span class="big gold">≈$124M</span><span>заробила Valve лише на ключах до D&amp;N у 2026</span></div>
+        <div class="tile rv"><span class="big" data-count="104">104</span><span>кейси щохвилини, цілодобово, весь рік</span></div>
+        <div class="tile rv"><span class="big">≈130K</span><span>ножів мало випасти з D&amp;N за рік (шанс 0.26%)</span></div>
+        <div class="tile rv"><span class="big">28%</span><span>усіх відкритих кейсів у листопаді були D&amp;N. У січні було 13%</span></div>
+      </div>
+      <div class="rpx rv">
+        <div class="rh">Ті самі ножі є в <b>Operation Riptide</b>, але відкривати його дорожче:</div>
+        <div class="rb"><span>D&amp;N</span><i style="width:28%" id="cmpDnBar"></i><b id="cmpDn">$3.32</b></div>
+        <div class="rb rt"><span>Riptide</span><i style="width:100%" id="cmpRtBar"></i><b id="cmpRt">$11.71</b></div>
+        <div class="rn">Кейс плюс ключ за $2.49. Riptide це кейс операції, його вже не дропають, тому він коштує <b id="cmpRtCase">$9.22</b>. Відкрити D&amp;N <b id="cmpX">у 3.5 раза</b> дешевше.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -1339,6 +1363,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const dn=d.items['Dreams & Nightmares Case'],rt=d.items['Operation Riptide Case'];
   if(dn&&dn.price){set('$16.45',money(dn.price));set('+8.9%',...pct(dn.d30));set('+34.6%',...pct(dn.d365))}
   if(rt&&rt.price)set('N/A',money(rt.price));
+  if(dn&&dn.price&&rt&&rt.price){const K=2.49,a=dn.price+K,b=rt.price+K,q=id=>document.getElementById(id);
+    q('cmpDn').textContent=money(a);q('cmpRt').textContent=money(b);q('cmpRtCase').textContent=money(rt.price);
+    q('cmpX').textContent='у '+(b/a).toFixed(1).replace('.',',')+' раза';q('cmpDnBar').style.width=(a/b*100).toFixed(0)+'%'}
 })();
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
