@@ -1092,9 +1092,11 @@ function draw(){
   // pool changes use a fixed template: + added / − removed / → moved to the rare pool
   function evHtml(e){const SRCS=EN?{valve:'Valve',community:'trackers',mixed:'Valve + trackers'}:{valve:'Valve',community:'трекери',mixed:'Valve + трекери'};
     if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
-    const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):T('Оновлення пулу кейсів','Case pool update');
+    const mix=e.kind!=='col'&&e.ch.some(c=>c.col);
+    const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):mix?T('Оновлення пулу','Drop pool update'):T('Оновлення пулу кейсів','Case pool update');
     const one=e.ch.every(c=>c.s===e.ch[0].s);
-    const lines=e.ch.map(c=>{const it=(EN&&c.i_en||c.i).map(esc).join(', ');const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
+    const lines=e.ch.map(c=>{let it=(EN&&c.i_en||c.i).map(esc).join(', ');
+      if(c.col)it=EN?it+(c.i.length>1?' collections':' Collection'):(c.i.length>1?'колекції ':'колекція ')+it;const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
       const tail=c.k==='>'?` <em>→ Rare Pool</em>`:'';
       return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span>${one?'':`<small>${SRCS[c.s]}</small>`}</div>`}).join('');
     const nt=(EN?e.n_en:e.n);

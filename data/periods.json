@@ -190,7 +190,8 @@
        "i": [
         "Bank"
        ],
-       "s": "valve"
+       "s": "valve",
+       "col": true
       }
      ]
     }
@@ -733,7 +734,8 @@
        "i": [
         "Mirage"
        ],
-       "s": "community"
+       "s": "community",
+       "col": true
       }
      ]
     }
