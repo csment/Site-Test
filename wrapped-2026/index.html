@@ -1583,14 +1583,14 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .aitk .t5{right:10vw;top:6%;width:9vw;--r:16deg;--ry:28deg;--rx:-16deg;--o:.32;filter:saturate(.6) brightness(.7) blur(2px);animation-delay:-4.2s;transition-delay:.25s}
 .aitk .t6{right:3.5vw;top:66%;width:13vw;--r:11deg;--ry:-22deg;--rx:-12deg;animation-delay:-6s;transition-delay:.4s}
 @keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
-#wdrop h2 .pos{color:#22d18b}
+#wdrop h2 .neg{color:var(--red)}
 .wd-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:22px}
 .wd-panel{background:#17191c;border:1px solid var(--line);border-radius:18px;padding:18px 22px 14px;min-width:0}
 .wd-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}.wd-title svg{width:18px;color:var(--teal)}.wd-title span{color:var(--mut);font-weight:500;font-size:.85rem}
 .wd-plot{position:relative;height:min(36vh,370px);margin-top:10px}.wd-plot svg{width:100%;height:100%;display:block}
 .wd-side{display:grid;gap:14px;grid-template-rows:1fr 1fr auto}
 .wd-val{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;align-content:center;gap:4px;box-shadow:inset 0 -3px 0 var(--edge)}
-.wd-val.sold{--edge:#22d18b}.wd-val.held{--edge:#f2c94c}
+.wd-val.now{--edge:#f0838a}.wd-val.prime{--edge:#f0838a}.wd-val .s em{font-style:normal;color:#ff5d5d;font-weight:700}
 .wd-val .k{display:flex;align-items:center;gap:8px;color:#c3c7cc;font-size:.92rem}.wd-val .k::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--edge)}
 .wd-val .v{font-size:2.4rem;font-weight:800;line-height:1.05;color:#fff}.wd-val .s{color:var(--mut);font-size:.85rem}
 .wd-cta{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#0f5a48,#14564b 50%,#0d3b33);border:1px solid rgba(0,235,184,.35);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
@@ -2244,15 +2244,15 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </style>
 <section class="sec" id="wdrop">
   <div class="kick rv"><b>7</b>Weekly Drop</div>
-  <h2 class="rv">Weekly Drop за 2026 дав <span class="pos" id="wdSoldH">$64.16</span>,<br>якщо продавати щотижня</h2>
+  <h2 class="rv">Weekly Drop закінчує рік на дні: <span class="neg" id="wdNowH">$0.37</span>, найдешевше за всю історію CS2</h2>
   <div class="wd-grid rv">
     <div class="wd-panel">
-      <div class="wd-head"><div class="wd-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Вартість одного Weekly Drop <span>· 2026, ціни Steam Market</span></div></div>
-      <div class="wd-plot" id="wdPlot"><svg id="wdSvg" role="img" aria-label="Вартість Weekly Drop у 2026"></svg><div class="ai-tip" id="wdTip" hidden></div></div>
+      <div class="wd-head"><div class="wd-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Вартість одного Weekly Drop <span>· з виходу CS2, ціни Steam Market</span></div></div>
+      <div class="wd-plot" id="wdPlot"><svg id="wdSvg" role="img" aria-label="Вартість Weekly Drop з виходу CS2"></svg><div class="ai-tip" id="wdTip" hidden></div></div>
     </div>
     <div class="wd-side">
-      <div class="wd-val sold"><span class="k">Продавав щотижня</span><span class="v" id="wdSold">…</span><span class="s" id="wdSoldU"></span></div>
-      <div class="wd-val held"><span class="k">Тримав усе до сьогодні</span><span class="v" id="wdHeld">…</span><span class="s" id="wdHeldU"></span></div>
+      <div class="wd-val now"><span class="k">Дроп зараз</span><span class="v" id="wdNow">…</span><span class="s" id="wdNowS"></span></div>
+      <div class="wd-val prime"><span class="k">Prime окупиться за</span><span class="v" id="wdPrime">…</span><span class="s" id="wdPrimeS"></span></div>
       <a class="wd-cta" href="../tools/weekly-drop/"><span><b>Weekly Drop Index</b>Скільки дає дроп зараз і скільки заробив ти за будь-який рік</span><i aria-hidden="true">→</i></a>
     </div>
   </div>
@@ -2434,45 +2434,49 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 })();
 </script>
 <script>
-// Weekly Drop за 2026: ті самі дані й формули, що на сторінці Weekly Drop Index
+// Weekly Drop: з чим підходимо до кінця року. Ті самі дані й формули, що на сторінці Weekly Drop Index
 (async()=>{
   let H,K;try{[H,K]=await Promise.all(['../data/history/weekly-drop.json','../data/history/weekly-drop-held-series.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.json())))}catch(e){return}
-  const $=id=>document.getElementById(id),D=864e5,Y='2026';
-  const P=H.points.filter(p=>p.d>=Y+'-01-01'&&p.d<=Y+'-12-31');if(!P.length)return;
-  const ev=new Map(H.points.map(p=>[p.d,p.ev])),last=P[P.length-1].d;
+  const $=id=>document.getElementById(id),D=864e5,Y='2026',CS2='2023-09-28',RATE=45,PRIME=650;
+  const A=H.points.filter(p=>p.d>=CS2),P=A.filter(p=>p.d>=Y+'-01-01');if(!P.length)return;
+  const ev=new Map(H.points.map(p=>[p.d,p.ev])),last=A[A.length-1].d;
   const KT0=Date.parse(K.t0),KST=K.step*D;
   const pidx=d=>K.periods.findIndex(p=>p.from<=d&&(!p.to||d<=p.to));
   const valAt=(j,t)=>{const p=K.periods[j];if(!p.v.length)return 0;const i=Math.floor((t-KT0)/KST)-p.o;return p.v[Math.max(0,Math.min(p.v.length-1,i))]};
-  let s=0,h=0;const cnt=new Map(),wk=[];
+  let s=0,h=0;const cnt=new Map();
   for(let t=Date.parse(Y+'-01-01');t<=Date.parse(last);t+=7*D){const k=new Date(t).toISOString().slice(0,10);if(!ev.has(k))continue;
-    s+=ev.get(k);wk.push([k,ev.get(k)]);const j=pidx(k);if(j>=0)cnt.set(j,(cnt.get(j)||0)+1);h=0;cnt.forEach((c,jj)=>{h+=c*valAt(jj,t)})}
-  const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),u=v=>'≈ '+Math.round(v*45).toLocaleString('uk-UA')+' ₴';
+    s+=ev.get(k);const j=pidx(k);if(j>=0)cnt.set(j,(cnt.get(j)||0)+1);h=0;cnt.forEach((c,jj)=>{h+=c*valAt(jj,t)})}
+  const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const MO=['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
-  const dd=d=>+d.slice(8)+' '+MO[+d.slice(5,7)-1];
-  $('wdSold').textContent=m(s);$('wdSoldH').textContent=m(s);$('wdSoldU').textContent=u(s)+' · '+wk.length+' тижнів';
-  $('wdHeld').textContent=m(h);$('wdHeldU').textContent=u(h)+' за цінами '+dd(last);
-  const best=P.reduce((a,b)=>b.ev>a.ev?b:a),a0=P[0].ev,a1=P[P.length-1].ev,pc=(a1/a0-1)*100,sg=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1)+'%';
+  const dd=d=>+d.slice(8)+' '+MO[+d.slice(5,7)-1],ddy=d=>dd(d)+' '+d.slice(0,4);
+  const now=A[A.length-1],a0=P[0],mn=A.reduce((a,b)=>b.ev<a.ev?b:a),pc=(now.ev/a0.ev-1)*100,sg=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1)+'%';
+  const wk=v=>Math.ceil(PRIME/(v*RATE));
+  $('wdNowH').textContent=m(now.ev);$('wdNow').textContent=m(now.ev);$('wdNowS').innerHTML=`<em>${sg(pc)}</em> з 1 січня (${m(a0.ev)})`;
+  $('wdPrime').textContent=wk(now.ev)+' тижнів';$('wdPrimeS').textContent=`у січні було ${wk(a0.ev)} · Prime ${PRIME} ₴`;
   const T=(cls,g,k,v,sup)=>`<div class="tile ${cls}"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}${sup?`<sup>${sup}</sup>`:''}</span></div>`;
-  $('wdTiles').innerHTML=T('pos','★','Найкращий день · '+dd(best.d),m(best.ev),'')
-    +T(pc<0?'neg':'pos','1','Дроп зараз · був '+m(a0),m(a1),sg(pc))
-    +T(h<s?'neg':'pos','%','Тримати замість продавати',(h<s?'−':'+')+m(Math.abs(h-s)),sg((h/s-1)*100))
-    +T('pos','Ø','Середній дроп у 2026',m(P.reduce((a,p)=>a+p.ev,0)/P.length),'');
+  $('wdTiles').innerHTML=T('neg','↓','Мінімум за всю історію CS2',m(mn.ev),dd(mn.d))
+    +T('neg','1','Днів дешевше, ніж зараз',String(A.filter(p=>p.ev<now.ev).length),'за всю історію CS2')
+    +T('pos','$','Продавав щотижня у 2026',m(s),'')
+    +T('neg','%','Тримав усе до сьогодні',m(h),sg((h/s-1)*100));
   const svg=$('wdSvg'),tip=$('wdTip');let G=null;
-  function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const L=46,R=10,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
-    const t0=Date.parse(Y+'-01-01'),t1=Date.parse(Y+'-12-31'),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
-    const mx=Math.ceil(Math.max(...P.map(p=>p.ev))),Yv=v=>T0+PH*(1-v/mx);
+  function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const L=46,R=84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
+    const t0=Date.parse(A[0].d),t1=Date.parse(last),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
+    const mx=Math.ceil(Math.max(...A.map(p=>p.ev))),Yv=v=>T0+PH*(1-v/mx);
     let g='';for(let v=0;v<=mx;v+=mx>4?2:1){g+=`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L-8}" y="${Yv(v)+4}" fill="#8a9095" font-size="11" text-anchor="end">$${v}</text>`}
-    MO.forEach((mo,i)=>{const d=Y+'-'+String(i+1).padStart(2,'0')+'-15';g+=`<text x="${X(d)}" y="${Hh-8}" fill="#8a9095" font-size="11" text-anchor="middle">${mo}</text>`});
-    const pts=P.map(p=>[X(p.d),Yv(p.ev)]),d='M'+pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join('L');
-    g+=`<defs><linearGradient id="wdG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".35"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs><path d="${d}L${pts[pts.length-1][0]},${T0+PH}L${pts[0][0]},${T0+PH}Z" fill="url(#wdG)"/><path d="${d}" fill="none" stroke="#22d18b" stroke-width="2"/>`;
-    const bx=X(best.d),by=Yv(best.ev);g+=`<circle cx="${bx}" cy="${by}" r="5" fill="#22d18b" stroke="#0d0d0e" stroke-width="2"/><text x="${bx+10}" y="${by+4}" fill="#fff" font-size="12" font-weight="600">Dead Hand Terminal · ${m(best.ev)}</text>`;
+    for(let y=2024;y<=+Y;y++)['01','07'].forEach(mo=>{const d=y+'-'+mo+'-01';if(d<A[0].d||d>last)return;g+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T0}" y2="${T0+PH}" stroke="rgba(255,255,255,${mo==='01'?.1:.04})"/><text x="${X(d)}" y="${Hh-8}" fill="#8a9095" font-size="11" text-anchor="middle">${MO[+mo-1]} ’${String(y).slice(2)}</text>`});
+    const x26=X(Y+'-01-01');g+=`<rect x="${x26}" y="${T0}" width="${X(last)-x26}" height="${PH}" fill="rgba(255,77,77,.05)"/><text x="${x26+8}" y="${T0+14}" fill="#ff8080" font-size="11" font-weight="700">2026</text>`;
+    const line=Q=>'M'+Q.map(p=>X(p.d).toFixed(1)+','+Yv(p.ev).toFixed(1)).join('L');
+    const pre=A.filter(p=>p.d<=Y+'-01-01');
+    g+=`<defs><linearGradient id="wdG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff4d4d" stop-opacity=".3"/><stop offset="1" stop-color="#ff4d4d" stop-opacity="0"/></linearGradient></defs>`;
+    g+=`<path d="${line(P)}L${X(last)},${T0+PH}L${X(P[0].d)},${T0+PH}Z" fill="url(#wdG)"/><path d="${line(pre)}" fill="none" stroke="#6b7280" stroke-width="1.6"/><path d="${line(P)}" fill="none" stroke="#ff4d4d" stroke-width="2"/>`;
+    const ex=X(last),ey=Yv(now.ev);g+=`<circle cx="${ex}" cy="${ey}" r="5" fill="#ff4d4d" stroke="#0d0d0e" stroke-width="2"/><text x="${ex+10}" y="${ey-14}" fill="#fff" font-size="13" font-weight="700">${m(now.ev)}</text><text x="${ex+10}" y="${ey+1}" fill="#ff8080" font-size="11">зараз</text>`;
     g+=`<line id="wdCur" y1="${T0}" y2="${T0+PH}" stroke="rgba(255,255,255,.3)" stroke-dasharray="3 3" visibility="hidden"/>`;
     svg.innerHTML=g;G={L,PW,X,Yv,t0,t1}}
   draw();addEventListener('resize',draw);
   $('wdPlot').addEventListener('mousemove',e=>{if(!G)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left;const t=G.t0+(x-G.L)/G.PW*(G.t1-G.t0);
-    let b=P[0];for(const p of P)if(Math.abs(Date.parse(p.d)-t)<Math.abs(Date.parse(b.d)-t))b=p;
+    let b=A[0];for(const p of A)if(Math.abs(Date.parse(p.d)-t)<Math.abs(Date.parse(b.d)-t))b=p;
     const cx=G.X(b.d),c=$('wdCur');c.setAttribute('x1',cx);c.setAttribute('x2',cx);c.setAttribute('visibility','visible');
-    tip.hidden=false;tip.style.left=cx+'px';tip.style.top=G.Yv(b.ev)+'px';tip.innerHTML=`<b>${m(b.ev)}</b><span>${dd(b.d)} 2026</span>`});
+    tip.hidden=false;tip.style.left=cx+'px';tip.style.top=G.Yv(b.ev)+'px';tip.innerHTML=`<b>${m(b.ev)}</b><span>${ddy(b.d)}</span>`});
   $('wdPlot').addEventListener('mouseleave',()=>{tip.hidden=true;const c=$('wdCur');if(c)c.setAttribute('visibility','hidden')});
 })();
 </script>
