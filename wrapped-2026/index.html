@@ -1583,6 +1583,10 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .aitk .t5{right:10vw;top:6%;width:9vw;--r:16deg;--ry:28deg;--rx:-16deg;--o:.32;filter:saturate(.6) brightness(.7) blur(2px);animation-delay:-4.2s;transition-delay:.25s}
 .aitk .t6{right:3.5vw;top:66%;width:13vw;--r:11deg;--ry:-22deg;--rx:-12deg;animation-delay:-6s;transition-delay:.4s}
 @keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
+#wdrop{position:relative}
+#wdrop>*:not(.aitk){position:relative;z-index:1}
+.wdtk .t1{width:11vw;top:8%}.wdtk .t2{width:15vw;left:3vw;top:44%}.wdtk .t3{width:8vw;top:76%;left:3vw}
+.wdtk .t4{width:16vw;right:2.5vw;top:30%}.wdtk .t5{width:7vw;top:7%;right:11vw}.wdtk .t6{width:10vw;top:66%;right:5vw}
 #wdrop h2 .neg{color:var(--red)}
 .wd-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:22px}
 .wd-panel{background:#17191c;border:1px solid var(--line);border-radius:18px;padding:18px 22px 14px;min-width:0}
@@ -2243,6 +2247,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @media(max-width:560px){.fi{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="sec" id="wdrop">
+  <div class="aitk wdtk" aria-hidden="true"><img class="t1" src="../assets/img/c_66304f52.webp" alt=""><img class="t2" src="../assets/img/s_859d7938.webp" alt=""><img class="t3" src="../assets/img/c_f2dfa4bd.webp" alt=""><img class="t4" src="../assets/img/s_e9f4de9e.webp" alt=""><img class="t5" src="../assets/img/c_670ab336.webp" alt=""><img class="t6" src="../assets/img/c_b8b550d6.webp" alt=""></div>
   <div class="kick rv"><b>7</b>Weekly Drop</div>
   <h2 class="rv">Weekly Drop закінчує рік на дні: <span class="neg" id="wdNowH">$0.37</span>, найдешевше за всю історію CS2</h2>
   <div class="wd-grid rv">
