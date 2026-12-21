@@ -1585,7 +1585,9 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
 #wdrop{position:relative}
 #wdrop>*:not(.aitk){position:relative;z-index:1}
-#wdrop .wdtk img{--o:.8;filter:saturate(.85) brightness(.85) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+#wdrop .wdtk img{transform:rotate(var(--r));animation-name:wdfl;--o:.8;filter:saturate(.85) brightness(.85) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+@keyframes wdfl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 3deg))}}
+#wdrop .wdtk .t1{--r:-8deg}#wdrop .wdtk .t2{--r:5deg}#wdrop .wdtk .t3{--r:14deg}#wdrop .wdtk .t4{--r:-6deg}#wdrop .wdtk .t5{--r:10deg}
 .wdtk .t1{width:12vw;left:3vw;top:6%}.wdtk .t2{width:15.5vw;left:3.5vw;top:37%}.wdtk .t3{width:12.5vw;left:2vw;top:69%}
 .wdtk .t4{width:15.5vw;right:2.5vw;top:12%}.wdtk .t5{width:14vw;right:3.5vw;top:55%}
 #wdrop h2 .neg{color:var(--red)}
