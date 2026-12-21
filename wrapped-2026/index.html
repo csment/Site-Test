@@ -2477,7 +2477,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const row=(t,b,x,...ic)=>`<li><time>${t}</time><b>${b}</b><small>${x}</small><span class="ic" aria-hidden="true">${ic.map(i=>`<img src="${i}" alt="">`).join('')}</span></li>`;
   $('wdEv').innerHTML=row('22 січ','Harlequin і Achroma','Дві нові колекції замість чотирьох старих','../assets/img/set_set_timed_drops_exuberant.svg','../assets/img/set_set_timed_drops_achroma.svg')
     +row('12 бер','Dead Hand Terminal','Новий термінал замість Recoil Case','img/wd-deadhand.webp')
-    +row('23 вер','Курячі предмети','У наборі з’явились яйця та корм','img/wd-chicken.webp');
+    +row('23 вер','Курячі предмети','У наборі з’явились яйця та корм','img/wd-chicken-item.webp');
   const T=(cls,g,k,v,sup)=>`<div class="tile ${cls}"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}${sup?`<sup>${sup}</sup>`:''}</span></div>`;
   $('wdTiles').innerHTML=T('pos','↑','Найдорожчий дроп року',m(peak.ev),dd(peak.d))
     +T('neg','0','Без нових кейсів',days+' '+pl(days),'з 12 бер')
