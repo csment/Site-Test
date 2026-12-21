@@ -1587,9 +1587,19 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #wdrop>*:not(.aitk){position:relative;z-index:1}
 #wdrop .wdtk img{transform:rotate(var(--r));animation-name:wdfl;--o:.8;filter:saturate(.85) brightness(.85) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
 @keyframes wdfl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 3deg))}}
-#wdrop .wdtk .t1{--r:-8deg}#wdrop .wdtk .t2{--r:5deg}#wdrop .wdtk .t3{--r:14deg}#wdrop .wdtk .t4{--r:-6deg}#wdrop .wdtk .t5{--r:10deg}
-.wdtk .t1{width:12vw;left:3vw;top:6%}.wdtk .t2{width:15.5vw;left:3.5vw;top:37%}.wdtk .t3{width:12.5vw;left:2vw;top:69%}
-.wdtk .t4{width:15.5vw;right:2.5vw;top:12%}.wdtk .t5{width:14vw;right:3.5vw;top:55%}
+#wdrop .wdtk .m1{width:12vw;left:3vw;top:5%;--r:-8deg;animation-delay:-1s}
+#wdrop .wdtk .m2{width:14vw;left:3.5vw;top:37%;--r:5deg;animation-delay:-3s}
+#wdrop .wdtk .m3{width:12vw;left:2.5vw;top:70%;--r:12deg;animation-delay:-5s}
+#wdrop .wdtk .m4{width:12vw;right:3vw;top:7%;--r:7deg;animation-delay:-2s}
+#wdrop .wdtk .m5{width:14vw;right:3vw;top:39%;--r:-6deg;animation-delay:-4s}
+#wdrop .wdtk .m6{width:12vw;right:2.5vw;top:72%;--r:-11deg;animation-delay:-6s}
+#wdrop .wdtk [class^="s"]{--o:.32;filter:saturate(.6) brightness(.7) blur(1.6px);width:5.5vw}
+#wdrop .wdtk .s1{left:16.5vw;top:25%;--r:16deg;animation-delay:-2.5s}
+#wdrop .wdtk .s2{left:17vw;top:61%;--r:-14deg;animation-delay:-4.5s}
+#wdrop .wdtk .s3{left:15vw;top:90%;--r:9deg;width:4.5vw;animation-delay:-.5s}
+#wdrop .wdtk .s4{right:16.5vw;top:27%;--r:-15deg;animation-delay:-3.5s}
+#wdrop .wdtk .s5{right:17vw;top:63%;--r:13deg;animation-delay:-1.5s}
+#wdrop .wdtk .s6{right:15vw;top:91%;--r:-8deg;width:4.5vw;animation-delay:-5.5s}
 #wdrop h2 .neg{color:var(--red)}
 .wd-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:22px}
 .wd-panel{background:#17191c;border:1px solid var(--line);border-radius:18px;padding:18px 22px 14px;min-width:0}
@@ -2250,7 +2260,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @media(max-width:560px){.fi{grid-template-columns:1fr;gap:2px}}
 </style>
 <section class="sec" id="wdrop">
-  <div class="aitk wdtk" aria-hidden="true"><img class="t1" src="img/wd-kilowatt.webp" alt=""><img class="t2" src="img/wd-revolution.webp" alt=""><img class="t3" src="img/wd-deadhand.webp" alt=""><img class="t4" src="img/wd-dn.webp" alt=""><img class="t5" src="img/wd-genesis.webp" alt=""></div>
+  <div class="aitk wdtk" aria-hidden="true"><img class="m1" src="img/wd-kilowatt.webp" alt=""><img class="m2" src="img/wd-revolution.webp" alt=""><img class="m3" src="img/wd-deadhand.webp" alt=""><img class="m4" src="img/wd-dn.webp" alt=""><img class="m5" src="img/wd-genesis.webp" alt=""><img class="m6" src="img/wd-revolution.webp" alt=""><img class="s1" src="img/wd-dn.webp" alt=""><img class="s2" src="img/wd-genesis.webp" alt=""><img class="s3" src="img/wd-kilowatt.webp" alt=""><img class="s4" src="img/wd-deadhand.webp" alt=""><img class="s5" src="img/wd-kilowatt.webp" alt=""><img class="s6" src="img/wd-revolution.webp" alt=""></div>
   <div class="kick rv"><b>7</b>Weekly Drop</div>
   <h2 class="rv">Weekly Drop закінчує рік на дні: <span class="neg" id="wdNowH">$0.37</span>, найдешевше за всю історію CS2</h2>
   <div class="wd-grid rv">
