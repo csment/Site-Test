@@ -1195,7 +1195,7 @@ function changes(){
   const now=series[series.length-1].v;
   const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
-    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}${Math.abs(pc).toFixed(2)}%${Math.abs(dv)*(CUR==='uah'?RATE():1)>=0.005?`<sup>${s}${M(Math.abs(dv))}</sup>`:''}</span></div>`}).join('');
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}${Math.abs(pc).toFixed(Math.abs(pc)<9.995?2:Math.abs(pc)<99.95?1:0)}%${Math.abs(dv)*(CUR==='uah'?RATE():1)>=0.005?`<sup>${s}${M(Math.abs(dv))}</sup>`:''}</span></div>`}).join('');
 }
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});
