@@ -76,6 +76,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   <div class="down">Гортай вниз ↓</div>
 </section>
 
+<!-- Стилі всіх слайдів, у сталому порядку: слайди нижче можна переставляти, не чіпаючи стилів -->
 <style>
 .apw{display:flex;justify-content:center}
 .ap{display:block;aspect-ratio:1920/1209;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--hd));border-radius:22px;overflow:hidden}
@@ -114,6 +115,311 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .mcw:not(.on) .seg{opacity:0;transform:scale(.6)}
 @media (prefers-reduced-motion:reduce){.mcw *{opacity:1!important;transform:none!important;clip-path:none!important}}
 </style>
+<style>
+#updates{max-width:none}
+#updates>.kick,#updates>h2{width:min(1740px,100%);margin-left:auto;margin-right:auto}
+.vc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;width:min(1740px,100%);margin:22px auto 0}
+.vc.rv{opacity:1;transform:none}
+.vc .c{--c:#00EBB8;position:relative;height:min(520px,56vh);background:#1E1E1E;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 -3px 0 var(--c);opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.15),border-color .25s;transition-delay:calc(var(--i)*70ms)}
+.vc.on .c{opacity:1;transform:none}
+.vc .c:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent);transform:translateY(-6px);transition-delay:0s}
+.vc .t-g{--c:#8b93a1}.vc .t-s{--c:#00EBB8}.vc .t-m{--c:#f2b632}.vc .t-j{--c:#7aa2ff}
+.vc .dt{padding:14px 14px 0;display:flex;align-items:baseline;gap:6px;font:800 30px/1 Unbounded,sans-serif;color:#fff}
+.vc .dt span{font:600 13px Inter,sans-serif;color:#9aa6a3;text-transform:uppercase;letter-spacing:.06em}
+.vc .dt.nod{font-size:0}.vc .dt.nod span{font-size:15px;color:#fff}
+.vc .art{flex:1;display:grid;place-items:center;position:relative;min-height:0;padding:8px}
+.vc .art::before{content:"";position:absolute;inset:18% 10%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 28%,transparent),transparent);filter:blur(6px)}
+.vc .art>*{position:relative;transition:transform .4s ease}
+.vc .c:hover .art>*{transform:scale(1.08) rotate(-3deg)}
+.vc .art img{max-width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.vc .art img.xr{filter:grayscale(1) contrast(1.2) brightness(1.1) sepia(1) hue-rotate(130deg) saturate(2.5) drop-shadow(0 0 12px rgba(0,235,184,.4))}
+.vc .ty{font:800 30px/1 Unbounded,sans-serif;color:#fff;opacity:.85;text-align:center}.vc .ty.big{font-size:44px;color:var(--c)}
+.vc .ic{width:76px}
+.vc .tx{padding:0 14px 18px;height:auto;min-height:214px}@media(min-width:1700px){.vc .tx{min-height:160px}}
+.vc .tg{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:99px;padding:3px 8px;margin-bottom:8px}
+.vc h4{margin:0 0 6px;font:700 15px/1.15 Unbounded,sans-serif;color:#fff}
+.vc p{margin:0;font:12.5px/1.4 Inter,sans-serif;color:#b6bcc4}
+@media (prefers-reduced-motion:reduce){.vc .c{opacity:1;transform:none}}
+.upd{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.upd .tile{border-top:3px solid var(--teal)}
+</style>
+<style>
+.arm{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.arm .tile{background:linear-gradient(160deg,#17423b,#152420)}
+.coin{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.coin .c{width:clamp(90px,12vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,3vw,34px)}
+.c1{background:var(--gold);color:#3b2a00}.c2{background:#5a4a20;color:var(--gold);transform:scale(.7)}
+.coin .ar{font-size:36px;color:var(--mut)}
+</style>
+<style>
+#majors{position:relative}
+.mjs{position:relative;width:100%;height:calc(100svh - 32px);max-height:1080px}
+.mjh{position:absolute;left:0;right:0;top:3%;text-align:center;z-index:4}
+.mjh .kick{justify-content:center;margin-bottom:10px}
+.mjh h2{font-size:clamp(32px,2.9vw,54px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.mjv{position:absolute;inset:0}
+.mjc{position:absolute;top:36%;height:47%;aspect-ratio:390/384;perspective:1100px;z-index:1;transition:opacity .8s ease,transform 1.1s cubic-bezier(.3,1.3,.5,1);transform:translate(-50%,-50%)}
+.mjc.l{left:19%}.mjc.r{left:80%;transition-delay:.15s}
+.mjv:not(.on) .mjc.l{opacity:0;transform:translate(calc(-50% - 160px),-50%)}
+.mjv:not(.on) .mjc.r{opacity:0;transform:translate(calc(-50% + 160px),-50%)}
+.c3{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.mjc.l .c3{transform:rotateY(24deg) rotateZ(-4deg);animation:mjl 6s ease-in-out 1.2s infinite}
+.mjc.r .c3{transform:rotateY(-24deg) rotateZ(4deg);animation:mjr 6s ease-in-out 1.2s infinite}
+@keyframes mjl{0%,100%{transform:rotateY(24deg) rotateZ(-4deg) translateY(0)}50%{transform:rotateY(17deg) rotateZ(-3deg) translateY(-12px)}}
+@keyframes mjr{0%,100%{transform:rotateY(-24deg) rotateZ(4deg) translateY(0)}50%{transform:rotateY(-17deg) rotateZ(3deg) translateY(-12px)}}
+.c3 img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:visible}
+.c3 .e{filter:brightness(.55) saturate(.9)}
+.c3 .e:last-of-type{filter:brightness(.3)}
+.c3 .f{transform:translateZ(1px);filter:drop-shadow(0 0 1px rgba(0,0,0,.4))}
+.mjc::after{content:"";position:absolute;left:10%;right:10%;bottom:-12%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+.mjk{position:absolute;left:49.4%;top:22%;height:63%;aspect-ratio:286/363;transform:translateX(-50%);z-index:0}
+.mjk .hv{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.4,.5,1) .9s,opacity .6s ease .3s}
+.mjk .hv img{width:100%;height:100%;object-fit:contain;display:block;transition:filter .6s ease 1.2s}
+.mjk .a{clip-path:polygon(0 0,50% 0,45.5% 11%,53.5% 22%,44.5% 35%,55% 48%,46% 61%,53% 74%,47% 87%,51% 100%,0 100%);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
+.mjk .b{clip-path:polygon(50% 0,100% 0,100% 100%,51% 100%,47% 87%,53% 74%,46% 61%,55% 48%,44.5% 35%,53.5% 22%,45.5% 11%,50% 0);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
+.mjv.on .mjk .a{transform:translateX(-3%) rotate(-5deg)}
+.mjv.on .mjk .b{transform:translateX(3%) rotate(5deg)}
+.mjv.on .mjk .hv img{filter:grayscale(.55) brightness(.72)}
+.mjv:not(.on) .mjk .hv{opacity:0}
+.mjt h3.org{display:flex;align-items:center;gap:14px;font-family:Inter,sans-serif;font-weight:600;color:#fff;font-size:clamp(20px,1.55vw,28px);letter-spacing:.01em}
+.mjt .ol{flex:none;width:1.45em;height:1.45em}
+.mjt .ol.pgl{width:auto;height:.95em}
+
+#armidx{position:relative}
+#armidx>*:not(.aitk){position:relative;z-index:1}
+.aitk{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:0}
+.aitk img{position:absolute;height:auto;--r:0deg;--ry:0deg;--rx:0deg;transform:perspective(900px) rotateY(var(--ry)) rotateX(var(--rx)) rotateZ(var(--r));filter:saturate(.75) brightness(.78) drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:aitkf 8s ease-in-out infinite;opacity:0;transition:opacity 1.1s ease}
+.aitk.on img{opacity:var(--o,.6)}
+.aitk .t1{left:2.5vw;top:9%;width:15vw;--r:-10deg;--ry:32deg;--rx:8deg;animation-delay:-1s}
+.aitk .t2{left:5vw;top:42%;width:16.5vw;--r:7deg;--ry:-26deg;--rx:-10deg;animation-delay:-3.5s;transition-delay:.15s}
+.aitk .t3{left:1.5vw;top:74%;width:10vw;--r:20deg;--ry:40deg;--rx:14deg;--o:.32;filter:saturate(.6) brightness(.7) blur(1.5px);animation-delay:-5s;transition-delay:.3s}
+.aitk .t4{right:2vw;top:27%;width:18vw;--r:-8deg;--ry:-34deg;--rx:6deg;animation-delay:-2s;transition-delay:.1s}
+.aitk .t5{right:10vw;top:6%;width:9vw;--r:16deg;--ry:28deg;--rx:-16deg;--o:.32;filter:saturate(.6) brightness(.7) blur(2px);animation-delay:-4.2s;transition-delay:.25s}
+.aitk .t6{right:3.5vw;top:66%;width:13vw;--r:11deg;--ry:-22deg;--rx:-12deg;animation-delay:-6s;transition-delay:.4s}
+@keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
+#wdrop{position:relative}
+#wdrop>*:not(.aitk){position:relative;z-index:1}
+#wdrop .wdtk img{transform:rotate(var(--r));animation-name:wdfl;--o:.8;filter:saturate(.85) brightness(.85) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+@keyframes wdfl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 3deg))}}
+#wdrop .wdtk .m1{width:12vw;left:3vw;top:5%;--r:-8deg;animation-delay:-1s}
+#wdrop .wdtk .m2{width:14vw;left:3.5vw;top:37%;--r:5deg;animation-delay:-3s}
+#wdrop .wdtk .m3{width:12vw;left:2.5vw;top:70%;--r:12deg;animation-delay:-5s}
+#wdrop .wdtk .m4{width:12vw;right:3vw;top:7%;--r:7deg;animation-delay:-2s}
+#wdrop .wdtk .m5{width:14vw;right:3vw;top:39%;--r:-6deg;animation-delay:-4s}
+#wdrop .wdtk .m6{width:12vw;right:2.5vw;top:72%;--r:-11deg;animation-delay:-6s}
+#wdrop .wdtk [class^="s"]{--o:.32;filter:saturate(.6) brightness(.7) blur(1.6px);width:5.5vw}
+#wdrop .wdtk .s1{left:17.5vw;top:19%;--r:23deg;width:4.2vw;animation-delay:-2.5s}
+#wdrop .wdtk .s2{left:13.5vw;top:56%;--r:-9deg;width:6.5vw;--o:.4;animation-delay:-4.5s}
+#wdrop .wdtk .s3{left:19vw;top:86%;--r:31deg;width:3.6vw;--o:.25;animation-delay:-.5s}
+#wdrop .wdtk .s4{right:14vw;top:31%;--r:-27deg;width:5vw;animation-delay:-3.5s}
+#wdrop .wdtk .s5{right:18.5vw;top:58%;--r:6deg;width:3.8vw;--o:.26;filter:saturate(.6) brightness(.7) blur(2.4px);animation-delay:-1.5s}
+#wdrop .wdtk .s6{right:14.5vw;top:auto;bottom:4.5%;--r:-17deg;width:6vw;--o:.38;animation-delay:-5.5s}
+#wdrop h2 .neg{color:var(--red)}
+.wd-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:22px}
+.wd-panel{background:#17191c;border:1px solid var(--line);border-radius:18px;padding:18px 22px 14px;min-width:0;display:flex;flex-direction:column}
+.wd-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}.wd-title svg{width:18px;color:var(--teal)}.wd-title span{color:var(--mut);font-weight:500;font-size:.85rem}
+.wd-plot{position:relative;flex:1;min-height:min(36vh,370px);margin-top:10px}.wd-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wd-side{display:grid;gap:14px;grid-template-rows:1fr auto}
+.wd-year{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:18px 20px 6px;display:flex;flex-direction:column}
+.wd-yt{font-weight:700;font-size:1rem;color:#fff;margin-bottom:4px}
+.wd-year ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
+.wd-year li{flex:1;display:grid;grid-template-columns:46px minmax(0,1fr) 66px;gap:3px 8px;align-content:center;align-items:baseline;border-top:1px solid var(--line);padding:6px 0}
+.wd-year li:first-child{border-top:0}
+.wd-year time{grid-row:1;color:var(--mut);font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.wd-year b{font-size:.92rem;color:#fff;line-height:1.2}
+.wd-year .ic{grid-column:3;grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.6;filter:saturate(.8)}
+.wd-year .ic img{max-width:54px;max-height:46px;object-fit:contain}.wd-year .ic img:nth-last-child(n+2),.wd-year .ic img+img{max-width:30px}
+.wd-year small{grid-column:2;color:var(--mut);font-size:.8rem;line-height:1.3}
+.wd-cta{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#0f5a48,#14564b 50%,#0d3b33);border:1px solid rgba(0,235,184,.35);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.wd-cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,235,184,.18)}
+.wd-cta span{display:grid;gap:3px;font-size:.85rem;color:#cfeee6;line-height:1.35}.wd-cta b{font-size:1.05rem;color:#fff}
+.wd-cta i{font-style:normal;font-size:1.6rem;color:#5ff0c8;margin-left:auto}
+#wdrop .ai-tiles .tile.pos{--edge:#22d18b}#wdrop .ai-tiles .tile.pos sup{color:#22d18b}
+#armidx h2,#wdrop h2{font-size:clamp(28px,2.7vw,46px)}
+#armidx h2 .neg{color:var(--red)}
+.ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px 0}
+.ai-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:600}
+.ai-title svg{width:20px;height:20px}.ai-title span{color:var(--mut);font-weight:400;font-size:.9rem}
+.ai-src{display:flex;align-items:center;gap:10px;color:#6f7477;font-size:.72rem;line-height:1.1}.ai-src>span{text-align:right}
+.ai-src b{display:inline-flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:.06em;text-transform:uppercase}
+.ai-src b svg{width:28px;height:28px;fill:currentColor}
+.ai-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px 0;flex-wrap:wrap}
+.ai-ranges{display:inline-flex;gap:4px;background:#111214;border-radius:12px;padding:4px}
+.ai-ranges button{border:0;background:transparent;color:var(--ink);font:600 .9rem Inter,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
+.ai-ranges button[aria-pressed="true"]{background:#14564b;color:#5ff0c8}
+.ai-leg{display:flex;gap:6px;flex-wrap:wrap}
+.ai-leg button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#141517;color:var(--mut);font:500 .82rem Inter,sans-serif;padding:6px 10px;border-radius:9px;cursor:pointer}
+.ai-leg button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ai-leg button[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.ai-plot{position:relative;margin:10px 26px 0 26px;height:min(34vh,360px)}
+.ai-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ai-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(70px,11vw,170px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:.02em}
+.ai-tip{position:absolute;z-index:5;pointer-events:none;background:#0d0d0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-118%);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.ai-tip b{display:block;font-size:1rem}.ai-tip span{color:var(--mut)}.ai-tip .r{display:flex;gap:8px;justify-content:space-between;font-size:.78rem;color:var(--mut)}.ai-tip .r em{font-style:normal;color:#fff}
+.ai-x{display:flex;gap:8px;padding:10px 26px 18px 74px}
+.ai-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#1f2022;color:#c9cccd;font-size:.82rem;white-space:nowrap}
+.ai-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.ai-tiles .tile{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 var(--edge,#22d18b)}
+.ai-tiles .tile.neg{--edge:#f0838a}.ai-tiles .tile.neg sup{color:#ff5d5d}.ai-tiles .tile.pos sup{color:#22d18b}
+.ai-tiles .k{color:#c3c7cc;font-size:.92rem}
+.ai-tiles .v{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
+.ai-tiles .v sup{font-size:.95rem;font-weight:600;margin-left:6px;vertical-align:.9em}
+.ai-tiles .s{color:var(--mut);font-size:.8rem}
+.ai-tiles .ghost{position:absolute;right:10px;top:-10px;font-weight:800;font-size:4.4rem;color:rgba(255,255,255,.035);pointer-events:none;line-height:1.2}
+.mjt{position:absolute;top:63%;width:36%;z-index:3;background:rgba(27,31,35,.94);border:1px solid var(--line);border-radius:14px;padding:22px 26px;backdrop-filter:blur(6px)}
+.mjt.l{left:4.5%}.mjt.r{right:4.5%}
+.mjt h3{font-family:Unbounded,sans-serif;font-size:clamp(20px,1.5vw,28px);margin:0 0 12px;color:var(--gold)}
+.mjt ul{margin:0;padding-left:18px;color:var(--ink);font-size:clamp(15px,1vw,18px)}
+.mjt li{margin:7px 0}
+.mjt.r{transition-delay:.15s}
+@media (prefers-reduced-motion:reduce){.mjv *{animation:none!important;transition:none!important}}
+.maj{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.maj .tile h3{font-family:Unbounded,sans-serif;font-size:22px;margin:0 0 12px;color:var(--gold)}
+.maj ul{margin:0;padding-left:18px;color:var(--ink)}
+.maj li{margin:6px 0}
+.letter{margin-top:16px;background:#2a1416;border:1px solid #5a2328;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.letter .big{font-size:clamp(34px,5vw,56px);color:var(--red)}
+</style>
+<style>
+.case{display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;gap:clamp(24px,4vw,80px);align-items:center}
+.cmw{display:flex;justify-content:center}
+.cm{display:block;aspect-ratio:1080/1280;height:min(calc(100svh - var(--hd)),calc((100vw - 10vw) * 1280 / 1080));width:auto;max-width:100%;border-radius:18px;overflow:hidden}
+.cs{display:grid;gap:14px}
+.cs h2{margin-bottom:4px}
+.cs h2 .dn{color:#e3907d}
+.why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
+.why b{color:#7ff0d4;font-weight:500}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cg .tile .big{font-size:clamp(26px,2.6vw,40px)}
+.cg .tile span:not(.big){display:block;line-height:1.4}
+.rpx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;gap:10px}
+.rpx .rh{font-size:16px}.rpx .rh b{color:var(--gold);font-weight:500}
+.rb{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
+.rb i{display:block;height:14px;border-radius:7px;background:#e3907d;transition:width 1s ease .3s}
+.rb.rt i{background:#3f4a4f}
+.rb b{color:var(--ink);text-align:right;font-weight:700}
+.rpx .rn{font-size:14px;color:var(--mut)}.rpx .rn b{color:var(--ink);font-weight:500}
+@media(max-width:900px){.case{grid-template-columns:1fr}}
+.cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.cmw:not(.on) .a-hdr{opacity:0;transform:translateY(-40px)}
+.cmw:not(.on) .a-ttl{opacity:0;transform:translateX(-60px)}
+.cmw .a-ttl{transition-delay:.25s}
+.cmw .a-case{transition:opacity .5s ease .45s,transform 1s cubic-bezier(.3,1.5,.5,1) .45s}
+.cmw:not(.on) .a-case{opacity:0;transform:translateY(-160px) rotate(-8deg)}
+.cmw.on .a-case>g{animation:float 4s ease-in-out 1.6s infinite;transform-box:fill-box}
+@keyframes float{50%{transform:translateY(-10px)}}
+.cmw:not(.on) .a-c{opacity:0;transform:translateY(50px)}
+.cmw .k1{transition-delay:.9s}.cmw .k2a{transition-delay:1.1s}.cmw .k2b{transition-delay:1.2s}.cmw .k2c{transition-delay:1.3s}
+.cmw .k3{transition-delay:1.55s}.cmw .k4{transition-delay:1.65s}.cmw .k5{transition-delay:1.85s}.cmw .k6{transition-delay:1.95s}
+.cmw .a-div{transition:transform .8s ease 2.15s;transform-origin:left center}
+.cmw:not(.on) .a-div{transform:scaleX(0)}
+.cmw .k8{transition-delay:2.35s}.cmw .k9a{transition-delay:2.55s}.cmw .k9b{transition-delay:2.65s}.cmw .k9c{transition-delay:2.75s}
+#cases{position:relative;overflow:hidden}
+#cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
+#cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.22;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.22);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
+#cases .kvid.show{visibility:visible}
+#cases.kv .kimg{display:none}
+#cases>.kick,#cases .case{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
+</style>
+<style>
+.fun{background:#f4c21c;color:#2a1a00;border-radius:22px;padding:clamp(22px,3vw,36px);margin-top:28px;border:4px solid #d4261f}
+.fun h3{font-family:Unbounded,sans-serif;font-size:clamp(26px,3.6vw,42px);margin:0 0 18px;color:#d4261f}
+.fl{display:grid;gap:10px}
+.fi{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:16px;align-items:baseline;background:#fff3c4;border-radius:12px;padding:12px 16px}
+.fi b{font-family:Unbounded,sans-serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
+.fi b.m{color:#c41c16}
+@media(max-width:560px){.fi{grid-template-columns:1fr;gap:2px}}
+</style>
+<style>
+/* Команди, які пішли: дані data/history/departed-teams.json (індекс стікерів, 100 = ціна до новини) */
+#rip{max-width:1500px}
+#rip h2{margin-bottom:0}
+.rp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
+.rp::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-26px;height:70px;background:radial-gradient(closest-side,rgba(170,190,188,.13),transparent);filter:blur(10px);pointer-events:none}
+.rp .st{--c:#8f9a98;position:relative;border-radius:170px 170px 12px 12px;padding:30px 16px 18px;text-align:center;background:linear-gradient(170deg,#2c3033,#1b1e20 55%,#15171a);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 0 0 7px rgba(0,0,0,.16),0 26px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(46px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*140ms)}
+.rp.on .st{opacity:1;transform:none}
+.rp .up{--c:#ff5a5a}
+.rp .lg{height:138px;display:grid;place-items:center}
+.rp .lg img{max-height:134px;max-width:180px;filter:grayscale(1) brightness(.85) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:filter .5s ease}
+.rp .st:hover .lg img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.rp h3{margin:14px 0 4px;font:800 19px/1.15 Unbounded,sans-serif;color:#e9eeec;text-shadow:0 -1px 0 #000}
+.rp .yr{font:600 14px Inter,sans-serif;color:#aab4b2;letter-spacing:.08em}
+.rp .why{margin:6px 0 12px;min-height:2.7em;font-size:.86rem;line-height:1.35;color:var(--mut)}
+.rp svg{display:block;width:100%;height:96px;overflow:visible}
+.rp .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rp .ar{fill:var(--c);opacity:.13}
+.rp .nw{stroke:rgba(255,255,255,.28);stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.rp .bs{stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
+.rp .res{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.09);margin-top:10px;padding-top:12px}
+.rp .res div+div{border-left:1px solid rgba(255,255,255,.09)}
+.rp .res small{display:block;color:var(--mut);font-size:.74rem;margin-bottom:3px}
+.rp .res b{font:800 19px Unbounded,sans-serif;color:#fff}.rp .res div:first-child b{color:var(--c)}
+.rp .mj{display:grid;justify-items:center;gap:7px;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0 12px;margin-bottom:12px;color:#aab4b2;font-size:.86rem}
+.rp .mj b{font:800 19px Unbounded,sans-serif;color:#fff;margin-right:4px}
+.rp .mj i{display:flex;gap:5px;height:12px}.rp .mj i u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rp .res b.w{color:#fff!important}.rp .res em{display:block;font-style:normal;font-size:.72rem;color:var(--mut);margin-top:3px;white-space:nowrap}
+.rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
+@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}#rip .kick{margin-bottom:8px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
+@media (max-width:900px){.rp{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
+</style>
+<style>
+/* Telegram: мотиви з відеовставки CSMENT: літачок з неоновими кільцями, зірки, три телефони, QR-картка з аватаркою.
+   Клас .go вмикає сцену щоразу, коли слайд з'являється на екрані */
+#tg{max-width:1560px;position:relative}
+#tg>.tgx{position:relative;z-index:1}
+.tgst{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:radial-gradient(60% 70% at 72% 50%,rgba(6,8,9,.9),rgba(6,8,9,0))}
+.tgst i{position:absolute;width:var(--z);height:var(--z);background:#38f0b4;filter:hue-rotate(var(--h)) drop-shadow(0 0 5px #38f0b4);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:tgtw 3.4s ease-in-out var(--d) infinite}
+@keyframes tgtw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.85;transform:scale(1.15)}}
+.tgx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:30px;align-items:center}
+.tgx h2{font-size:clamp(32px,2.75vw,52px);margin-bottom:62px}.tgx h2 span{color:var(--teal)}
+.tgc{display:flex;align-items:center;gap:34px}
+.tgq{position:relative;flex:none;display:block;width:clamp(230px,31vh,290px);padding:44px 28px 18px;background:#fff;border-radius:34px;text-align:center;text-decoration:none;color:#0c4a38;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 70px rgba(56,240,180,.16)}
+.tgq img{display:block;width:100%}.tgq b{display:block;margin-top:14px;font:700 20px Inter,sans-serif}
+.tgq .av{position:absolute;left:50%;top:-38px;margin-left:-38px;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 4px #fff}
+.tgx ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;font-size:1.1rem;line-height:1.35;color:#cbd3d1}
+.tgx li{display:flex;gap:12px}.tgx li::before{content:"";flex:none;width:14px;height:14px;margin-top:.28em;background:var(--teal);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.stg{position:relative;height:min(760px,84vh);--u:calc(min(760px,84vh)/760);perspective:1500px}
+.stg .ph{position:absolute;width:calc(300*var(--u));height:calc(620*var(--u));padding:calc(9*var(--u));border-radius:calc(46*var(--u));background:linear-gradient(145deg,#4b4f52,#0b0c0d 22%,#0b0c0d 78%,#3a3e41);box-shadow:0 40px 80px rgba(0,0,0,.65);opacity:0}
+.stg .p1{left:3%;top:15%;--t:rotateY(22deg) rotateZ(-6deg);z-index:2}
+.stg .p2{left:35%;top:6%;--t:translateZ(-260px) rotateZ(1deg);z-index:1}
+.stg .p3{right:1%;top:9%;--t:translateZ(50px) rotateY(-20deg) rotateZ(7deg);z-index:3}
+.stg .ph{transform:var(--t)}
+.pi{height:100%;border-radius:calc(38*var(--u));overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(160deg,#10231e,#0c1212 60%,#0d1a22)}
+.pi header{display:flex;align-items:center;justify-content:space-between;padding:calc(22*var(--u)) calc(14*var(--u)) calc(10*var(--u));background:#151a1b;color:#fff;text-align:center;z-index:1}
+.pi header b{display:block;font:700 calc(15*var(--u)) Inter,sans-serif}.pi header small{font:calc(12*var(--u)) Inter,sans-serif;color:#8fa09c}
+.pi header .bk{color:#4aa8ff;font-size:calc(28*var(--u));line-height:.7;width:calc(32*var(--u));text-align:left}.pi .av{width:calc(32*var(--u));height:calc(32*var(--u))}
+.pi .fd{flex:1;overflow:hidden;padding:0 calc(9*var(--u))}.pi .fd>div{animation:tgf 40s linear infinite paused}
+.p1 .fd>div{animation-duration:52s}.p2 .fd>div{animation-duration:60s;animation-direction:reverse}
+#tg.go .fd>div{animation-play-state:running}
+@keyframes tgf{to{transform:translateY(-50%)}}
+.pi figure{margin:0;padding-top:calc(10*var(--u))}.pi figure img{display:block;width:100%;border-radius:12px 12px 0 0}
+.pi figcaption{background:#1b2624;color:#e8eeec;font:600 calc(13*var(--u)) Inter,sans-serif;padding:8px 12px 10px;border-radius:0 0 12px 12px}
+.pln{position:absolute;left:-14%;top:-5%;width:calc(300*var(--u));z-index:4;opacity:0;overflow:visible}
+.pln .rg{fill:none;stroke-width:5;transform-box:fill-box;transform-origin:center}
+.pln .w{filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+#tg.go .pln{animation:tgpl 1.5s cubic-bezier(.2,.75,.25,1) both,tgfl 5s ease-in-out 1.5s infinite}
+@keyframes tgpl{0%{opacity:0;transform:translate(-75vw,34vh) rotate(16deg) scale(1.9)}18%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes tgfl{50%{transform:translate(8px,-12px) rotate(-2deg)}}
+.pln .rs{animation:tghue 9s linear infinite}@keyframes tghue{50%{filter:hue-rotate(70deg)}}
+#tg.go .rg{animation:tgrg .8s cubic-bezier(.2,.9,.3,1.3) calc(1.1s + var(--i)*.13s) both}@keyframes tgrg{from{opacity:0;transform:scale(.2)}}
+#tg.go .ph{animation:tgph .9s cubic-bezier(.2,.85,.3,1.05) var(--w) both}.p2{--w:.55s}.p1{--w:.75s}.p3{--w:.95s}
+@keyframes tgph{from{opacity:0;transform:translateY(60vh) var(--t) rotateZ(14deg)}to{opacity:1;transform:var(--t)}}
+#tg.go .tgq{animation:tggl .55s steps(1) 1.25s both}
+@keyframes tggl{0%{opacity:0}1%{opacity:1;clip-path:inset(8% 0 62% 0);transform:translateX(-22px);filter:drop-shadow(9px 0 0 #f0386b) drop-shadow(-9px 0 0 #38e8f0)}22%{clip-path:inset(48% 0 12% 0);transform:translateX(18px)}40%{clip-path:inset(20% 0 30% 0);transform:translateX(-9px);filter:drop-shadow(-7px 0 0 #f0386b) drop-shadow(7px 0 0 #38e8f0)}62%{clip-path:inset(0 0 40% 0);transform:translateX(7px)}80%{clip-path:none;transform:translateX(-3px);filter:drop-shadow(3px 0 0 #f0386b)}100%{opacity:1;clip-path:none;transform:none;filter:none}}
+@media (max-width:1000px){.tgx{grid-template-columns:1fr}.stg{display:none}}
+@media (prefers-reduced-motion:reduce){#tg *,#tg.go *{animation:none!important}.stg .ph,.pln{opacity:1}}
+</style>
+<style>
+.end{text-align:center;align-items:center}
+.end h2{font-size:clamp(44px,8vw,110px)}
+.end h2 span{color:var(--teal)}
+.end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
+</style>
+
 <section class="sec wide" id="market">
   <div class="kick rv"><b>1</b>Ринок за рік</div>
   <div class="mcw rv">
@@ -652,50 +958,590 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   </div>
 </section>
 
-<style>
-#updates{max-width:none}
-#updates>.kick,#updates>h2{width:min(1740px,100%);margin-left:auto;margin-right:auto}
-.vc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;width:min(1740px,100%);margin:22px auto 0}
-.vc.rv{opacity:1;transform:none}
-.vc .c{--c:#00EBB8;position:relative;height:min(520px,56vh);background:#1E1E1E;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 -3px 0 var(--c);opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.15),border-color .25s;transition-delay:calc(var(--i)*70ms)}
-.vc.on .c{opacity:1;transform:none}
-.vc .c:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent);transform:translateY(-6px);transition-delay:0s}
-.vc .t-g{--c:#8b93a1}.vc .t-s{--c:#00EBB8}.vc .t-m{--c:#f2b632}.vc .t-j{--c:#7aa2ff}
-.vc .dt{padding:14px 14px 0;display:flex;align-items:baseline;gap:6px;font:800 30px/1 Unbounded,sans-serif;color:#fff}
-.vc .dt span{font:600 13px Inter,sans-serif;color:#9aa6a3;text-transform:uppercase;letter-spacing:.06em}
-.vc .dt.nod{font-size:0}.vc .dt.nod span{font-size:15px;color:#fff}
-.vc .art{flex:1;display:grid;place-items:center;position:relative;min-height:0;padding:8px}
-.vc .art::before{content:"";position:absolute;inset:18% 10%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 28%,transparent),transparent);filter:blur(6px)}
-.vc .art>*{position:relative;transition:transform .4s ease}
-.vc .c:hover .art>*{transform:scale(1.08) rotate(-3deg)}
-.vc .art img{max-width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
-.vc .art img.xr{filter:grayscale(1) contrast(1.2) brightness(1.1) sepia(1) hue-rotate(130deg) saturate(2.5) drop-shadow(0 0 12px rgba(0,235,184,.4))}
-.vc .ty{font:800 30px/1 Unbounded,sans-serif;color:#fff;opacity:.85;text-align:center}.vc .ty.big{font-size:44px;color:var(--c)}
-.vc .ic{width:76px}
-.vc .tx{padding:0 14px 18px;height:auto;min-height:214px}@media(min-width:1700px){.vc .tx{min-height:160px}}
-.vc .tg{display:inline-block;font:700 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:99px;padding:3px 8px;margin-bottom:8px}
-.vc h4{margin:0 0 6px;font:700 15px/1.15 Unbounded,sans-serif;color:#fff}
-.vc p{margin:0;font:12.5px/1.4 Inter,sans-serif;color:#b6bcc4}
-@media (prefers-reduced-motion:reduce){.vc .c{opacity:1;transform:none}}
-.upd{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.upd .tile{border-top:3px solid var(--teal)}
-</style>
-<section class="sec" id="updates">
-  <div class="kick rv"><b>2</b>Оновлення року</div>
-  <h2 class="rv">2026 рік в оновленнях CS2</h2>
-  <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
+<section class="sec wide" id="cases">
+  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" src="img/dn-butterfly-draw.webm" muted playsinline preload="auto" aria-hidden="true"></video><video class="kvid" id="kvLoop" src="img/dn-butterfly-loop.webm" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <div class="kick rv"><b>2</b>Кейси року</div>
+  <div class="case">
+    <div class="cmw rv">
+<svg class="cm" role="img" aria-label="Case of the Year: Dreams &amp; Nightmares" viewBox="0 0 1080 1280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect width="1080" height="1280" fill="#1E1E1E"/>
+<g id="upd Case of the Month vol 2.3" clip-path="url(#clip0_821_15)">
+<rect width="1080" height="1280" fill="#171717"/>
+<g class="a-c k4"><foreignObject x="546.2" y="656.2" width="477.6" height="147.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.9px);clip-path:url(#bgblur_2_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 1376160154" data-figma-bg-blur-radius="3.8">
+<g clip-path="url(#clip1_821_15)">
+<rect x="550" y="660" width="470" height="140" rx="16" fill="url(#paint0_linear_821_15)" fill-opacity="0.14"/>
+<g id="image 52" filter="url(#filter1_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(4.37114e-08 1 1 -4.37114e-08 286 439)" fill="url(#pattern0_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<g id="GOLD ITEM">
+<g id="Rectangle 1760">
+<rect x="566" y="676" width="108" height="108" rx="8" fill="url(#paint1_linear_821_15)" fill-opacity="0.48"/>
+<rect x="567" y="677" width="106" height="106" rx="7" stroke-width="2" stroke-linejoin="bevel" stroke="url(#paint2_linear_821_15)" stroke-opacity="0.64"/>
+</g>
+<g id="Mask group">
+<mask id="mask0_821_15" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="584" y="699" width="74" height="61">
+<rect id="butterfly_lore 1" x="584" y="699" width="73.4966" height="60.9161" fill="url(#pattern1_821_15)"/>
+</mask>
+<g mask="url(#mask0_821_15)">
+<rect id="Rectangle 1779" x="570.199" y="680.915" width="116.121" height="88.9946" fill="#FF9109"/>
+</g>
+</g>
+</g>
+<g id="Frame 1376160150">
+<text id="GOLD ITEM_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24" letter-spacing="0em"><tspan x="698" y="706.455">GOLD ITEM</tspan></text>
+<text id="Knife" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="58" font-weight="bold" letter-spacing="0em"><tspan x="698" y="771.182">Knife</tspan></text>
+</g>
+</g>
+<rect x="551" y="661" width="468" height="138" rx="15" stroke="url(#paint3_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-hdr"><g id="Frame 1376160151" clip-path="url(#clip3_821_15)">
+<rect width="1080" height="356" transform="translate(0 -92)" fill="#0B7375"/>
+<rect id="Rectangle 1753" y="-92" width="1080" height="438" fill="url(#paint4_linear_821_15)"/>
+<g id="image 52_2">
+<rect x="1090" y="-244" width="619" height="1100" transform="rotate(90 1090 -244)" fill="url(#pattern2_821_15)" fill-opacity="0.14" style="mix-blend-mode:plus-lighter"/>
+</g>
+</g></g>
+<g class="a-c k5"><foreignObject x="53.9" y="813.9" width="482.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_5_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Release" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip4_821_15)">
+<rect x="60" y="820" width="470" height="80" rx="16" fill="url(#paint5_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_3" filter="url(#filter3_f_821_15)">
+<rect x="-221" y="1139" width="540" height="959.674" transform="rotate(-90 -221 1139)" fill="url(#pattern3_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Release_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="86" y="871.273">Release&#13;</tspan></text>
+<text id="January 2022" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="289.781" y="871.273">January 2022</tspan></text>
+</g>
+<rect x="61" y="821" width="468" height="78" rx="15" stroke="url(#paint6_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g id="&#208;&#161;hange">
+<g class="a-c k2a"><foreignObject x="53.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_7_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#161;hange_2" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip6_821_15)">
+<path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z" fill="url(#paint7_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_4" filter="url(#filter5_f_821_15)">
+<rect x="-219" y="839" width="540" height="959.674" transform="rotate(-90 -219 839)" fill="url(#pattern4_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="&#208;&#161;hange_3" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="86" y="571.273">&#x421;hange</tspan></text>
+</g>
+<path d="M76 521H371V599H76C67.7157 599 61 592.284 61 584V536C61 527.716 67.7157 521 76 521Z" stroke="url(#paint8_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-c k2b"><foreignObject x="377.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_9_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Week" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip8_821_15)">
+<rect x="384" y="520" width="312" height="80" fill="url(#paint9_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_5" filter="url(#filter7_f_821_15)">
+<rect x="-142" y="839" width="540" height="959.674" transform="rotate(-90 -142 839)" fill="url(#pattern5_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Week_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="410" y="571.273">Month</tspan></text>
+<text id="+8.9%" fill="#00EBB8" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="571.812" y="571.273">+8.9%</tspan></text>
+</g>
+<rect x="385" y="521" width="310" height="78" stroke="url(#paint10_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-c k2c"><foreignObject x="701.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_11_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Month" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip10_821_15)">
+<path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z" fill="url(#paint11_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_6" filter="url(#filter9_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1151.67 839)" fill="url(#pattern6_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Month_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="734" y="571.273">Year</tspan></text>
+<text id="+34.6%" fill="#00EBB8" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="875.062" y="571.273">+34.6%</tspan></text>
+</g>
+<path d="M1004 521C1012.28 521 1019 527.716 1019 536V584C1019 592.284 1012.28 599 1004 599H709V521H1004Z" stroke="url(#paint12_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+</g>
+<g class="a-c k6"><foreignObject x="543.9" y="813.9" width="482.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_13_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rare Pool " data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip12_821_15)">
+<rect x="550" y="820" width="470" height="80" rx="16" fill="url(#paint13_linear_821_15)" fill-opacity="0.1"/>
+<text id="Pool" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="574" y="871.273">Pool</tspan></text>
+<g id="image 52_7" filter="url(#filter11_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1264.67 1141)" fill="url(#pattern7_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Active Pool" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="822.031" y="871.273">Active Pool</tspan></text>
+</g>
+<rect x="551" y="821" width="468" height="78" rx="15" stroke="url(#paint14_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-c k1"><foreignObject x="301" y="597" width="967.674" height="548"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_15_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Case " data-figma-bg-blur-radius="5.8">
+<g clip-path="url(#clip14_821_15)">
+<path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z" fill="url(#paint15_linear_821_15)" fill-opacity="0.8"/>
+<g id="image 52_8" filter="url(#filter12_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(4.37114e-08 1 1 -4.37114e-08 60 345)" fill="url(#pattern8_821_15)" fill-opacity="0.07" style="mix-blend-mode:plus-lighter"/>
+</g>
+<g id="Frame 1376160157">
+<rect x="599" y="380" width="405" height="108" rx="8" fill="#181818"/>
+<rect x="600" y="381" width="403" height="106" rx="7" stroke="url(#paint16_linear_821_15)" stroke-opacity="0.39" stroke-width="2"/>
+<text id="Price" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="49" letter-spacing="0em"><tspan x="635.146" y="451.636">Price</tspan></text>
+<text id="$16.45" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="49" font-weight="600" letter-spacing="0em"><tspan x="804.539" y="451.636">$16.45</tspan></text>
+</g>
+<text id="Dreams &#38; Nightmares" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="47" font-weight="600" letter-spacing="0em"><tspan x="83" y="451.182">Dreams &#38; Nightmares</tspan></text>
+</g>
+<path d="M76 365H1004C1012.28 365 1019 371.716 1019 380V488C1019 496.284 1012.28 503 1004 503H76C67.7157 503 61 496.284 61 488V380C61 371.716 67.7157 365 76 365Z" stroke="url(#paint17_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-div"><path id="Vector 3872" d="M60 958H1019" stroke-width="2" stroke="#454646"/></g>
+<g class="a-ttl"><text id="Case of&#226;&#128;&#168;the YEAR" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bebas Neue Pro SmE Eb, Bebas Neue, sans-serif" font-size="101.137" font-weight="800" letter-spacing="0em"><tspan x="56" y="136.796">CASE OF</tspan><tspan x="56" y="212.796">THE YEAR</tspan></text></g>
+<g class="a-c k3"><foreignObject x="56.2" y="656.2" width="477.6" height="147.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.9px);clip-path:url(#bgblur_17_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 1376160153" data-figma-bg-blur-radius="3.8">
+<g clip-path="url(#clip16_821_15)">
+<rect x="60" y="660" width="470" height="140" rx="16" fill="url(#paint18_linear_821_15)" fill-opacity="0.14"/>
+<g id="image 52_9" filter="url(#filter14_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 774.674 979)" fill="url(#pattern9_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<g id="Group 36880">
+<g id="Rectangle 1760_2">
+<rect x="76" y="676" width="108" height="108" rx="8" fill="url(#paint19_linear_821_15)" fill-opacity="0.48"/>
+<rect x="77" y="677" width="106" height="106" rx="7" stroke-width="2" stroke="url(#paint20_linear_821_15)" stroke-opacity="0.64"/>
+</g>
+<g id="Group 36880_2">
+<g id="Mask group_2">
+<mask id="mask1_821_15" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="94" y="687" width="72" height="83">
+<svg id=" image 29954_2"x="94.0" y="687.0" width="72.0" height="82.3971" overflow="hidden"><image x="-0.000" y="0.000" width="72.130" height="82.397" preserveAspectRatio="none" href="img/cotm_image2.webp"/></svg>
+</mask>
+<g mask="url(#mask1_821_15)">
+<rect id="Rectangle 1769" x="81.7832" y="692.849" width="114.888" height="78.4982" fill="#FF9109"/>
+</g>
+</g>
+</g>
+</g>
+<g id="Frame 1376160150_2">
+<text id="OPENED 1M" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24" letter-spacing="0em"><tspan x="208" y="706.455">OPENED IN 2026</tspan></text>
+<text id="4.7K" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="58" font-weight="bold" letter-spacing="0em"><tspan x="208" y="771.182">49.9M</tspan></text>
+</g>
+</g>
+<rect x="61" y="661" width="468" height="138" rx="15" stroke="url(#paint21_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-case"><g id="case_weapon3 1" filter="url(#filter15_d_821_15)">
+<svg x="529.0" y="44.0" width="452.0" height="263.0" overflow="hidden"><image x="0.000" y="-0.060" width="452.000" height="263.120" preserveAspectRatio="none" href="img/cotm_image3.webp"/></svg>
+</g></g>
+<g id="csmentgg">
+<g class="a-c k9a"><foreignObject x="56.3" y="1136.3" width="319.4" height="87.4"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.85px);clip-path:url(#bgblur_18_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#161;hange_4" data-figma-bg-blur-radius="3.7">
+<path d="M60 1156C60 1147.16 67.1634 1140 76 1140H372V1220H76C67.1634 1220 60 1212.84 60 1204V1156Z" fill="#00FFCC" fill-opacity="0.14"/>
+<path d="M76 1141H371V1219H76C67.7157 1219 61 1212.28 61 1204V1156C61 1147.72 67.7157 1141 76 1141Z" stroke="url(#paint22_linear_821_15)" stroke-opacity="0.31" stroke-width="2"/>
+<g id="Group 36877">
+<path d="M125.81 1189.86C117.41 1189.86 114.98 1187.88 114.98 1181.25V1180.35C114.98 1173.72 117.38 1171.74 125.81 1171.74C134.39 1171.74 136.34 1173.54 136.34 1178.85L133.37 1178.94C133.37 1175.88 132.17 1174.53 125.81 1174.53C119.33 1174.53 118.04 1175.79 118.04 1180.65V1180.95C118.04 1185.81 119.33 1187.07 125.81 1187.07C132.17 1187.07 133.43 1185.78 133.43 1182.66L136.4 1182.75C136.4 1187.91 134.36 1189.86 125.81 1189.86ZM149.584 1189.86C140.914 1189.86 139.354 1188.87 139.354 1183.83L142.384 1183.74V1184.22C142.384 1186.65 143.314 1187.34 149.704 1187.34C155.734 1187.34 156.364 1186.65 156.364 1185.03C156.364 1183.35 155.824 1182.78 148.864 1182.21C140.884 1181.55 139.564 1180.41 139.564 1176.87C139.564 1173.21 141.124 1171.74 149.134 1171.74C157.264 1171.74 158.734 1173.15 158.734 1177.32L155.644 1177.41V1176.96C155.644 1175.13 154.744 1174.44 149.014 1174.44C143.374 1174.44 142.444 1175.07 142.444 1176.66C142.444 1178.16 142.894 1178.7 149.344 1179.24C158.344 1179.99 159.424 1181.31 159.424 1184.88C159.424 1188.48 158.314 1189.86 149.584 1189.86ZM163.582 1184.7V1176.57C163.582 1174.35 163.582 1173.27 163.552 1172.1H166.342L166.402 1174.68C167.662 1172.7 169.972 1171.74 173.632 1171.74C178.012 1171.74 180.022 1172.61 180.772 1174.86C182.032 1172.76 184.372 1171.74 188.152 1171.74C194.092 1171.74 195.622 1173.36 195.622 1177.74C195.622 1178.97 195.592 1180.5 195.592 1183.2V1184.76C195.592 1186.35 195.592 1187.67 195.622 1189.5H192.562C192.592 1188.03 192.592 1187.1 192.592 1184.76V1178.64C192.592 1175.55 191.392 1174.53 187.252 1174.53C182.542 1174.53 181.072 1175.94 181.072 1180.5V1184.7C181.072 1186.35 181.072 1187.67 181.102 1189.5H178.042C178.072 1188.03 178.072 1187.1 178.072 1184.79V1178.64C178.072 1175.55 176.872 1174.53 172.732 1174.53C167.992 1174.53 166.582 1175.94 166.582 1180.5V1184.7C166.582 1187.13 166.582 1188.24 166.612 1189.5H163.552C163.582 1188.24 163.582 1187.07 163.582 1184.7ZM210.864 1189.86C202.104 1189.86 199.824 1187.88 199.824 1181.25V1180.35C199.824 1173.72 202.104 1171.74 210.654 1171.74C219.204 1171.74 221.184 1173.72 221.274 1180.35C221.304 1180.83 221.274 1181.46 221.274 1181.97H202.914C203.064 1186.02 204.504 1187.19 210.894 1187.19C217.494 1187.19 218.304 1186.08 218.304 1183.83L221.274 1183.95C221.274 1188.12 219.624 1189.86 210.864 1189.86ZM210.654 1174.35C204.624 1174.35 203.124 1175.43 202.914 1179.39H218.094C217.974 1175.55 216.804 1174.35 210.654 1174.35ZM225.574 1184.7V1176.57C225.574 1174.35 225.574 1173.27 225.544 1172.1H228.334L228.394 1174.65C229.804 1172.7 232.414 1171.74 236.674 1171.74C244.594 1171.74 246.124 1173.87 246.124 1179.15C246.124 1180.38 246.094 1181.1 246.094 1182.9V1184.73C246.094 1186.89 246.094 1188.09 246.124 1189.5H243.064C243.094 1188.15 243.094 1187.28 243.094 1184.73V1180.05C243.094 1176.06 241.954 1174.53 235.864 1174.53C229.984 1174.53 228.574 1175.94 228.574 1180.5V1184.7C228.574 1187.13 228.574 1188.24 228.604 1189.5H225.544C225.574 1188.24 225.574 1187.07 225.574 1184.7ZM252.461 1178.7V1174.83H249.311V1172.1C250.541 1172.13 251.501 1172.1 252.461 1172.1C252.461 1171.11 252.461 1170.12 252.431 1168.74L255.491 1168.68C255.461 1169.4 255.461 1170.6 255.461 1172.1H264.431V1174.83H255.461V1182.78C255.461 1186.41 256.661 1186.86 261.251 1186.86C262.601 1186.86 263.291 1186.83 264.431 1186.77L264.461 1189.5C263.531 1189.59 262.421 1189.65 261.101 1189.65C254.021 1189.65 252.431 1188.36 252.431 1183.2C252.431 1181.88 252.461 1180.17 252.461 1178.7ZM277.824 1187.76C270.384 1187.76 267.294 1186.29 267.294 1179.9V1179.6C267.294 1173.21 270.234 1171.74 277.794 1171.74C282.264 1171.74 284.904 1172.67 286.344 1174.41L286.374 1172.1H289.164C289.134 1173.39 289.134 1174.53 289.134 1176V1180.5C289.134 1183.05 289.164 1184.85 289.164 1187.19C289.164 1192.29 286.944 1194.06 277.824 1194.06C269.784 1194.06 267.774 1192.8 267.774 1188.84L270.684 1188.72C270.684 1190.49 271.734 1191.33 277.824 1191.33C284.964 1191.33 286.104 1189.89 286.164 1186.8L286.194 1185.09C284.754 1186.8 282.144 1187.76 277.824 1187.76ZM270.354 1179.9C270.354 1183.74 271.764 1185.03 278.364 1185.03C284.634 1185.03 286.134 1183.44 286.134 1179.6C286.104 1175.73 284.754 1174.47 278.334 1174.47C272.064 1174.47 270.354 1175.76 270.354 1179.6V1179.9ZM303.957 1187.76C296.517 1187.76 293.427 1186.29 293.427 1179.9V1179.6C293.427 1173.21 296.367 1171.74 303.927 1171.74C308.397 1171.74 311.037 1172.67 312.477 1174.41L312.507 1172.1H315.297C315.267 1173.39 315.267 1174.53 315.267 1176V1180.5C315.267 1183.05 315.297 1184.85 315.297 1187.19C315.297 1192.29 313.077 1194.06 303.957 1194.06C295.917 1194.06 293.907 1192.8 293.907 1188.84L296.817 1188.72C296.817 1190.49 297.867 1191.33 303.957 1191.33C311.097 1191.33 312.237 1189.89 312.297 1186.8L312.327 1185.09C310.887 1186.8 308.277 1187.76 303.957 1187.76ZM296.487 1179.9C296.487 1183.74 297.897 1185.03 304.497 1185.03C310.767 1185.03 312.267 1183.44 312.267 1179.6C312.237 1175.73 310.887 1174.47 304.467 1174.47C298.197 1174.47 296.487 1175.76 296.487 1179.6V1179.9Z" fill="#00FFCC"/>
+</g>
+</g></g>
+<g class="a-c k9b"><foreignObject x="377.9" y="1133.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_20_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Week_3" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip19_821_15)">
+<rect x="384" y="1140" width="312" height="80" fill="url(#paint23_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_10" filter="url(#filter18_f_821_15)">
+<rect x="-153" y="1589" width="540" height="959.674" transform="rotate(-90 -153 1589)" fill="url(#pattern12_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Price_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="412" y="1191.27">Price</tspan></text>
+<text id="N/A" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="609" y="1191.27">N/A</tspan></text>
+</g>
+<rect x="385" y="1141" width="310" height="78" stroke="url(#paint24_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+<g class="a-c k9c"><foreignObject x="701.9" y="1133.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_22_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Month_3" data-figma-bg-blur-radius="6.1">
+<g clip-path="url(#clip21_821_15)">
+<path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z" fill="url(#paint25_linear_821_15)" fill-opacity="0.1"/>
+<g id="image 52_11" filter="url(#filter20_f_821_15)">
+<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1150.67 1558)" fill="url(#pattern13_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<text id="Price_3" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="736" y="1191.27">Price</tspan></text>
+<text id="N/A_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="933" y="1191.27">N/A</tspan></text>
+</g>
+<path d="M1004 1141C1012.28 1141 1019 1147.72 1019 1156V1204C1019 1212.28 1012.28 1219 1004 1219H709V1141H1004Z" stroke="url(#paint26_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+</g></g>
+</g>
+<g class="a-c k8"><foreignObject x="54.2" y="989.2" width="970.6" height="140.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_23_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="similar gold&#226;&#128;&#168;collection" data-figma-bg-blur-radius="5.8">
+<rect x="60" y="1018" width="959" height="106" rx="16" fill="url(#paint27_linear_821_15)" fill-opacity="0.25"/>
+<rect x="61" y="1019" width="957" height="104" rx="15" stroke="url(#paint28_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
+<foreignObject x="56.2" y="1014.2" width="966.6" height="113.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_25_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#156;&#208;&#176;&#209;&#129;&#208;&#186;&#208;&#176;" data-figma-bg-blur-radius="5.8">
+<g clip-path="url(#clip24_821_15)">
+<g id="image 52_12" filter="url(#filter23_f_821_15)">
+<rect width="619" height="1100" transform="matrix(4.37114e-08 1 1 -4.37114e-08 10 761)" fill="url(#pattern14_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
+</g>
+<path id="Vector 3873" d="M794.411 1065.21C798.387 1064.22 802.183 1060.65 806.448 1060.65C807.822 1060.65 804.035 1062.01 802.719 1062.41C799.125 1063.48 795.44 1063.97 791.731 1064.45C790.115 1064.66 785.277 1065.35 786.896 1065.17C789.753 1064.85 792.519 1063.5 795.375 1063.03C797.696 1062.65 800.481 1062.14 802.847 1062.42C803.033 1062.44 801.125 1063.09 800.791 1063.17" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3874" d="M794.666 1063.43C799.321 1063.82 803.899 1063.94 808.589 1063.94C809.416 1063.94 811.877 1063.77 811.07 1063.95C810.361 1064.11 809.684 1064.19 808.958 1064.19" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3875" d="M803.088 1071.59C806.778 1071.59 810.539 1072.54 813.395 1069.44C813.953 1068.83 814.492 1067.58 813.665 1066.9C813.246 1066.56 812.294 1066.75 811.765 1066.75" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3876" d="M796.197 1080.27C796.024 1078.89 798.799 1076.96 799.77 1076.33C802.111 1074.82 806.042 1074.18 808.22 1076.36C810.162 1078.3 808.908 1081.05 806.901 1082.28C802.102 1085.25 795.632 1083.95 790.71 1082.04C789.468 1081.56 784.852 1079.96 786.272 1077.72C787.921 1075.12 793.2 1074.96 795.8 1074.71C798.865 1074.42 801.94 1074.4 805.016 1074.4C805.949 1074.4 803.157 1074.05 802.322 1073.64" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3877" d="M802.323 1051.69C800.633 1050.76 796.546 1048.13 794.922 1050.16" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3878" d="M796.963 1052.71C795.318 1053.77 793.071 1054.03 791.15 1053.98C790.111 1053.96 792.417 1051.86 792.879 1051.57C795.582 1049.92 792.724 1057.84 792.624 1058.83" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3879" d="M800.025 1059.09C800.025 1060.39 800.138 1062.92 798.494 1062.92" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3880" d="M805.13 1062.41C805.13 1065.37 799.595 1066.39 797.474 1066.74" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3881" d="M795.176 1065.21C794.942 1065.98 791.832 1068.25 791.859 1068.28" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3882" d="M802.323 1066.49C802.101 1068.49 797.83 1068.79 796.453 1068.79" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3883" d="M797.984 1068.53L797.474 1068.79" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3884" d="M797.729 1068.28H813.806" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+<path id="Vector 3885" d="M798.494 1062.92C798.658 1067.02 796.909 1070.84 792.596 1072.03C790.406 1072.64 787.446 1072.29 786.216 1070.12C785.165 1068.27 786.565 1066.18 787.818 1064.86C789.484 1063.1 791.994 1061.96 794.425 1061.9C796.37 1061.85 802.164 1062.5 801.443 1065.67C801.106 1067.15 799.551 1067.91 798.239 1067.26" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
+</g>
+</g>
+<svg id=" case_riptide"x="706.0" y="995.0" width="293.106" height="126.0" overflow="hidden"><image x="-0.486" y="-0.123" width="294.007" height="126.280" preserveAspectRatio="none" href="img/cotm_image4.webp"/></svg>
+<svg id=" case_hydra1 2"x="705.0" y="995.0" width="296.0" height="126.0" overflow="hidden"><image x="0.000" y="0.000" width="295.999" height="187.606" preserveAspectRatio="none" href="img/cotm_image5.webp"/></svg>
+<svg id=" case_riptide_2"x="386.0" y="995.0" width="293.106" height="126.0" overflow="hidden"><image x="-0.486" y="-0.123" width="294.007" height="126.280" preserveAspectRatio="none" href="img/cotm_image6.webp"/></svg>
+<path id="&#208;&#151;&#208;&#176;&#209;&#130;&#208;&#181;&#208;&#188;&#208;&#189;&#208;&#181;&#208;&#189;&#208;&#184;&#208;&#181;" d="M62 1040H1017V1107C1017 1115.28 1010.28 1122 1002 1122H76C68.268 1122 62 1115.73 62 1108V1040Z" fill="url(#paint29_linear_821_15)"/>
+<text id="similar gold&#226;&#128;&#168;collection_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24.4168" letter-spacing="0em"><tspan x="89" y="1064.76">SIMILAR GOLD</tspan><tspan x="89" y="1094.76">COLLECTION&#13;</tspan></text>
+</g></g>
+</g>
+<defs>
+<clipPath id="bgblur_2_821_15_clip_path" transform="translate(-546.2 -656.2)"><rect x="550" y="660" width="470" height="140" rx="16"/>
+</clipPath><filter id="filter1_f_821_15" x="282" y="435" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern0_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<pattern id="pattern1_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image1_821_15" transform="matrix(0.00216427 0 0 0.00261124 -0.108108 -0.0013587)"/>
+</pattern>
+<pattern id="pattern2_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764575)"/>
+</pattern>
+<clipPath id="bgblur_5_821_15_clip_path" transform="translate(-53.9 -813.9)"><rect x="60" y="820" width="470" height="80" rx="16"/>
+</clipPath><filter id="filter3_f_821_15" x="-225" y="595" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern3_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_7_821_15_clip_path" transform="translate(-53.9 -513.9)"><path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z"/>
+</clipPath><filter id="filter5_f_821_15" x="-223" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern4_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_9_821_15_clip_path" transform="translate(-377.9 -513.9)"><rect x="384" y="520" width="312" height="80"/>
+</clipPath><filter id="filter7_f_821_15" x="-146" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern5_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_11_821_15_clip_path" transform="translate(-701.9 -513.9)"><path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z"/>
+</clipPath><filter id="filter9_f_821_15" x="188" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern6_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_13_821_15_clip_path" transform="translate(-543.9 -813.9)"><rect x="550" y="820" width="470" height="80" rx="16"/>
+</clipPath><filter id="filter11_f_821_15" x="301" y="597" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern7_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_15_821_15_clip_path" transform="translate(-301 -597)"><path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z"/>
+</clipPath><filter id="filter12_f_821_15" x="56" y="341" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern8_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_17_821_15_clip_path" transform="translate(-56.2 -656.2)"><rect x="60" y="660" width="470" height="140" rx="16"/>
+</clipPath><filter id="filter14_f_821_15" x="-189" y="435" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern9_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<pattern id="pattern10_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image2_821_15" transform="matrix(0.00180505 0 0 0.00157729 -1.6999999998823512e-06 0.0)"/>
+</pattern>
+<filter id="filter15_d_821_15" x="482.9" y="-2.1" width="544.2" height="355.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="29" operator="erode" in="SourceAlpha" result="effect1_dropShadow_821_15"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="37.55"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_821_15"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_821_15" result="shape"/>
+</filter>
+<pattern id="pattern11_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image3_821_15" transform="matrix(0.000558659 0 0 0.000960129 0.0 -0.0002273199999999996)"/>
+</pattern>
+<clipPath id="bgblur_18_821_15_clip_path" transform="translate(-56.3 -1136.3)"><path d="M60 1156C60 1147.16 67.1634 1140 76 1140H372V1220H76C67.1634 1220 60 1212.84 60 1204V1156Z"/>
+</clipPath><clipPath id="bgblur_20_821_15_clip_path" transform="translate(-377.9 -1133.9)"><rect x="384" y="1140" width="312" height="80"/>
+</clipPath><filter id="filter18_f_821_15" x="-157" y="1045" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern12_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_22_821_15_clip_path" transform="translate(-701.9 -1133.9)"><path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z"/>
+</clipPath><filter id="filter20_f_821_15" x="187" y="1014" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern13_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
+</pattern>
+<clipPath id="bgblur_23_821_15_clip_path" transform="translate(-54.2 -989.2)"><rect x="60" y="1018" width="959" height="106" rx="16"/>
+</clipPath><clipPath id="bgblur_25_821_15_clip_path" transform="translate(-56.2 -1014.2)"><rect x="62" y="1020" width="955" height="102" rx="14"/>
+</clipPath><filter id="filter23_f_821_15" x="6" y="757" width="1108" height="627" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
+</filter>
+<pattern id="pattern14_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764575)"/>
+</pattern>
+<pattern id="pattern15_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image4_821_15" transform="matrix(0.00180085 0 0 0.00417593 -0.0016594500000000068 -0.0009793600000000957)"/>
+</pattern>
+<pattern id="pattern16_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image5_821_15" transform="scale(0.00179211 0.00420603)"/>
+</pattern>
+<pattern id="pattern17_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image6_821_15" transform="matrix(0.00180085 0 0 0.00417593 -0.0016594500000000068 -0.0009793600000000957)"/>
+</pattern>
+<linearGradient id="paint0_linear_821_15" x1="1208.84" y1="585.452" x2="1098.69" y2="1027.63" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint1_linear_821_15" x1="579.279" y1="676" x2="678.327" y2="799.279" gradientUnits="userSpaceOnUse">
+<stop stop-color="#724F3A"/>
+<stop offset="1" stop-color="#252325"/>
+</linearGradient>
+<linearGradient id="paint2_linear_821_15" x1="576.623" y1="676" x2="669.581" y2="784.751" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9A7248"/>
+<stop offset="1" stop-color="#523B27"/>
+</linearGradient>
+<linearGradient id="paint3_linear_821_15" x1="550" y1="662.614" x2="1027.01" y2="695.4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint4_linear_821_15" x1="540" y1="-107.5" x2="540" y2="514.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C7796E"/>
+<stop offset="0.831731" stop-color="#424551"/>
+</linearGradient>
+<linearGradient id="paint5_linear_821_15" x1="718.839" y1="777.401" x2="681.399" y2="1040.42" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint6_linear_821_15" x1="60" y1="821.494" x2="532.428" y2="878.317" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint7_linear_821_15" x1="497.357" y1="477.401" x2="442.344" y2="733.956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint8_linear_821_15" x1="60" y1="521.494" x2="376.134" y2="546.736" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint9_linear_821_15" x1="821.357" y1="477.401" x2="766.344" y2="733.956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint10_linear_821_15" x1="384" y1="521.494" x2="700.134" y2="546.736" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint11_linear_821_15" x1="1145.36" y1="477.401" x2="1090.34" y2="733.956" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint12_linear_821_15" x1="708" y1="521.494" x2="1024.13" y2="546.736" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint13_linear_821_15" x1="1208.84" y1="777.401" x2="1171.4" y2="1040.42" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint14_linear_821_15" x1="550" y1="821.494" x2="1022.43" y2="878.317" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint15_linear_821_15" x1="1405.71" y1="289.452" x2="1349.28" y2="752.184" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint16_linear_821_15" x1="599" y1="384.111" x2="1004" y2="488" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383" stop-opacity="0.29"/>
+</linearGradient>
+<linearGradient id="paint17_linear_821_15" x1="60" y1="366.614" x2="1020" y2="501.386" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383" stop-opacity="0.4"/>
+</linearGradient>
+<linearGradient id="paint18_linear_821_15" x1="718.839" y1="585.452" x2="608.692" y2="1027.63" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint19_linear_821_15" x1="89.2787" y1="676" x2="188.327" y2="799.279" gradientUnits="userSpaceOnUse">
+<stop stop-color="#724F3A"/>
+<stop offset="1" stop-color="#252325"/>
+</linearGradient>
+<linearGradient id="paint20_linear_821_15" x1="86.623" y1="676" x2="179.581" y2="784.751" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9A7248"/>
+<stop offset="1" stop-color="#523B27"/>
+</linearGradient>
+<linearGradient id="paint21_linear_821_15" x1="60" y1="662.614" x2="537.01" y2="695.4" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint22_linear_821_15" x1="60" y1="1151.52" x2="360.94" y2="1219.35" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00FFCC"/>
+<stop offset="1" stop-color="#00FFCC" stop-opacity="0.4"/>
+</linearGradient>
+<linearGradient id="paint23_linear_821_15" x1="821.357" y1="1097.4" x2="766.344" y2="1353.96" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint24_linear_821_15" x1="384" y1="1141.49" x2="700.134" y2="1166.74" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint25_linear_821_15" x1="1145.36" y1="1097.4" x2="1090.34" y2="1353.96" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint26_linear_821_15" x1="708" y1="1141.49" x2="1024.13" y2="1166.74" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383"/>
+</linearGradient>
+<linearGradient id="paint27_linear_821_15" x1="1404.31" y1="961.556" x2="1371.72" y2="1314.11" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D727D"/>
+<stop offset="1" stop-color="#141517"/>
+</linearGradient>
+<linearGradient id="paint28_linear_821_15" x1="60" y1="1019.98" x2="1005.46" y2="1195.1" gradientUnits="userSpaceOnUse">
+<stop stop-color="#838383"/>
+<stop offset="1" stop-color="#838383" stop-opacity="0.4"/>
+</linearGradient>
+<linearGradient id="paint29_linear_821_15" x1="539.5" y1="1040" x2="539.5" y2="1122" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E3034" stop-opacity="0"/>
+<stop offset="1" stop-color="#1E1F21"/>
+</linearGradient>
+<clipPath id="clip0_821_15">
+<rect width="1080" height="1280" fill="white"/>
+</clipPath>
+<clipPath id="clip1_821_15">
+<rect x="550" y="660" width="470" height="140" rx="16" fill="white"/>
+</clipPath>
+<clipPath id="clip3_821_15">
+<rect width="1080" height="356" fill="white" transform="translate(0 -92)"/>
+</clipPath>
+<clipPath id="clip4_821_15">
+<rect x="60" y="820" width="470" height="80" rx="16" fill="white"/>
+</clipPath>
+<clipPath id="clip6_821_15">
+<path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z" fill="white"/>
+</clipPath>
+<clipPath id="clip8_821_15">
+<rect x="384" y="520" width="312" height="80" fill="white"/>
+</clipPath>
+<clipPath id="clip10_821_15">
+<path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z" fill="white"/>
+</clipPath>
+<clipPath id="clip12_821_15">
+<rect x="550" y="820" width="470" height="80" rx="16" fill="white"/>
+</clipPath>
+<clipPath id="clip14_821_15">
+<path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z" fill="white"/>
+</clipPath>
+<clipPath id="clip16_821_15">
+<rect x="60" y="660" width="470" height="140" rx="16" fill="white"/>
+</clipPath>
+<clipPath id="clip19_821_15">
+<rect x="384" y="1140" width="312" height="80" fill="white"/>
+</clipPath>
+<clipPath id="clip21_821_15">
+<path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z" fill="white"/>
+</clipPath>
+<clipPath id="clip24_821_15">
+<rect x="62" y="1020" width="955" height="102" rx="14" fill="white"/>
+</clipPath>
+<image id="image0_821_15" data-name="image.png" width="736" height="1308" preserveAspectRatio="none" href="img/cotm_image0.webp"/>
+<image id="image1_821_15" data-name="image(edit).png" width="512" height="384" preserveAspectRatio="none" href="img/cotm_image1.webp"/>
+<image id="image2_821_15" width="555" height="634" preserveAspectRatio="none" href="img/cotm_image2.webp"/>
+<image id="image3_821_15" width="1790" height="1042" preserveAspectRatio="none" href="img/cotm_image3.webp"/>
+<image id="image4_821_15" width="557" height="240" preserveAspectRatio="none" href="img/cotm_image4.webp"/>
+<image id="image5_821_15" data-name="case_hydra1(edit).png" width="558" height="354" preserveAspectRatio="none" href="img/cotm_image5.webp"/>
+<image id="image6_821_15" width="557" height="240" preserveAspectRatio="none" href="img/cotm_image6.webp"/>
+</defs>
+</svg>
+
+    </div>
+    <div class="cs">
+      <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
+      <p class="why rv">Його відкривають заради мрії: смарагдового метелика, тобто <b>Butterfly Knife | Gamma Doppler Emerald</b>. Навіть якщо ніж не випав, червоні скіни, що випали, можна скрафтити в ніж. А сам кейс майже нічого не коштує.</p>
+      <div class="cg">
+        <div class="tile rv"><span class="big gold">≈$124M</span><span>заробила Valve лише на ключах до D&amp;N у 2026</span></div>
+        <div class="tile rv"><span class="big" data-count="104">104</span><span>кейси щохвилини, цілодобово, весь рік</span></div>
+        <div class="tile rv"><span class="big">≈130K</span><span>ножів мало випасти з D&amp;N за рік (шанс 0.26%)</span></div>
+        <div class="tile rv"><span class="big">28%</span><span>усіх відкритих кейсів у листопаді були D&amp;N. У січні було 13%</span></div>
+      </div>
+      <div class="rpx rv">
+        <div class="rh">Ті самі ножі є в <b>Operation Riptide</b>, але відкривати його дорожче:</div>
+        <div class="rb"><span>D&amp;N</span><i style="width:28%" id="cmpDnBar"></i><b id="cmpDn">$3.32</b></div>
+        <div class="rb rt"><span>Riptide</span><i style="width:100%" id="cmpRtBar"></i><b id="cmpRt">$11.71</b></div>
+        <div class="rn">Кейс плюс ключ за $2.49. Riptide це кейс операції, його вже не дропають, тому він коштує <b id="cmpRtCase">$9.22</b>. Відкрити D&amp;N <b id="cmpX">у 3.5 раза</b> дешевше.</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<style>
-.arm{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.arm .tile{background:linear-gradient(160deg,#17423b,#152420)}
-.coin{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
-.coin .c{width:clamp(90px,12vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,3vw,34px)}
-.c1{background:var(--gold);color:#3b2a00}.c2{background:#5a4a20;color:var(--gold);transform:scale(.7)}
-.coin .ar{font-size:36px;color:var(--mut)}
-</style>
+<section class="sec" id="wdrop">
+  <div class="aitk wdtk" aria-hidden="true"><img class="m1" src="img/wd-kilowatt.webp" alt=""><img class="m2" src="img/wd-revolution.webp" alt=""><img class="m3" src="img/wd-deadhand.webp" alt=""><img class="m4" src="img/wd-dn.webp" alt=""><img class="m5" src="img/wd-genesis.webp" alt=""><img class="m6" src="img/wd-revolution.webp" alt=""><img class="s1" src="img/wd-dn.webp" alt=""><img class="s2" src="img/wd-genesis.webp" alt=""><img class="s3" src="img/wd-kilowatt.webp" alt=""><img class="s4" src="img/wd-deadhand.webp" alt=""><img class="s5" src="img/wd-kilowatt.webp" alt=""><img class="s6" src="img/wd-revolution.webp" alt=""></div>
+  <div class="kick rv"><b>3</b>Weekly Drop</div>
+  <h2 class="rv">Weekly Drop закінчує рік біля історичного мінімуму CS2: <span class="neg" id="wdNowH">$0.37</span></h2>
+  <div class="wd-grid rv">
+    <div class="wd-panel">
+      <div class="wd-head"><div class="wd-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Вартість одного Weekly Drop <span>· з виходу CS2, ціни Steam Market</span></div></div>
+      <div class="wd-plot" id="wdPlot"><svg id="wdSvg" role="img" aria-label="Вартість Weekly Drop з виходу CS2"></svg><div class="ai-tip" id="wdTip" hidden></div></div>
+    </div>
+    <div class="wd-side">
+      <div class="wd-year"><div class="wd-yt">Що змінилось у дропі за 2026</div><ol id="wdEv"></ol></div>
+      <a class="wd-cta" href="../tools/weekly-drop/"><span><b>Weekly Drop Index</b>Скільки дає дроп зараз і скільки заробив ти за будь-який рік</span><i aria-hidden="true">→</i></a>
+    </div>
+  </div>
+  <div class="ai-tiles rv" id="wdTiles"></div>
+</section>
+
+<section class="sec wide" id="majors">
+  <div class="mjs">
+    <div class="mjh rv"><div class="kick"><b>4</b>Мейджори</div><h2>Капсул більше нема,<br>тепер є Major Shop</h2></div>
+    <div class="mjv rv" aria-hidden="true">
+      <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
+      <div class="mjk"><div class="hv a"><img src="img/mj-capsule-dome.webp" alt=""></div><div class="hv b"><img src="img/mj-capsule-dome.webp" alt=""></div></div>
+      <div class="mjc r"><div class="c3"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-singapore.webp" alt=""></div></div>
+    </div>
+    <div class="mjt l rv"><h3 class="org"><svg class="ol" viewBox="20 0 928 920" aria-hidden="true"><path d="M447.022 2.86807C552.519 -12.311 684.769 34.6356 766.905 99.4109C861.727 174.062 922.801 283.069 936.678 402.433C950.873 522.699 916.143 643.611 840.176 738.344C758.76 839.881 650.8 893.279 522.343 907.593C404.11 917.41 286.659 881.189 194.84 806.536C101.025 730.133 41.6744 619.791 29.9027 499.881C17.8171 379.169 54.8577 258.696 132.753 165.267C213.001 69.0328 322.446 14.488 447.022 2.86807ZM552.127 720.357C504.233 750.365 448.889 783.311 402.362 814.418L402.14 817.85L410.303 820.205C448.107 826.754 478.735 829.116 517.077 826.178C674.727 814.04 812.622 694.262 847.83 541.602C848.59 538.331 847.899 538.976 846.129 536.038L552.127 720.357ZM247.777 744.557C267.867 759.626 285.94 772.32 308.115 784.389L326.636 772.787C503.301 662.718 680.8 548.325 858.001 439.991C851.722 368.393 834.72 305.613 793.601 245.391C789.653 239.601 778.604 224.178 773.017 221.517L247.777 744.557ZM153.779 631.548C166.605 653.432 178.222 671.62 194.164 691.543L721.402 166.99C652.742 115.745 588.007 87.0912 500.83 83.2597L153.779 631.548Z" fill="#fff"/></svg>IEM COLOGNE MAJOR 2026</h3><ul><li>Капсули й сувенірні набори замінив Major Shop</li><li>Стікери купуються напряму за токени</li><li>Найдорожчий: Gold Team Spirit, приблизно <b class="gold">$590</b></li><li>61 хайлайт-чарм у грі</li></ul></div>
+    <div class="mjt r rv"><h3 class="org"><svg class="ol pgl" viewBox="0 0 1359 547" aria-hidden="true"><path d="M402.847 12.3805C399.822 9.03442 396.122 6.35156 391.985 4.5044C387.849 2.65724 383.367 1.68664 378.828 1.65502H34.2664C29.747 1.57803 25.2635 2.46231 21.1196 4.24798C16.9756 6.03366 13.2679 8.67906 10.2474 12.0051C3.91317 18.333 0.249656 26.8071 0 35.7084L0 512.993C0.201393 522.02 3.84197 530.639 10.1932 537.125C13.3697 540.397 17.2097 542.967 21.4613 544.668C25.7129 546.368 30.2799 547.161 34.8628 546.993H138.204C142.75 547.052 147.261 546.198 151.464 544.484C155.667 542.77 159.475 540.23 162.657 537.018C165.923 533.905 168.475 530.135 170.14 525.962C171.805 521.79 172.545 517.312 172.308 512.832L172.688 423.06C172.702 419.721 174.049 416.524 176.435 414.164C178.822 411.803 182.054 410.471 185.429 410.457H379.533C384.071 410.512 388.572 409.657 392.766 407.942C396.959 406.228 400.758 403.69 403.932 400.482C407.182 397.37 409.724 393.607 411.389 389.446C413.053 385.284 413.801 380.82 413.583 376.35V35.7084C413.218 26.845 409.366 18.4736 402.847 12.3805ZM228.587 377.047H185.212C181.833 377.047 178.592 375.719 176.203 373.356C173.813 370.993 172.471 367.787 172.471 364.445V48.0428C172.471 44.7004 173.813 41.4949 176.203 39.1315C178.592 36.7681 181.833 35.4403 185.212 35.4403H228.587C231.967 35.4543 235.206 36.7849 237.601 39.1437C239.996 41.5026 241.355 44.6998 241.383 48.0428V364.445C241.34 367.768 239.972 370.941 237.575 373.271C235.178 375.601 231.948 376.901 228.587 376.886V377.047Z" fill="#fff"/><path d="M667.49 35.18H882.415C884.241 35.4218 886.099 35.253 887.85 34.6863C889.601 34.1197 891.201 33.1696 892.53 31.907C893.858 30.6443 894.882 29.1015 895.524 27.3934C896.167 25.6853 896.412 23.8559 896.241 22.0413L895.969 14.6943C895.969 6.00669 891.578 1.60924 882.144 1.60924H516.653C512.138 1.53966 507.66 2.43287 503.525 4.22811C499.389 6.02336 495.693 8.67852 492.688 12.013C486.403 18.3638 482.781 26.8321 482.549 35.7163V513.001C482.772 522.023 486.409 530.635 492.743 537.133C495.901 540.384 499.714 542.943 503.936 544.642C508.158 546.342 512.694 547.146 517.25 547H862.083C866.621 547.065 871.126 546.214 875.321 544.499C879.516 542.784 883.313 540.241 886.481 537.026C889.764 533.935 892.332 530.177 894.007 526.011C895.683 521.846 896.426 517.37 896.186 512.893V246.097C895.734 237.248 891.85 228.911 885.343 222.822C882.441 219.537 878.879 216.887 874.883 215.04C870.887 213.193 866.546 212.191 862.137 212.097H733.8C725.396 212.097 716.396 212.097 709.185 217.138C706.124 219.345 703.641 222.243 701.943 225.593C700.245 228.942 699.382 232.644 699.426 236.39V287.068C699.476 290.66 700.472 294.177 702.317 297.271C704.162 300.365 706.79 302.93 709.944 304.712C717.054 309.414 725.41 311.933 733.963 311.951H744.102C747.26 312.058 750.259 313.347 752.493 315.557C754.728 317.767 756.031 320.733 756.139 323.857V432.935C756.124 436.282 754.77 439.487 752.372 441.849C749.974 444.211 746.727 445.537 743.343 445.537H667.436C664.061 445.523 660.829 444.191 658.442 441.831C656.056 439.47 654.709 436.273 654.695 432.935V47.7825C654.709 44.4352 656.064 41.2298 658.462 38.8679C660.86 36.506 664.106 35.18 667.49 35.18Z" fill="#fff"/><path d="M1358.02 440.702C1358.37 436.92 1357.77 433.112 1356.28 429.614C1354.78 426.115 1352.44 423.035 1349.46 420.645C1341.61 416.151 1332.6 414.008 1323.54 414.478H1157.96C1152.29 413.734 1147.08 411.002 1143.28 406.779C1139.48 402.557 1137.34 397.125 1137.24 391.472V35.7076C1136.8 26.8422 1132.91 18.4883 1126.4 12.3797C1123.38 9.04023 1119.69 6.36128 1115.56 4.51436C1111.44 2.66744 1106.97 1.69325 1102.44 1.65417H999.04C994.525 1.58458 990.047 2.47779 985.912 4.27304C981.777 6.06828 978.081 8.72344 975.076 12.0579C968.88 18.4319 965.322 26.8686 965.099 35.7076V512.992C965.281 522.013 968.902 530.633 975.238 537.124C978.416 540.402 982.253 542.983 986.503 544.701C990.752 546.42 995.319 547.236 999.908 547.099H1344.52C1346.36 547.356 1348.23 547.194 1349.99 546.625C1351.76 546.057 1353.37 545.096 1354.69 543.817C1356.02 542.538 1357.04 540.976 1357.66 539.248C1358.29 537.521 1358.5 535.676 1358.3 533.853V440.702H1358.02Z" fill="#fff"/></svg>PGL SINGAPORE MAJOR 2026</h3><ul><li>Автографи в чотирьох фінішах: Paper, Foil, Holo, Gold</li><li>Фіксовані ціни на стікери і сувеніри</li><li>Апгрейд медалі дає 300 токенів</li><li>Бренди, пов'язані з беттингом, мусили змінити назви</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="armidx">
+  <div class="aitk" aria-hidden="true"><img class="t1" src="img/armory-pass-ticket.webp" alt=""><img class="t2" src="img/armory-pass-ticket.webp" alt=""><img class="t3" src="img/armory-pass-ticket.webp" alt=""><img class="t4" src="img/armory-pass-ticket.webp" alt=""><img class="t5" src="img/armory-pass-ticket.webp" alt=""><img class="t6" src="img/armory-pass-ticket.webp" alt=""></div>
+  <div class="kick rv"><b>5</b>Індекс Armory</div>
+  <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
+  <div class="ai-panel rv">
+    <div class="ai-head">
+      <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
+      <div class="ai-src"><span>Джерело<br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
+    </div>
+    <div class="ai-tools">
+      <div class="ai-ranges" role="group" aria-label="Період"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all">Все</button></div>
+      <div class="ai-leg" id="aiLeg"></div>
+    </div>
+    <div class="ai-plot" id="aiPlot"><div class="ai-wm" aria-hidden="true">CSMENTGG</div><svg id="aiSvg" role="img" aria-label="Графік індексу Armory"></svg><div class="ai-tip" id="aiTip" hidden></div></div>
+    <div class="ai-x" id="aiX"></div>
+  </div>
+  <div class="ai-tiles rv" id="aiTiles"></div>
+</section>
+
 <section class="sec wide" id="armory">
-  <div class="kick rv"><b>3</b>Armory Pass</div>
+  <div class="kick rv"><b>6</b>Armory Pass</div>
   <div class="apw rv">
 <svg class="ap" role="img" aria-label="Armory Pass Overview: індекс $3,767, мінус 15.16% за 30 днів; усі нагороди в мінусі, від −40.1% (Fever Case) до −70.7% (Overpass Collection)" viewBox="0 0 1920 1209" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="ARMORY PASS" clip-path="url(#clip0_2780_910)">
@@ -1518,768 +2364,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
   </div>
 </section>
-<section class="sec" id="armidx">
-  <div class="aitk" aria-hidden="true"><img class="t1" src="img/armory-pass-ticket.webp" alt=""><img class="t2" src="img/armory-pass-ticket.webp" alt=""><img class="t3" src="img/armory-pass-ticket.webp" alt=""><img class="t4" src="img/armory-pass-ticket.webp" alt=""><img class="t5" src="img/armory-pass-ticket.webp" alt=""><img class="t6" src="img/armory-pass-ticket.webp" alt=""></div>
-  <div class="kick rv"><b>4</b>Індекс Armory</div>
-  <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
-  <div class="ai-panel rv">
-    <div class="ai-head">
-      <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
-      <div class="ai-src"><span>Джерело<br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
-    </div>
-    <div class="ai-tools">
-      <div class="ai-ranges" role="group" aria-label="Період"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all">Все</button></div>
-      <div class="ai-leg" id="aiLeg"></div>
-    </div>
-    <div class="ai-plot" id="aiPlot"><div class="ai-wm" aria-hidden="true">CSMENTGG</div><svg id="aiSvg" role="img" aria-label="Графік індексу Armory"></svg><div class="ai-tip" id="aiTip" hidden></div></div>
-    <div class="ai-x" id="aiX"></div>
-  </div>
-  <div class="ai-tiles rv" id="aiTiles"></div>
-</section>
 
-<style>
-#majors{position:relative}
-.mjs{position:relative;width:100%;height:calc(100svh - 32px);max-height:1080px}
-.mjh{position:absolute;left:0;right:0;top:3%;text-align:center;z-index:4}
-.mjh .kick{justify-content:center;margin-bottom:10px}
-.mjh h2{font-size:clamp(32px,2.9vw,54px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
-.mjv{position:absolute;inset:0}
-.mjc{position:absolute;top:36%;height:47%;aspect-ratio:390/384;perspective:1100px;z-index:1;transition:opacity .8s ease,transform 1.1s cubic-bezier(.3,1.3,.5,1);transform:translate(-50%,-50%)}
-.mjc.l{left:19%}.mjc.r{left:80%;transition-delay:.15s}
-.mjv:not(.on) .mjc.l{opacity:0;transform:translate(calc(-50% - 160px),-50%)}
-.mjv:not(.on) .mjc.r{opacity:0;transform:translate(calc(-50% + 160px),-50%)}
-.c3{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.mjc.l .c3{transform:rotateY(24deg) rotateZ(-4deg);animation:mjl 6s ease-in-out 1.2s infinite}
-.mjc.r .c3{transform:rotateY(-24deg) rotateZ(4deg);animation:mjr 6s ease-in-out 1.2s infinite}
-@keyframes mjl{0%,100%{transform:rotateY(24deg) rotateZ(-4deg) translateY(0)}50%{transform:rotateY(17deg) rotateZ(-3deg) translateY(-12px)}}
-@keyframes mjr{0%,100%{transform:rotateY(-24deg) rotateZ(4deg) translateY(0)}50%{transform:rotateY(-17deg) rotateZ(3deg) translateY(-12px)}}
-.c3 img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:visible}
-.c3 .e{filter:brightness(.55) saturate(.9)}
-.c3 .e:last-of-type{filter:brightness(.3)}
-.c3 .f{transform:translateZ(1px);filter:drop-shadow(0 0 1px rgba(0,0,0,.4))}
-.mjc::after{content:"";position:absolute;left:10%;right:10%;bottom:-12%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
-.mjk{position:absolute;left:49.4%;top:22%;height:63%;aspect-ratio:286/363;transform:translateX(-50%);z-index:0}
-.mjk .hv{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.4,.5,1) .9s,opacity .6s ease .3s}
-.mjk .hv img{width:100%;height:100%;object-fit:contain;display:block;transition:filter .6s ease 1.2s}
-.mjk .a{clip-path:polygon(0 0,50% 0,45.5% 11%,53.5% 22%,44.5% 35%,55% 48%,46% 61%,53% 74%,47% 87%,51% 100%,0 100%);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
-.mjk .b{clip-path:polygon(50% 0,100% 0,100% 100%,51% 100%,47% 87%,53% 74%,46% 61%,55% 48%,44.5% 35%,53.5% 22%,45.5% 11%,50% 0);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
-.mjv.on .mjk .a{transform:translateX(-3%) rotate(-5deg)}
-.mjv.on .mjk .b{transform:translateX(3%) rotate(5deg)}
-.mjv.on .mjk .hv img{filter:grayscale(.55) brightness(.72)}
-.mjv:not(.on) .mjk .hv{opacity:0}
-.mjt h3.org{display:flex;align-items:center;gap:14px;font-family:Inter,sans-serif;font-weight:600;color:#fff;font-size:clamp(20px,1.55vw,28px);letter-spacing:.01em}
-.mjt .ol{flex:none;width:1.45em;height:1.45em}
-.mjt .ol.pgl{width:auto;height:.95em}
-
-#armidx{position:relative}
-#armidx>*:not(.aitk){position:relative;z-index:1}
-.aitk{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:0}
-.aitk img{position:absolute;height:auto;--r:0deg;--ry:0deg;--rx:0deg;transform:perspective(900px) rotateY(var(--ry)) rotateX(var(--rx)) rotateZ(var(--r));filter:saturate(.75) brightness(.78) drop-shadow(0 18px 30px rgba(0,0,0,.65));animation:aitkf 8s ease-in-out infinite;opacity:0;transition:opacity 1.1s ease}
-.aitk.on img{opacity:var(--o,.6)}
-.aitk .t1{left:2.5vw;top:9%;width:15vw;--r:-10deg;--ry:32deg;--rx:8deg;animation-delay:-1s}
-.aitk .t2{left:5vw;top:42%;width:16.5vw;--r:7deg;--ry:-26deg;--rx:-10deg;animation-delay:-3.5s;transition-delay:.15s}
-.aitk .t3{left:1.5vw;top:74%;width:10vw;--r:20deg;--ry:40deg;--rx:14deg;--o:.32;filter:saturate(.6) brightness(.7) blur(1.5px);animation-delay:-5s;transition-delay:.3s}
-.aitk .t4{right:2vw;top:27%;width:18vw;--r:-8deg;--ry:-34deg;--rx:6deg;animation-delay:-2s;transition-delay:.1s}
-.aitk .t5{right:10vw;top:6%;width:9vw;--r:16deg;--ry:28deg;--rx:-16deg;--o:.32;filter:saturate(.6) brightness(.7) blur(2px);animation-delay:-4.2s;transition-delay:.25s}
-.aitk .t6{right:3.5vw;top:66%;width:13vw;--r:11deg;--ry:-22deg;--rx:-12deg;animation-delay:-6s;transition-delay:.4s}
-@keyframes aitkf{50%{transform:perspective(900px) translateY(-12px) rotateY(calc(var(--ry) + 9deg)) rotateX(calc(var(--rx) - 4deg)) rotateZ(calc(var(--r) + 2deg))}}
-#wdrop{position:relative}
-#wdrop>*:not(.aitk){position:relative;z-index:1}
-#wdrop .wdtk img{transform:rotate(var(--r));animation-name:wdfl;--o:.8;filter:saturate(.85) brightness(.85) drop-shadow(0 18px 30px rgba(0,0,0,.65))}
-@keyframes wdfl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 3deg))}}
-#wdrop .wdtk .m1{width:12vw;left:3vw;top:5%;--r:-8deg;animation-delay:-1s}
-#wdrop .wdtk .m2{width:14vw;left:3.5vw;top:37%;--r:5deg;animation-delay:-3s}
-#wdrop .wdtk .m3{width:12vw;left:2.5vw;top:70%;--r:12deg;animation-delay:-5s}
-#wdrop .wdtk .m4{width:12vw;right:3vw;top:7%;--r:7deg;animation-delay:-2s}
-#wdrop .wdtk .m5{width:14vw;right:3vw;top:39%;--r:-6deg;animation-delay:-4s}
-#wdrop .wdtk .m6{width:12vw;right:2.5vw;top:72%;--r:-11deg;animation-delay:-6s}
-#wdrop .wdtk [class^="s"]{--o:.32;filter:saturate(.6) brightness(.7) blur(1.6px);width:5.5vw}
-#wdrop .wdtk .s1{left:17.5vw;top:19%;--r:23deg;width:4.2vw;animation-delay:-2.5s}
-#wdrop .wdtk .s2{left:13.5vw;top:56%;--r:-9deg;width:6.5vw;--o:.4;animation-delay:-4.5s}
-#wdrop .wdtk .s3{left:19vw;top:86%;--r:31deg;width:3.6vw;--o:.25;animation-delay:-.5s}
-#wdrop .wdtk .s4{right:14vw;top:31%;--r:-27deg;width:5vw;animation-delay:-3.5s}
-#wdrop .wdtk .s5{right:18.5vw;top:58%;--r:6deg;width:3.8vw;--o:.26;filter:saturate(.6) brightness(.7) blur(2.4px);animation-delay:-1.5s}
-#wdrop .wdtk .s6{right:14.5vw;top:auto;bottom:4.5%;--r:-17deg;width:6vw;--o:.38;animation-delay:-5.5s}
-#wdrop h2 .neg{color:var(--red)}
-.wd-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-top:22px}
-.wd-panel{background:#17191c;border:1px solid var(--line);border-radius:18px;padding:18px 22px 14px;min-width:0;display:flex;flex-direction:column}
-.wd-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.05rem}.wd-title svg{width:18px;color:var(--teal)}.wd-title span{color:var(--mut);font-weight:500;font-size:.85rem}
-.wd-plot{position:relative;flex:1;min-height:min(36vh,370px);margin-top:10px}.wd-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wd-side{display:grid;gap:14px;grid-template-rows:1fr auto}
-.wd-year{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:18px 20px 6px;display:flex;flex-direction:column}
-.wd-yt{font-weight:700;font-size:1rem;color:#fff;margin-bottom:4px}
-.wd-year ol{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column}
-.wd-year li{flex:1;display:grid;grid-template-columns:46px minmax(0,1fr) 66px;gap:3px 8px;align-content:center;align-items:baseline;border-top:1px solid var(--line);padding:6px 0}
-.wd-year li:first-child{border-top:0}
-.wd-year time{grid-row:1;color:var(--mut);font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap}
-.wd-year b{font-size:.92rem;color:#fff;line-height:1.2}
-.wd-year .ic{grid-column:3;grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;gap:6px;opacity:.6;filter:saturate(.8)}
-.wd-year .ic img{max-width:54px;max-height:46px;object-fit:contain}.wd-year .ic img:nth-last-child(n+2),.wd-year .ic img+img{max-width:30px}
-.wd-year small{grid-column:2;color:var(--mut);font-size:.8rem;line-height:1.3}
-.wd-cta{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#0f5a48,#14564b 50%,#0d3b33);border:1px solid rgba(0,235,184,.35);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.wd-cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,235,184,.18)}
-.wd-cta span{display:grid;gap:3px;font-size:.85rem;color:#cfeee6;line-height:1.35}.wd-cta b{font-size:1.05rem;color:#fff}
-.wd-cta i{font-style:normal;font-size:1.6rem;color:#5ff0c8;margin-left:auto}
-#wdrop .ai-tiles .tile.pos{--edge:#22d18b}#wdrop .ai-tiles .tile.pos sup{color:#22d18b}
-#armidx h2,#wdrop h2{font-size:clamp(28px,2.7vw,46px)}
-#armidx h2 .neg{color:var(--red)}
-.ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
-.ai-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px 0}
-.ai-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:600}
-.ai-title svg{width:20px;height:20px}.ai-title span{color:var(--mut);font-weight:400;font-size:.9rem}
-.ai-src{display:flex;align-items:center;gap:10px;color:#6f7477;font-size:.72rem;line-height:1.1}.ai-src>span{text-align:right}
-.ai-src b{display:inline-flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:.06em;text-transform:uppercase}
-.ai-src b svg{width:28px;height:28px;fill:currentColor}
-.ai-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 26px 0;flex-wrap:wrap}
-.ai-ranges{display:inline-flex;gap:4px;background:#111214;border-radius:12px;padding:4px}
-.ai-ranges button{border:0;background:transparent;color:var(--ink);font:600 .9rem Inter,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
-.ai-ranges button[aria-pressed="true"]{background:#14564b;color:#5ff0c8}
-.ai-leg{display:flex;gap:6px;flex-wrap:wrap}
-.ai-leg button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#141517;color:var(--mut);font:500 .82rem Inter,sans-serif;padding:6px 10px;border-radius:9px;cursor:pointer}
-.ai-leg button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.ai-leg button[aria-pressed="true"]{color:#fff;border-color:color-mix(in srgb,var(--c) 60%,transparent)}
-.ai-plot{position:relative;margin:10px 26px 0 26px;height:min(34vh,360px)}
-.ai-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ai-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(70px,11vw,170px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:.02em}
-.ai-tip{position:absolute;z-index:5;pointer-events:none;background:#0d0d0e;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.8rem;white-space:nowrap;transform:translate(-50%,-118%);box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.ai-tip b{display:block;font-size:1rem}.ai-tip span{color:var(--mut)}.ai-tip .r{display:flex;gap:8px;justify-content:space-between;font-size:.78rem;color:var(--mut)}.ai-tip .r em{font-style:normal;color:#fff}
-.ai-x{display:flex;gap:8px;padding:10px 26px 18px 74px}
-.ai-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#1f2022;color:#c9cccd;font-size:.82rem;white-space:nowrap}
-.ai-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.ai-tiles .tile{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 var(--edge,#22d18b)}
-.ai-tiles .tile.neg{--edge:#f0838a}.ai-tiles .tile.neg sup{color:#ff5d5d}.ai-tiles .tile.pos sup{color:#22d18b}
-.ai-tiles .k{color:#c3c7cc;font-size:.92rem}
-.ai-tiles .v{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
-.ai-tiles .v sup{font-size:.95rem;font-weight:600;margin-left:6px;vertical-align:.9em}
-.ai-tiles .s{color:var(--mut);font-size:.8rem}
-.ai-tiles .ghost{position:absolute;right:10px;top:-10px;font-weight:800;font-size:4.4rem;color:rgba(255,255,255,.035);pointer-events:none;line-height:1.2}
-.mjt{position:absolute;top:63%;width:36%;z-index:3;background:rgba(27,31,35,.94);border:1px solid var(--line);border-radius:14px;padding:22px 26px;backdrop-filter:blur(6px)}
-.mjt.l{left:4.5%}.mjt.r{right:4.5%}
-.mjt h3{font-family:Unbounded,sans-serif;font-size:clamp(20px,1.5vw,28px);margin:0 0 12px;color:var(--gold)}
-.mjt ul{margin:0;padding-left:18px;color:var(--ink);font-size:clamp(15px,1vw,18px)}
-.mjt li{margin:7px 0}
-.mjt.r{transition-delay:.15s}
-@media (prefers-reduced-motion:reduce){.mjv *{animation:none!important;transition:none!important}}
-.maj{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.maj .tile h3{font-family:Unbounded,sans-serif;font-size:22px;margin:0 0 12px;color:var(--gold)}
-.maj ul{margin:0;padding-left:18px;color:var(--ink)}
-.maj li{margin:6px 0}
-.letter{margin-top:16px;background:#2a1416;border:1px solid #5a2328;border-radius:14px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
-.letter .big{font-size:clamp(34px,5vw,56px);color:var(--red)}
-</style>
-<section class="sec wide" id="majors">
-  <div class="mjs">
-    <div class="mjh rv"><div class="kick"><b>5</b>Мейджори</div><h2>Капсул більше нема,<br>тепер є Major Shop</h2></div>
-    <div class="mjv rv" aria-hidden="true">
-      <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
-      <div class="mjk"><div class="hv a"><img src="img/mj-capsule-dome.webp" alt=""></div><div class="hv b"><img src="img/mj-capsule-dome.webp" alt=""></div></div>
-      <div class="mjc r"><div class="c3"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-singapore.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-singapore.webp" alt=""></div></div>
-    </div>
-    <div class="mjt l rv"><h3 class="org"><svg class="ol" viewBox="20 0 928 920" aria-hidden="true"><path d="M447.022 2.86807C552.519 -12.311 684.769 34.6356 766.905 99.4109C861.727 174.062 922.801 283.069 936.678 402.433C950.873 522.699 916.143 643.611 840.176 738.344C758.76 839.881 650.8 893.279 522.343 907.593C404.11 917.41 286.659 881.189 194.84 806.536C101.025 730.133 41.6744 619.791 29.9027 499.881C17.8171 379.169 54.8577 258.696 132.753 165.267C213.001 69.0328 322.446 14.488 447.022 2.86807ZM552.127 720.357C504.233 750.365 448.889 783.311 402.362 814.418L402.14 817.85L410.303 820.205C448.107 826.754 478.735 829.116 517.077 826.178C674.727 814.04 812.622 694.262 847.83 541.602C848.59 538.331 847.899 538.976 846.129 536.038L552.127 720.357ZM247.777 744.557C267.867 759.626 285.94 772.32 308.115 784.389L326.636 772.787C503.301 662.718 680.8 548.325 858.001 439.991C851.722 368.393 834.72 305.613 793.601 245.391C789.653 239.601 778.604 224.178 773.017 221.517L247.777 744.557ZM153.779 631.548C166.605 653.432 178.222 671.62 194.164 691.543L721.402 166.99C652.742 115.745 588.007 87.0912 500.83 83.2597L153.779 631.548Z" fill="#fff"/></svg>IEM COLOGNE MAJOR 2026</h3><ul><li>Капсули й сувенірні набори замінив Major Shop</li><li>Стікери купуються напряму за токени</li><li>Найдорожчий: Gold Team Spirit, приблизно <b class="gold">$590</b></li><li>61 хайлайт-чарм у грі</li></ul></div>
-    <div class="mjt r rv"><h3 class="org"><svg class="ol pgl" viewBox="0 0 1359 547" aria-hidden="true"><path d="M402.847 12.3805C399.822 9.03442 396.122 6.35156 391.985 4.5044C387.849 2.65724 383.367 1.68664 378.828 1.65502H34.2664C29.747 1.57803 25.2635 2.46231 21.1196 4.24798C16.9756 6.03366 13.2679 8.67906 10.2474 12.0051C3.91317 18.333 0.249656 26.8071 0 35.7084L0 512.993C0.201393 522.02 3.84197 530.639 10.1932 537.125C13.3697 540.397 17.2097 542.967 21.4613 544.668C25.7129 546.368 30.2799 547.161 34.8628 546.993H138.204C142.75 547.052 147.261 546.198 151.464 544.484C155.667 542.77 159.475 540.23 162.657 537.018C165.923 533.905 168.475 530.135 170.14 525.962C171.805 521.79 172.545 517.312 172.308 512.832L172.688 423.06C172.702 419.721 174.049 416.524 176.435 414.164C178.822 411.803 182.054 410.471 185.429 410.457H379.533C384.071 410.512 388.572 409.657 392.766 407.942C396.959 406.228 400.758 403.69 403.932 400.482C407.182 397.37 409.724 393.607 411.389 389.446C413.053 385.284 413.801 380.82 413.583 376.35V35.7084C413.218 26.845 409.366 18.4736 402.847 12.3805ZM228.587 377.047H185.212C181.833 377.047 178.592 375.719 176.203 373.356C173.813 370.993 172.471 367.787 172.471 364.445V48.0428C172.471 44.7004 173.813 41.4949 176.203 39.1315C178.592 36.7681 181.833 35.4403 185.212 35.4403H228.587C231.967 35.4543 235.206 36.7849 237.601 39.1437C239.996 41.5026 241.355 44.6998 241.383 48.0428V364.445C241.34 367.768 239.972 370.941 237.575 373.271C235.178 375.601 231.948 376.901 228.587 376.886V377.047Z" fill="#fff"/><path d="M667.49 35.18H882.415C884.241 35.4218 886.099 35.253 887.85 34.6863C889.601 34.1197 891.201 33.1696 892.53 31.907C893.858 30.6443 894.882 29.1015 895.524 27.3934C896.167 25.6853 896.412 23.8559 896.241 22.0413L895.969 14.6943C895.969 6.00669 891.578 1.60924 882.144 1.60924H516.653C512.138 1.53966 507.66 2.43287 503.525 4.22811C499.389 6.02336 495.693 8.67852 492.688 12.013C486.403 18.3638 482.781 26.8321 482.549 35.7163V513.001C482.772 522.023 486.409 530.635 492.743 537.133C495.901 540.384 499.714 542.943 503.936 544.642C508.158 546.342 512.694 547.146 517.25 547H862.083C866.621 547.065 871.126 546.214 875.321 544.499C879.516 542.784 883.313 540.241 886.481 537.026C889.764 533.935 892.332 530.177 894.007 526.011C895.683 521.846 896.426 517.37 896.186 512.893V246.097C895.734 237.248 891.85 228.911 885.343 222.822C882.441 219.537 878.879 216.887 874.883 215.04C870.887 213.193 866.546 212.191 862.137 212.097H733.8C725.396 212.097 716.396 212.097 709.185 217.138C706.124 219.345 703.641 222.243 701.943 225.593C700.245 228.942 699.382 232.644 699.426 236.39V287.068C699.476 290.66 700.472 294.177 702.317 297.271C704.162 300.365 706.79 302.93 709.944 304.712C717.054 309.414 725.41 311.933 733.963 311.951H744.102C747.26 312.058 750.259 313.347 752.493 315.557C754.728 317.767 756.031 320.733 756.139 323.857V432.935C756.124 436.282 754.77 439.487 752.372 441.849C749.974 444.211 746.727 445.537 743.343 445.537H667.436C664.061 445.523 660.829 444.191 658.442 441.831C656.056 439.47 654.709 436.273 654.695 432.935V47.7825C654.709 44.4352 656.064 41.2298 658.462 38.8679C660.86 36.506 664.106 35.18 667.49 35.18Z" fill="#fff"/><path d="M1358.02 440.702C1358.37 436.92 1357.77 433.112 1356.28 429.614C1354.78 426.115 1352.44 423.035 1349.46 420.645C1341.61 416.151 1332.6 414.008 1323.54 414.478H1157.96C1152.29 413.734 1147.08 411.002 1143.28 406.779C1139.48 402.557 1137.34 397.125 1137.24 391.472V35.7076C1136.8 26.8422 1132.91 18.4883 1126.4 12.3797C1123.38 9.04023 1119.69 6.36128 1115.56 4.51436C1111.44 2.66744 1106.97 1.69325 1102.44 1.65417H999.04C994.525 1.58458 990.047 2.47779 985.912 4.27304C981.777 6.06828 978.081 8.72344 975.076 12.0579C968.88 18.4319 965.322 26.8686 965.099 35.7076V512.992C965.281 522.013 968.902 530.633 975.238 537.124C978.416 540.402 982.253 542.983 986.503 544.701C990.752 546.42 995.319 547.236 999.908 547.099H1344.52C1346.36 547.356 1348.23 547.194 1349.99 546.625C1351.76 546.057 1353.37 545.096 1354.69 543.817C1356.02 542.538 1357.04 540.976 1357.66 539.248C1358.29 537.521 1358.5 535.676 1358.3 533.853V440.702H1358.02Z" fill="#fff"/></svg>PGL SINGAPORE MAJOR 2026</h3><ul><li>Автографи в чотирьох фінішах: Paper, Foil, Holo, Gold</li><li>Фіксовані ціни на стікери і сувеніри</li><li>Апгрейд медалі дає 300 токенів</li><li>Бренди, пов'язані з беттингом, мусили змінити назви</li></ul></div>
-  </div>
-</section>
-
-<style>
-.case{display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;gap:clamp(24px,4vw,80px);align-items:center}
-.cmw{display:flex;justify-content:center}
-.cm{display:block;aspect-ratio:1080/1280;height:min(calc(100svh - var(--hd)),calc((100vw - 10vw) * 1280 / 1080));width:auto;max-width:100%;border-radius:18px;overflow:hidden}
-.cs{display:grid;gap:14px}
-.cs h2{margin-bottom:4px}
-.cs h2 .dn{color:#e3907d}
-.why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
-.why b{color:#7ff0d4;font-weight:500}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cg .tile .big{font-size:clamp(26px,2.6vw,40px)}
-.cg .tile span:not(.big){display:block;line-height:1.4}
-.rpx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;gap:10px}
-.rpx .rh{font-size:16px}.rpx .rh b{color:var(--gold);font-weight:500}
-.rb{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
-.rb i{display:block;height:14px;border-radius:7px;background:#e3907d;transition:width 1s ease .3s}
-.rb.rt i{background:#3f4a4f}
-.rb b{color:var(--ink);text-align:right;font-weight:700}
-.rpx .rn{font-size:14px;color:var(--mut)}.rpx .rn b{color:var(--ink);font-weight:500}
-@media(max-width:900px){.case{grid-template-columns:1fr}}
-.cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.cmw:not(.on) .a-hdr{opacity:0;transform:translateY(-40px)}
-.cmw:not(.on) .a-ttl{opacity:0;transform:translateX(-60px)}
-.cmw .a-ttl{transition-delay:.25s}
-.cmw .a-case{transition:opacity .5s ease .45s,transform 1s cubic-bezier(.3,1.5,.5,1) .45s}
-.cmw:not(.on) .a-case{opacity:0;transform:translateY(-160px) rotate(-8deg)}
-.cmw.on .a-case>g{animation:float 4s ease-in-out 1.6s infinite;transform-box:fill-box}
-@keyframes float{50%{transform:translateY(-10px)}}
-.cmw:not(.on) .a-c{opacity:0;transform:translateY(50px)}
-.cmw .k1{transition-delay:.9s}.cmw .k2a{transition-delay:1.1s}.cmw .k2b{transition-delay:1.2s}.cmw .k2c{transition-delay:1.3s}
-.cmw .k3{transition-delay:1.55s}.cmw .k4{transition-delay:1.65s}.cmw .k5{transition-delay:1.85s}.cmw .k6{transition-delay:1.95s}
-.cmw .a-div{transition:transform .8s ease 2.15s;transform-origin:left center}
-.cmw:not(.on) .a-div{transform:scaleX(0)}
-.cmw .k8{transition-delay:2.35s}.cmw .k9a{transition-delay:2.55s}.cmw .k9b{transition-delay:2.65s}.cmw .k9c{transition-delay:2.75s}
-#cases{position:relative;overflow:hidden}
-#cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-#cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.22;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
-#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.22);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
-#cases .kvid.show{visibility:visible}
-#cases.kv .kimg{display:none}
-#cases>.kick,#cases .case{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
-</style>
-<section class="sec wide" id="cases">
-  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" src="img/dn-butterfly-draw.webm" muted playsinline preload="auto" aria-hidden="true"></video><video class="kvid" id="kvLoop" src="img/dn-butterfly-loop.webm" muted playsinline loop preload="auto" aria-hidden="true"></video>
-  <div class="kick rv"><b>6</b>Кейси року</div>
-  <div class="case">
-    <div class="cmw rv">
-<svg class="cm" role="img" aria-label="Case of the Year: Dreams &amp; Nightmares" viewBox="0 0 1080 1280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="1080" height="1280" fill="#1E1E1E"/>
-<g id="upd Case of the Month vol 2.3" clip-path="url(#clip0_821_15)">
-<rect width="1080" height="1280" fill="#171717"/>
-<g class="a-c k4"><foreignObject x="546.2" y="656.2" width="477.6" height="147.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.9px);clip-path:url(#bgblur_2_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 1376160154" data-figma-bg-blur-radius="3.8">
-<g clip-path="url(#clip1_821_15)">
-<rect x="550" y="660" width="470" height="140" rx="16" fill="url(#paint0_linear_821_15)" fill-opacity="0.14"/>
-<g id="image 52" filter="url(#filter1_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(4.37114e-08 1 1 -4.37114e-08 286 439)" fill="url(#pattern0_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<g id="GOLD ITEM">
-<g id="Rectangle 1760">
-<rect x="566" y="676" width="108" height="108" rx="8" fill="url(#paint1_linear_821_15)" fill-opacity="0.48"/>
-<rect x="567" y="677" width="106" height="106" rx="7" stroke-width="2" stroke-linejoin="bevel" stroke="url(#paint2_linear_821_15)" stroke-opacity="0.64"/>
-</g>
-<g id="Mask group">
-<mask id="mask0_821_15" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="584" y="699" width="74" height="61">
-<rect id="butterfly_lore 1" x="584" y="699" width="73.4966" height="60.9161" fill="url(#pattern1_821_15)"/>
-</mask>
-<g mask="url(#mask0_821_15)">
-<rect id="Rectangle 1779" x="570.199" y="680.915" width="116.121" height="88.9946" fill="#FF9109"/>
-</g>
-</g>
-</g>
-<g id="Frame 1376160150">
-<text id="GOLD ITEM_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24" letter-spacing="0em"><tspan x="698" y="706.455">GOLD ITEM</tspan></text>
-<text id="Knife" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="58" font-weight="bold" letter-spacing="0em"><tspan x="698" y="771.182">Knife</tspan></text>
-</g>
-</g>
-<rect x="551" y="661" width="468" height="138" rx="15" stroke="url(#paint3_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-hdr"><g id="Frame 1376160151" clip-path="url(#clip3_821_15)">
-<rect width="1080" height="356" transform="translate(0 -92)" fill="#0B7375"/>
-<rect id="Rectangle 1753" y="-92" width="1080" height="438" fill="url(#paint4_linear_821_15)"/>
-<g id="image 52_2">
-<rect x="1090" y="-244" width="619" height="1100" transform="rotate(90 1090 -244)" fill="url(#pattern2_821_15)" fill-opacity="0.14" style="mix-blend-mode:plus-lighter"/>
-</g>
-</g></g>
-<g class="a-c k5"><foreignObject x="53.9" y="813.9" width="482.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_5_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Release" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip4_821_15)">
-<rect x="60" y="820" width="470" height="80" rx="16" fill="url(#paint5_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_3" filter="url(#filter3_f_821_15)">
-<rect x="-221" y="1139" width="540" height="959.674" transform="rotate(-90 -221 1139)" fill="url(#pattern3_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Release_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="86" y="871.273">Release&#13;</tspan></text>
-<text id="January 2022" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="289.781" y="871.273">January 2022</tspan></text>
-</g>
-<rect x="61" y="821" width="468" height="78" rx="15" stroke="url(#paint6_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g id="&#208;&#161;hange">
-<g class="a-c k2a"><foreignObject x="53.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_7_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#161;hange_2" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip6_821_15)">
-<path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z" fill="url(#paint7_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_4" filter="url(#filter5_f_821_15)">
-<rect x="-219" y="839" width="540" height="959.674" transform="rotate(-90 -219 839)" fill="url(#pattern4_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="&#208;&#161;hange_3" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="86" y="571.273">&#x421;hange</tspan></text>
-</g>
-<path d="M76 521H371V599H76C67.7157 599 61 592.284 61 584V536C61 527.716 67.7157 521 76 521Z" stroke="url(#paint8_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-c k2b"><foreignObject x="377.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_9_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Week" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip8_821_15)">
-<rect x="384" y="520" width="312" height="80" fill="url(#paint9_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_5" filter="url(#filter7_f_821_15)">
-<rect x="-142" y="839" width="540" height="959.674" transform="rotate(-90 -142 839)" fill="url(#pattern5_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Week_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="410" y="571.273">Month</tspan></text>
-<text id="+8.9%" fill="#00EBB8" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="571.812" y="571.273">+8.9%</tspan></text>
-</g>
-<rect x="385" y="521" width="310" height="78" stroke="url(#paint10_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-c k2c"><foreignObject x="701.9" y="513.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_11_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Month" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip10_821_15)">
-<path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z" fill="url(#paint11_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_6" filter="url(#filter9_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1151.67 839)" fill="url(#pattern6_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Month_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="734" y="571.273">Year</tspan></text>
-<text id="+34.6%" fill="#00EBB8" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="875.062" y="571.273">+34.6%</tspan></text>
-</g>
-<path d="M1004 521C1012.28 521 1019 527.716 1019 536V584C1019 592.284 1012.28 599 1004 599H709V521H1004Z" stroke="url(#paint12_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-</g>
-<g class="a-c k6"><foreignObject x="543.9" y="813.9" width="482.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_13_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rare Pool " data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip12_821_15)">
-<rect x="550" y="820" width="470" height="80" rx="16" fill="url(#paint13_linear_821_15)" fill-opacity="0.1"/>
-<text id="Pool" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="574" y="871.273">Pool</tspan></text>
-<g id="image 52_7" filter="url(#filter11_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1264.67 1141)" fill="url(#pattern7_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Active Pool" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="822.031" y="871.273">Active Pool</tspan></text>
-</g>
-<rect x="551" y="821" width="468" height="78" rx="15" stroke="url(#paint14_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-c k1"><foreignObject x="301" y="597" width="967.674" height="548"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_15_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Case " data-figma-bg-blur-radius="5.8">
-<g clip-path="url(#clip14_821_15)">
-<path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z" fill="url(#paint15_linear_821_15)" fill-opacity="0.8"/>
-<g id="image 52_8" filter="url(#filter12_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(4.37114e-08 1 1 -4.37114e-08 60 345)" fill="url(#pattern8_821_15)" fill-opacity="0.07" style="mix-blend-mode:plus-lighter"/>
-</g>
-<g id="Frame 1376160157">
-<rect x="599" y="380" width="405" height="108" rx="8" fill="#181818"/>
-<rect x="600" y="381" width="403" height="106" rx="7" stroke="url(#paint16_linear_821_15)" stroke-opacity="0.39" stroke-width="2"/>
-<text id="Price" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="49" letter-spacing="0em"><tspan x="635.146" y="451.636">Price</tspan></text>
-<text id="$16.45" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="49" font-weight="600" letter-spacing="0em"><tspan x="804.539" y="451.636">$16.45</tspan></text>
-</g>
-<text id="Dreams &#38; Nightmares" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="47" font-weight="600" letter-spacing="0em"><tspan x="83" y="451.182">Dreams &#38; Nightmares</tspan></text>
-</g>
-<path d="M76 365H1004C1012.28 365 1019 371.716 1019 380V488C1019 496.284 1012.28 503 1004 503H76C67.7157 503 61 496.284 61 488V380C61 371.716 67.7157 365 76 365Z" stroke="url(#paint17_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-div"><path id="Vector 3872" d="M60 958H1019" stroke-width="2" stroke="#454646"/></g>
-<g class="a-ttl"><text id="Case of&#226;&#128;&#168;the YEAR" fill="white" style="white-space: pre" xml:space="preserve" font-family="Bebas Neue Pro SmE Eb, Bebas Neue, sans-serif" font-size="101.137" font-weight="800" letter-spacing="0em"><tspan x="56" y="136.796">CASE OF</tspan><tspan x="56" y="212.796">THE YEAR</tspan></text></g>
-<g class="a-c k3"><foreignObject x="56.2" y="656.2" width="477.6" height="147.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.9px);clip-path:url(#bgblur_17_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Frame 1376160153" data-figma-bg-blur-radius="3.8">
-<g clip-path="url(#clip16_821_15)">
-<rect x="60" y="660" width="470" height="140" rx="16" fill="url(#paint18_linear_821_15)" fill-opacity="0.14"/>
-<g id="image 52_9" filter="url(#filter14_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 774.674 979)" fill="url(#pattern9_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<g id="Group 36880">
-<g id="Rectangle 1760_2">
-<rect x="76" y="676" width="108" height="108" rx="8" fill="url(#paint19_linear_821_15)" fill-opacity="0.48"/>
-<rect x="77" y="677" width="106" height="106" rx="7" stroke-width="2" stroke="url(#paint20_linear_821_15)" stroke-opacity="0.64"/>
-</g>
-<g id="Group 36880_2">
-<g id="Mask group_2">
-<mask id="mask1_821_15" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="94" y="687" width="72" height="83">
-<svg id=" image 29954_2"x="94.0" y="687.0" width="72.0" height="82.3971" overflow="hidden"><image x="-0.000" y="0.000" width="72.130" height="82.397" preserveAspectRatio="none" href="img/cotm_image2.webp"/></svg>
-</mask>
-<g mask="url(#mask1_821_15)">
-<rect id="Rectangle 1769" x="81.7832" y="692.849" width="114.888" height="78.4982" fill="#FF9109"/>
-</g>
-</g>
-</g>
-</g>
-<g id="Frame 1376160150_2">
-<text id="OPENED 1M" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24" letter-spacing="0em"><tspan x="208" y="706.455">OPENED IN 2026</tspan></text>
-<text id="4.7K" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="58" font-weight="bold" letter-spacing="0em"><tspan x="208" y="771.182">49.9M</tspan></text>
-</g>
-</g>
-<rect x="61" y="661" width="468" height="138" rx="15" stroke="url(#paint21_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-case"><g id="case_weapon3 1" filter="url(#filter15_d_821_15)">
-<svg x="529.0" y="44.0" width="452.0" height="263.0" overflow="hidden"><image x="0.000" y="-0.060" width="452.000" height="263.120" preserveAspectRatio="none" href="img/cotm_image3.webp"/></svg>
-</g></g>
-<g id="csmentgg">
-<g class="a-c k9a"><foreignObject x="56.3" y="1136.3" width="319.4" height="87.4"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.85px);clip-path:url(#bgblur_18_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#161;hange_4" data-figma-bg-blur-radius="3.7">
-<path d="M60 1156C60 1147.16 67.1634 1140 76 1140H372V1220H76C67.1634 1220 60 1212.84 60 1204V1156Z" fill="#00FFCC" fill-opacity="0.14"/>
-<path d="M76 1141H371V1219H76C67.7157 1219 61 1212.28 61 1204V1156C61 1147.72 67.7157 1141 76 1141Z" stroke="url(#paint22_linear_821_15)" stroke-opacity="0.31" stroke-width="2"/>
-<g id="Group 36877">
-<path d="M125.81 1189.86C117.41 1189.86 114.98 1187.88 114.98 1181.25V1180.35C114.98 1173.72 117.38 1171.74 125.81 1171.74C134.39 1171.74 136.34 1173.54 136.34 1178.85L133.37 1178.94C133.37 1175.88 132.17 1174.53 125.81 1174.53C119.33 1174.53 118.04 1175.79 118.04 1180.65V1180.95C118.04 1185.81 119.33 1187.07 125.81 1187.07C132.17 1187.07 133.43 1185.78 133.43 1182.66L136.4 1182.75C136.4 1187.91 134.36 1189.86 125.81 1189.86ZM149.584 1189.86C140.914 1189.86 139.354 1188.87 139.354 1183.83L142.384 1183.74V1184.22C142.384 1186.65 143.314 1187.34 149.704 1187.34C155.734 1187.34 156.364 1186.65 156.364 1185.03C156.364 1183.35 155.824 1182.78 148.864 1182.21C140.884 1181.55 139.564 1180.41 139.564 1176.87C139.564 1173.21 141.124 1171.74 149.134 1171.74C157.264 1171.74 158.734 1173.15 158.734 1177.32L155.644 1177.41V1176.96C155.644 1175.13 154.744 1174.44 149.014 1174.44C143.374 1174.44 142.444 1175.07 142.444 1176.66C142.444 1178.16 142.894 1178.7 149.344 1179.24C158.344 1179.99 159.424 1181.31 159.424 1184.88C159.424 1188.48 158.314 1189.86 149.584 1189.86ZM163.582 1184.7V1176.57C163.582 1174.35 163.582 1173.27 163.552 1172.1H166.342L166.402 1174.68C167.662 1172.7 169.972 1171.74 173.632 1171.74C178.012 1171.74 180.022 1172.61 180.772 1174.86C182.032 1172.76 184.372 1171.74 188.152 1171.74C194.092 1171.74 195.622 1173.36 195.622 1177.74C195.622 1178.97 195.592 1180.5 195.592 1183.2V1184.76C195.592 1186.35 195.592 1187.67 195.622 1189.5H192.562C192.592 1188.03 192.592 1187.1 192.592 1184.76V1178.64C192.592 1175.55 191.392 1174.53 187.252 1174.53C182.542 1174.53 181.072 1175.94 181.072 1180.5V1184.7C181.072 1186.35 181.072 1187.67 181.102 1189.5H178.042C178.072 1188.03 178.072 1187.1 178.072 1184.79V1178.64C178.072 1175.55 176.872 1174.53 172.732 1174.53C167.992 1174.53 166.582 1175.94 166.582 1180.5V1184.7C166.582 1187.13 166.582 1188.24 166.612 1189.5H163.552C163.582 1188.24 163.582 1187.07 163.582 1184.7ZM210.864 1189.86C202.104 1189.86 199.824 1187.88 199.824 1181.25V1180.35C199.824 1173.72 202.104 1171.74 210.654 1171.74C219.204 1171.74 221.184 1173.72 221.274 1180.35C221.304 1180.83 221.274 1181.46 221.274 1181.97H202.914C203.064 1186.02 204.504 1187.19 210.894 1187.19C217.494 1187.19 218.304 1186.08 218.304 1183.83L221.274 1183.95C221.274 1188.12 219.624 1189.86 210.864 1189.86ZM210.654 1174.35C204.624 1174.35 203.124 1175.43 202.914 1179.39H218.094C217.974 1175.55 216.804 1174.35 210.654 1174.35ZM225.574 1184.7V1176.57C225.574 1174.35 225.574 1173.27 225.544 1172.1H228.334L228.394 1174.65C229.804 1172.7 232.414 1171.74 236.674 1171.74C244.594 1171.74 246.124 1173.87 246.124 1179.15C246.124 1180.38 246.094 1181.1 246.094 1182.9V1184.73C246.094 1186.89 246.094 1188.09 246.124 1189.5H243.064C243.094 1188.15 243.094 1187.28 243.094 1184.73V1180.05C243.094 1176.06 241.954 1174.53 235.864 1174.53C229.984 1174.53 228.574 1175.94 228.574 1180.5V1184.7C228.574 1187.13 228.574 1188.24 228.604 1189.5H225.544C225.574 1188.24 225.574 1187.07 225.574 1184.7ZM252.461 1178.7V1174.83H249.311V1172.1C250.541 1172.13 251.501 1172.1 252.461 1172.1C252.461 1171.11 252.461 1170.12 252.431 1168.74L255.491 1168.68C255.461 1169.4 255.461 1170.6 255.461 1172.1H264.431V1174.83H255.461V1182.78C255.461 1186.41 256.661 1186.86 261.251 1186.86C262.601 1186.86 263.291 1186.83 264.431 1186.77L264.461 1189.5C263.531 1189.59 262.421 1189.65 261.101 1189.65C254.021 1189.65 252.431 1188.36 252.431 1183.2C252.431 1181.88 252.461 1180.17 252.461 1178.7ZM277.824 1187.76C270.384 1187.76 267.294 1186.29 267.294 1179.9V1179.6C267.294 1173.21 270.234 1171.74 277.794 1171.74C282.264 1171.74 284.904 1172.67 286.344 1174.41L286.374 1172.1H289.164C289.134 1173.39 289.134 1174.53 289.134 1176V1180.5C289.134 1183.05 289.164 1184.85 289.164 1187.19C289.164 1192.29 286.944 1194.06 277.824 1194.06C269.784 1194.06 267.774 1192.8 267.774 1188.84L270.684 1188.72C270.684 1190.49 271.734 1191.33 277.824 1191.33C284.964 1191.33 286.104 1189.89 286.164 1186.8L286.194 1185.09C284.754 1186.8 282.144 1187.76 277.824 1187.76ZM270.354 1179.9C270.354 1183.74 271.764 1185.03 278.364 1185.03C284.634 1185.03 286.134 1183.44 286.134 1179.6C286.104 1175.73 284.754 1174.47 278.334 1174.47C272.064 1174.47 270.354 1175.76 270.354 1179.6V1179.9ZM303.957 1187.76C296.517 1187.76 293.427 1186.29 293.427 1179.9V1179.6C293.427 1173.21 296.367 1171.74 303.927 1171.74C308.397 1171.74 311.037 1172.67 312.477 1174.41L312.507 1172.1H315.297C315.267 1173.39 315.267 1174.53 315.267 1176V1180.5C315.267 1183.05 315.297 1184.85 315.297 1187.19C315.297 1192.29 313.077 1194.06 303.957 1194.06C295.917 1194.06 293.907 1192.8 293.907 1188.84L296.817 1188.72C296.817 1190.49 297.867 1191.33 303.957 1191.33C311.097 1191.33 312.237 1189.89 312.297 1186.8L312.327 1185.09C310.887 1186.8 308.277 1187.76 303.957 1187.76ZM296.487 1179.9C296.487 1183.74 297.897 1185.03 304.497 1185.03C310.767 1185.03 312.267 1183.44 312.267 1179.6C312.237 1175.73 310.887 1174.47 304.467 1174.47C298.197 1174.47 296.487 1175.76 296.487 1179.6V1179.9Z" fill="#00FFCC"/>
-</g>
-</g></g>
-<g class="a-c k9b"><foreignObject x="377.9" y="1133.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_20_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Week_3" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip19_821_15)">
-<rect x="384" y="1140" width="312" height="80" fill="url(#paint23_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_10" filter="url(#filter18_f_821_15)">
-<rect x="-153" y="1589" width="540" height="959.674" transform="rotate(-90 -153 1589)" fill="url(#pattern12_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Price_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="412" y="1191.27">Price</tspan></text>
-<text id="N/A" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="609" y="1191.27">N/A</tspan></text>
-</g>
-<rect x="385" y="1141" width="310" height="78" stroke="url(#paint24_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-<g class="a-c k9c"><foreignObject x="701.9" y="1133.9" width="324.2" height="92.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(3.05px);clip-path:url(#bgblur_22_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="Month_3" data-figma-bg-blur-radius="6.1">
-<g clip-path="url(#clip21_821_15)">
-<path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z" fill="url(#paint25_linear_821_15)" fill-opacity="0.1"/>
-<g id="image 52_11" filter="url(#filter20_f_821_15)">
-<rect width="540" height="959.674" transform="matrix(-4.37114e-08 -1 -1 4.37114e-08 1150.67 1558)" fill="url(#pattern13_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<text id="Price_3" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" letter-spacing="0em"><tspan x="736" y="1191.27">Price</tspan></text>
-<text id="N/A_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="32" font-weight="600" letter-spacing="0em"><tspan x="933" y="1191.27">N/A</tspan></text>
-</g>
-<path d="M1004 1141C1012.28 1141 1019 1147.72 1019 1156V1204C1019 1212.28 1012.28 1219 1004 1219H709V1141H1004Z" stroke="url(#paint26_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-</g></g>
-</g>
-<g class="a-c k8"><foreignObject x="54.2" y="989.2" width="970.6" height="140.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_23_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="similar gold&#226;&#128;&#168;collection" data-figma-bg-blur-radius="5.8">
-<rect x="60" y="1018" width="959" height="106" rx="16" fill="url(#paint27_linear_821_15)" fill-opacity="0.25"/>
-<rect x="61" y="1019" width="957" height="104" rx="15" stroke="url(#paint28_linear_821_15)" stroke-opacity="0.4" stroke-width="2"/>
-<foreignObject x="56.2" y="1014.2" width="966.6" height="113.6"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.9px);clip-path:url(#bgblur_25_821_15_clip_path);height:100%;width:100%"></div></foreignObject><g id="&#208;&#156;&#208;&#176;&#209;&#129;&#208;&#186;&#208;&#176;" data-figma-bg-blur-radius="5.8">
-<g clip-path="url(#clip24_821_15)">
-<g id="image 52_12" filter="url(#filter23_f_821_15)">
-<rect width="619" height="1100" transform="matrix(4.37114e-08 1 1 -4.37114e-08 10 761)" fill="url(#pattern14_821_15)" fill-opacity="0.04" style="mix-blend-mode:plus-lighter"/>
-</g>
-<path id="Vector 3873" d="M794.411 1065.21C798.387 1064.22 802.183 1060.65 806.448 1060.65C807.822 1060.65 804.035 1062.01 802.719 1062.41C799.125 1063.48 795.44 1063.97 791.731 1064.45C790.115 1064.66 785.277 1065.35 786.896 1065.17C789.753 1064.85 792.519 1063.5 795.375 1063.03C797.696 1062.65 800.481 1062.14 802.847 1062.42C803.033 1062.44 801.125 1063.09 800.791 1063.17" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3874" d="M794.666 1063.43C799.321 1063.82 803.899 1063.94 808.589 1063.94C809.416 1063.94 811.877 1063.77 811.07 1063.95C810.361 1064.11 809.684 1064.19 808.958 1064.19" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3875" d="M803.088 1071.59C806.778 1071.59 810.539 1072.54 813.395 1069.44C813.953 1068.83 814.492 1067.58 813.665 1066.9C813.246 1066.56 812.294 1066.75 811.765 1066.75" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3876" d="M796.197 1080.27C796.024 1078.89 798.799 1076.96 799.77 1076.33C802.111 1074.82 806.042 1074.18 808.22 1076.36C810.162 1078.3 808.908 1081.05 806.901 1082.28C802.102 1085.25 795.632 1083.95 790.71 1082.04C789.468 1081.56 784.852 1079.96 786.272 1077.72C787.921 1075.12 793.2 1074.96 795.8 1074.71C798.865 1074.42 801.94 1074.4 805.016 1074.4C805.949 1074.4 803.157 1074.05 802.322 1073.64" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3877" d="M802.323 1051.69C800.633 1050.76 796.546 1048.13 794.922 1050.16" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3878" d="M796.963 1052.71C795.318 1053.77 793.071 1054.03 791.15 1053.98C790.111 1053.96 792.417 1051.86 792.879 1051.57C795.582 1049.92 792.724 1057.84 792.624 1058.83" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3879" d="M800.025 1059.09C800.025 1060.39 800.138 1062.92 798.494 1062.92" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3880" d="M805.13 1062.41C805.13 1065.37 799.595 1066.39 797.474 1066.74" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3881" d="M795.176 1065.21C794.942 1065.98 791.832 1068.25 791.859 1068.28" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3882" d="M802.323 1066.49C802.101 1068.49 797.83 1068.79 796.453 1068.79" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3883" d="M797.984 1068.53L797.474 1068.79" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3884" d="M797.729 1068.28H813.806" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-<path id="Vector 3885" d="M798.494 1062.92C798.658 1067.02 796.909 1070.84 792.596 1072.03C790.406 1072.64 787.446 1072.29 786.216 1070.12C785.165 1068.27 786.565 1066.18 787.818 1064.86C789.484 1063.1 791.994 1061.96 794.425 1061.9C796.37 1061.85 802.164 1062.5 801.443 1065.67C801.106 1067.15 799.551 1067.91 798.239 1067.26" stroke-width="3" stroke-linecap="round" stroke="#333434"/>
-</g>
-</g>
-<svg id=" case_riptide"x="706.0" y="995.0" width="293.106" height="126.0" overflow="hidden"><image x="-0.486" y="-0.123" width="294.007" height="126.280" preserveAspectRatio="none" href="img/cotm_image4.webp"/></svg>
-<svg id=" case_hydra1 2"x="705.0" y="995.0" width="296.0" height="126.0" overflow="hidden"><image x="0.000" y="0.000" width="295.999" height="187.606" preserveAspectRatio="none" href="img/cotm_image5.webp"/></svg>
-<svg id=" case_riptide_2"x="386.0" y="995.0" width="293.106" height="126.0" overflow="hidden"><image x="-0.486" y="-0.123" width="294.007" height="126.280" preserveAspectRatio="none" href="img/cotm_image6.webp"/></svg>
-<path id="&#208;&#151;&#208;&#176;&#209;&#130;&#208;&#181;&#208;&#188;&#208;&#189;&#208;&#181;&#208;&#189;&#208;&#184;&#208;&#181;" d="M62 1040H1017V1107C1017 1115.28 1010.28 1122 1002 1122H76C68.268 1122 62 1115.73 62 1108V1040Z" fill="url(#paint29_linear_821_15)"/>
-<text id="similar gold&#226;&#128;&#168;collection_2" fill="white" style="white-space: pre" xml:space="preserve" font-family="Inter, sans-serif" font-size="24.4168" letter-spacing="0em"><tspan x="89" y="1064.76">SIMILAR GOLD</tspan><tspan x="89" y="1094.76">COLLECTION&#13;</tspan></text>
-</g></g>
-</g>
-<defs>
-<clipPath id="bgblur_2_821_15_clip_path" transform="translate(-546.2 -656.2)"><rect x="550" y="660" width="470" height="140" rx="16"/>
-</clipPath><filter id="filter1_f_821_15" x="282" y="435" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern0_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<pattern id="pattern1_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image1_821_15" transform="matrix(0.00216427 0 0 0.00261124 -0.108108 -0.0013587)"/>
-</pattern>
-<pattern id="pattern2_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764575)"/>
-</pattern>
-<clipPath id="bgblur_5_821_15_clip_path" transform="translate(-53.9 -813.9)"><rect x="60" y="820" width="470" height="80" rx="16"/>
-</clipPath><filter id="filter3_f_821_15" x="-225" y="595" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern3_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_7_821_15_clip_path" transform="translate(-53.9 -513.9)"><path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z"/>
-</clipPath><filter id="filter5_f_821_15" x="-223" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern4_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_9_821_15_clip_path" transform="translate(-377.9 -513.9)"><rect x="384" y="520" width="312" height="80"/>
-</clipPath><filter id="filter7_f_821_15" x="-146" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern5_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_11_821_15_clip_path" transform="translate(-701.9 -513.9)"><path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z"/>
-</clipPath><filter id="filter9_f_821_15" x="188" y="295" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern6_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_13_821_15_clip_path" transform="translate(-543.9 -813.9)"><rect x="550" y="820" width="470" height="80" rx="16"/>
-</clipPath><filter id="filter11_f_821_15" x="301" y="597" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern7_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_15_821_15_clip_path" transform="translate(-301 -597)"><path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z"/>
-</clipPath><filter id="filter12_f_821_15" x="56" y="341" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern8_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_17_821_15_clip_path" transform="translate(-56.2 -656.2)"><rect x="60" y="660" width="470" height="140" rx="16"/>
-</clipPath><filter id="filter14_f_821_15" x="-189" y="435" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern9_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<pattern id="pattern10_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image2_821_15" transform="matrix(0.00180505 0 0 0.00157729 -1.6999999998823512e-06 0.0)"/>
-</pattern>
-<filter id="filter15_d_821_15" x="482.9" y="-2.1" width="544.2" height="355.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feMorphology radius="29" operator="erode" in="SourceAlpha" result="effect1_dropShadow_821_15"/>
-<feOffset/>
-<feGaussianBlur stdDeviation="37.55"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_821_15"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_821_15" result="shape"/>
-</filter>
-<pattern id="pattern11_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image3_821_15" transform="matrix(0.000558659 0 0 0.000960129 0.0 -0.0002273199999999996)"/>
-</pattern>
-<clipPath id="bgblur_18_821_15_clip_path" transform="translate(-56.3 -1136.3)"><path d="M60 1156C60 1147.16 67.1634 1140 76 1140H372V1220H76C67.1634 1220 60 1212.84 60 1204V1156Z"/>
-</clipPath><clipPath id="bgblur_20_821_15_clip_path" transform="translate(-377.9 -1133.9)"><rect x="384" y="1140" width="312" height="80"/>
-</clipPath><filter id="filter18_f_821_15" x="-157" y="1045" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern12_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_22_821_15_clip_path" transform="translate(-701.9 -1133.9)"><path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z"/>
-</clipPath><filter id="filter20_f_821_15" x="187" y="1014" width="967.674" height="548" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern13_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764526)"/>
-</pattern>
-<clipPath id="bgblur_23_821_15_clip_path" transform="translate(-54.2 -989.2)"><rect x="60" y="1018" width="959" height="106" rx="16"/>
-</clipPath><clipPath id="bgblur_25_821_15_clip_path" transform="translate(-56.2 -1014.2)"><rect x="62" y="1020" width="955" height="102" rx="14"/>
-</clipPath><filter id="filter23_f_821_15" x="6" y="757" width="1108" height="627" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_821_15"/>
-</filter>
-<pattern id="pattern14_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image0_821_15" transform="scale(0.0013587 0.000764575)"/>
-</pattern>
-<pattern id="pattern15_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image4_821_15" transform="matrix(0.00180085 0 0 0.00417593 -0.0016594500000000068 -0.0009793600000000957)"/>
-</pattern>
-<pattern id="pattern16_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image5_821_15" transform="scale(0.00179211 0.00420603)"/>
-</pattern>
-<pattern id="pattern17_821_15" patternContentUnits="objectBoundingBox" width="1" height="1">
-<use xlink:href="#image6_821_15" transform="matrix(0.00180085 0 0 0.00417593 -0.0016594500000000068 -0.0009793600000000957)"/>
-</pattern>
-<linearGradient id="paint0_linear_821_15" x1="1208.84" y1="585.452" x2="1098.69" y2="1027.63" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint1_linear_821_15" x1="579.279" y1="676" x2="678.327" y2="799.279" gradientUnits="userSpaceOnUse">
-<stop stop-color="#724F3A"/>
-<stop offset="1" stop-color="#252325"/>
-</linearGradient>
-<linearGradient id="paint2_linear_821_15" x1="576.623" y1="676" x2="669.581" y2="784.751" gradientUnits="userSpaceOnUse">
-<stop stop-color="#9A7248"/>
-<stop offset="1" stop-color="#523B27"/>
-</linearGradient>
-<linearGradient id="paint3_linear_821_15" x1="550" y1="662.614" x2="1027.01" y2="695.4" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint4_linear_821_15" x1="540" y1="-107.5" x2="540" y2="514.5" gradientUnits="userSpaceOnUse">
-<stop stop-color="#C7796E"/>
-<stop offset="0.831731" stop-color="#424551"/>
-</linearGradient>
-<linearGradient id="paint5_linear_821_15" x1="718.839" y1="777.401" x2="681.399" y2="1040.42" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint6_linear_821_15" x1="60" y1="821.494" x2="532.428" y2="878.317" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint7_linear_821_15" x1="497.357" y1="477.401" x2="442.344" y2="733.956" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint8_linear_821_15" x1="60" y1="521.494" x2="376.134" y2="546.736" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint9_linear_821_15" x1="821.357" y1="477.401" x2="766.344" y2="733.956" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint10_linear_821_15" x1="384" y1="521.494" x2="700.134" y2="546.736" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint11_linear_821_15" x1="1145.36" y1="477.401" x2="1090.34" y2="733.956" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint12_linear_821_15" x1="708" y1="521.494" x2="1024.13" y2="546.736" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint13_linear_821_15" x1="1208.84" y1="777.401" x2="1171.4" y2="1040.42" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint14_linear_821_15" x1="550" y1="821.494" x2="1022.43" y2="878.317" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint15_linear_821_15" x1="1405.71" y1="289.452" x2="1349.28" y2="752.184" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint16_linear_821_15" x1="599" y1="384.111" x2="1004" y2="488" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383" stop-opacity="0.29"/>
-</linearGradient>
-<linearGradient id="paint17_linear_821_15" x1="60" y1="366.614" x2="1020" y2="501.386" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383" stop-opacity="0.4"/>
-</linearGradient>
-<linearGradient id="paint18_linear_821_15" x1="718.839" y1="585.452" x2="608.692" y2="1027.63" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint19_linear_821_15" x1="89.2787" y1="676" x2="188.327" y2="799.279" gradientUnits="userSpaceOnUse">
-<stop stop-color="#724F3A"/>
-<stop offset="1" stop-color="#252325"/>
-</linearGradient>
-<linearGradient id="paint20_linear_821_15" x1="86.623" y1="676" x2="179.581" y2="784.751" gradientUnits="userSpaceOnUse">
-<stop stop-color="#9A7248"/>
-<stop offset="1" stop-color="#523B27"/>
-</linearGradient>
-<linearGradient id="paint21_linear_821_15" x1="60" y1="662.614" x2="537.01" y2="695.4" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint22_linear_821_15" x1="60" y1="1151.52" x2="360.94" y2="1219.35" gradientUnits="userSpaceOnUse">
-<stop stop-color="#00FFCC"/>
-<stop offset="1" stop-color="#00FFCC" stop-opacity="0.4"/>
-</linearGradient>
-<linearGradient id="paint23_linear_821_15" x1="821.357" y1="1097.4" x2="766.344" y2="1353.96" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint24_linear_821_15" x1="384" y1="1141.49" x2="700.134" y2="1166.74" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint25_linear_821_15" x1="1145.36" y1="1097.4" x2="1090.34" y2="1353.96" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint26_linear_821_15" x1="708" y1="1141.49" x2="1024.13" y2="1166.74" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383"/>
-</linearGradient>
-<linearGradient id="paint27_linear_821_15" x1="1404.31" y1="961.556" x2="1371.72" y2="1314.11" gradientUnits="userSpaceOnUse">
-<stop stop-color="#6D727D"/>
-<stop offset="1" stop-color="#141517"/>
-</linearGradient>
-<linearGradient id="paint28_linear_821_15" x1="60" y1="1019.98" x2="1005.46" y2="1195.1" gradientUnits="userSpaceOnUse">
-<stop stop-color="#838383"/>
-<stop offset="1" stop-color="#838383" stop-opacity="0.4"/>
-</linearGradient>
-<linearGradient id="paint29_linear_821_15" x1="539.5" y1="1040" x2="539.5" y2="1122" gradientUnits="userSpaceOnUse">
-<stop stop-color="#2E3034" stop-opacity="0"/>
-<stop offset="1" stop-color="#1E1F21"/>
-</linearGradient>
-<clipPath id="clip0_821_15">
-<rect width="1080" height="1280" fill="white"/>
-</clipPath>
-<clipPath id="clip1_821_15">
-<rect x="550" y="660" width="470" height="140" rx="16" fill="white"/>
-</clipPath>
-<clipPath id="clip3_821_15">
-<rect width="1080" height="356" fill="white" transform="translate(0 -92)"/>
-</clipPath>
-<clipPath id="clip4_821_15">
-<rect x="60" y="820" width="470" height="80" rx="16" fill="white"/>
-</clipPath>
-<clipPath id="clip6_821_15">
-<path d="M60 536C60 527.163 67.1634 520 76 520H372V600H76C67.1634 600 60 592.837 60 584V536Z" fill="white"/>
-</clipPath>
-<clipPath id="clip8_821_15">
-<rect x="384" y="520" width="312" height="80" fill="white"/>
-</clipPath>
-<clipPath id="clip10_821_15">
-<path d="M708 520H1004C1012.84 520 1020 527.163 1020 536V584C1020 592.837 1012.84 600 1004 600H708V520Z" fill="white"/>
-</clipPath>
-<clipPath id="clip12_821_15">
-<rect x="550" y="820" width="470" height="80" rx="16" fill="white"/>
-</clipPath>
-<clipPath id="clip14_821_15">
-<path d="M60 380C60 371.163 67.1634 364 76 364H1004C1012.84 364 1020 371.163 1020 380V488C1020 496.837 1012.84 504 1004 504H76C67.1634 504 60 496.837 60 488V380Z" fill="white"/>
-</clipPath>
-<clipPath id="clip16_821_15">
-<rect x="60" y="660" width="470" height="140" rx="16" fill="white"/>
-</clipPath>
-<clipPath id="clip19_821_15">
-<rect x="384" y="1140" width="312" height="80" fill="white"/>
-</clipPath>
-<clipPath id="clip21_821_15">
-<path d="M708 1140H1004C1012.84 1140 1020 1147.16 1020 1156V1204C1020 1212.84 1012.84 1220 1004 1220H708V1140Z" fill="white"/>
-</clipPath>
-<clipPath id="clip24_821_15">
-<rect x="62" y="1020" width="955" height="102" rx="14" fill="white"/>
-</clipPath>
-<image id="image0_821_15" data-name="image.png" width="736" height="1308" preserveAspectRatio="none" href="img/cotm_image0.webp"/>
-<image id="image1_821_15" data-name="image(edit).png" width="512" height="384" preserveAspectRatio="none" href="img/cotm_image1.webp"/>
-<image id="image2_821_15" width="555" height="634" preserveAspectRatio="none" href="img/cotm_image2.webp"/>
-<image id="image3_821_15" width="1790" height="1042" preserveAspectRatio="none" href="img/cotm_image3.webp"/>
-<image id="image4_821_15" width="557" height="240" preserveAspectRatio="none" href="img/cotm_image4.webp"/>
-<image id="image5_821_15" data-name="case_hydra1(edit).png" width="558" height="354" preserveAspectRatio="none" href="img/cotm_image5.webp"/>
-<image id="image6_821_15" width="557" height="240" preserveAspectRatio="none" href="img/cotm_image6.webp"/>
-</defs>
-</svg>
-
-    </div>
-    <div class="cs">
-      <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
-      <p class="why rv">Його відкривають заради мрії: смарагдового метелика, тобто <b>Butterfly Knife | Gamma Doppler Emerald</b>. Навіть якщо ніж не випав, червоні скіни, що випали, можна скрафтити в ніж. А сам кейс майже нічого не коштує.</p>
-      <div class="cg">
-        <div class="tile rv"><span class="big gold">≈$124M</span><span>заробила Valve лише на ключах до D&amp;N у 2026</span></div>
-        <div class="tile rv"><span class="big" data-count="104">104</span><span>кейси щохвилини, цілодобово, весь рік</span></div>
-        <div class="tile rv"><span class="big">≈130K</span><span>ножів мало випасти з D&amp;N за рік (шанс 0.26%)</span></div>
-        <div class="tile rv"><span class="big">28%</span><span>усіх відкритих кейсів у листопаді були D&amp;N. У січні було 13%</span></div>
-      </div>
-      <div class="rpx rv">
-        <div class="rh">Ті самі ножі є в <b>Operation Riptide</b>, але відкривати його дорожче:</div>
-        <div class="rb"><span>D&amp;N</span><i style="width:28%" id="cmpDnBar"></i><b id="cmpDn">$3.32</b></div>
-        <div class="rb rt"><span>Riptide</span><i style="width:100%" id="cmpRtBar"></i><b id="cmpRt">$11.71</b></div>
-        <div class="rn">Кейс плюс ключ за $2.49. Riptide це кейс операції, його вже не дропають, тому він коштує <b id="cmpRtCase">$9.22</b>. Відкрити D&amp;N <b id="cmpX">у 3.5 раза</b> дешевше.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.fun{background:#f4c21c;color:#2a1a00;border-radius:22px;padding:clamp(22px,3vw,36px);margin-top:28px;border:4px solid #d4261f}
-.fun h3{font-family:Unbounded,sans-serif;font-size:clamp(26px,3.6vw,42px);margin:0 0 18px;color:#d4261f}
-.fl{display:grid;gap:10px}
-.fi{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,1fr);gap:16px;align-items:baseline;background:#fff3c4;border-radius:12px;padding:12px 16px}
-.fi b{font-family:Unbounded,sans-serif;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}
-.fi b.m{color:#c41c16}
-@media(max-width:560px){.fi{grid-template-columns:1fr;gap:2px}}
-</style>
-<section class="sec" id="wdrop">
-  <div class="aitk wdtk" aria-hidden="true"><img class="m1" src="img/wd-kilowatt.webp" alt=""><img class="m2" src="img/wd-revolution.webp" alt=""><img class="m3" src="img/wd-deadhand.webp" alt=""><img class="m4" src="img/wd-dn.webp" alt=""><img class="m5" src="img/wd-genesis.webp" alt=""><img class="m6" src="img/wd-revolution.webp" alt=""><img class="s1" src="img/wd-dn.webp" alt=""><img class="s2" src="img/wd-genesis.webp" alt=""><img class="s3" src="img/wd-kilowatt.webp" alt=""><img class="s4" src="img/wd-deadhand.webp" alt=""><img class="s5" src="img/wd-kilowatt.webp" alt=""><img class="s6" src="img/wd-revolution.webp" alt=""></div>
-  <div class="kick rv"><b>7</b>Weekly Drop</div>
-  <h2 class="rv">Weekly Drop закінчує рік біля історичного мінімуму CS2: <span class="neg" id="wdNowH">$0.37</span></h2>
-  <div class="wd-grid rv">
-    <div class="wd-panel">
-      <div class="wd-head"><div class="wd-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Вартість одного Weekly Drop <span>· з виходу CS2, ціни Steam Market</span></div></div>
-      <div class="wd-plot" id="wdPlot"><svg id="wdSvg" role="img" aria-label="Вартість Weekly Drop з виходу CS2"></svg><div class="ai-tip" id="wdTip" hidden></div></div>
-    </div>
-    <div class="wd-side">
-      <div class="wd-year"><div class="wd-yt">Що змінилось у дропі за 2026</div><ol id="wdEv"></ol></div>
-      <a class="wd-cta" href="../tools/weekly-drop/"><span><b>Weekly Drop Index</b>Скільки дає дроп зараз і скільки заробив ти за будь-який рік</span><i aria-hidden="true">→</i></a>
-    </div>
-  </div>
-  <div class="ai-tiles rv" id="wdTiles"></div>
+<section class="sec" id="updates">
+  <div class="kick rv"><b>7</b>Оновлення року</div>
+  <h2 class="rv">2026 рік в оновленнях CS2</h2>
+  <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
 </section>
 
 <section class="sec" id="funny">
@@ -2288,39 +2377,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   <div class="fun rv"><h3>Смішні ціни 2026</h3><div class="fl" id="funList"></div></div>
 </section>
 
-<style>
-/* Команди, які пішли: дані data/history/departed-teams.json (індекс стікерів, 100 = ціна до новини) */
-#rip{max-width:1500px}
-#rip h2{margin-bottom:0}
-.rp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:26px;position:relative}
-.rp::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-26px;height:70px;background:radial-gradient(closest-side,rgba(170,190,188,.13),transparent);filter:blur(10px);pointer-events:none}
-.rp .st{--c:#8f9a98;position:relative;border-radius:170px 170px 12px 12px;padding:30px 16px 18px;text-align:center;background:linear-gradient(170deg,#2c3033,#1b1e20 55%,#15171a);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 0 0 7px rgba(0,0,0,.16),0 26px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(46px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*140ms)}
-.rp.on .st{opacity:1;transform:none}
-.rp .up{--c:#ff5a5a}
-.rp .lg{height:138px;display:grid;place-items:center}
-.rp .lg img{max-height:134px;max-width:180px;filter:grayscale(1) brightness(.85) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:filter .5s ease}
-.rp .st:hover .lg img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-.rp h3{margin:14px 0 4px;font:800 19px/1.15 Unbounded,sans-serif;color:#e9eeec;text-shadow:0 -1px 0 #000}
-.rp .yr{font:600 14px Inter,sans-serif;color:#aab4b2;letter-spacing:.08em}
-.rp .why{margin:6px 0 12px;min-height:2.7em;font-size:.86rem;line-height:1.35;color:var(--mut)}
-.rp svg{display:block;width:100%;height:96px;overflow:visible}
-.rp .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.rp .ar{fill:var(--c);opacity:.13}
-.rp .nw{stroke:rgba(255,255,255,.28);stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
-.rp .bs{stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
-.rp .res{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.09);margin-top:10px;padding-top:12px}
-.rp .res div+div{border-left:1px solid rgba(255,255,255,.09)}
-.rp .res small{display:block;color:var(--mut);font-size:.74rem;margin-bottom:3px}
-.rp .res b{font:800 19px Unbounded,sans-serif;color:#fff}.rp .res div:first-child b{color:var(--c)}
-.rp .mj{display:grid;justify-items:center;gap:7px;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0 12px;margin-bottom:12px;color:#aab4b2;font-size:.86rem}
-.rp .mj b{font:800 19px Unbounded,sans-serif;color:#fff;margin-right:4px}
-.rp .mj i{display:flex;gap:5px;height:12px}.rp .mj i u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
-.rp .res b.w{color:#fff!important}.rp .res em{display:block;font-style:normal;font-size:.72rem;color:var(--mut);margin-top:3px;white-space:nowrap}
-.rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
-@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}#rip .kick{margin-bottom:8px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
-@media (max-width:900px){.rp{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
-</style>
 <section class="sec" id="rip">
   <div class="kick rv"><b>9</b>Ті, хто пішов</div>
   <h2 class="rv">Організації, які пішли зі сцени</h2>
@@ -2345,53 +2401,6 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 }).catch(()=>{});
 </script>
 
-<style>
-/* Telegram: мотиви з відеовставки CSMENT: літачок з неоновими кільцями, зірки, три телефони, QR-картка з аватаркою.
-   Клас .go вмикає сцену щоразу, коли слайд з'являється на екрані */
-#tg{max-width:1560px;position:relative}
-#tg>.tgx{position:relative;z-index:1}
-.tgst{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;background:radial-gradient(60% 70% at 72% 50%,rgba(6,8,9,.9),rgba(6,8,9,0))}
-.tgst i{position:absolute;width:var(--z);height:var(--z);background:#38f0b4;filter:hue-rotate(var(--h)) drop-shadow(0 0 5px #38f0b4);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:tgtw 3.4s ease-in-out var(--d) infinite}
-@keyframes tgtw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:.85;transform:scale(1.15)}}
-.tgx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:30px;align-items:center}
-.tgx h2{font-size:clamp(32px,2.75vw,52px);margin-bottom:62px}.tgx h2 span{color:var(--teal)}
-.tgc{display:flex;align-items:center;gap:34px}
-.tgq{position:relative;flex:none;display:block;width:clamp(230px,31vh,290px);padding:44px 28px 18px;background:#fff;border-radius:34px;text-align:center;text-decoration:none;color:#0c4a38;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 70px rgba(56,240,180,.16)}
-.tgq img{display:block;width:100%}.tgq b{display:block;margin-top:14px;font:700 20px Inter,sans-serif}
-.tgq .av{position:absolute;left:50%;top:-38px;margin-left:-38px;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 4px #fff}
-.tgx ul{list-style:none;margin:0;padding:0;display:grid;gap:18px;font-size:1.1rem;line-height:1.35;color:#cbd3d1}
-.tgx li{display:flex;gap:12px}.tgx li::before{content:"";flex:none;width:14px;height:14px;margin-top:.28em;background:var(--teal);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
-.stg{position:relative;height:min(760px,84vh);--u:calc(min(760px,84vh)/760);perspective:1500px}
-.stg .ph{position:absolute;width:calc(300*var(--u));height:calc(620*var(--u));padding:calc(9*var(--u));border-radius:calc(46*var(--u));background:linear-gradient(145deg,#4b4f52,#0b0c0d 22%,#0b0c0d 78%,#3a3e41);box-shadow:0 40px 80px rgba(0,0,0,.65);opacity:0}
-.stg .p1{left:3%;top:15%;--t:rotateY(22deg) rotateZ(-6deg);z-index:2}
-.stg .p2{left:35%;top:6%;--t:translateZ(-260px) rotateZ(1deg);z-index:1}
-.stg .p3{right:1%;top:9%;--t:translateZ(50px) rotateY(-20deg) rotateZ(7deg);z-index:3}
-.stg .ph{transform:var(--t)}
-.pi{height:100%;border-radius:calc(38*var(--u));overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(160deg,#10231e,#0c1212 60%,#0d1a22)}
-.pi header{display:flex;align-items:center;justify-content:space-between;padding:calc(22*var(--u)) calc(14*var(--u)) calc(10*var(--u));background:#151a1b;color:#fff;text-align:center;z-index:1}
-.pi header b{display:block;font:700 calc(15*var(--u)) Inter,sans-serif}.pi header small{font:calc(12*var(--u)) Inter,sans-serif;color:#8fa09c}
-.pi header .bk{color:#4aa8ff;font-size:calc(28*var(--u));line-height:.7;width:calc(32*var(--u));text-align:left}.pi .av{width:calc(32*var(--u));height:calc(32*var(--u))}
-.pi .fd{flex:1;overflow:hidden;padding:0 calc(9*var(--u))}.pi .fd>div{animation:tgf 40s linear infinite paused}
-.p1 .fd>div{animation-duration:52s}.p2 .fd>div{animation-duration:60s;animation-direction:reverse}
-#tg.go .fd>div{animation-play-state:running}
-@keyframes tgf{to{transform:translateY(-50%)}}
-.pi figure{margin:0;padding-top:calc(10*var(--u))}.pi figure img{display:block;width:100%;border-radius:12px 12px 0 0}
-.pi figcaption{background:#1b2624;color:#e8eeec;font:600 calc(13*var(--u)) Inter,sans-serif;padding:8px 12px 10px;border-radius:0 0 12px 12px}
-.pln{position:absolute;left:-14%;top:-5%;width:calc(300*var(--u));z-index:4;opacity:0;overflow:visible}
-.pln .rg{fill:none;stroke-width:5;transform-box:fill-box;transform-origin:center}
-.pln .w{filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
-#tg.go .pln{animation:tgpl 1.5s cubic-bezier(.2,.75,.25,1) both,tgfl 5s ease-in-out 1.5s infinite}
-@keyframes tgpl{0%{opacity:0;transform:translate(-75vw,34vh) rotate(16deg) scale(1.9)}18%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes tgfl{50%{transform:translate(8px,-12px) rotate(-2deg)}}
-.pln .rs{animation:tghue 9s linear infinite}@keyframes tghue{50%{filter:hue-rotate(70deg)}}
-#tg.go .rg{animation:tgrg .8s cubic-bezier(.2,.9,.3,1.3) calc(1.1s + var(--i)*.13s) both}@keyframes tgrg{from{opacity:0;transform:scale(.2)}}
-#tg.go .ph{animation:tgph .9s cubic-bezier(.2,.85,.3,1.05) var(--w) both}.p2{--w:.55s}.p1{--w:.75s}.p3{--w:.95s}
-@keyframes tgph{from{opacity:0;transform:translateY(60vh) var(--t) rotateZ(14deg)}to{opacity:1;transform:var(--t)}}
-#tg.go .tgq{animation:tggl .55s steps(1) 1.25s both}
-@keyframes tggl{0%{opacity:0}1%{opacity:1;clip-path:inset(8% 0 62% 0);transform:translateX(-22px);filter:drop-shadow(9px 0 0 #f0386b) drop-shadow(-9px 0 0 #38e8f0)}22%{clip-path:inset(48% 0 12% 0);transform:translateX(18px)}40%{clip-path:inset(20% 0 30% 0);transform:translateX(-9px);filter:drop-shadow(-7px 0 0 #f0386b) drop-shadow(7px 0 0 #38e8f0)}62%{clip-path:inset(0 0 40% 0);transform:translateX(7px)}80%{clip-path:none;transform:translateX(-3px);filter:drop-shadow(3px 0 0 #f0386b)}100%{opacity:1;clip-path:none;transform:none;filter:none}}
-@media (max-width:1000px){.tgx{grid-template-columns:1fr}.stg{display:none}}
-@media (prefers-reduced-motion:reduce){#tg *,#tg.go *{animation:none!important}.stg .ph,.pln{opacity:1}}
-</style>
 <section class="sec" id="tg">
   <div class="tgst" aria-hidden="true"><i style="left:74.2%;top:21.3%;--z:9px;--d:-2.6s;--h:70deg"></i><i style="left:6.6%;top:75.8%;--z:14px;--d:-0.3s;--h:70deg"></i><i style="left:50.3%;top:62.4%;--z:9px;--d:-5.9s;--h:-40deg"></i><i style="left:71.3%;top:21.2%;--z:7px;--d:-4.0s;--h:0deg"></i><i style="left:15.1%;top:22.6%;--z:14px;--d:-5.0s;--h:-40deg"></i><i style="left:36.7%;top:80.6%;--z:7px;--d:-0.2s;--h:30deg"></i><i style="left:83.8%;top:53.0%;--z:18px;--d:-0.3s;--h:0deg"></i><i style="left:46.5%;top:64.5%;--z:11px;--d:-4.9s;--h:-40deg"></i><i style="left:43.3%;top:67.8%;--z:7px;--d:-5.3s;--h:30deg"></i><i style="left:20.3%;top:61.3%;--z:14px;--d:-3.6s;--h:0deg"></i><i style="left:6.8%;top:9.1%;--z:18px;--d:-3.3s;--h:0deg"></i><i style="left:5.6%;top:22.7%;--z:18px;--d:-4.7s;--h:0deg"></i><i style="left:84.7%;top:33.0%;--z:14px;--d:-4.7s;--h:-40deg"></i><i style="left:70.2%;top:57.2%;--z:7px;--d:-2.1s;--h:0deg"></i><i style="left:78.7%;top:93.3%;--z:11px;--d:-2.1s;--h:70deg"></i><i style="left:77.0%;top:88.7%;--z:14px;--d:-2.1s;--h:-40deg"></i><i style="left:60.1%;top:69.5%;--z:7px;--d:-0.9s;--h:0deg"></i><i style="left:52.2%;top:94.4%;--z:18px;--d:-5.7s;--h:-40deg"></i><i style="left:4.3%;top:19.4%;--z:18px;--d:-0.2s;--h:0deg"></i><i style="left:80.2%;top:6.6%;--z:14px;--d:-1.0s;--h:30deg"></i><i style="left:17.6%;top:11.4%;--z:18px;--d:-5.2s;--h:0deg"></i><i style="left:83.8%;top:89.3%;--z:18px;--d:-0.1s;--h:30deg"></i><i style="left:49.1%;top:91.0%;--z:18px;--d:-4.3s;--h:0deg"></i><i style="left:10.9%;top:93.8%;--z:14px;--d:-1.4s;--h:0deg"></i><i style="left:15.3%;top:58.6%;--z:14px;--d:-2.4s;--h:30deg"></i><i style="left:69.6%;top:50.9%;--z:7px;--d:-4.4s;--h:0deg"></i><i style="left:3.3%;top:39.7%;--z:11px;--d:-0.4s;--h:30deg"></i><i style="left:32.7%;top:46.7%;--z:14px;--d:-1.4s;--h:70deg"></i><i style="left:90.6%;top:69.9%;--z:7px;--d:-0.1s;--h:0deg"></i><i style="left:75.2%;top:15.6%;--z:9px;--d:-0.2s;--h:70deg"></i><i style="left:96.3%;top:71.1%;--z:9px;--d:-4.8s;--h:70deg"></i><i style="left:97.6%;top:7.0%;--z:14px;--d:-3.2s;--h:-40deg"></i><i style="left:73.9%;top:21.6%;--z:9px;--d:-1.4s;--h:70deg"></i><i style="left:2.5%;top:26.8%;--z:9px;--d:-4.0s;--h:-40deg"></i><i style="left:81.3%;top:70.5%;--z:11px;--d:-5.8s;--h:30deg"></i><i style="left:89.5%;top:29.7%;--z:18px;--d:-5.0s;--h:0deg"></i><i style="left:82.7%;top:40.4%;--z:7px;--d:-4.7s;--h:70deg"></i><i style="left:79.2%;top:19.7%;--z:11px;--d:-1.4s;--h:0deg"></i><i style="left:56.7%;top:49.9%;--z:14px;--d:-4.2s;--h:0deg"></i><i style="left:60.6%;top:32.4%;--z:9px;--d:-2.8s;--h:0deg"></i><i style="left:82.5%;top:74.4%;--z:18px;--d:-0.6s;--h:0deg"></i><i style="left:85.9%;top:72.7%;--z:18px;--d:-4.6s;--h:0deg"></i><i style="left:14.2%;top:66.9%;--z:7px;--d:-4.6s;--h:30deg"></i><i style="left:12.6%;top:39.6%;--z:9px;--d:-4.6s;--h:30deg"></i><i style="left:94.6%;top:26.8%;--z:7px;--d:-3.8s;--h:-40deg"></i><i style="left:64.7%;top:37.1%;--z:14px;--d:-1.3s;--h:0deg"></i></div>
   <div class="tgx">
@@ -2409,12 +2418,6 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 </section>
 <script>(()=>{const e=document.getElementById('tg');new IntersectionObserver(x=>e.classList.toggle('go',x[0].intersectionRatio>=.35),{threshold:[0,.35]}).observe(e)})();</script>
 
-<style>
-.end{text-align:center;align-items:center}
-.end h2{font-size:clamp(44px,8vw,110px)}
-.end h2 span{color:var(--teal)}
-.end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
-</style>
 <section class="sec end" id="end">
   <div class="kick rv" style="justify-content:center"><b>11</b>Фінал</div>
   <h2 class="rv">До зустрічі в <span>2027</span></h2>
