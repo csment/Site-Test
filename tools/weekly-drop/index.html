@@ -550,7 +550,7 @@ footer a{color:var(--teal-fg)}
   </div>
   <div class="er-foot">
     <p class="er-verdict" id="erVerdict"></p>
-    <div class="er-btns"><button type="button" id="erReplay" data-en="▶ Replay">▶ Ще раз</button><button type="button" class="er-share" id="erShare" data-en="Copy result to share">Скопіювати результат</button></div>
+    <div class="er-btns"><button type="button" id="erReplay" data-en="▶ Replay">▶ Ще раз</button></div>
     <p class="er-note" data-en="One drop a week at Steam Market prices (market value, before the Steam fee). “Kept” is the value of all items received so far at the prices of that week (estimate).">Один дроп на тиждень за ринковими цінами Steam Market (без урахування комісії). «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</p>
   </div>
 </section>
@@ -649,11 +649,6 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   cv.addEventListener('pointerleave',()=>{hov=null;tip.hidden=true;$('erDate').style.visibility='';if(shown>=W.length)draw(W.length)});
   addEventListener('resize',()=>{cv.width=0;draw(shown||W.length)});
   const u=$('uah');if(u)u.addEventListener('input',finish);
-  $('erShare').addEventListener('click',()=>{const e=W[W.length-1];if(!e)return;const url=location.origin+location.pathname+'#earned';
-    const txt=T(`Граю в CS з ${year}. Якби забирав Weekly Drop щотижня, заробив би ${money(e.s)}, продаючи одразу, або ${money(e.h)}, якби тримав усе досі. Порахуй свій: ${url}`,`Playing CS since ${year}. Claiming the Weekly Drop every week would have made me ${money(e.s)} selling right away, or ${money(e.h)} keeping everything until today. Check yours: ${url}`);
-    const done=()=>{const b=$('erShare');const o=b.textContent;b.textContent=T('Скопійовано ✓','Copied ✓');setTimeout(()=>b.textContent=o,1800)};
-    if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done,()=>prompt('',txt));else prompt('',txt);
-    if(typeof gtag==='function')gtag('event','earned_share',{year});});
 }).catch(()=>{const e=document.getElementById('earned');if(e)e.hidden=true});
 })();
 </script>
