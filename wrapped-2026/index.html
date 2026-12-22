@@ -2312,7 +2312,12 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .rp .res div+div{border-left:1px solid rgba(255,255,255,.09)}
 .rp .res small{display:block;color:var(--mut);font-size:.74rem;margin-bottom:3px}
 .rp .res b{font:800 19px Unbounded,sans-serif;color:#fff}.rp .res div:first-child b{color:var(--c)}
+.rp .mj{display:grid;justify-items:center;gap:7px;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0 12px;margin-bottom:12px;color:#aab4b2;font-size:.86rem}
+.rp .mj b{font:800 19px Unbounded,sans-serif;color:#fff;margin-right:4px}
+.rp .mj i{display:flex;gap:5px;height:12px}.rp .mj i u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rp .res b.w{color:#fff!important}.rp .res em{display:block;font-style:normal;font-size:.72rem;color:var(--mut);margin-top:3px;white-space:nowrap}
 .rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
+@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}#rip .kick{margin-bottom:8px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
 @media (max-width:900px){.rp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
@@ -2326,15 +2331,16 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
   // за датою новини; OG: збанкрутувала компанія, що тримала склад CS, сама організація працює далі
   const I=[['col','Complexity','2003 – 2026','Закриття організації','23 вер'],['eg','Evil Geniuses','1999 – 2026','Закриття назавжди','20 жов'],['ence','ENCE','2013 – 2026','Банкрутство','26 жов'],['fluxo','Fluxo','4 роки в CS','Склад CS2 на паузі','10 лис'],['og','OG','7 років у CS','Банкрутство підрозділу CS','18 гру']];
+  const mw=n=>n%10===1&&n%100!==11?'мейджор':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'мейджори':'мейджорів';
   const pl=n=>n%10===1&&n%100!==11?'день':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'дні':'днів';
   const x100=v=>'×'+(v/100).toFixed(1),pc=v=>{const n=Math.round(v-100);return (n<0?'−':'+')+Math.abs(n)+'%'};
   const n=D.to-D.from,box=document.getElementById('ripBody');
   const path=(v,X,Y)=>v.map((y,i)=>(i?'L':'M')+X(i+D.from).toFixed(1)+' '+Y(y).toFixed(1)).join('');
   const X=d=>(d-D.from)/n*240,Y=v=>92-(v-60)/400*88;
   box.innerHTML='<div class="rp">'+I.map((t,i)=>{const q=D.teams[t[0]],l=path(q.v,X,Y);
-    return `<article class="st${q.peak>=200?' up':''}" style="--i:${i}"><div class="lg"><img src="img/rip-${t[0]}.webp" alt=""></div><h3>${t[1]}</h3><div class="yr">${t[2]}</div><p class="why">${t[3]}<br>${t[4]}</p>`
+    return `<article class="st${q.peak>=200?' up':''}" style="--i:${i}"><div class="lg"><img src="img/rip-${t[0]}.webp" alt=""></div><h3>${t[1]}</h3><div class="yr">${t[2]}</div><p class="why">${t[3]}<br>${t[4]}</p><div class="mj"><span><b>${q.majors}</b>${mw(q.majors)}</span><i aria-hidden="true">${'<u></u>'.repeat(q.majors)}</i></div>`
     +`<svg viewBox="0 0 240 96" preserveAspectRatio="none" role="img" aria-label="Ціна стікерів ${t[1]}: на піку ${x100(q.peak)}, через ${q.lastDay} ${pl(q.lastDay)} ${pc(q.last)}"><line class="bs" x1="0" x2="240" y1="${Y(100)}" y2="${Y(100)}"/><line class="nw" x1="${X(0)}" x2="${X(0)}" y1="0" y2="96"/><path class="ar" d="${l}L${X(q.lastDay)} ${Y(100)}L0 ${Y(100)}Z"/><path class="ln" d="${l}"/></svg>`
-    +`<div class="res"><div><small>Пік стікерів</small><b>${x100(q.peak)}</b></div><div><small>Через ${q.lastDay} ${pl(q.lastDay)}</small><b>${pc(q.last)}</b></div></div></article>`}).join('')+'</div>';
+    +`<div class="res"><div><small>Пік стікерів</small><b>${x100(q.peak)}</b></div><div><small>Через ${q.lastDay} ${pl(q.lastDay)}</small><b>${pc(q.last)}</b></div></div><div class="res"><div><small>Лотів у Steam</small><b class="w">${Math.round(q.offers/1000)}K</b><em>усі стікери</em></div><div><small>Найменше лотів</small><b>${q.rare[1]}</b><em>${q.rare[0].replace(/ 20(\d\d)$/,' ’$1')}</em></div></div></article>`}).join('')+'</div>';
   const g=box.firstChild;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){g.classList.add('on');o.disconnect()}},{threshold:.2}).observe(g);
 }).catch(()=>{});
 </script>
