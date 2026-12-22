@@ -439,6 +439,18 @@ footer a{color:var(--teal-fg)}
 .tile .ghost.g-case{--m:url(../../assets/img/ghost-case-mask.png);width:110px;right:6px;background:rgba(255,255,255,.075)}
 .tile .ghost.g-star{--m:url(../../assets/img/ghost-star-mask.svg);width:84px;height:84px}
 .tile .ghost.g-max{width:200px;height:100px;right:-14px;-webkit-mask-mode:luminance;mask-mode:luminance;background:rgba(255,255,255,.16)}
+.notes{padding:22px 26px 20px}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.notes-head h2{font-size:1.05rem;font-weight:700;margin:0}
+.notes-head a,.notes a{color:var(--teal-fg);text-decoration:none;font-weight:600}
+.notes-head a:hover,.notes a:hover{text-decoration:underline}
+.notes-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.notes-grid>div{background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.notes-grid h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-2);margin:0 0 6px;font-weight:700}
+.notes-grid p{font-size:.8rem;line-height:1.5;color:var(--fg-3);margin:0}
+.notes-upd{font-size:.75rem;color:var(--fg-3);margin:12px 2px 0}
+@media (max-width:1000px){.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.notes-grid{grid-template-columns:1fr}.notes{padding:18px 16px}}
 </style>
 
 <link rel="stylesheet" href="../../assets/nav.css">
@@ -708,12 +720,16 @@ document.getElementById('faqPool').textContent=T(`Кейси: ${c.cases.join(', 
 })();
 </script>
 
-<footer>
-  <p id="fetchedAt"></p>
-  <p><a href="../../methodology/" data-en="How we calculate: pool, odds, prices and history →">Як ми рахуємо: пул, шанси, ціни та історія →</a></p>
-  <p data-en="The case and collection pool is compiled from <a href=&quot;https://steamdb.com/en/skins/cs2/drop-pool&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SteamDB</a>, <a href=&quot;https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>cs2central</a> and <a href=&quot;https://skin.land/blog/cs2-rare-drop-pool-explained/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>skin.land</a>. Valve does not publish drop odds, so case weights, package makeup and rarity odds are community estimates. Wear is assumed uniform within each skin&#39;s float range. The old rare pool (~1%) is not included: according to trackers it was switched off on 17 December 2025.">Пул кейсів і колекцій зібрано з <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a> і <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Valve не публікує шанси дропу, тому ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважається рівномірним у межах float кожного скіна. Старий рідкісний пул (~1%) не враховано: за даними трекерів, його вимкнули 17 грудня 2025.</p>
-  <p data-en="All cases, items and their images are the property of Valve Corporation; CSMENT is not affiliated with Valve. Prices and historical calculations are based on Steam Community Market data and are estimates, not financial advice: past performance does not guarantee future results.">Усі кейси, предмети та їхні зображення належать Valve Corporation; CSMENT не повʼязаний з Valve. Ціни та історичні розрахунки базуються на даних Steam Community Market і є оцінками, а не фінансовою порадою: минулі результати не гарантують майбутніх.</p>
-</footer>
+<section class="panel notes" aria-labelledby="notesH">
+  <div class="notes-head"><h2 id="notesH" data-en="Sources and notes">Джерела та примітки</h2><a href="../../methodology/" data-en="How we calculate →">Як ми рахуємо →</a></div>
+  <div class="notes-grid">
+    <div><h3 data-en="Prices">Ціни</h3><p data-en="Lowest listing price on the Steam Community Market in USD, without the Steam fee. Updated hourly, data by Steam Data API.">Мінімальна ціна лоту на Steam Community Market у USD, без комісії Steam. Оновлюємо щогодини, дані Steam Data API.</p></div>
+    <div><h3 data-en="Drop pool">Пул дропу</h3><p data-en="Cases and collections come from the periods table above. Sources: Valve updates, <a href=&quot;https://steamdb.com/en/skins/cs2/drop-pool&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SteamDB</a>, <a href=&quot;https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>cs2central</a>, <a href=&quot;https://skin.land/blog/cs2-rare-drop-pool-explained/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>skin.land</a>. The old rare pool (~1%) is not included: it was switched off on 17 December 2025.">Кейси й колекції беремо з таблиці періодів вище. Джерела: оновлення Valve, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a>, <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Старий рідкісний пул (~1%) не враховано: його вимкнули 17 грудня 2025.</p></div>
+    <div><h3 data-en="Odds">Шанси</h3><p data-en="Valve does not publish drop odds. Case weights, package makeup and rarity odds are community estimates. Wear is assumed uniform within each skin&#39;s float range.">Valve не публікує шанси дропу. Ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважаємо рівномірним у межах float кожного скіна.</p></div>
+    <div><h3 data-en="Important">Важливо</h3><p data-en="All cases, items and their images are the property of Valve Corporation; CSMENT is not affiliated with Valve. The numbers are estimates, not financial advice: past performance does not guarantee future results.">Усі кейси, предмети та їхні зображення належать Valve Corporation; CSMENT не повʼязаний з Valve. Цифри є оцінками, а не фінансовою порадою: минулі результати не гарантують майбутніх.</p></div>
+  </div>
+  <p class="notes-upd" id="fetchedAt"></p>
+</section>
 <footer data-site-footer></footer>
 </div>
 
@@ -927,7 +943,7 @@ pop.innerHTML=`<span class="lp-k">${T('Ціни оновлено','Prices update
  +`<span class="lp-n">${T('Ціни оновлюються щогодини.','Prices update every hour.')}<br>${T('Джерело: Steam Community Market','Source: Steam Community Market')}</span>`;
 el.addEventListener('click',e=>{e.stopPropagation();el.classList.toggle('open')});document.addEventListener('click',()=>el.classList.remove('open'));
 el.addEventListener('keydown',e=>{if(e.key==='Escape')el.classList.remove('open')});})();
-$('fetchedAt').textContent=T('Ціни Steam Market у USD ('+(DATA.live?'мінімальна ціна лоту, дані Steam Data API':'середні ціни продажу, дані csgotrader.app')+') станом на '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+'. Скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+'. Зображення: Steam.','Steam Market prices in USD ('+(DATA.live?'lowest listing, data by Steam Data API':'average sale prices, data by csgotrader.app')+') as of '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+'. Skins in the pool: '+DATA.skins.length+', collections: '+cols.length+'. Images: Steam.');
+$('fetchedAt').textContent=T('Ціни станом на '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+(DATA.live?'':' (резервне джерело csgotrader.app)')+' · скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+' · зображення: Steam','Prices as of '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+(DATA.live?'':' (fallback source csgotrader.app)')+' · skins in the pool: '+DATA.skins.length+', collections: '+cols.length+' · images: Steam');
 if(EN){$('uahLbl').hidden=true;$('sYearUah').hidden=true;}
 setTimeout(run,30);
 }).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent=T('Не вдалося завантажити ціни. Онови сторінку пізніше.','Could not load prices. Please refresh later.');});
