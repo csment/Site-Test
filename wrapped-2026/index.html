@@ -2289,21 +2289,72 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </section>
 
 <style>
-.rip{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.rip .tile{text-align:center;border-radius:80px 80px 14px 14px;padding:34px 18px 22px;background:#202326;filter:grayscale(1)}
-.rip .big{font-size:clamp(24px,3vw,32px)}
+/* Команди, які пішли: дані data/history/departed-teams.json (індекс стікерів, 100 = ціна до новини) */
+#rip{max-width:1400px}
+#rip h2{margin-bottom:0}
+.rp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px;position:relative}
+.rp::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-26px;height:70px;background:radial-gradient(closest-side,rgba(170,190,188,.13),transparent);filter:blur(10px);pointer-events:none}
+.rp .st{--c:#8f9a98;position:relative;border-radius:170px 170px 12px 12px;padding:30px 20px 18px;text-align:center;background:linear-gradient(170deg,#2c3033,#1b1e20 55%,#15171a);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 0 0 7px rgba(0,0,0,.16),0 26px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(46px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.3,1);transition-delay:calc(var(--i)*140ms)}
+.rp.on .st{opacity:1;transform:none}
+.rp .up{--c:#ff5a5a}
+.rp .lg{height:138px;display:grid;place-items:center}
+.rp .lg img{max-height:134px;max-width:180px;filter:grayscale(1) brightness(.85) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:filter .5s ease}
+.rp .st:hover .lg img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.rp h3{margin:14px 0 4px;font:800 21px/1.15 Unbounded,sans-serif;color:#e9eeec;text-shadow:0 -1px 0 #000}
+.rp .yr{font:600 14px Inter,sans-serif;color:#aab4b2;letter-spacing:.08em}
+.rp .why{margin:6px 0 12px;min-height:2.7em;font-size:.86rem;line-height:1.35;color:var(--mut)}
+.rp svg{display:block;width:100%;height:96px;overflow:visible}
+.rp .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.rp .ar{fill:var(--c);opacity:.13}
+.rp .nw{stroke:rgba(255,255,255,.28);stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.rp .bs{stroke:rgba(255,255,255,.12);vector-effect:non-scaling-stroke}
+.rp .res{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.09);margin-top:10px;padding-top:12px}
+.rp .res div+div{border-left:1px solid rgba(255,255,255,.09)}
+.rp .res small{display:block;color:var(--mut);font-size:.74rem;margin-bottom:3px}
+.rp .res b{font:800 19px Unbounded,sans-serif;color:#fff}.rp .res div:first-child b{color:var(--c)}
+.rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
+/* варіант B */
+.rb{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;margin-top:24px}
+.rb .pn{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.rb .pt{font-weight:700;color:#fff}.rb .pt span{color:var(--mut);font-weight:400;font-size:.85rem}
+.rb svg{display:block;width:100%;height:auto;margin-top:10px}.rb text{font:12px Inter,sans-serif;fill:#8f9a98}
+#rip .rb ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-auto-rows:1fr}
+.rb li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:0 14px;align-items:center;background:#1d1d1f;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;padding:10px 16px 10px 12px}
+.rb li img{width:70px;height:70px;object-fit:contain;filter:saturate(.6)}
+.rb li h3{margin:0 0 3px;font:800 15px Unbounded,sans-serif;color:#fff}.rb li p{margin:0;font-size:.8rem;line-height:1.35;color:var(--mut)}
+.rb li>b{font:800 20px Unbounded,sans-serif;color:var(--c)}
+@media (max-width:900px){.rp{grid-template-columns:1fr 1fr}.rb{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
 <section class="sec" id="rip">
   <div class="kick rv"><b>9</b>Ті, хто пішов</div>
   <h2 class="rv">Організації, які пішли зі сцени</h2>
-  <div class="grid rip rv">
-    <div class="tile"><span class="big">EG</span><span>Evil Geniuses, закриття назавжди</span></div>
-    <div class="tile"><span class="big">ENCE</span><span>Банкрутство</span></div>
-    <div class="tile"><span class="big">Complexity</span><span>Закриття організації</span></div>
-    <div class="tile"><span class="big">Fluxo</span><span>Вихід з CS2 після чотирьох років</span></div>
-  </div>
-  <p class="rv" style="color:var(--mut);margin-top:18px">Ціни на їхні стікери після кожної такої новини на якийсь час підскакували.</p>
+  <div id="ripBody"></div>
+  <p class="rp-n rv">Стікери <b>EG</b> і <b>ENCE</b> злетіли одразу після новини, але за 40 днів майже повернулись назад. <b>Complexity</b> і <b>Fluxo</b> ринок ледь помітив.</p>
 </section>
+<script>
+fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
+  const I=[['ence','ENCE','2013 – 2026','Банкрутство','26 жов','#ffb03a'],['eg','Evil Geniuses','1999 – 2026','Закриття назавжди','20 жов','#ff5a5a'],['fluxo','Fluxo','4 роки в CS','Склад CS2 на паузі','10 лис','#7aa2ff'],['col','Complexity','2003 – 2026','Закриття організації','23 вер','#9aa6a3']];
+  const x100=v=>'×'+(v/100).toFixed(1),pc=v=>{const n=Math.round(v-100);return (n<0?'−':'+')+Math.abs(n)+'%'};
+  const n=D.to-D.from,box=document.getElementById('ripBody');
+  const path=(v,X,Y)=>v.map((y,i)=>(i?'L':'M')+X(i+D.from).toFixed(1)+' '+Y(y).toFixed(1)).join('');
+  if(new URLSearchParams(location.search).get('rip')==='b'){
+    const W=880,H=430,X=d=>46+(d-D.from)/n*(W-60),Y=v=>H-34-(v/500)*(H-54);
+    box.innerHTML=`<div class="rb rv on"><div class="pn"><div class="pt">Ціна стікерів команди <span>• до новини = ×1, перші 40 днів</span></div><svg viewBox="0 0 ${W} ${H}">`
+     +[1,2,3,4,5].map(k=>`<line x1="46" x2="${W-14}" y1="${Y(k*100)}" y2="${Y(k*100)}" stroke="rgba(255,255,255,.08)"/><text x="36" y="${Y(k*100)+4}" text-anchor="end">×${k}</text>`).join('')
+     +`<line x1="${X(0)}" x2="${X(0)}" y1="14" y2="${H-34}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/><text x="${X(0)-8}" y="24" text-anchor="end" style="fill:#fff">новина</text>`
+     +[10,20,30,40].map(d=>`<text x="${X(d)}" y="${H-10}" text-anchor="${d===40?'end':'middle'}">${d} днів</text>`).join('')
+     +[...I].reverse().map(t=>`<path d="${path(D.teams[t[0]].v,X,Y)}" fill="none" stroke="${t[5]}" stroke-width="2.6" stroke-linejoin="round"/>`).join('')
+     +`</svg></div><ul>`+I.map(t=>`<li style="--c:${t[5]}"><img src="img/rip-${t[0]}.webp" alt=""><div><h3>${t[1]}</h3><p>${t[4]} · ${t[3]}</p></div><b>${x100(D.teams[t[0]].peak)}</b></li>`).join('')+`</ul></div>`;
+    return}
+  const X=d=>(d-D.from)/n*240,Y=v=>92-(v-60)/400*88;
+  box.innerHTML='<div class="rp">'+I.map((t,i)=>{const q=D.teams[t[0]],l=path(q.v,X,Y);
+    return `<article class="st${q.peak>=200?' up':''}" style="--i:${i}"><div class="lg"><img src="img/rip-${t[0]}.webp" alt=""></div><h3>${t[1]}</h3><div class="yr">${t[2]}</div><p class="why">${t[3]}<br>${t[4]}</p>`
+    +`<svg viewBox="0 0 240 96" preserveAspectRatio="none" role="img" aria-label="Ціна стікерів ${t[1]}: на піку ${x100(q.peak)}, через 40 днів ${pc(q.d40)}"><line class="bs" x1="0" x2="240" y1="${Y(100)}" y2="${Y(100)}"/><line class="nw" x1="${X(0)}" x2="${X(0)}" y1="0" y2="96"/><path class="ar" d="${l}L240 ${Y(100)}L0 ${Y(100)}Z"/><path class="ln" d="${l}"/></svg>`
+    +`<div class="res"><div><small>Пік стікерів</small><b>${x100(q.peak)}</b></div><div><small>Через 40 днів</small><b>${pc(q.d40)}</b></div></div></article>`}).join('')+'</div>';
+  const g=box.firstChild;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){g.classList.add('on');o.disconnect()}},{threshold:.2}).observe(g);
+}).catch(()=>{});
+</script>
 
 <style>
 .end{text-align:center;align-items:center}
