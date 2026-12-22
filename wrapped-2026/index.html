@@ -2346,13 +2346,65 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 </script>
 
 <style>
+/* Telegram: реклама каналу. Для відео головне QR і @csmentgg, бо посилання там не клікнеш */
+#tg{max-width:1400px;--tgc:#2AABEE;position:relative}
+.tgx{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:70px;align-items:center}
+.tgx h2 span,.tgw h2 span{color:var(--teal)}
+.tgx h2{font-size:clamp(34px,3.1vw,56px);margin-bottom:20px}
+.tgx ul{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:12px;font-size:1.12rem;color:#cbd3d1}
+.tgx li{display:flex;gap:12px;align-items:baseline}.tgx li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.tgq{display:inline-flex;align-items:center;gap:26px;background:#1d1d1f;border:1px solid var(--line);border-radius:24px;padding:18px 34px 18px 18px;text-decoration:none;color:#fff;transition:transform .25s,border-color .25s}
+.tgq:hover{transform:translateY(-3px);border-color:rgba(0,235,184,.45)}
+.tgq .qr{background:#fff;border-radius:14px;padding:14px;line-height:0}.tgq .qr img{width:168px;height:168px}
+.tgq small{display:block;color:var(--mut);font-size:1rem;margin-bottom:8px}
+.tgq b{display:flex;align-items:center;gap:12px;font:800 32px Unbounded,sans-serif}.tgq b svg{width:36px;height:36px;color:var(--teal)}
+.ph{height:min(720px,80vh);border-radius:46px;padding:11px;background:#060707;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 120px rgba(0,235,184,.13);transform:rotate(3deg)}
+.ph>div{height:100%;border-radius:36px;overflow:hidden;background:#0e1513 url(../assets/img/topo.svg) center/700px;display:flex;flex-direction:column}
+.ph header{display:flex;align-items:center;gap:12px;padding:20px 20px 12px;background:#17201e;color:#fff;z-index:2}
+.ph header i{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#0f5a48,#0d3b33);display:grid;place-items:center;color:#5ff0c8}.ph header i svg{width:21px}
+.ph header b{display:block;font:700 16px Inter,sans-serif}.ph header small{font:13px Inter,sans-serif;color:#8fa09c}
+.ph .fd{flex:1;overflow:hidden;padding:0 12px}.ph .fd>div{animation:tgf 44s linear infinite}
+#tg:not(.go) .fd>div,#tg:not(.go) .rw>div{animation-play-state:paused}
+@keyframes tgf{to{transform:translateY(-50%)}}
+.ph figure{margin:0;padding-top:12px}.ph figure img{display:block;width:100%;border-radius:14px 14px 0 0}
+.ph figcaption{background:#1b2624;color:#e8eeec;font:600 14px Inter,sans-serif;padding:10px 14px 12px;border-radius:0 0 14px 14px}
+/* варіант B */
+#tg.b{max-width:none;overflow:hidden;align-items:center}
+.tgw{position:relative;z-index:2;text-align:center;background:radial-gradient(closest-side,rgba(17,19,21,.97) 55%,rgba(17,19,21,.75) 78%,transparent);padding:90px 150px}
+.tgw .kick{justify-content:center}.tgw h2{font-size:clamp(34px,3.6vw,60px);max-width:16em;margin:0 auto 28px}
+.rws{position:absolute;inset:-6% -6%;display:flex;flex-direction:column;justify-content:center;gap:22px;transform:rotate(-5deg);opacity:.62;z-index:0}
+.rw{overflow:hidden}.rw>div{display:flex;gap:22px;width:max-content;animation:tgr 70s linear infinite}.rw:nth-child(2)>div{animation-direction:reverse}
+.rw img{height:32vh;border-radius:16px;border:1px solid rgba(255,255,255,.1)}
+@keyframes tgr{to{transform:translateX(-50%)}}
+#tg:not(.b) .vb,#tg.b .va{display:none}
+@media (max-width:1000px){.tgx{grid-template-columns:1fr}.ph{display:none}}
+@media (prefers-reduced-motion:reduce){.ph .fd>div,.rw>div{animation:none}}
+</style>
+<section class="sec" id="tg">
+  <div class="tgx va">
+    <div>
+      <div class="kick rv"><b>10</b>Наш Telegram</div>
+      <h2 class="rv">Не чекай підсумків року, читай нас у <span>Telegram</span></h2>
+      <ul class="rv"><li>Новини CS2 одразу після оновлень</li><li>Інфографіка: ринок, кейси, Armory Pass, мейджори</li><li>Аналітика цін на скіни, кейси та наліпки</li></ul>
+      <a class="tgq rv" href="https://t.me/csmentgg" target="_blank" rel="noopener"><span class="qr"><img src="img/tg-qr.svg" alt="QR-код на t.me/csmentgg"></span><span><small>Скануй або шукай у Telegram</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>@csmentgg</b></span></a>
+    </div>
+    <div class="ph rv" aria-hidden="true"><div><header><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg></i><span><b>CSMENT</b><small>@csmentgg</small></span></header><div class="fd"><div><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure><figure><img src="img/tg-open.webp" alt=""><figcaption>Відкриті кейси за місяць</figcaption></figure><figure><img src="img/tg-market.webp" alt=""><figcaption>Огляд ринку</figcaption></figure><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure><figure><img src="img/tg-open.webp" alt=""><figcaption>Відкриті кейси за місяць</figcaption></figure><figure><img src="img/tg-market.webp" alt=""><figcaption>Огляд ринку</figcaption></figure></div></div></div></div>
+  </div>
+  <div class="rws vb" aria-hidden="true"><div class="rw"><div><img src="img/tg-cap.webp" alt=""><img src="img/tg-case.webp" alt=""><img src="img/tg-armory.webp" alt=""><img src="img/tg-stick.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-open.webp" alt=""><img src="img/tg-cap.webp" alt=""><img src="img/tg-case.webp" alt=""><img src="img/tg-armory.webp" alt=""><img src="img/tg-stick.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-open.webp" alt=""></div></div><div class="rw"><div><img src="img/tg-stick.webp" alt=""><img src="img/tg-open.webp" alt=""><img src="img/tg-case.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-cap.webp" alt=""><img src="img/tg-armory.webp" alt=""><img src="img/tg-stick.webp" alt=""><img src="img/tg-open.webp" alt=""><img src="img/tg-case.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-cap.webp" alt=""><img src="img/tg-armory.webp" alt=""></div></div><div class="rw"><div><img src="img/tg-armory.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-stick.webp" alt=""><img src="img/tg-cap.webp" alt=""><img src="img/tg-open.webp" alt=""><img src="img/tg-case.webp" alt=""><img src="img/tg-armory.webp" alt=""><img src="img/tg-market.webp" alt=""><img src="img/tg-stick.webp" alt=""><img src="img/tg-cap.webp" alt=""><img src="img/tg-open.webp" alt=""><img src="img/tg-case.webp" alt=""></div></div></div>
+  <div class="tgw vb"><div class="kick rv"><b>10</b>Наш Telegram</div><h2 class="rv">Не чекай підсумків року, читай нас у <span>Telegram</span></h2>
+    <a class="tgq rv" style="text-align:left" href="https://t.me/csmentgg" target="_blank" rel="noopener"><span class="qr"><img src="img/tg-qr.svg" alt="QR-код на t.me/csmentgg"></span><span><small>Скануй або шукай у Telegram</small><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1l-4.9-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>@csmentgg</b></span></a></div>
+</section>
+<script>(()=>{const e=document.getElementById('tg');if(new URLSearchParams(location.search).get('tg')==='b')e.classList.add('b');
+new IntersectionObserver(x=>e.classList.toggle('go',x[0].isIntersecting),{threshold:.2}).observe(e)})();</script>
+
+<style>
 .end{text-align:center;align-items:center}
 .end h2{font-size:clamp(44px,8vw,110px)}
 .end h2 span{color:var(--teal)}
 .end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
 </style>
 <section class="sec end" id="end">
-  <div class="kick rv" style="justify-content:center"><b>10</b>Фінал</div>
+  <div class="kick rv" style="justify-content:center"><b>11</b>Фінал</div>
   <h2 class="rv">До зустрічі в <span>2027</span></h2>
   <p class="rv" style="color:var(--mut);max-width:30em">Дякуємо, що були з CSMENT цього року. Підписуйтесь, далі буде ще цікавіше.</p>
   <a class="rv" href="https://t.me/csmentgg">t.me/csmentgg</a>
