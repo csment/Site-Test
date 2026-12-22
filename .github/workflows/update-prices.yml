@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-prices
+  cancel-in-progress: true
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -16,28 +20,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Refresh Steam prices
-        run: python3 scripts/update_prices.py
+      # GitHub fires the hourly cron only a few times a day, so each run keeps working
+      # for ~5h40m and refreshes every hour itself; a newer run cancels the old one.
+      - name: Refresh prices every hour
+        timeout-minutes: 345
         env:
           STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
-      - name: Case of the Year prices for /recap-2026/
-        run: python3 scripts/update_recap.py || echo "recap prices failed, keeping the old file"
-        env:
-          STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
-      - name: Add today's point to the value history
-        run: python3 scripts/append_history.py
-      - name: Chart markers from the pool periods
-        run: python3 scripts/build_events.py
-      - name: Extend the "kept every drop" line with this week's prices
-        run: python3 scripts/extend_held.py
-      - name: Commit if changed
         run: |
-          if git diff --quiet data/weekly-drop.json data/recap-cases.json && [ -z "$(git status --porcelain data/history)" ]; then
-            echo "No price changes"
-            exit 0
-          fi
           git config user.name "csment-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weekly-drop.json data/recap-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json data/events.json
-          git commit -m "Update Steam prices $(date -u +%Y-%m-%d)"
-          git push
+          end=$(( $(date +%s) + 340*60 ))
+          while :; do
+            t0=$(date +%s)
+            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
+            python3 scripts/update_prices.py || echo "::warning::update_prices failed"
+            python3 scripts/update_recap.py || echo "recap prices failed, keeping the old file"
+            python3 scripts/append_history.py || echo "::warning::append_history failed"
+            python3 scripts/build_events.py || echo "::warning::build_events failed"
+            python3 scripts/extend_held.py || echo "::warning::extend_held failed"
+            if git diff --quiet data/weekly-drop.json data/recap-cases.json && [ -z "$(git status --porcelain data/history data/events.json)" ]; then
+              echo "No price changes"
+            else
+              git add data/weekly-drop.json data/recap-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json data/events.json
+              git commit -q -m "Update Steam prices $(date -u "+%Y-%m-%d %H:%M")"
+              for i in 1 2 3 4; do git push -q && break; sleep $((i*5)); git pull -q --rebase origin main; done
+            fi
+            next=$(( t0 + 3600 ))
+            [ $next -lt $end ] || break
+            sleep $(( next - $(date +%s) > 0 ? next - $(date +%s) : 0 ))
+          done
