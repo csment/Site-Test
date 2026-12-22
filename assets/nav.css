@@ -22,3 +22,24 @@
 .dd-m .ic svg{width:18px;height:18px}
 .dd-m b{font-size:.92rem}.dd-m small{color:var(--fg-3);font-size:.78rem}
 @media (max-width:900px){.snav{padding:12px 14px}.snav .sep{display:none}.snav h1{order:9;width:100%;margin:8px 0 0}}
+.snav .bur{display:none}
+.dd-m a.mob{display:none}
+.dd.open .dd-m{display:grid}
+@media (max-width:760px){
+  .snav{padding:10px 10px 12px 16px;gap:4px}
+  .snav .lg{font-size:1.55rem;order:1}
+  .snav .brand{order:2;margin-left:8px}
+  .snav .brand .tag{height:32px;padding:0 10px;font-size:.8rem}
+  .snav .lang-sw button{padding:0 8px}
+  .snav .sp{order:3}
+  .snav .lang-sw{order:4;height:36px;margin-left:0}
+  .snav .dd{order:5}
+  .snav h1{order:9;width:100%;margin:10px 0 0;font-size:2rem}
+  .snav>a.mi{display:none}
+  .snav .dd-l,.snav .dd-b>svg:not(.bur){display:none}
+  .snav .bur{display:block}
+  .snav .dd-b{padding:9px 10px}
+  .dd-m{width:min(330px,calc(100vw - 24px));right:-4px}
+  .dd-m a.mob{display:block;padding:12px 10px;font-weight:600;font-size:.92rem;border-top:1px solid var(--line);border-radius:0}
+  .dd:hover .dd-m{display:none}.dd.open .dd-m,.dd:focus-within .dd-m{display:grid}
+}

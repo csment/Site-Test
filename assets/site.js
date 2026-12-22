@@ -173,7 +173,17 @@
       });
   }
 
+  // header menu: tap/click toggles (hover/focus still open it on desktop)
+  function initNav() {
+    document.querySelectorAll('.snav .dd-b').forEach(function (b) {
+      var dd = b.parentNode;
+      b.addEventListener('click', function (e) { e.stopPropagation(); var o = dd.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (!o) b.blur(); });
+    });
+    document.addEventListener('click', function (e) { document.querySelectorAll('.snav .dd.open').forEach(function (dd) { if (!dd.contains(e.target)) { dd.classList.remove('open'); dd.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); } }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.snav .dd.open').forEach(function (dd) { dd.classList.remove('open'); var b = dd.querySelector('.dd-b'); b.setAttribute('aria-expanded', 'false'); b.focus(); }); });
+  }
   function init() {
+    initNav();
     document.querySelectorAll('[data-site-footer]').forEach(renderFooter);
     if (!saved()) showBanner();
     document.addEventListener('click', function (e) {
