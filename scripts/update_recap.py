@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Prices for the "Case of the Year" card on /wrapped-2026/.
+"""Prices for the "Case of the Year" card on /recap-2026/.
 
-Writes data/wrapped-cases.json with, for each case: the current price and its change
+Writes data/recap-cases.json with, for each case: the current price and its change
 over 7 and 30 days. The page reads that file and fills the card.
 
 Current price: Steam Data API live price (lowest Steam listing, same as the Weekly Drop
@@ -10,7 +10,7 @@ Change: from Steam Data API price history when the key works (the history itself
 saved); otherwise from our own daily snapshots of the price we show (kept 400 days in the
 same file).
 
-Run from the repository root:  python3 scripts/update_wrapped.py
+Run from the repository root:  python3 scripts/update_recap.py
 """
 import json
 import os
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update_prices import fetch_live, fetch_prices  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "wrapped-cases.json")
+OUT = os.path.join(ROOT, "data", "recap-cases.json")
 CASES = ["Dreams & Nightmares Case", "Operation Riptide Case"]
 HIST_URL = "https://steamdataapi.com/api/v1/items/{}/history"
 DAY = 86400
