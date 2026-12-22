@@ -90,6 +90,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .apw .a-chart{clip-path:inset(0 0 0 0);transition:clip-path 1.8s cubic-bezier(.45,.05,.35,1) .7s}
 .apw:not(.on) .a-chart{clip-path:inset(0 100% 0 0)}
 @media (prefers-reduced-motion:reduce){.apw *{opacity:1!important;transform:none!important;clip-path:none!important}}
+#market{max-width:1240px}#market .mc{aspect-ratio:1800/728;width:100%;max-height:none;border-radius:18px;background:#1b1c1f}#market .mcw{margin-top:22px}#market .a-head,#market .a-c{display:none}
+#market .a-line path{stroke:#ff4d4d}#market .a-area,#market .a-dot{filter:hue-rotate(-157deg) saturate(1.3)}#market .a-num{filter:grayscale(1) brightness(1.9)}
 .mcw{display:flex;justify-content:center}
 .mc{display:block;aspect-ratio:1920/1322;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--hd));border-radius:22px;overflow:hidden}
 .mcw [class^="a-"]{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
@@ -420,10 +422,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
 </style>
 
-<section class="sec wide" id="market">
+<section class="sec" id="market">
   <div class="kick rv"><b>1</b>Ринок за рік</div>
+  <h2 class="rv">За рік ринок скінів схуд на <span style="color:#ff4d4d">$3.80B</span></h2>
   <div class="mcw rv">
-<svg class="mc" role="img" aria-label="CS2 Market Capitalization Overview: $5,064,972,376, мінус $3.80B (−42.88%) за рік" viewBox="0 0 1920 1322" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg class="mc" role="img" aria-label="CS2 Market Capitalization Overview: $5,064,972,376, мінус $3.80B (−42.88%) за рік" viewBox="60 210 1800 728" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g clip-path="url(#clip0_2766_705)">
 <rect width="1920" height="1322" fill="#0A0B0D"/>
 <path d="M-93 -475H2012V1630H-93V-475Z" fill="url(#pattern0_2766_705)" fill-opacity="0.06" style="mix-blend-mode:plus-lighter"/>
@@ -956,6 +959,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </svg>
 
   </div>
+  <div class="ai-tiles rv"><div class="tile pos"><span class="ghost" aria-hidden="true">26</span><span class="k">Початок 2026 року</span><span class="v">$8.83B<sup>1 січ</sup></span></div><div class="tile pos"><span class="ghost" aria-hidden="true">↑</span><span class="k">Пік 2026 року</span><span class="v">$9.55B<sup>лютий</sup></span></div><div class="tile neg"><span class="ghost" aria-hidden="true">−</span><span class="k">Від піку 2026 року</span><span class="v">−$4.5B<sup>−47%</sup></span></div><div class="tile neg"><span class="ghost" aria-hidden="true">30</span><span class="k">Останній місяць</span><span class="v">−$866M<sup>−14.60%</sup></span></div></div>
 </section>
 
 <section class="sec wide" id="cases">
