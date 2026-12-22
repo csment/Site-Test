@@ -27,6 +27,7 @@ gtag('js',new Date());</script>
 <meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop is worth on average, calculated from Steam Market prices by CSMENT.">
 <meta name="title-en" content="Weekly Drop Index · CSMENT">
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/currency.js"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <title>Weekly Drop Index · CSMENT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -482,6 +483,7 @@ footer a{color:var(--teal-fg)}
   </nav>
   <a class="mi" href="../../methodology/" data-en="How we calculate">Як ми рахуємо</a>
   <a class="mi" href="../../about/" data-en="About">Про нас</a>
+  <div class="lang-sw cur-sw" role="group" aria-label="Валюта" data-en-aria="Currency"><button type="button" data-cur="usd">$</button><button type="button" data-cur="uah">₴</button></div>
   <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
 </header>
 <div class="ptitle">
@@ -566,9 +568,9 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   const box=$('erYears');let year=2018;
   for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.dataset.y=y;b.setAttribute('role','radio');b.addEventListener('click',()=>{year=y;mark();build();play()});box.appendChild(b)}
   function mark(){box.querySelectorAll('button').forEach(b=>{const on=+b.dataset.y===year;b.setAttribute('aria-checked',on);b.classList.toggle('on',on);if(on)box.scrollLeft=Math.max(0,b.offsetLeft-box.clientWidth/2+b.offsetWidth/2)})}
-  const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const money=v=>M(v);
   const rate=()=>EN?0:(+(($('uah')||{}).value)||0);
-  const uah=v=>rate()?'≈ '+Math.round(v*rate()).toLocaleString('uk-UA')+' ₴':'';
+  const uah=v=>'';// the currency switch replaces the second ₴ line
   const weeks=n=>{const pl=n%10===1&&n%100!==11?'тиждень':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'тижні':'тижнів';return n.toLocaleString(LOC)+' '+T(pl,'weeks')};
   const fmtD=d=>new Date(d+'T00:00:00Z').toLocaleDateString(LOC,{month:'short',year:'numeric',timeZone:'UTC'});
   let W=[];// [{d,s,h}] cumulative
@@ -772,8 +774,8 @@ function defaults(){
 defaults();
 const $=id=>document.getElementById(id);
 // Site rule: money is always shown with exactly 2 decimals.
-const fmt=v=>'$'+v.toFixed(2);
-const fmt2=v=>'$'+v.toFixed(2);
+const fmt=v=>M(v);
+const fmt2=v=>M(v);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const img=k=>IMG[k]?`<img src="${esc(IMG[k])}" alt="" loading="lazy">`:'';
 
@@ -879,7 +881,7 @@ function run(){
   const mx=vals.slice(0,k).reduce((a,b)=>a+b,0);
   const rate=EN?0:(+$('uah').value||0);
   $('ev').textContent=fmt(ev);
-  $('evUah').innerHTML=rate?`≈ ${(ev*rate).toFixed(2)} ₴<span>за курсом ${esc(rate)}</span>`:'';
+  $('evUah').innerHTML='';
   $('evNote').textContent=$('netFee').checked?T(`Середня вартість одного Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ціни Steam Market після комісії.`,`What one Weekly Drop is worth on average if you keep the ${k} most valuable of ${N} items. Steam Market prices after the fee.`):T(`Середня вартість одного Weekly Drop, якщо забирати ${k} найдорожчі предмети з ${N}. Ринкові ціни Steam Market без врахування комісії.`,`Average value of one Weekly Drop if you keep the ${k} most valuable of ${N} items. Steam Market prices, before the fee.`);
   $('sMed').textContent=fmt(sorted[ITER>>1]);
   $('sP90').textContent=fmt(sorted[Math.floor(ITER*.9)]);
@@ -890,7 +892,7 @@ function run(){
   $('sPrime').textContent=ev>0?T('~'+Math.round(primeW)+' тиж.','~'+Math.round(primeW)+' weeks'):'—';
   const primeM=Math.round(primeW*7/30.44);
   $('sPrimeS').textContent=ev>0?T('≈ '+primeM+' міс. · Prime 650 ₴','≈ '+primeM+' months · Prime $14.99'):'';
-  $('sYearUah').textContent=rate?'≈ '+Math.round(ev*52*rate).toLocaleString('uk-UA')+' ₴':'';
+  $('sYearUah').textContent='';
   const po=over/ITER;
   $('sOver').textContent=(po*100).toFixed(2)+'%';
   $('sOverS').textContent=po>0?T('приблизно раз на '+Math.round(1/po)+' тиж.','about once every '+Math.round(1/po)+' weeks'):T('не трапляється','never happens');
@@ -961,7 +963,7 @@ pop.innerHTML=`<span class="lp-k">${T('Ціни оновлено','Prices update
 el.addEventListener('click',e=>{e.stopPropagation();el.classList.toggle('open')});document.addEventListener('click',()=>el.classList.remove('open'));
 el.addEventListener('keydown',e=>{if(e.key==='Escape')el.classList.remove('open')});})();
 $('fetchedAt').textContent=T('Ціни станом на '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+(DATA.live?'':' (резервне джерело csgotrader.app)')+' · скінів у пулі: '+DATA.skins.length+', колекцій: '+cols.length+' · зображення: Steam','Prices as of '+DATA.fetched+(DATA.updatedAt?', '+new Date(DATA.updatedAt).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):'')+(DATA.live?'':' (fallback source csgotrader.app)')+' · skins in the pool: '+DATA.skins.length+', collections: '+cols.length+' · images: Steam');
-if(EN){$('uahLbl').hidden=true;$('sYearUah').hidden=true;}
+if(CUR!=='uah'){$('uahLbl').hidden=true}
 setTimeout(run,30);
 }).catch(e=>{document.getElementById('ev').textContent='—';document.getElementById('evNote').textContent=T('Не вдалося завантажити ціни. Онови сторінку пізніше.','Could not load prices. Please refresh later.');});
 </script>
@@ -1017,7 +1019,7 @@ for(let i=DAYS-1;i>=0;i--){v=Math.max(0.12,v*(1+(rnd()-0.53)*0.045));s.push({d:n
 const MON=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
 const fd=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' ’'+String(d.getUTCFullYear()).slice(2);
 const fdy=d=>d.getUTCDate()+' '+MON[d.getUTCMonth()]+' '+d.getUTCFullYear();
-const money=x=>'$'+x.toFixed(2);
+const money=x=>M(x);
 let va=0,vb=0,raf=0,navKey='',geo=null,panning=false;
 const N=()=>series.length;
 function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
@@ -1036,7 +1038,7 @@ function draw(){
   geo={L,R,W};
   const x=i=>L+(W-L-R)*i/(data.length-1),y=v=>PT+(H-PT-B)*(1-(v-ns.lo)/(ns.hi-ns.lo));
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
-  const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">$${t.toFixed(dp)}</text>`}
+  const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">${M(t,CUR==='uah'?0:dp)}</text>`}
   // event lines (under the series)
   vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
   // stack badges that would overlap
@@ -1193,7 +1195,7 @@ function changes(){
   const now=series[series.length-1].v;
   const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
-    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}$${Math.abs(dv).toFixed(2)}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}${M(Math.abs(dv))}<sup>${s}${Math.abs(pc).toFixed(2)}%</sup></span></div>`}).join('');
 }
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});

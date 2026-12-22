@@ -27,6 +27,7 @@ gtag('js',new Date());</script>
 <meta name="description" content="30 старих кейсів з колишнього рідкісного пулу Weekly Drop у CS2 і їхні ціни на Steam Market." data-en-content="30 old cases from the former Weekly Drop rare pool in CS2 and their Steam Market prices.">
 <meta name="title-en" content="Weekly Drop rare pool · CSMENT">
 <script src="../../assets/i18n.js"></script>
+<script src="../../assets/currency.js"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <title>Рідкісний пул Weekly Drop · CSMENT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,6 +363,7 @@ footer a{color:var(--teal-fg)}
   </nav>
   <a class="mi" href="../../methodology/" data-en="How we calculate">Як ми рахуємо</a>
   <a class="mi" href="../../about/" data-en="About">Про нас</a>
+  <div class="lang-sw cur-sw" role="group" aria-label="Валюта" data-en-aria="Currency"><button type="button" data-cur="usd">$</button><button type="button" data-cur="uah">₴</button></div>
   <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
 </header>
 <div class="ptitle">
@@ -391,7 +393,7 @@ footer a{color:var(--teal-fg)}
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-const fmt2=v=>'$'+v.toFixed(2);
+const fmt2=v=>M(v);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 Promise.all([fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/pool.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json())]).then(([D,P,PR])=>{
   const IM=Object.assign({},PR.img||{},D.img||{});
