@@ -43,10 +43,3 @@
   .dd-m a.mob{display:block;padding:12px 10px;font-weight:600;font-size:.92rem;border-top:1px solid var(--line);border-radius:0}
   .dd:hover .dd-m{display:none}.dd.open .dd-m,.dd:focus-within .dd-m{display:grid}
 }
-/* page title under the site header */
-.ptitle{padding:18px 8px 4px;display:grid;gap:8px}
-.ptitle-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ptitle h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.6rem,6vw,4.2rem);line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin:0;position:relative;top:4px}
-.ptitle .brand .tag{height:40px}
-.ptitle p{margin:0;color:var(--fg-3);font-size:1rem;max-width:70ch}
-@media (max-width:760px){.ptitle{padding:12px 4px 0}.ptitle h1{font-size:2.4rem}.ptitle .brand .tag{height:32px;padding:0 10px;font-size:.8rem}.ptitle p{font-size:.9rem}}
