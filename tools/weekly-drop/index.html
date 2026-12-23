@@ -122,11 +122,11 @@ input[type=number]{width:64px;font:600 .9rem var(--f-body);padding:5px 8px;borde
 select{font:500 .9rem var(--f-body);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--ground);color:var(--fg)}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--teal-fg);outline-offset:1px}
 
-.pool-hist{overflow:hidden}
-.ph-wrap{overflow-x:auto}
+.pool-hist{overflow:clip;scroll-margin-top:12px}
 .ph-table{width:100%;border-collapse:collapse;table-layout:fixed}
 .ph-table th{text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);padding:12px 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .ph-table th:nth-child(1){width:18%}.ph-table th:nth-child(2){width:17%}.ph-table th:nth-child(3){width:21%}.ph-table th:nth-child(4){width:26.5%}
+.ph-table th{position:sticky;top:0;z-index:4;background:var(--panel-2)}
 .ph-table td{padding:11px 12px;vertical-align:middle;border-bottom:1px solid var(--line)}
 .ph-table th:first-child,.ph-table td:first-child{padding-left:24px}
 .ph-table th:last-child,.ph-table td:last-child{padding-right:24px}
@@ -149,12 +149,14 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ph-ic span:hover::after,.ph-ic span:focus::after{opacity:1;visibility:visible}
 .ph-rare{font-size:.76rem;font-weight:600;line-height:1.4;color:var(--fg-2)}
 .ph-oth{font-size:.76rem;color:var(--fg-3);line-height:1.4}
-.ph-table tr.ph-more-row td{padding:18px 14px;text-align:center}
 .ph-table tr.era td{padding:22px 24px 14px;font-family:Inter,sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
-.ph-era-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .82rem Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.ph-foot{margin-top:-1px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
+.ph-foot.open{position:sticky;bottom:0;z-index:6;background:var(--panel)}
+.ph-era-btn{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .82rem Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.ph-era-btn[hidden]{display:none}
 .ph-era-btn:hover{border-color:var(--teal-fg)}
-.ph-table tr.csgo[hidden]{display:none}
+.ph-table tr[hidden]{display:none}
 .ph-unk{font-size:.82rem;color:var(--fg-3);line-height:1.4}
 @media (max-width:760px){
   .ph-table thead{display:none}
@@ -674,6 +676,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     <thead><tr><th data-en="Period">Період</th><th data-en="What changed">Що змінилось</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
     <tbody id="phBody"></tbody>
   </table></div>
+  <div class="ph-foot" id="phFoot"></div>
 </section>
 
 <div class="two" hidden><!-- rarity odds + package settings: hidden by request (odds are in the methodology); inputs keep the defaults the calculator reads -->
@@ -992,11 +995,24 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
     </tr>`};
   const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
   const SHOW=5,more=cs2.length-SHOW;
-  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(more>0?`<tr class="ph-more-row"><td colspan="5"><button type="button" class="ph-era-btn" id="phMoreBtn">${T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)')}</button></td></tr>`:'')+(old.length?`<tr class="era"${more>0?' hidden':''}><td colspan="5">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve та архівними гайдами Steam, тому окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes and archived Steam guides, so some dates may be approximate.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
-  const mb=$('phMoreBtn');
-  if(mb)mb.onclick=()=>{document.querySelectorAll('#phBody tr.older,#phBody tr.era').forEach(r=>r.hidden=false);mb.closest('tr').remove()};
-  const btn=$('phEraBtn');
-  if(btn)btn.onclick=()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',open);document.querySelectorAll('#phBody tr.csgo').forEach(r=>r.hidden=!open);btn.textContent=open?T('Сховати періоди CS:GO','Hide CS:GO periods'):T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')};
+  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(old.length?`<tr class="era" hidden><td colspan="5">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve та архівними гайдами Steam, тому окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes and archived Steam guides, so some dates may be approximate.')}</small></td></tr>`+old.map(row).join(''):'');
+  // Three levels: 0 = latest periods, 1 = all CS2, 2 = CS2 + CS:GO. The footer sticks to the screen while open.
+  const min=more>0?0:1,foot=$('phFoot');let lvl=min;
+  foot.innerHTML=`<button type="button" class="ph-era-btn" data-a="more" aria-controls="phBody"></button><button type="button" class="ph-era-btn" data-a="less" aria-controls="phBody"></button>`;
+  const bMore=foot.children[0],bLess=foot.children[1];
+  const draw=()=>{
+    document.querySelectorAll('#phBody tr.older').forEach(r=>r.hidden=lvl<1);
+    document.querySelectorAll('#phBody tr.era,#phBody tr.csgo').forEach(r=>r.hidden=lvl<2);
+    bMore.hidden=lvl===2||(lvl===1&&!old.length);
+    bMore.textContent=lvl===0?T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)'):T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')');
+    bLess.hidden=lvl===min;
+    bLess.textContent=T('Згорнути ↑','Collapse ↑');
+    foot.classList.toggle('open',lvl>min);
+    foot.hidden=bMore.hidden&&bLess.hidden;
+  };
+  bMore.onclick=()=>{const y=scrollY;lvl++;draw();scrollTo({top:y,behavior:'instant'})};
+  bLess.onclick=()=>{lvl=min;draw();const s=$('poolHist');if(s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start',behavior:'instant'});bMore.focus({preventScroll:true})};
+  draw();
   $('poolHist').hidden=false;
 }).catch(()=>{});
 })();
