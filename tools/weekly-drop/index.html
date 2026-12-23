@@ -124,31 +124,30 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 
 .pool-hist{overflow:hidden}
 .ph-wrap{overflow-x:auto}
-.ph-table{width:100%;border-collapse:collapse;min-width:0}
-.ph-table th{text-align:left;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);padding:14px 14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-.ph-table td{padding:16px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+.ph-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.ph-table th{text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);padding:12px 12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ph-table th:nth-child(1){width:18%}.ph-table th:nth-child(2){width:17%}.ph-table th:nth-child(3){width:21%}.ph-table th:nth-child(4){width:26.5%}
+.ph-table td{padding:11px 12px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.ph-table th:first-child,.ph-table td:first-child{padding-left:24px}
+.ph-table th:last-child,.ph-table td:last-child{padding-right:24px}
 .ph-table tr:last-child td{border-bottom:0}
-.ph-table tr.now td{background:linear-gradient(180deg,transparent,rgba(34,209,139,.06))}
+.ph-table tr.now td{background:rgba(34,209,139,.05)}
 .ph-table tr.now td:first-child{box-shadow:inset 3px 0 0 var(--green)}
-.ph-per{min-width:150px}
-.ph-per .d{font-weight:800;font-size:1.05rem;line-height:1.25;white-space:nowrap}
-.ph-per .d small{display:block;color:var(--fg-3);font-weight:600;font-size:.82rem}
-.ph-per .tagnow{display:inline-flex;margin-top:8px;height:22px;align-items:center;padding:0 8px;border-radius:6px;background:var(--teal-bg);color:var(--teal-fg);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.ph-chg{margin-top:10px;display:grid;gap:4px;font-size:.78rem;color:var(--fg-2);line-height:1.3}
-.ph-chg .plus{color:var(--green);font-weight:700}
-.ph-chg .minus{color:var(--red);font-weight:700}
-.ph-tiles{display:grid;grid-template-columns:repeat(5,70px);gap:6px}
-.tile-i{display:grid;align-content:start;justify-items:center;gap:4px;padding:8px 4px 6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:center}
-.tile-i img{width:52px;height:40px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-.tile-i img.case{transform:scale(1.35)}
-.tile-i span{font-size:.66rem;font-weight:600;line-height:1.2;color:var(--fg-2);overflow-wrap:normal}
-.chips{display:flex;flex-wrap:wrap;gap:6px;max-width:200px}
-.ph-sub{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);margin:0 0 6px}
-.ph-sub+.chips{margin-bottom:14px}
-.chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:8px;background:var(--chip);font-size:.8rem;font-weight:600;white-space:nowrap}
-.pool-hist .chip.long{height:auto;min-height:28px;padding:5px 10px;white-space:normal;line-height:1.35}
-.chip.off{background:rgba(255,93,93,.12);color:var(--red)}
-.chip.on{background:var(--teal-bg);color:var(--teal-fg)}
+.ph-per .d{display:flex;align-items:center;gap:7px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.ph-per .d small{color:var(--fg-3);font-weight:500;font-size:.8rem}
+.ph-per .tagnow{display:inline-flex;height:20px;align-items:center;padding:0 7px;border-radius:6px;background:var(--teal-bg);color:var(--teal-fg);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.ph-chg{display:grid;gap:3px;font-size:.8rem;color:var(--fg-2);line-height:1.3}
+.ph-chg .plus{color:var(--green);font-weight:800}
+.ph-chg .minus{color:var(--red);font-weight:800}
+.ph-ic{display:flex;flex-wrap:wrap;gap:4px 1px}
+.ph-ic span{position:relative;width:36px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid transparent;outline:0}
+.ph-ic img{width:32px;height:28px;object-fit:contain}
+.ph-ic img.case{transform:scale(1.3)}
+.ph-ic span.new{border-color:rgba(34,209,139,.6);background:rgba(34,209,139,.09)}
+.ph-ic span::after{content:attr(data-n);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);padding:5px 9px;border-radius:7px;background:#0d0e10;border:1px solid var(--line);color:var(--fg);font-size:.74rem;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;z-index:5}
+.ph-ic span:first-child::after{left:0;transform:none}
+.ph-ic span:hover::after,.ph-ic span:focus::after{opacity:1;visibility:visible}
+.ph-oth{font-size:.76rem;color:var(--fg-3);line-height:1.4}
 .ph-table tr.ph-more-row td{padding:18px 14px;text-align:center}
 .ph-table tr.era td{padding:22px 14px 10px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
@@ -162,10 +161,9 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   .ph-table td{border-bottom:0;padding:10px 16px}
   .ph-table tr{border-bottom:1px solid var(--line);padding:6px 0}
   .ph-table td[data-l]::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--fg-3);margin-bottom:8px}
-  .ph-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .tile-i img{width:100%;height:34px}
-  .tile-i span{font-size:.62rem;overflow-wrap:normal;word-break:normal;hyphens:auto}
-  .chips{max-width:none}
+  .ph-table td:first-child,.ph-table td:last-child{padding-left:16px;padding-right:16px}
+  .ph-table td:empty{display:none}
+  .ph-ic span{width:40px;height:36px}
 }
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .grid-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
@@ -672,7 +670,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
 <section class="panel pool-hist" id="poolHist" hidden>
   <div class="panel-head"><h2 data-en="Weekly Drop pool history">Історія пулу Weekly Drop</h2></div>
   <div class="ph-wrap"><table class="ph-table">
-    <thead><tr><th data-en="Period">Період</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
+    <thead><tr><th data-en="Period">Період</th><th data-en="What changed">Що змінилось</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Also in the package">Також у пакеті</th></tr></thead>
     <tbody id="phBody"></tbody>
   </table></div>
 </section>
@@ -975,22 +973,24 @@ const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
   const img=(n,c)=>IM[n]?`<img src="../../${esc(IM[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
-  const tile=(n,c)=>`<div class="tile-i" title="${esc(n)}">${img(n,c)}<span>${esc(short(n))}</span></div>`;
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
   const row=p=>{
     const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}</div>`}).join('');
-    const rare=p.rare==null?`<span class="chip">${T('Ще не було','Not yet')}</span>`:p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}</span>`;
-    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:`<div class="ph-tiles">${p.collections.map(c=>tile(c,0)).join('')}</div>`;
+    const pv=rows[rows.indexOf(p)+1];
+    const icons=(k,c)=>`<div class="ph-ic">${p[k].map(n=>{const nw=pv&&!(k==='collections'&&pv.collectionsUnknown)&&!pv[k].includes(n);return `<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}"${nw?' class="new"':''}>${img(n,c)}</span>`}).join('')}</div>`;
+    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:icons('collections',0);
+    const oth=(p.extras||[]).map(e=>esc(EN&&e.t_en||e.t)).map(t=>t.length>24?t:t.replace(/ /g,'\u00a0')).join(', ');
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
-      <td class="ph-per"><div class="d">${T('з','from')} ${fd(p.from)}<small>${p.to?T('по ','to ')+fd(p.to):T('дотепер','to date')}</small></div>${p.to?'':`<span class="tagnow">${T('Зараз','Now')}</span>`}${chg?`<div class="ph-chg">${chg}</div>`:''}</td>
-      <td data-l="${T('Кейси і термінали','Cases and terminals')}"><div class="ph-tiles">${p.cases.map(c=>tile(c,1)).join('')}</div></td>
+      <td class="ph-per"><div class="d">${fd(p.from)}${p.to?`<small>– ${fd(p.to)}</small>`:`<span class="tagnow">${T('Зараз','Now')}</span>`}</div></td>
+      <td${chg?` data-l="${T('Що змінилось','What changed')}"><div class="ph-chg">${chg}</div>`:'>'}</td>
+      <td data-l="${T('Кейси і термінали','Cases and terminals')}">${icons('cases',1)}</td>
       <td data-l="${T('Колекції скінів','Skin collections')}">${cols}</td>
-      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${rare}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip${(e.t||'').length>24?' long':''}">${esc(EN&&e.t_en||e.t)}</span>`).join('')}</div>`:''}</td>
+      <td${oth?` data-l="${T('Також у пакеті','Also in the package')}"><div class="ph-oth">${oth}</div>`:'>'}</td>
     </tr>`};
   const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
-  const SHOW=2,more=cs2.length-SHOW;
-  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(more>0?`<tr class="ph-more-row"><td colspan="4"><button type="button" class="ph-era-btn" id="phMoreBtn">${T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)')}</button></td></tr>`:'')+(old.length?`<tr class="era"${more>0?' hidden':''}><td colspan="4">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve та архівними гайдами Steam, тому окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes and archived Steam guides, so some dates may be approximate.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
+  const SHOW=5,more=cs2.length-SHOW;
+  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(more>0?`<tr class="ph-more-row"><td colspan="5"><button type="button" class="ph-era-btn" id="phMoreBtn">${T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)')}</button></td></tr>`:'')+(old.length?`<tr class="era"${more>0?' hidden':''}><td colspan="5">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve та архівними гайдами Steam, тому окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes and archived Steam guides, so some dates may be approximate.')}</small><button type="button" class="ph-era-btn" id="phEraBtn" aria-expanded="false">${T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')')}</button></td></tr>`+old.map(row).join(''):'');
   const mb=$('phMoreBtn');
   if(mb)mb.onclick=()=>{document.querySelectorAll('#phBody tr.older,#phBody tr.era').forEach(r=>r.hidden=false);mb.closest('tr').remove()};
   const btn=$('phEraBtn');

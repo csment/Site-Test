@@ -1444,9 +1444,9 @@
    "rare": true,
    "changes": [
     {
-     "t": "+ CS20 (за даними трекерів, у пул non-prime)",
+     "t": "+ CS20 (у пул non-prime)",
      "src": "community",
-     "t_en": "+ CS20 (into the non-prime pool, per trackers)"
+     "t_en": "+ CS20 (into the non-prime pool)"
     }
    ],
    "extras": [
