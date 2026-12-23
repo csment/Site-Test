@@ -149,7 +149,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .pool-hist .chip.long{height:auto;min-height:28px;padding:5px 10px;white-space:normal;line-height:1.35}
 .chip.off{background:rgba(255,93,93,.12);color:var(--red)}
 .chip.on{background:var(--teal-bg);color:var(--teal-fg)}
-.tr{color:var(--orange);font-weight:800;margin-left:2px}
 .ph-table tr.ph-more-row td{padding:18px 14px;text-align:center}
 .ph-table tr.era td{padding:22px 14px 10px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
@@ -157,7 +156,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ph-era-btn:hover{border-color:var(--teal-fg)}
 .ph-table tr.csgo[hidden]{display:none}
 .ph-unk{font-size:.82rem;color:var(--fg-3);line-height:1.4}
-.ph-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-size:.76rem;color:var(--fg-3)}
 @media (max-width:760px){
   .ph-table thead{display:none}
   .ph-table,.ph-table tbody,.ph-table tr,.ph-table td{display:block;width:100%}
@@ -677,7 +675,6 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
     <thead><tr><th data-en="Period">Період</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
     <tbody id="phBody"></tbody>
   </table></div>
-  <div class="ph-legend"><span><b class="tr">~</b> <span data-en="community tracker data, not announced by Valve">дані трекерів спільноти, Valve не оголошувала</span></span><span data-en="Everything else is confirmed by Valve patch notes">Решта підтверджена патчнотами Valve</span></div>
 </section>
 
 <div class="two" hidden><!-- rarity odds + package settings: hidden by request (odds are in the methodology); inputs keep the defaults the calculator reads -->
@@ -974,24 +971,22 @@ setTimeout(run,30);
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fd=s=>s.split('-').reverse().join('.');
-const tr=src=>src==='community'?`<b class="tr" title="${T('Дані трекерів спільноти','Community tracker data')}">~</b>`:'';
 const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/^Operation /,'').replace(/( Weapon)? Case$/,'').replace(/^CS:GO Weapon( Case)?/,'Weapon Case').replace(/^CS:GO$/,'Weapon Case');
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
   const img=(n,c)=>IM[n]?`<img src="../../${esc(IM[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
-  const tile=(n,c,unsure)=>`<div class="tile-i" title="${esc(n)}">${img(n,c)}<span>${esc(short(n))}${unsure?tr('community'):''}</span></div>`;
+  const tile=(n,c)=>`<div class="tile-i" title="${esc(n)}">${img(n,c)}<span>${esc(short(n))}</span></div>`;
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
   const row=p=>{
-    const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}${tr(c.src)}</div>`}).join('');
-    const unsure=p.casesUnsure||[],cu=p.collectionsUnsure||[];
-    const rare=p.rare==null?`<span class="chip">${T('Ще не було','Not yet')}</span>`:p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}${tr('community')}</span>`;
-    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:`<div class="ph-tiles">${p.collections.map(c=>tile(c,0,cu.includes(c))).join('')}</div>`;
+    const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}</div>`}).join('');
+    const rare=p.rare==null?`<span class="chip">${T('Ще не було','Not yet')}</span>`:p.rare?`<span class="chip on">${T('Увімкнено','On')}</span>`:`<span class="chip off">${T('Вимкнено','Off')}</span>`;
+    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:`<div class="ph-tiles">${p.collections.map(c=>tile(c,0)).join('')}</div>`;
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
       <td class="ph-per"><div class="d">${T('з','from')} ${fd(p.from)}<small>${p.to?T('по ','to ')+fd(p.to):T('дотепер','to date')}</small></div>${p.to?'':`<span class="tagnow">${T('Зараз','Now')}</span>`}${chg?`<div class="ph-chg">${chg}</div>`:''}</td>
-      <td data-l="${T('Кейси і термінали','Cases and terminals')}"><div class="ph-tiles">${p.cases.map(c=>tile(c,1,unsure.includes(c))).join('')}</div></td>
+      <td data-l="${T('Кейси і термінали','Cases and terminals')}"><div class="ph-tiles">${p.cases.map(c=>tile(c,1)).join('')}</div></td>
       <td data-l="${T('Колекції скінів','Skin collections')}">${cols}</td>
-      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${rare}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip${(e.t||'').length>24?' long':''}">${esc(EN&&e.t_en||e.t)}${tr(e.src)}</span>`).join('')}</div>`:''}</td>
+      <td><div class="ph-sub">${T('Рідкісний пул','Rare pool')}</div><div class="chips">${rare}</div>${(p.extras||[]).length?`<div class="ph-sub">${T('Також у пакеті','Also in the package')}</div><div class="chips">${p.extras.map(e=>`<span class="chip${(e.t||'').length>24?' long':''}">${esc(EN&&e.t_en||e.t)}</span>`).join('')}</div>`:''}</td>
     </tr>`};
   const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
   const SHOW=2,more=cs2.length-SHOW;
@@ -1118,7 +1113,6 @@ function draw(){
   // events: tooltip + legend
   const MONF=EN?['January','February','March','April','May','June','July','August','September','October','November','December']:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
   const fdl=e=>e.approx?String(e.dd.getUTCFullYear())+T(' (дата приблизна)',' (approximate date)'):(EN?MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCDate()+', '+e.dd.getUTCFullYear():e.dd.getUTCDate()+' '+MONF[e.dd.getUTCMonth()]+' '+e.dd.getUTCFullYear());
-  const SRC=EN?{valve:'Valve patch notes',mixed:'Partly confirmed by Valve',community:'Community tracker data'}:{valve:'Патчноти Valve',mixed:'Частково підтверджено Valve',community:'Дані трекерів спільноти'};
   function showEv(k){const e=vis[k];if(!e)return;$('chHover').setAttribute('visibility','hidden');tip.classList.add('ev-tip');tip.hidden=false;
     tip.innerHTML=evHtml(e);if(e.cy!=null)showPv(e);
     const tw=tip.offsetWidth,th=tip.offsetHeight;
@@ -1129,17 +1123,16 @@ function draw(){
   // price at the event day, shown on the line like the normal hover
   function showPv(e){const p=data[e.i],pv=$('chPv');pv.hidden=false;pv.innerHTML=`<b>${money(p.v)}</b><span>${fdy(p.d)}</span>`;pv.style.left=e.x+'px';pv.style.top=e.cy+'px';pv.style.transform=''}
   // pool changes use a fixed template: + added / − removed / → moved to the rare pool
-  function evHtml(e){const SRCS=EN?{valve:'Valve',community:'trackers',mixed:'Valve + trackers'}:{valve:'Valve',community:'трекери',mixed:'Valve + трекери'};
-    if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div><i>${SRC[e.src]}</i>`;
+  function evHtml(e){
+    if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div>`;
     const mix=e.kind!=='col'&&e.ch.some(c=>c.col);
     const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):mix?T('Оновлення пулу','Drop pool update'):T('Оновлення пулу кейсів','Case pool update');
-    const one=e.ch.every(c=>c.s===e.ch[0].s);
     const lines=e.ch.map(c=>{let it=(EN&&c.i_en||c.i).map(esc).join(', ');
       if(c.col)it=EN?it+(c.i.length>1?' collections':' Collection'):(c.i.length>1?'колекції ':'колекція ')+it;const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
       const tail=c.k==='>'?` <em>→ Rare Pool</em>`:'';
-      return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span>${one?'':`<small>${SRCS[c.s]}</small>`}</div>`}).join('');
+      return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span></div>`}).join('');
     const nt=(EN?e.n_en:e.n);
-    return `<b>${title}</b><span>${fdl(e)}</span>${lines}${nt?`<div class="nt">${esc(nt)}</div>`:''}<i>${one?SRC[e.ch[0].s]:SRC[e.src]}</i>`}
+    return `<b>${title}</b><span>${fdl(e)}</span>${lines}${nt?`<div class="nt">${esc(nt)}</div>`:''}`}
   function syncList(){document.querySelectorAll('#chEvList button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===evPin?'true':'false'))}
   svg.querySelectorAll('.ev-mk').forEach(m=>{const k=+m.dataset.k;
     m.addEventListener('pointerenter',()=>showEv(k));m.addEventListener('pointerleave',hideEv);

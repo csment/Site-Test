@@ -149,7 +149,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .pool-hist .chip.long{height:auto;min-height:28px;padding:5px 10px;white-space:normal;line-height:1.35}
 .chip.off{background:rgba(255,93,93,.12);color:var(--red)}
 .chip.on{background:var(--teal-bg);color:var(--teal-fg)}
-.tr{color:var(--orange);font-weight:800;margin-left:2px}
 .ph-table tr.era td{padding:22px 14px 10px;font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;letter-spacing:.03em;color:var(--fg-2);text-transform:uppercase}
 .ph-table tr.era td small{display:block;margin-top:4px;font-family:inherit;font-size:.78rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--fg-3)}
 .ph-era-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--fg);font:600 .82rem Inter,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
@@ -375,7 +374,7 @@ footer a{color:var(--teal-fg)}
   <div class="rp-sum">
     <div><b id="rpN">30</b><span data-en="old cases">старих кейсів</span></div>
     <div><b id="rpSum">…</b><span data-en="for one of each on Steam">за всі разом на Steam</span></div>
-    <div><b>17.12.2025</b><span data-en="rare pool switched off (per trackers)">рідкісний пул вимкнено (за даними трекерів)</span></div>
+    <div><b>17.12.2025</b><span data-en="rare pool switched off">рідкісний пул вимкнено</span></div>
   </div>
 </section>
 
@@ -386,7 +385,7 @@ footer a{color:var(--teal-fg)}
   </div>
 </section>
 
-<p class="muted" style="font-size:.82rem;margin:4px 6px 18px;line-height:1.5" data-en="Steam Market prices, lowest current listing, updated every hour. Until 17.12.2025 these cases could drop in the Weekly Drop with a small chance (~1%). Valve never announced the rare pool, so its contents and dates come from community trackers; eSports cases are marked ~ because their presence in the pool is unconfirmed.">Ціни Steam Market, мінімальна ціна лоту зараз, оновлюються щогодини. До 17.12.2025 ці кейси могли випасти з Weekly Drop з невеликим шансом (~1%). Valve рідкісний пул не оголошувала, тому склад і дати взято з трекерів спільноти; кейси eSports позначені ~, бо їхня присутність у пулі не підтверджена.</p>
+<p class="muted" style="font-size:.82rem;margin:4px 6px 18px;line-height:1.5" data-en="Steam Market prices, lowest current listing, updated every hour. Until 17.12.2025 these cases could drop in the Weekly Drop with a small chance (~1%). Valve never officially announced the rare pool, so its contents and dates are compiled from open sources.">Ціни Steam Market, мінімальна ціна лоту зараз, оновлюються щогодини. До 17.12.2025 ці кейси могли випасти з Weekly Drop з невеликим шансом (~1%). Valve рідкісний пул офіційно не оголошувала, тому склад і дати зібрано з відкритих джерел.</p>
 
 <footer data-site-footer></footer>
 </div>
@@ -400,7 +399,7 @@ Promise.all([fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.j
   const rows=Object.keys(P.rareCases||{}).map(n=>{const r=(D.rare||{})[n]||{};return {n,p:r.live??r.d24??r.d7??r.d30,meta:P.rareCases[n]}}).sort((a,b)=>(b.p||0)-(a.p||0));
   $('rpN').textContent=rows.length;
   $('rpSum').textContent=fmt2(rows.reduce((a,r)=>a+(r.p||0),0));
-  $('rareGrid').innerHTML=rows.map(r=>`<div class="card on"><div class="name">${esc(/^CS:GO Weapon/.test(r.n)?r.n:r.n.replace(/ Weapon Case$/,'').replace(/ Case$/,''))}${r.meta.unsure?' <span class="muted" title="'+T('Не підтверджено','Unconfirmed')+'">~</span>':''}</div><div class="pic">${IM[r.n]?`<img src="../../${esc(IM[r.n])}" alt="" loading="lazy">`:''}</div>
+  $('rareGrid').innerHTML=rows.map(r=>`<div class="card on"><div class="name">${esc(/^CS:GO Weapon/.test(r.n)?r.n:r.n.replace(/ Weapon Case$/,'').replace(/ Case$/,''))}</div><div class="pic">${IM[r.n]?`<img src="../../${esc(IM[r.n])}" alt="" loading="lazy">`:''}</div>
     <div class="plabel">${T('Ціна на Steam','Steam price')}</div>
     <div class="row2"><span class="price">${r.p!=null?fmt2(r.p):'—'}</span><span class="pill yr" title="${T('У рідкісному пулі з','In the rare pool since')} ${esc(r.meta.from)}">${T('з','since')} ${r.meta.from.slice(0,4)}</span></div></div>`).join('');
 }).catch(()=>{});
