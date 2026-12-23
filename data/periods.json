@@ -1313,9 +1313,9 @@
    "rare": true,
    "changes": [
     {
-     "t": "CS:GO стає free-to-play, дроп лише для Prime",
+     "t": "CS:GO стає free-to-play",
      "src": "valve",
-     "t_en": "CS:GO goes free-to-play, drops for Prime only"
+     "t_en": "CS:GO goes free-to-play"
     },
     {
      "t": "+ Danger Zone",
@@ -1327,26 +1327,19 @@
      "t_en": "− Glove → rare pool"
     },
     {
-     "t": "− Chroma 3, Gamma 2, Spectrum 2, Horizon → пул non-prime",
-     "src": "community",
-     "t_en": "− Chroma 3, Gamma 2, Spectrum 2, Horizon → non-prime pool"
-    }
-   ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
+     "t": "− Chroma 3, Gamma 2, Spectrum 2, Horizon",
      "src": "community"
     }
    ],
+   "extras": [],
    "show": true,
    "chart": [
     {
      "src": "valve",
      "t": "CS:GO free-to-play",
-     "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу.",
+     "x": "CS:GO стає безкоштовною, усі тодішні гравці отримали Prime.",
      "t_en": "CS:GO goes free-to-play",
-     "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
+     "x_en": "CS:GO becomes free to play; all existing players get Prime."
     }
    ]
   },
@@ -1354,7 +1347,7 @@
    "n": 1023,
    "era": "csgo",
    "from": "2019-03-13",
-   "to": "2019-10-17",
+   "to": "2020-03-30",
    "cases": [
     "Clutch Case",
     "Danger Zone Case",
@@ -1384,13 +1377,7 @@
      "t_en": "− Spectrum → rare pool"
     }
    ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon",
-     "src": "community"
-    }
-   ],
+   "extras": [],
    "show": true,
    "chart": [
     {
@@ -1418,45 +1405,6 @@
      ]
     }
    ]
-  },
-  {
-   "n": 1024,
-   "era": "csgo",
-   "from": "2019-10-18",
-   "to": "2020-03-30",
-   "cases": [
-    "Clutch Case",
-    "Danger Zone Case",
-    "Prisma Case"
-   ],
-   "casesUnsure": [],
-   "collections": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection",
-    "The Bank Collection",
-    "The Dust 2 Collection",
-    "The Italy Collection",
-    "The Lake Collection",
-    "The Safehouse Collection",
-    "The Train Collection"
-   ],
-   "collectionsUnsure": [],
-   "rare": true,
-   "changes": [
-    {
-     "t": "+ CS20 (у пул non-prime)",
-     "src": "community",
-     "t_en": "+ CS20 (into the non-prime pool)"
-    }
-   ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "src": "community"
-    }
-   ],
-   "show": true
   },
   {
    "n": 1025,
@@ -1488,13 +1436,7 @@
      "src": "valve"
     }
    ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "src": "community"
-    }
-   ],
+   "extras": [],
    "show": true,
    "chart": [
     {
@@ -1547,13 +1489,7 @@
      "src": "valve"
     }
    ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "src": "community"
-    }
-   ],
+   "extras": [],
    "show": true,
    "chart": [
     {
@@ -1579,7 +1515,7 @@
    "n": 1027,
    "era": "csgo",
    "from": "2021-05-03",
-   "to": "2021-06-02",
+   "to": "2022-01-19",
    "cases": [
     "Clutch Case",
     "Danger Zone Case",
@@ -1611,13 +1547,7 @@
      "t_en": "− Prisma → rare pool"
     }
    ],
-   "extras": [
-    {
-     "t": "Пул non-prime: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "t_en": "Non-prime pool: Revolver, Chroma 3, Gamma 2, Spectrum 2, Horizon, CS20",
-     "src": "community"
-    }
-   ],
+   "extras": [],
    "show": true,
    "chart": [
     {
@@ -1643,50 +1573,14 @@
        "s": "community"
       }
      ]
-    }
-   ]
-  },
-  {
-   "n": 1028,
-   "era": "csgo",
-   "from": "2021-06-03",
-   "to": "2022-01-19",
-   "cases": [
-    "Clutch Case",
-    "Danger Zone Case",
-    "Prisma 2 Case",
-    "Fracture Case",
-    "Snakebite Case"
-   ],
-   "casesUnsure": [],
-   "collections": [
-    "The 2018 Inferno Collection",
-    "The 2018 Nuke Collection",
-    "The Bank Collection",
-    "The Dust 2 Collection",
-    "The Italy Collection",
-    "The Lake Collection",
-    "The Safehouse Collection",
-    "The Train Collection"
-   ],
-   "collectionsUnsure": [],
-   "rare": true,
-   "changes": [
+    },
     {
-     "t": "Пул non-prime прибрано, його кейси → рідкісний пул",
-     "src": "valve",
-     "t_en": "Non-prime pool removed, its cases → rare pool"
-    }
-   ],
-   "extras": [],
-   "show": true,
-   "chart": [
-    {
+     "d": "2021-06-04",
      "src": "valve",
      "t": "Кінець дропу для non-prime",
-     "x": "Дропи для non-prime гравців припинено, non-prime пул кейсів прибрано (його кейси перейшли в рідкісний пул).",
+     "x": "Гравці без Prime більше не отримують дроп.",
      "t_en": "Drops end for non-prime",
-     "x_en": "Drops for non-prime players stop; the non-prime case pool is removed (its cases move to the rare pool)."
+     "x_en": "Players without Prime no longer get drops."
     }
    ]
   },
