@@ -65,6 +65,7 @@
     + '.sf .sf-mail{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;margin-top:14px;border-radius:14px;background:#0f3a31;border:1px solid rgba(54,227,178,.3);color:#36e3b2;font-weight:700;text-decoration:none;max-width:100%;overflow-wrap:anywhere}'
     + '.sf .sf-mail svg{width:20px;height:20px;flex:none}'
     + '.sf .sf-legal{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;font-size:.82rem;color:rgba(255,255,255,.48)}'
+    + '.sf .sf-legal p{flex:0 0 100%;max-width:none;margin:0;font-size:inherit;line-height:1.55;color:inherit}'
     + '.sf .sf-legal a{color:rgba(255,255,255,.72);text-decoration:none}'
     + '.sf .sf-legal a:hover{color:#36e3b2}'
     + '.sf a:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}'
@@ -82,7 +83,7 @@
       + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'recap-2026/">CS2 Recap 2026</a></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li><li><a href="' + ROOT + 'about/' + (en() ? '?lang=en' : '') + '">' + T('Про CSMENT', 'About CSMENT') + '</a></li></ul></div>'
       + '<div><h3>' + T('Співпраця та реклама', 'Partnerships and ads') + '</h3><p>' + T('Інтеграції, банери на сайті, спільні проєкти.', 'Sponsored content, site banners, joint projects.') + '</p>'
       + '<a class="sf-mail" href="mailto:' + MAIL + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>' + MAIL + '</a></div>'
-      + '</div><div class="sf-legal"><span>© 2026 CSMENT. ' + T('Не є фінансовою порадою. Ціни: Steam Market. Не повʼязаний з Valve Corporation.', 'Not financial advice. Prices: Steam Market. Not affiliated with Valve Corporation.') + '</span>'
+      + '</div><div class="sf-legal"><p>' + T('Усі кейси, предмети та їхні зображення належать Valve Corporation; CSMENT не повʼязаний з Valve. Цифри є оцінками, а не фінансовою порадою: минулі результати не гарантують майбутніх. Ціни: Steam Market, дані Steam Data API.', 'All cases, items and their images are the property of Valve Corporation; CSMENT is not affiliated with Valve. The numbers are estimates, not financial advice: past performance does not guarantee future results. Prices: Steam Market, data by Steam Data API.') + '</p><span>© 2026 CSMENT</span>'
       + '<span><a href="' + ROOT + 'privacy/' + (en() ? '?lang=en' : '') + '">' + T('Конфіденційність', 'Privacy') + '</a> · <a href="#" data-consent-open>Cookie</a></span></div>';
   }
 
