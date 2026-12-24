@@ -902,7 +902,7 @@ function run(){
   const tot=contrib.c+contrib.s+contrib.g||1;
   const parts=[[T('Кейси','Cases'),contrib.c,'var(--green)'],[T('Скіни','Skins'),contrib.s,'var(--yellow)'],[T('Графіті','Graffiti'),contrib.g,'var(--pink)']];
   const shown=parts.filter(p=>p[1]/tot>=0.005);
-  $('mixBar').innerHTML=shown.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}">${w>=8?w.toFixed(1)+'%':''}</div>`:''}).join('');
+  $('mixBar').innerHTML=shown.map(([n,v,c])=>{const w=v/tot*100;return w>0.05?`<div style="width:${w.toFixed(2)}%;background:${c}${w<8?';padding:0':''}">${w>=8?w.toFixed(1)+'%':''}</div>`:''}).join('');
   $('mixLegend').innerHTML=shown.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
 }
 function renderCases(){
