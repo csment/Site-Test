@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_history import GRAFFITI, OUT, PICK, RARITY_W, SLOTS, WEARS, ev_top_k, net  # noqa: E402
+from build_history import OUT, RARITY_W, WEARS, net, package_ev  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRICES = os.path.join(ROOT, "data", "weekly-drop.json")
@@ -40,7 +40,7 @@ def wear_price(s, wear):
     return 0
 
 
-def today_ev(data, pool):
+def today_ev(data, pool, day):
     cv = [net(price(data["containers"].get(c)) or 0) for c in pool["cases"]]
     cp = [1 / len(cv)] * len(cv)
     cols = pool["collections"]
@@ -59,15 +59,14 @@ def today_ev(data, pool):
                         continue
                     sv.append(net(wear_price(s, wear)))
                     sp.append((1 / len(cols)) * (RARITY_W[r] / rw) * (1 / len(inr)) * (ov / span))
-    slots = [(cv, cp)] * SLOTS["case"] + [(sv, sp)] * SLOTS["skin"] + [([net(GRAFFITI)], [1.0])] * SLOTS["graffiti"]
-    return ev_top_k(slots, PICK)
+    return package_ev(cv, cp, sv, sp, day)
 
 
 def main():
     data = json.load(open(PRICES, encoding="utf-8"))
     pool = json.load(open(POOL, encoding="utf-8"))
-    ev = round(today_ev(data, pool), 4)
     day = dt.datetime.strptime(data["fetched"], "%d.%m.%Y").date().isoformat()
+    ev = round(today_ev(data, pool, day), 4)
     hist = {"start": day, "points": []}
     if os.path.exists(OUT):
         hist = json.load(open(OUT, encoding="utf-8"))

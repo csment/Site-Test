@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_history import GRAFFITI, PICK, RARITY_W, SLOTS, WEARS, ev_top_k, net  # noqa: E402
+from build_history import RARITY_W, WEARS, net, package_ev  # noqa: E402
 from update_prices import fetch_prices  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -91,8 +91,7 @@ def make_model(steam, meta):
                 sv.append(v)
                 sp.append(q / len(cols))
         cp = [1 / len(cases)] * len(cases)
-        slots = [(cases, cp)] * SLOTS["case"] + [(sv, sp)] * SLOTS["skin"] + [([net(GRAFFITI)], [1.0])] * SLOTS["graffiti"]
-        return ev_top_k(slots, PICK)
+        return package_ev(cases, cp, sv, sp, p["from"])
 
     return ev
 

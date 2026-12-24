@@ -690,14 +690,14 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
 <section class="panel" hidden><!-- package settings: hidden by request, inputs keep the defaults the calculator reads -->
     <div class="panel-head"><h2 data-en="Package settings">Налаштування пакета</h2><button type="button" id="resetBtn" data-en="Reset all">Скинути все</button></div>
     <div class="panel-body settings">
-      <p class="hint" data-en="How many of the 4 slots each type takes. Valve does not publish the exact split, so the default is the typical package: 1 case, 2 skins and 1 graffiti.">Скільки слотів із 4 займає кожен тип. Valve не публікує точний розподіл, тому за замовчуванням стоїть типовий пакет: 1 кейс, 2 скіни і 1 графіті.</p>
+      <p class="hint" data-en="A package has 1 case, 1 skin, 1 graffiti and a third item that varies: a second skin in about 1 of 4 packages.">У пакеті 1 кейс, 1 скін, 1 графіті і змінний третій предмет: другий скін приблизно в 1 з 4 пакетів.</p>
       <div class="steppers">
         <div class="stepper"><label for="nCase" data-en="Cases">Кейси</label><input type="number" id="nCase" min="0" max="4" step="1" value="1"></div>
-        <div class="stepper"><label for="nSkin" data-en="Skins">Скіни</label><input type="number" id="nSkin" min="0" max="4" step="1" value="2"></div>
+        <div class="stepper"><label for="nSkin" data-en="Skins">Скіни</label><input type="number" id="nSkin" min="0" max="3" step="1" value="1"></div>
         <div class="stepper"><label for="nGraf" data-en="Graffiti">Графіті</label><input type="number" id="nGraf" min="0" max="4" step="1" value="1"></div>
         <div class="stepper"><label for="nPick" data-en="You keep">Забираєш</label><input type="number" id="nPick" min="1" max="4" step="1" value="2"></div>
       </div>
-      <p class="warn" id="slotWarn" hidden data-en="Slots must add up to 4.">Сума слотів має дорівнювати 4.</p>
+      <p class="warn" id="slotWarn" hidden data-en="Fixed slots must add up to 3.">Сума постійних слотів має дорівнювати 3.</p>
       <div class="opts">
         <label for="priceType"><span data-en="Price">Ціна</span> <select id="priceType"><option value="live" data-en="Live: lowest Steam listing">Зараз: мінімальна ціна Steam</option><option value="d24" data-en="24-hour average">Середня за 24 год</option><option value="d7" data-en="7-day average">Середня за 7 днів</option><option value="d30" data-en="30-day average">Середня за 30 днів</option></select></label>
         <label class="switch" for="netFee"><input type="checkbox" id="netFee"> <span data-en="Minus Steam fee">Мінус комісія Steam</span></label>
@@ -742,7 +742,7 @@ document.getElementById('faqPool').textContent=T(`Кейси: ${c.cases.join(', 
   <div class="notes-grid">
     <div><h3 data-en="Prices">Ціни</h3><p data-en="Lowest listing price on the Steam Community Market in USD, without the Steam fee. Updated hourly, data by Steam Data API.">Мінімальна ціна лоту на Steam Community Market у USD, без комісії Steam. Оновлюємо щогодини, дані Steam Data API.</p></div>
     <div><h3 data-en="Drop pool">Пул дропу</h3><p data-en="Cases and collections come from the periods table above. Sources: Valve updates, <a href=&quot;https://steamdb.com/en/skins/cs2/drop-pool&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>SteamDB</a>, <a href=&quot;https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>cs2central</a>, <a href=&quot;https://skin.land/blog/cs2-rare-drop-pool-explained/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>skin.land</a>. The old rare pool (~1%) is not included: it was switched off on 17 December 2025.">Кейси й колекції беремо з таблиці періодів вище. Джерела: оновлення Valve, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, <a href="https://cs2central.gg/blog/cs2-rare-cases-removed-from-drops/" target="_blank" rel="noopener">cs2central</a>, <a href="https://skin.land/blog/cs2-rare-drop-pool-explained/" target="_blank" rel="noopener">skin.land</a>. Старий рідкісний пул (~1%) не враховано: його вимкнули 17 грудня 2025.</p></div>
-    <div><h3 data-en="Odds">Шанси</h3><p data-en="Valve does not publish drop odds. Case weights, package makeup and rarity odds are community estimates. Wear is assumed uniform within each skin&#39;s float range.">Valve не публікує шанси дропу. Ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Зношення вважаємо рівномірним у межах float кожного скіна.</p></div>
+    <div><h3 data-en="Odds">Шанси</h3><p data-en="Valve does not publish drop odds. Case weights, package makeup and rarity odds are community estimates. The makeup comes from 254 real drops: a second skin shows up in about 1 of 3 packages, and in 1 of 4 since September 23, 2026. Wear is assumed uniform within each skin&#39;s float range.">Valve не публікує шанси дропу. Ваги кейсів, склад пакета і шанси рідкісності є оцінками спільноти. Склад пораховано за 254 реальними дропами: другий скін трапляється приблизно в 1 з 3 пакетів, а з 23.09.2026 в 1 з 4. Зношення вважаємо рівномірним у межах float кожного скіна.</p></div>
     <div><h3 data-en="Important">Важливо</h3><p data-en="All cases, items and their images are the property of Valve Corporation; CSMENT is not affiliated with Valve. The numbers are estimates, not financial advice: past performance does not guarantee future results.">Усі кейси, предмети та їхні зображення належать Valve Corporation; CSMENT не повʼязаний з Valve. Цифри є оцінками, а не фінансовою порадою: минулі результати не гарантують майбутніх.</p></div>
   </div>
   <p class="notes-upd" id="fetchedAt"></p>
@@ -845,9 +845,12 @@ function draw(c,r){r*=c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=
 
 let timer=null;
 function schedule(ms){clearTimeout(timer);timer=setTimeout(run,ms||120)}
+// The third item varies. SKIN2: how often it is a second skin (same as second_skin_share in
+// scripts/build_history.py); graffiti is as likely, the rest can't be sold.
+const SKIN2=.25;
 function run(){
   const nC=+$('nCase').value|0,nS=+$('nSkin').value|0,nG=+$('nGraf').value|0;let k=+$('nPick').value|0;
-  const N=nC+nS+nG;$('slotWarn').hidden=(N===4);
+  const N=nC+nS+nG+1;$('slotWarn').hidden=(N===4);
   if(N<1)return;k=Math.max(1,Math.min(k,N));
   const g=net(+$('grafPrice').value||0);
   const D=build();
@@ -863,6 +866,7 @@ function run(){
     for(let i=0;i<nC;i++){slot[n]=D.cv[draw(cc,rnd())];typ[n++]='c'}
     for(let i=0;i<nS;i++){slot[n]=D.sv[draw(sc,rnd())];typ[n++]='s'}
     for(let i=0;i<nG;i++){slot[n]=g;typ[n++]='g'}
+    if(sc&&rnd()<SKIN2){slot[n]=D.sv[draw(sc,rnd())];typ[n++]='s'}else{slot[n]=g;typ[n++]='g'}
     idx.sort((a,b)=>slot[b]-slot[a]);
     let t=0;for(let j=0;j<k;j++){t+=slot[idx[j]];contrib[typ[idx[j]]]+=slot[idx[j]]}
     res[it]=t;if(t>1)over++;
@@ -870,12 +874,12 @@ function run(){
   // Headline value: exact expectation of the k most valuable slots (same formula as the daily
   // history in scripts/build_history.py ev_top_k), so the big number matches the chart.
   // The simulation above still drives the distribution stats (chance over $1, case/skin shares).
-  const ev=evTopK([...Array(nC).fill([D.cv,D.cp]),...Array(nS).fill([D.sv,D.sp]),...Array(nG).fill([[g],[1]])],k);
+  const ev=evTopK([...Array(nC).fill([D.cv,D.cp]),...Array(nS).fill([D.sv,D.sp]),...Array(nG).fill([[g],[1]]),[[...D.sv,g],[...D.sp.map(p=>p*SKIN2),1-SKIN2]]],k);
   const sorted=Float64Array.from(res).sort();
   const evCase=D.cv.reduce((a,v,i)=>a+v*D.cp[i],0),evSkin=D.sv.reduce((a,v,i)=>a+v*D.sp[i],0);
-  const rand=(nC*evCase+nS*evSkin+nG*g)*k/N;
+  const rand=(nC*evCase+(nS+SKIN2)*evSkin+(nG+SKIN2)*g)*k/N;
   const maxSkin=Math.max(0,...D.sv),maxCase=Math.max(0,...D.cv);
-  const vals=[...Array(nC).fill(maxCase),...Array(nS).fill(maxSkin),...Array(nG).fill(g)].sort((a,b)=>b-a);
+  const vals=[...Array(nC).fill(maxCase),...Array(nS+1).fill(maxSkin),...Array(nG).fill(g)].sort((a,b)=>b-a);
   const mx=vals.slice(0,k).reduce((a,b)=>a+b,0);
   const rate=EN?0:(+$('uah').value||0);
   $('ev').textContent=fmt(ev);
@@ -933,7 +937,7 @@ function renderTop(meta,nS){
   const top=[...meta].sort((a,b)=>b.v-a.v).slice(0,5);
   // background silhouette of the most valuable skin in the pool (Максимум tile)
   if(top[0]&&IMG[top[0].s.name]){const g=$('gMax');if(g)g.style.setProperty('--m',`url("${IMG[top[0].s.name]}")`)}
-  $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS);const once=pw>0?Math.round(1/pw):Infinity;
+  $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS)*(1-m.p*SKIN2);const once=pw>0?Math.round(1/pw):Infinity;
     return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
     <div class="img">${img(m.s.name)}</div>
     <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>${T('раз на','once per')} <b>${isFinite(once)?once.toLocaleString(LOC):'—'}</b> ${T('тиж.','wks')}</span></div></div>`}).join('');
