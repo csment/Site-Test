@@ -1,9 +1,14 @@
 name: Update prices
 
+# GitHub fires the cron only a few times a day, so every run starts the next one an hour
+# later (job "next"). The cron is a backup that restarts the chain if it ever breaks.
 on:
   schedule:
-    - cron: "17 * * * *" # every hour (live Steam prices); csgotrader averages change once a day
+    - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/update-prices.yml]
 
 permissions:
   contents: write
@@ -15,37 +20,55 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      started: ${{ steps.clock.outputs.started }}
     steps:
+      - id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # GitHub fires the hourly cron only a few times a day, so each run keeps working
-      # for ~5h40m and refreshes every hour itself; a newer run cancels the old one.
-      - name: Refresh prices every hour
-        timeout-minutes: 345
+      - name: Refresh prices
         env:
           STEAMDATA_API_KEY: ${{ secrets.STEAMDATA_API_KEY }}
         run: |
           git config user.name "csment-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          end=$(( $(date +%s) + 340*60 ))
-          while :; do
-            t0=$(date +%s)
-            git pull -q --rebase origin main || { git rebase --abort 2>/dev/null; git reset -q --hard origin/main; }
-            python3 scripts/update_prices.py || echo "::warning::update_prices failed"
-            python3 scripts/update_recap.py || echo "recap prices failed, keeping the old file"
-            python3 scripts/append_history.py || echo "::warning::append_history failed"
-            python3 scripts/build_events.py || echo "::warning::build_events failed"
-            python3 scripts/extend_held.py || echo "::warning::extend_held failed"
-            if git diff --quiet data/weekly-drop.json data/recap-cases.json && [ -z "$(git status --porcelain data/history data/events.json)" ]; then
-              echo "No price changes"
-            else
-              git add data/weekly-drop.json data/recap-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json data/events.json
-              git commit -q -m "Update Steam prices $(date -u "+%Y-%m-%d %H:%M")"
-              for i in 1 2 3 4; do git push -q && break; sleep $((i*5)); git pull -q --rebase origin main; done
-            fi
-            next=$(( t0 + 3600 ))
-            [ $next -lt $end ] || break
-            sleep $(( next - $(date +%s) > 0 ? next - $(date +%s) : 0 ))
-          done
+          python3 scripts/update_prices.py || echo "::warning::update_prices failed"
+          python3 scripts/update_recap.py || echo "recap prices failed, keeping the old file"
+          python3 scripts/append_history.py || echo "::warning::append_history failed"
+          python3 scripts/build_events.py || echo "::warning::build_events failed"
+          python3 scripts/extend_held.py || echo "::warning::extend_held failed"
+          if git diff --quiet data/weekly-drop.json data/recap-cases.json && [ -z "$(git status --porcelain data/history data/events.json)" ]; then
+            echo "No price changes"
+          else
+            git add data/weekly-drop.json data/recap-cases.json data/history/weekly-drop.json data/history/weekly-drop-held-series.json data/events.json
+            git commit -q -m "Update Steam prices $(date -u "+%Y-%m-%d %H:%M")"
+            for i in 1 2 3 4; do git push -q && break; sleep $((i*5)); git pull -q --rebase origin main; done
+          fi
+
+  # The "hourly" environment has a wait timer (Settings > Environments), and waiting there uses
+  # no runner. Without the timer this job sleeps out the hour itself, so it can never spin.
+  next:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    environment: hourly
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next refresh an hour after this one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.update.outputs.started }}
+        run: |
+          now=$(date +%s)
+          left=$(( ${STARTED:-$now} + 3590 - now ))
+          [ $left -le 0 ] || sleep $left
+          for i in 1 2 3 4 5; do gh workflow run update-prices.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0; sleep $((i*10)); done
+          exit 1
