@@ -64,7 +64,7 @@ h1,h2,p{margin:0}
 footer{font-size:.82rem;color:var(--fg-3);padding:0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--teal-fg)}
 
-/* home: first screen with the live number, recap + year picker, channels */
+/* home: first screen with the live number, channels */
 .hh{overflow:hidden;height:540px;background:linear-gradient(180deg,#1c1c1e,#101a16)}
 .hh-in{position:relative;z-index:3;display:grid;gap:16px;padding:46px 42px 0;width:max-content;max-width:100%}
 .hh h1{font:700 clamp(2.5rem,5.4vw,4.3rem)/1.06 var(--f-display);text-transform:uppercase}
@@ -75,28 +75,21 @@ footer a{color:var(--teal-fg)}
 .hh-note b{font-weight:700}.hh-note .dn{color:#ff6b6b}.hh-note .up{color:var(--green)}
 .hh-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;background:var(--green);color:#06281b;font-weight:800;text-decoration:none;width:max-content;margin-top:4px;transition:background .15s}
 .hh-btn:hover{background:#3df0a6}.hh-btn svg{transition:transform .15s}.hh-btn:hover svg{transform:translateX(3px)}
-.hh-btn:focus-visible,.h2c a:focus-visible,.hs a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+.hh-btn:focus-visible,a.hr:focus-visible,.hs a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hh-art{position:absolute;right:22px;bottom:0;height:430px;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
 .hh-ch{position:absolute;left:0;right:0;bottom:0;width:100%;height:290px;z-index:1}
-.h2c{display:grid;grid-template-columns:7fr 5fr;gap:22px}
-.hr{display:block;aspect-ratio:1200/640;overflow:hidden;text-decoration:none;color:#f3f5f4;border-color:rgba(255,77,77,.28)}
+.hr{display:block;aspect-ratio:1208/460;overflow:hidden;text-decoration:none;color:#f3f5f4;border-color:rgba(255,77,77,.28)}
 .hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.hr:hover img{transform:scale(1.03)}.hr:hover{border-color:rgba(255,77,77,.6)}
-.hr-t{position:absolute;left:7%;bottom:9%;display:grid;gap:8px;font:800 clamp(.92rem,1.75vw,1.4rem)/1.3 Unbounded,var(--f-body)}
+.hr-t{position:absolute;left:6.4%;bottom:10%;display:grid;gap:8px;font:800 clamp(1rem,1.85vw,1.6rem)/1.3 Unbounded,var(--f-body)}
 .hr-t b{font-size:1.65em;line-height:1.1;font-weight:800}.hr-t i{font-style:normal;color:#ff4d4d}
-.hy h2{font:700 1.5rem/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
-.hy{padding:30px;display:grid;align-content:center}.hy p{color:var(--fg-2);margin:8px 0 18px;font-size:.95rem}
-.hy-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.hy-g a{font-weight:800;text-align:center;padding:11px 0;border-radius:11px;background:var(--chip);color:var(--fg);text-decoration:none;transition:background .15s,color .15s}
-.hy-g a:hover,.hy-g a:focus-visible{background:var(--teal-bg);color:var(--teal-fg);outline:none}
-.hy-g a:last-child:nth-child(4n+1){grid-column:1/-1}
 .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .hs a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:1px 14px;align-items:center;padding:18px 20px;color:inherit;text-decoration:none}
 .hs a:hover{border-color:rgba(54,227,178,.45)}
 .hs i{grid-row:span 2;width:46px;height:46px;border-radius:13px;background:var(--teal-bg);color:var(--teal-fg);display:grid;place-items:center}.hs svg{width:22px;height:22px}
 .hs b{font-size:1.05rem;align-self:end}.hs span{font-size:.86rem;color:var(--fg-3);align-self:start}
 @media (max-width:1100px){.hh-art{height:360px;right:-30px}}
-@media (max-width:860px){.hh{height:auto;padding-bottom:310px}.hh-in{padding:32px 26px 0}.hh-art{height:290px;right:50%;transform:translateX(50%)}.hh-ch{height:200px}.h2c{grid-template-columns:minmax(0,1fr)}.hs{grid-template-columns:minmax(0,1fr);gap:12px}.hr-t{font-size:clamp(.8rem,3.2vw,1.4rem)}}
-@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{height:262px}.hh-btn{width:100%;justify-content:center}.hy{padding:24px 20px}}
+@media (max-width:860px){.hh{height:auto;padding-bottom:310px}.hh-in{padding:32px 26px 0}.hh-art{height:290px;right:50%;transform:translateX(50%)}.hh-ch{height:200px}.hr{aspect-ratio:1200/640}.hs{grid-template-columns:minmax(0,1fr);gap:12px}.hr-t{font-size:clamp(.8rem,3.2vw,1.4rem)}}
+@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{height:262px}.hh-btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.hr img,.hh-btn svg{transition:none}}
 </style>
 <link rel="stylesheet" href="./assets/nav.css">
@@ -134,10 +127,7 @@ footer a{color:var(--teal-fg)}
 
 <aside class="pl-box" data-place="home-banner" aria-label="Партнерський блок" data-en-aria="Partner block"></aside>
 
-<div class="h2c">
-  <a class="panel hr" href="recap-2026/"><img src="assets/img/home-recap.webp" alt="" loading="lazy"><span class="hr-t"><b>CS2 Recap</b><span data-en="The year that tried<br>to <i>break</i> the market">Рік, що намагався<br><i>зламати</i> ринок</span></span></a>
-  <section class="panel hy"><h2 data-en="Playing since?">З якого року граєш?</h2><p data-en="See what one drop a week added up to">Покажемо, скільки набігло з одного дропу на тиждень</p><div class="hy-g" id="hYrs"></div></section>
-</div>
+<a class="panel hr" href="recap-2026/"><picture><source media="(max-width:860px)" srcset="assets/img/home-recap.webp"><img src="assets/img/home-recap-wide.webp" alt=""></picture><span class="hr-t"><b>CS2 Recap</b><span data-en="The year that tried<br>to <i>break</i> the market">Рік, що намагався<br><i>зламати</i> ринок</span></span></a>
 
 <div class="hs">
   <a class="panel" href="https://t.me/csmentgg" target="_blank" rel="noopener"><i><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></i><b>Telegram</b><span data-en="Market news and analysis (in Ukrainian)">Новини та аналітика ринку</span></a>
@@ -156,16 +146,13 @@ get('data/history/weekly-drop.json').then(H=>{
   const P=H.points,last=P[P.length-1],ago=P[P.length-366];
   $('hNum').textContent=M(last.ev);
   if(ago){const c=(last.ev/ago.ev-1)*100;$('hYear').innerHTML='<b class="'+(c<0?'dn':'up')+'">'+(c<0?'−':'+')+Math.abs(c).toFixed(1)+'%</b> '+T('за рік','in a year')}
-  const y0=+P[0].d.slice(0,4),y1=+last.d.slice(0,4);let h='';
-  for(let y=y0;y<=y1;y++)h+='<a href="tools/weekly-drop/?year='+y+'">'+y+'</a>';
-  $('hYrs').innerHTML=h;
   const V=P.filter(p=>p.era!=='csgo').map(p=>p.ev),mx=Math.max(...V),s=$('hCh');
   const draw=()=>{const W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
     const y=v=>Hh-6-(Hh-16)*Math.pow(v/mx,.72),d='M'+V.map((v,i)=>(i*W/(V.length-1)).toFixed(1)+','+y(v).toFixed(1)).join('L');
     s.setAttribute('viewBox','0 0 '+W+' '+Hh);
     s.innerHTML='<defs><linearGradient id="hG" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#22d18b" stop-opacity=".45"/><stop offset="1" stop-color="#22d18b" stop-opacity=".04"/></linearGradient></defs><path d="'+d+'L'+W+','+Hh+'L0,'+Hh+'Z" fill="url(#hG)"/><path d="'+d+'" fill="none" stroke="#22d18b" stroke-width="2.2" stroke-linejoin="round"/>'};
   draw();addEventListener('resize',draw);
-}).catch(()=>{$('hNum').parentNode.hidden=true;document.querySelector('.hy').hidden=true});
+}).catch(()=>{$('hNum').parentNode.hidden=true});
 })();
 </script>
 <script src="assets/site.js" data-root="./" defer></script>
