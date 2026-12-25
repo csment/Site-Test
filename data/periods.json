@@ -5,7 +5,7 @@
    "n": 1000,
    "era": "csgo",
    "from": "2013-08-14",
-   "to": "2013-11-07",
+   "to": "2013-09-18",
    "cases": [
     "CS:GO Weapon Case",
     "eSports 2013 Case"
@@ -30,6 +30,30 @@
    "collectionsUnknown": true
   },
   {
+   "n": 1035,
+   "era": "csgo",
+   "from": "2013-09-19",
+   "to": "2013-11-07",
+   "cases": [
+    "CS:GO Weapon Case",
+    "eSports 2013 Case",
+    "Operation Bravo Case"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": null,
+   "changes": [
+    {
+     "t": "+ Operation Bravo",
+     "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
    "n": 1001,
    "era": "csgo",
    "from": "2013-11-08",
@@ -37,7 +61,8 @@
    "cases": [
     "CS:GO Weapon Case",
     "eSports 2013 Case",
-    "CS:GO Weapon Case 2"
+    "CS:GO Weapon Case 2",
+    "Operation Bravo Case"
    ],
    "casesUnsure": [],
    "collections": [],
@@ -60,7 +85,8 @@
    "to": "2013-12-17",
    "cases": [
     "eSports 2013 Case",
-    "CS:GO Weapon Case 2"
+    "CS:GO Weapon Case 2",
+    "Operation Bravo Case"
    ],
    "casesUnsure": [],
    "collections": [],
@@ -81,11 +107,12 @@
    "n": 1003,
    "era": "csgo",
    "from": "2013-12-18",
-   "to": "2014-02-11",
+   "to": "2014-02-04",
    "cases": [
     "CS:GO Weapon Case 2",
     "Winter Offensive Weapon Case",
-    "eSports 2013 Winter Case"
+    "eSports 2013 Winter Case",
+    "Operation Bravo Case"
    ],
    "casesUnsure": [],
    "collections": [],
@@ -99,6 +126,31 @@
     {
      "t": "− eSports 2013",
      "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "collectionsUnknown": true
+  },
+  {
+   "n": 1036,
+   "era": "csgo",
+   "from": "2014-02-05",
+   "to": "2014-02-11",
+   "cases": [
+    "CS:GO Weapon Case 2",
+    "Winter Offensive Weapon Case",
+    "eSports 2013 Winter Case"
+   ],
+   "casesUnsure": [],
+   "collections": [],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "− Operation Bravo → рідкісний пул",
+     "src": "community",
+     "t_en": "− Operation Bravo → rare pool"
     }
    ],
    "extras": [],
@@ -2532,6 +2584,7 @@
   "Prisma Case": "assets/img/c_dbf3c869.webp",
   "CS20 Case": "assets/img/c_35026f0e.webp",
   "Prisma 2 Case": "assets/img/c_310ebd29.webp",
-  "The Mirage Collection": "assets/img/set_mirage.png"
+  "The Mirage Collection": "assets/img/set_mirage.png",
+  "Operation Bravo Case": "assets/img/c_e3eeb9bd.webp"
  }
 }
