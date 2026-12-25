@@ -1,5 +1,17 @@
 {
  "note": "Періоди пулу Weekly Care Package (CS2). Дати за київським часом, to = останній день періоду (null = триває). src: valve = патчноти Valve / SteamDB, community = трекери спільноти. Джерело: документ «Історія пулу Weekly Drop». show = показувати в таблиці на сайті (вмикаємо по мірі перевірки періоду).",
+ "nonPrime": {
+  "to": "2021-06-04",
+  "after": "2021-05-03",
+  "cases": [
+   "Revolver Case",
+   "Chroma 3 Case",
+   "Gamma 2 Case",
+   "Spectrum 2 Case",
+   "Horizon Case",
+   "CS20 Case"
+  ]
+ },
  "periods": [
   {
    "n": 1000,
