@@ -142,7 +142,6 @@
    "cases": [
     "Winter Offensive Weapon Case",
     "eSports 2013 Winter Case",
-    "CS:GO Weapon Case 3",
     "Huntsman Weapon Case"
    ],
    "casesUnsure": [],
@@ -165,17 +164,22 @@
     {
      "t": "+ Bank",
      "src": "valve"
+    },
+    {
+     "t": "− Weapon Case 3 → рідкісний пул",
+     "src": "community",
+     "t_en": "− Weapon Case 3 → rare pool"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Huntsman",
      "t_en": "+ Huntsman",
-     "x": "+ Huntsman; + Bank",
-     "x_en": "+ Huntsman; + Bank",
+     "x": "+ Huntsman; + Bank; − Weapon Case 3 → рідкісний пул",
+     "x_en": "+ Huntsman; + Bank; − Weapon Case 3 → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -192,6 +196,13 @@
        ],
        "s": "valve",
        "col": true
+      },
+      {
+       "k": ">",
+       "i": [
+        "Weapon Case 3"
+       ],
+       "s": "community"
       }
      ]
     }
@@ -205,13 +216,10 @@
    "cases": [
     "Winter Offensive Weapon Case",
     "eSports 2013 Winter Case",
-    "CS:GO Weapon Case 3",
     "Huntsman Weapon Case",
     "Operation Phoenix Weapon Case"
    ],
-   "casesUnsure": [
-    "Operation Phoenix Weapon Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -259,14 +267,11 @@
    "to": "2014-09-30",
    "cases": [
     "Winter Offensive Weapon Case",
-    "CS:GO Weapon Case 3",
     "Huntsman Weapon Case",
     "Operation Phoenix Weapon Case",
     "eSports 2014 Summer Case"
    ],
-   "casesUnsure": [
-    "Operation Phoenix Weapon Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -323,16 +328,12 @@
    "from": "2014-10-01",
    "to": "2015-01-07",
    "cases": [
-    "CS:GO Weapon Case 3",
     "Huntsman Weapon Case",
     "Operation Phoenix Weapon Case",
     "eSports 2014 Summer Case",
     "Operation Breakout Weapon Case"
    ],
-   "casesUnsure": [
-    "Operation Phoenix Weapon Case",
-    "Operation Breakout Weapon Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -391,17 +392,12 @@
    "from": "2015-01-08",
    "to": "2015-04-14",
    "cases": [
-    "CS:GO Weapon Case 3",
     "Huntsman Weapon Case",
     "Operation Phoenix Weapon Case",
-    "eSports 2014 Summer Case",
     "Operation Breakout Weapon Case",
     "Chroma Case"
    ],
-   "casesUnsure": [
-    "Operation Phoenix Weapon Case",
-    "Operation Breakout Weapon Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -417,17 +413,21 @@
     {
      "t": "+ Chroma",
      "src": "valve"
+    },
+    {
+     "t": "− eSports 2014 Summer",
+     "src": "community"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Chroma",
      "t_en": "+ Chroma",
-     "x": "+ Chroma",
-     "x_en": "+ Chroma",
+     "x": "+ Chroma; − eSports 2014 Summer",
+     "x_en": "+ Chroma; − eSports 2014 Summer",
      "kind": "case",
      "ch": [
       {
@@ -436,6 +436,13 @@
         "Chroma"
        ],
        "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "eSports 2014 Summer"
+       ],
+       "s": "community"
       }
      ]
     }
@@ -448,15 +455,11 @@
    "to": "2015-09-16",
    "cases": [
     "Operation Phoenix Weapon Case",
-    "eSports 2014 Summer Case",
     "Operation Breakout Weapon Case",
     "Chroma Case",
     "Chroma 2 Case"
    ],
-   "casesUnsure": [
-    "Operation Phoenix Weapon Case",
-    "Operation Breakout Weapon Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -474,9 +477,9 @@
      "src": "valve"
     },
     {
-     "t": "− Weapon Case 3, Huntsman → рідкісний пул",
+     "t": "− Huntsman → рідкісний пул",
      "src": "community",
-     "t_en": "− Weapon Case 3, Huntsman → rare pool"
+     "t_en": "− Huntsman → rare pool"
     }
    ],
    "extras": [],
@@ -486,8 +489,8 @@
      "src": "mixed",
      "t": "+ Chroma 2",
      "t_en": "+ Chroma 2",
-     "x": "+ Chroma 2; − Weapon Case 3, Huntsman → рідкісний пул",
-     "x_en": "+ Chroma 2; − Weapon Case 3, Huntsman → rare pool",
+     "x": "+ Chroma 2; − Huntsman → рідкісний пул",
+     "x_en": "+ Chroma 2; − Huntsman → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -496,13 +499,6 @@
         "Chroma 2"
        ],
        "s": "valve"
-      },
-      {
-       "k": ">",
-       "i": [
-        "Weapon Case 3"
-       ],
-       "s": "community"
       },
       {
        "k": ">",
@@ -557,10 +553,6 @@
      "t": "− Chroma → рідкісний пул",
      "src": "community",
      "t_en": "− Chroma → rare pool"
-    },
-    {
-     "t": "− eSports 2014 Summer",
-     "src": "community"
     }
    ],
    "extras": [],
@@ -570,8 +562,8 @@
      "src": "mixed",
      "t": "+ Shadow",
      "t_en": "+ Shadow",
-     "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул; − eSports 2014 Summer",
-     "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool; − eSports 2014 Summer",
+     "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул",
+     "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -585,13 +577,6 @@
        "k": "+",
        "i": [
         "Falchion"
-       ],
-       "s": "community"
-      },
-      {
-       "k": "-",
-       "i": [
-        "eSports 2014 Summer"
        ],
        "s": "community"
       },
@@ -610,7 +595,7 @@
    "n": 1012,
    "era": "csgo",
    "from": "2015-12-08",
-   "to": "2016-04-19",
+   "to": "2016-04-26",
    "cases": [
     "Operation Breakout Weapon Case",
     "Chroma 2 Case",
@@ -681,67 +666,6 @@
    ]
   },
   {
-   "n": 1013,
-   "era": "csgo",
-   "from": "2016-04-20",
-   "to": "2016-04-26",
-   "cases": [
-    "Chroma 2 Case",
-    "Shadow Case",
-    "Falchion Case",
-    "Revolver Case"
-   ],
-   "casesUnsure": [
-    "Falchion Case"
-   ],
-   "collections": [
-    "The Bank Collection",
-    "The Dust 2 Collection",
-    "The Italy Collection",
-    "The Lake Collection",
-    "The Safehouse Collection",
-    "The Train Collection"
-   ],
-   "collectionsUnsure": [],
-   "rare": true,
-   "changes": [
-    {
-     "t": "− Breakout → рідкісний пул",
-     "src": "community",
-     "t_en": "− Breakout → rare pool"
-    }
-   ],
-   "extras": [],
-   "show": true,
-   "chart": [
-    {
-     "src": "community",
-     "t": "− Breakout → рідкісний пул",
-     "t_en": "− Breakout → rare pool",
-     "x": "− Breakout → рідкісний пул",
-     "x_en": "− Breakout → rare pool",
-     "kind": "case",
-     "ch": [
-      {
-       "k": ">",
-       "i": [
-        "Operation Breakout"
-       ],
-       "s": "community"
-      },
-      {
-       "k": "-",
-       "i": [
-        "Mirage"
-       ],
-       "s": "community",
-       "col": true
-      }
-     ]
-    }
-   ]
-  },
-  {
    "n": 1014,
    "era": "csgo",
    "from": "2016-04-27",
@@ -770,17 +694,22 @@
     {
      "t": "+ Chroma 3",
      "src": "valve"
+    },
+    {
+     "t": "− Breakout → рідкісний пул",
+     "src": "community",
+     "t_en": "− Breakout → rare pool"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Chroma 3",
      "t_en": "+ Chroma 3",
-     "x": "+ Chroma 3",
-     "x_en": "+ Chroma 3",
+     "x": "+ Chroma 3; − Breakout → рідкісний пул",
+     "x_en": "+ Chroma 3; − Breakout → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -789,6 +718,21 @@
         "Chroma 3"
        ],
        "s": "valve"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Operation Breakout"
+       ],
+       "s": "community"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Mirage"
+       ],
+       "s": "community",
+       "col": true
       }
      ]
     }
@@ -798,14 +742,17 @@
    "n": 1015,
    "era": "csgo",
    "from": "2016-06-15",
-   "to": "2016-08-17",
+   "to": "2016-07-14",
    "cases": [
     "Chroma 2 Case",
     "Shadow Case",
+    "Falchion Case",
     "Chroma 3 Case",
     "Gamma Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "Falchion Case"
+   ],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -822,9 +769,9 @@
      "src": "valve"
     },
     {
-     "t": "− Falchion, Revolver → рідкісний пул",
+     "t": "− Revolver → рідкісний пул",
      "src": "community",
-     "t_en": "− Falchion, Revolver → rare pool"
+     "t_en": "− Revolver → rare pool"
     }
    ],
    "extras": [],
@@ -834,8 +781,8 @@
      "src": "mixed",
      "t": "+ Gamma",
      "t_en": "+ Gamma",
-     "x": "+ Gamma; − Falchion, Revolver → рідкісний пул",
-     "x_en": "+ Gamma; − Falchion, Revolver → rare pool",
+     "x": "+ Gamma; − Revolver → рідкісний пул",
+     "x_en": "+ Gamma; − Revolver → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -848,8 +795,73 @@
       {
        "k": ">",
        "i": [
-        "Falchion",
         "Revolver"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 1034,
+   "era": "csgo",
+   "from": "2016-07-15",
+   "to": "2016-08-17",
+   "cases": [
+    "Chroma 2 Case",
+    "Shadow Case",
+    "Chroma 3 Case",
+    "Gamma Case",
+    "Operation Wildfire Case"
+   ],
+   "casesUnsure": [
+    "Operation Wildfire Case"
+   ],
+   "collections": [
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ Wildfire (після завершення операції)",
+     "src": "community",
+     "t_en": "+ Wildfire (after the operation ended)"
+    },
+    {
+     "t": "− Falchion → рідкісний пул",
+     "src": "community",
+     "t_en": "− Falchion → rare pool"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "chart": [
+    {
+     "src": "community",
+     "t": "+ Wildfire",
+     "t_en": "+ Wildfire",
+     "x": "+ Wildfire (після завершення операції); − Falchion → рідкісний пул",
+     "x_en": "+ Wildfire (after the operation ended); − Falchion → rare pool",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "Operation Wildfire"
+       ],
+       "s": "community"
+      },
+      {
+       "k": ">",
+       "i": [
+        "Falchion"
        ],
        "s": "community"
       }
@@ -866,6 +878,7 @@
     "Chroma 2 Case",
     "Chroma 3 Case",
     "Gamma Case",
+    "Operation Wildfire Case",
     "Gamma 2 Case"
    ],
    "casesUnsure": [],
@@ -929,12 +942,9 @@
     "Chroma 3 Case",
     "Gamma Case",
     "Gamma 2 Case",
-    "Glove Case",
-    "Operation Wildfire Case"
+    "Glove Case"
    ],
-   "casesUnsure": [
-    "Operation Wildfire Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -951,9 +961,9 @@
      "src": "valve"
     },
     {
-     "t": "+ Wildfire (після завершення операції)",
+     "t": "− Wildfire → рідкісний пул",
      "src": "community",
-     "t_en": "+ Wildfire (after the operation ended)"
+     "t_en": "− Wildfire → rare pool"
     }
    ],
    "extras": [],
@@ -963,8 +973,8 @@
      "src": "mixed",
      "t": "+ Glove",
      "t_en": "+ Glove",
-     "x": "+ Glove; + Wildfire (після завершення операції)",
-     "x_en": "+ Glove; + Wildfire (after the operation ended)",
+     "x": "+ Glove; − Wildfire → рідкісний пул",
+     "x_en": "+ Glove; − Wildfire → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -975,7 +985,7 @@
        "s": "valve"
       },
       {
-       "k": "+",
+       "k": ">",
        "i": [
         "Operation Wildfire"
        ],
@@ -995,12 +1005,9 @@
     "Gamma Case",
     "Gamma 2 Case",
     "Glove Case",
-    "Operation Wildfire Case",
     "Spectrum Case"
    ],
-   "casesUnsure": [
-    "Operation Wildfire Case"
-   ],
+   "casesUnsure": [],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -1057,7 +1064,6 @@
    "from": "2017-09-14",
    "to": "2018-02-13",
    "cases": [
-    "Chroma 3 Case",
     "Gamma Case",
     "Gamma 2 Case",
     "Glove Case",
@@ -1081,9 +1087,8 @@
      "src": "valve"
     },
     {
-     "t": "− Wildfire → рідкісний пул",
-     "src": "community",
-     "t_en": "− Wildfire → rare pool"
+     "t": "− Chroma 3",
+     "src": "community"
     }
    ],
    "extras": [],
@@ -1093,8 +1098,8 @@
      "src": "mixed",
      "t": "+ Spectrum 2",
      "t_en": "+ Spectrum 2",
-     "x": "+ Spectrum 2; − Wildfire → рідкісний пул",
-     "x_en": "+ Spectrum 2; − Wildfire → rare pool",
+     "x": "+ Spectrum 2; − Chroma 3",
+     "x_en": "+ Spectrum 2; − Chroma 3",
      "kind": "case",
      "ch": [
       {
@@ -1105,9 +1110,9 @@
        "s": "valve"
       },
       {
-       "k": ">",
+       "k": "-",
        "i": [
-        "Operation Wildfire"
+        "Chroma 3"
        ],
        "s": "community"
       }
@@ -1121,7 +1126,6 @@
    "from": "2018-02-14",
    "to": "2018-07-31",
    "cases": [
-    "Chroma 3 Case",
     "Gamma 2 Case",
     "Glove Case",
     "Spectrum Case",
@@ -1185,15 +1189,15 @@
    "from": "2018-08-01",
    "to": "2018-10-02",
    "cases": [
-    "Chroma 3 Case",
-    "Gamma 2 Case",
     "Glove Case",
     "Spectrum Case",
     "Spectrum 2 Case",
     "Clutch Case",
     "Horizon Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "Glove Case"
+   ],
    "collections": [
     "The Bank Collection",
     "The Dust 2 Collection",
@@ -1208,17 +1212,21 @@
     {
      "t": "+ Horizon",
      "src": "valve"
+    },
+    {
+     "t": "− Gamma 2",
+     "src": "community"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Horizon",
      "t_en": "+ Horizon",
-     "x": "+ Horizon",
-     "x_en": "+ Horizon",
+     "x": "+ Horizon; − Gamma 2",
+     "x_en": "+ Horizon; − Gamma 2",
      "kind": "case",
      "ch": [
       {
@@ -1227,6 +1235,13 @@
         "Horizon"
        ],
        "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Gamma 2"
+       ],
+       "s": "community"
       }
      ]
     }
@@ -1238,15 +1253,15 @@
    "from": "2018-10-03",
    "to": "2018-12-05",
    "cases": [
-    "Chroma 3 Case",
-    "Gamma 2 Case",
     "Glove Case",
     "Spectrum Case",
     "Spectrum 2 Case",
     "Clutch Case",
     "Horizon Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "Glove Case"
+   ],
    "collections": [
     "The 2018 Inferno Collection",
     "The 2018 Nuke Collection",
@@ -1295,10 +1310,15 @@
    "to": "2019-03-12",
    "cases": [
     "Spectrum Case",
+    "Spectrum 2 Case",
     "Clutch Case",
+    "Horizon Case",
     "Danger Zone Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "Spectrum 2 Case",
+    "Horizon Case"
+   ],
    "collections": [
     "The 2018 Inferno Collection",
     "The 2018 Nuke Collection",
@@ -1325,10 +1345,6 @@
      "t": "− Glove → рідкісний пул",
      "src": "community",
      "t_en": "− Glove → rare pool"
-    },
-    {
-     "t": "− Chroma 3, Gamma 2, Spectrum 2, Horizon",
-     "src": "community"
     }
    ],
    "extras": [],
@@ -1347,13 +1363,18 @@
    "n": 1023,
    "era": "csgo",
    "from": "2019-03-13",
-   "to": "2020-03-30",
+   "to": "2019-10-17",
    "cases": [
+    "Spectrum 2 Case",
     "Clutch Case",
+    "Horizon Case",
     "Danger Zone Case",
     "Prisma Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "Spectrum 2 Case",
+    "Horizon Case"
+   ],
    "collections": [
     "The 2018 Inferno Collection",
     "The 2018 Nuke Collection",
@@ -1407,6 +1428,73 @@
    ]
   },
   {
+   "n": 1024,
+   "era": "csgo",
+   "from": "2019-10-18",
+   "to": "2020-03-30",
+   "cases": [
+    "Spectrum 2 Case",
+    "Clutch Case",
+    "Danger Zone Case",
+    "Prisma Case",
+    "CS20 Case"
+   ],
+   "casesUnsure": [
+    "CS20 Case",
+    "Spectrum 2 Case"
+   ],
+   "collections": [
+    "The 2018 Inferno Collection",
+    "The 2018 Nuke Collection",
+    "The Bank Collection",
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
+   "collectionsUnsure": [],
+   "rare": true,
+   "changes": [
+    {
+     "t": "+ CS20",
+     "src": "valve"
+    },
+    {
+     "t": "− Horizon",
+     "src": "community"
+    }
+   ],
+   "extras": [],
+   "show": true,
+   "chart": [
+    {
+     "src": "mixed",
+     "t": "+ CS20",
+     "t_en": "+ CS20",
+     "x": "+ CS20; − Horizon",
+     "x_en": "+ CS20; − Horizon",
+     "kind": "case",
+     "ch": [
+      {
+       "k": "+",
+       "i": [
+        "CS20"
+       ],
+       "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Horizon"
+       ],
+       "s": "community"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "n": 1025,
    "era": "csgo",
    "from": "2020-03-31",
@@ -1415,9 +1503,12 @@
     "Clutch Case",
     "Danger Zone Case",
     "Prisma Case",
+    "CS20 Case",
     "Prisma 2 Case"
    ],
-   "casesUnsure": [],
+   "casesUnsure": [
+    "CS20 Case"
+   ],
    "collections": [
     "The 2018 Inferno Collection",
     "The 2018 Nuke Collection",
@@ -1434,17 +1525,21 @@
     {
      "t": "+ Prisma 2",
      "src": "valve"
+    },
+    {
+     "t": "− Spectrum 2",
+     "src": "community"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Prisma 2",
      "t_en": "+ Prisma 2",
-     "x": "+ Prisma 2",
-     "x_en": "+ Prisma 2",
+     "x": "+ Prisma 2; − Spectrum 2",
+     "x_en": "+ Prisma 2; − Spectrum 2",
      "kind": "case",
      "ch": [
       {
@@ -1453,6 +1548,13 @@
         "Prisma 2"
        ],
        "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "Spectrum 2"
+       ],
+       "s": "community"
       }
      ]
     }
@@ -1487,17 +1589,21 @@
     {
      "t": "+ Fracture",
      "src": "valve"
+    },
+    {
+     "t": "− CS20",
+     "src": "community"
     }
    ],
    "extras": [],
    "show": true,
    "chart": [
     {
-     "src": "valve",
+     "src": "mixed",
      "t": "+ Fracture",
      "t_en": "+ Fracture",
-     "x": "+ Fracture",
-     "x_en": "+ Fracture",
+     "x": "+ Fracture; − CS20",
+     "x_en": "+ Fracture; − CS20",
      "kind": "case",
      "ch": [
       {
@@ -1506,6 +1612,13 @@
         "Fracture"
        ],
        "s": "valve"
+      },
+      {
+       "k": "-",
+       "i": [
+        "CS20"
+       ],
+       "s": "community"
       }
      ]
     }

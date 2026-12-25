@@ -3,11 +3,11 @@
  "events": [
   {
    "d": "2014-05-01",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Huntsman",
    "t_en": "+ Huntsman",
-   "x": "+ Huntsman; + Bank",
-   "x_en": "+ Huntsman; + Bank",
+   "x": "+ Huntsman; + Bank; − Weapon Case 3 → рідкісний пул",
+   "x_en": "+ Huntsman; + Bank; − Weapon Case 3 → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -24,6 +24,13 @@
      ],
      "s": "valve",
      "col": true
+    },
+    {
+     "k": ">",
+     "i": [
+      "Weapon Case 3"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -97,11 +104,11 @@
   },
   {
    "d": "2015-01-08",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Chroma",
    "t_en": "+ Chroma",
-   "x": "+ Chroma",
-   "x_en": "+ Chroma",
+   "x": "+ Chroma; − eSports 2014 Summer",
+   "x_en": "+ Chroma; − eSports 2014 Summer",
    "kind": "case",
    "ch": [
     {
@@ -110,6 +117,13 @@
       "Chroma"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "eSports 2014 Summer"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -118,8 +132,8 @@
    "src": "mixed",
    "t": "+ Chroma 2",
    "t_en": "+ Chroma 2",
-   "x": "+ Chroma 2; − Weapon Case 3, Huntsman → рідкісний пул",
-   "x_en": "+ Chroma 2; − Weapon Case 3, Huntsman → rare pool",
+   "x": "+ Chroma 2; − Huntsman → рідкісний пул",
+   "x_en": "+ Chroma 2; − Huntsman → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -128,13 +142,6 @@
       "Chroma 2"
      ],
      "s": "valve"
-    },
-    {
-     "k": ">",
-     "i": [
-      "Weapon Case 3"
-     ],
-     "s": "community"
     },
     {
      "k": ">",
@@ -150,8 +157,8 @@
    "src": "mixed",
    "t": "+ Shadow",
    "t_en": "+ Shadow",
-   "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул; − eSports 2014 Summer",
-   "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool; − eSports 2014 Summer",
+   "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул",
+   "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -165,13 +172,6 @@
      "k": "+",
      "i": [
       "Falchion"
-     ],
-     "s": "community"
-    },
-    {
-     "k": "-",
-     "i": [
-      "eSports 2014 Summer"
      ],
      "s": "community"
     },
@@ -210,14 +210,21 @@
    ]
   },
   {
-   "d": "2016-04-20",
-   "src": "community",
-   "t": "− Breakout → рідкісний пул",
-   "t_en": "− Breakout → rare pool",
-   "x": "− Breakout → рідкісний пул",
-   "x_en": "− Breakout → rare pool",
+   "d": "2016-04-27",
+   "src": "mixed",
+   "t": "+ Chroma 3",
+   "t_en": "+ Chroma 3",
+   "x": "+ Chroma 3; − Breakout → рідкісний пул",
+   "x_en": "+ Chroma 3; − Breakout → rare pool",
    "kind": "case",
    "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Chroma 3"
+     ],
+     "s": "valve"
+    },
     {
      "k": ">",
      "i": [
@@ -236,30 +243,12 @@
    ]
   },
   {
-   "d": "2016-04-27",
-   "src": "valve",
-   "t": "+ Chroma 3",
-   "t_en": "+ Chroma 3",
-   "x": "+ Chroma 3",
-   "x_en": "+ Chroma 3",
-   "kind": "case",
-   "ch": [
-    {
-     "k": "+",
-     "i": [
-      "Chroma 3"
-     ],
-     "s": "valve"
-    }
-   ]
-  },
-  {
    "d": "2016-06-15",
    "src": "mixed",
    "t": "+ Gamma",
    "t_en": "+ Gamma",
-   "x": "+ Gamma; − Falchion, Revolver → рідкісний пул",
-   "x_en": "+ Gamma; − Falchion, Revolver → rare pool",
+   "x": "+ Gamma; − Revolver → рідкісний пул",
+   "x_en": "+ Gamma; − Revolver → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -272,8 +261,32 @@
     {
      "k": ">",
      "i": [
-      "Falchion",
       "Revolver"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-07-15",
+   "src": "community",
+   "t": "+ Wildfire",
+   "t_en": "+ Wildfire",
+   "x": "+ Wildfire (після завершення операції); − Falchion → рідкісний пул",
+   "x_en": "+ Wildfire (after the operation ended); − Falchion → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Operation Wildfire"
+     ],
+     "s": "community"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Falchion"
      ],
      "s": "community"
     }
@@ -309,8 +322,8 @@
    "src": "mixed",
    "t": "+ Glove",
    "t_en": "+ Glove",
-   "x": "+ Glove; + Wildfire (після завершення операції)",
-   "x_en": "+ Glove; + Wildfire (after the operation ended)",
+   "x": "+ Glove; − Wildfire → рідкісний пул",
+   "x_en": "+ Glove; − Wildfire → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -321,7 +334,7 @@
      "s": "valve"
     },
     {
-     "k": "+",
+     "k": ">",
      "i": [
       "Operation Wildfire"
      ],
@@ -359,8 +372,8 @@
    "src": "mixed",
    "t": "+ Spectrum 2",
    "t_en": "+ Spectrum 2",
-   "x": "+ Spectrum 2; − Wildfire → рідкісний пул",
-   "x_en": "+ Spectrum 2; − Wildfire → rare pool",
+   "x": "+ Spectrum 2; − Chroma 3",
+   "x_en": "+ Spectrum 2; − Chroma 3",
    "kind": "case",
    "ch": [
     {
@@ -371,9 +384,9 @@
      "s": "valve"
     },
     {
-     "k": ">",
+     "k": "-",
      "i": [
-      "Operation Wildfire"
+      "Chroma 3"
      ],
      "s": "community"
     }
@@ -406,11 +419,11 @@
   },
   {
    "d": "2018-08-01",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Horizon",
    "t_en": "+ Horizon",
-   "x": "+ Horizon",
-   "x_en": "+ Horizon",
+   "x": "+ Horizon; − Gamma 2",
+   "x_en": "+ Horizon; − Gamma 2",
    "kind": "case",
    "ch": [
     {
@@ -419,6 +432,13 @@
       "Horizon"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Gamma 2"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -475,12 +495,37 @@
    ]
   },
   {
+   "d": "2019-10-18",
+   "src": "mixed",
+   "t": "+ CS20",
+   "t_en": "+ CS20",
+   "x": "+ CS20; − Horizon",
+   "x_en": "+ CS20; − Horizon",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "CS20"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Horizon"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
    "d": "2020-03-31",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Prisma 2",
    "t_en": "+ Prisma 2",
-   "x": "+ Prisma 2",
-   "x_en": "+ Prisma 2",
+   "x": "+ Prisma 2; − Spectrum 2",
+   "x_en": "+ Prisma 2; − Spectrum 2",
    "kind": "case",
    "ch": [
     {
@@ -489,16 +534,23 @@
       "Prisma 2"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Spectrum 2"
+     ],
+     "s": "community"
     }
    ]
   },
   {
    "d": "2020-08-06",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Fracture",
    "t_en": "+ Fracture",
-   "x": "+ Fracture",
-   "x_en": "+ Fracture",
+   "x": "+ Fracture; − CS20",
+   "x_en": "+ Fracture; − CS20",
    "kind": "case",
    "ch": [
     {
@@ -507,6 +559,13 @@
       "Fracture"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "CS20"
+     ],
+     "s": "community"
     }
    ]
   },
