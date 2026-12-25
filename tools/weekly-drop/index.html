@@ -649,6 +649,10 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   build();draw(1);
   // gated: show a static blurred chart until the visitor picks a year
   const gb=$('erGateYears');for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.addEventListener('click',()=>{year=y;$('earned').classList.remove('gated');mark();build();play()});gb.appendChild(b)}
+  // ?year=2016 (year buttons on the home page): scroll to the block and open that year
+  const qy=+new URLSearchParams(location.search).get('year');
+  const openYear=()=>setTimeout(()=>{$('earned').scrollIntoView({block:'start'});const b=[...gb.children].find(b=>+b.textContent===qy);if(b)b.click()},300);
+  if(qy>=y0&&qy<=y1){if(document.readyState==='complete')openYear();else addEventListener('load',openYear,{once:true})}
   box.querySelectorAll('button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-checked',false)});
   draw(W.length);
   $('erReplay').addEventListener('click',play);
@@ -1054,13 +1058,13 @@ const money=x=>M(x);
 let va=0,vb=0,raf=0,navKey='',geo=null,panning=false;
 const N=()=>series.length;
 function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
-function setView(a,b,side){const n=N(),MIN=Math.min(7,n-1);a=Math.round(a);b=Math.round(b);
+function setView(a,b,side){const n=N();if(!n)return;const MIN=Math.min(7,n-1);a=Math.round(a);b=Math.round(b);
   if(b-a<MIN){if(side==='l')a=b-MIN;else if(side==='r')b=a+MIN;else{a=Math.round((a+b-MIN)/2);b=a+MIN}}
   if(a<0){b-=a;a=0}if(b>n-1){a-=b-(n-1);b=n-1}va=Math.max(0,a);vb=b;schedule()}
 function nice(lo,hi,n){const span=hi-lo,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=Math.max(0.01,[1,2,5,10].map(m=>m*mag).find(s=>s>=step0));return {lo:Math.floor(lo/step)*step,hi:Math.ceil(hi/step)*step,step}}
 function draw(){
   if(!N())return;// resize can fire before the history has loaded
-  const data=series.slice(va,vb+1);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const data=series.slice(va,vb+1);const svg=$('chSvg');const W=svg.clientWidth,H=svg.clientHeight;if(!W||!data.length)return;
   const t0=data[0].d,t1=data[data.length-1].d;
   const vis=events.map(e=>({...e,dd:new Date(e.d+'T00:00:00Z')})).filter(e=>e.dd>=t0&&e.dd<=t1);
   const EVQ=new URLSearchParams(location.search).get('ev'),EVM=EVQ===null?4:+EVQ;
