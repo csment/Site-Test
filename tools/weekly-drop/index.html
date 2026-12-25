@@ -3,22 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Скоро · CSMENT</title>
-<!-- Weekly Drop Index is hidden until release (Martyn 2026-12-22). The full page is in git history: commit before "Hide Weekly Drop Index". -->
+<meta name="robots" content="noindex">
+<title>CSMENT · Скоро</title>
+<meta name="title-en" content="CSMENT · Coming soon">
+<meta name="description" content="Сайт CSMENT у процесі створення. Скоро відкриємось.">
+<!-- Whole site is hidden until release (Martyn 2026-12-25). Restore: git revert the commit "Hide the whole site behind a coming-soon page". -->
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@400;600&display=swap">
+<script src="/assets/i18n.js"></script>
 <style>
-html,body{margin:0;height:100%;background:#111112;color:#f2f2f2;font-family:Inter,system-ui,sans-serif}
-main{min-height:100%;display:grid;place-items:center;text-align:center;padding:24px}
-h1{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(3rem,9vw,5.5rem);line-height:.9;margin:0 0 14px;letter-spacing:.02em}
-p{color:#a3a3a8;margin:0 0 26px}
-a{display:inline-block;margin:0 6px;padding:12px 18px;border-radius:12px;background:#12332a;border:1px solid rgba(54,227,178,.3);color:#36e3b2;text-decoration:none;font-weight:600}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#111112;color:#f4f4f4;font-family:Inter,system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(70% 55% at 50% 100%,rgba(34,209,139,.13),transparent),url(/assets/img/topo.svg) center/1400px,#111112}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px)}
+.lg{font:600 1.9rem/1 Oswald,sans-serif;letter-spacing:.01em}
+.lang-sw{display:flex;gap:2px;padding:4px;border-radius:12px;background:#0c0c0d}
+.lang-sw button{font:600 .85rem Inter,sans-serif;color:#c9c9cd;background:none;border:0;border-radius:9px;padding:9px 13px;cursor:pointer}
+.lang-sw button[aria-pressed=true]{background:#12332a;color:#36e3b2}
+main{display:grid;place-items:center;text-align:center;padding:24px 20px 90px}
+h1{font:700 clamp(4rem,15vw,9rem)/1 Oswald,sans-serif;text-transform:uppercase;margin:0 0 18px;color:#22d18b}
+p{color:#c2c2c7;font-size:clamp(1rem,2.4vw,1.2rem);line-height:1.5;margin:0 0 30px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+nav a{padding:13px 20px;border-radius:12px;background:#12332a;border:1px solid rgba(54,227,178,.3);color:#36e3b2;text-decoration:none;font-weight:600}
+nav a:hover{background:#174436}
+a:focus-visible,button:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}
 </style>
 </head>
-<body><main><div>
-<h1>Скоро</h1>
-<p>Цей інструмент ще готується до запуску.</p>
-<a href="../../recap-2026/">CS2 Recap 2026</a><a href="../../">CSMENT</a>
-</div></main></body>
+<body>
+<header><span class="lg">CSMENT</span><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></header>
+<main><div>
+<h1 data-en="Soon">Скоро</h1>
+<p data-en="The site is being built.<br>Until then, find us here:">Сайт у процесі створення.<br>А поки що ми тут:</p>
+<nav><a href="https://t.me/csmentgg">Telegram</a><a href="https://www.youtube.com/@CSMENT">YouTube</a><a href="https://x.com/csmentgg">X</a></nav>
+</div></main>
+</body>
 </html>
