@@ -64,7 +64,7 @@ h1,h2,p{margin:0}
 footer{font-size:.82rem;color:var(--fg-3);padding:0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--teal-fg)}
 
-/* home: first screen with the live number, pool, recap + year picker, channels */
+/* home: first screen with the live number, recap + year picker, channels */
 .hh{overflow:hidden;height:540px;background:linear-gradient(180deg,#1c1c1e,#101a16)}
 .hh-in{position:relative;z-index:3;display:grid;gap:16px;padding:46px 42px 0;width:max-content;max-width:100%}
 .hh h1{font:700 clamp(2.5rem,5.4vw,4.3rem)/1.06 var(--f-display);text-transform:uppercase}
@@ -75,16 +75,9 @@ footer a{color:var(--teal-fg)}
 .hh-note b{font-weight:700}.hh-note .dn{color:#ff6b6b}.hh-note .up{color:var(--green)}
 .hh-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;background:var(--green);color:#06281b;font-weight:800;text-decoration:none;width:max-content;margin-top:4px;transition:background .15s}
 .hh-btn:hover{background:#3df0a6}.hh-btn svg{transition:transform .15s}.hh-btn:hover svg{transform:translateX(3px)}
-.hh-btn:focus-visible,.h2c a:focus-visible,.hs a:focus-visible,.hp a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+.hh-btn:focus-visible,.h2c a:focus-visible,.hs a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hh-art{position:absolute;right:22px;bottom:0;height:430px;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
 .hh-ch{position:absolute;left:0;right:0;bottom:0;width:100%;height:290px;z-index:1}
-.hp{padding:20px 22px 10px}.hp h2,.hy h2{font:700 1.5rem/1.15 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
-.hp h2{padding-left:8px}
-.hp-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-height:172px}
-.hp-g a{display:grid;justify-items:center;align-content:start;gap:3px;text-align:center;padding:12px 6px;color:inherit;text-decoration:none;border-radius:14px;transition:background .15s}
-.hp-g a:hover{background:rgba(255,255,255,.04)}
-.hp-g img{width:128px;max-width:100%;height:92px;object-fit:contain;transform:scale(1.4);filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
-.hp-g b{font-size:1.2rem}.hp-g span{font-size:.82rem;color:var(--fg-3)}
 .h2c{display:grid;grid-template-columns:7fr 5fr;gap:22px}
 .hr{display:block;aspect-ratio:1200/640;overflow:hidden;text-decoration:none;color:#f3f5f4;border-color:rgba(255,77,77,.28)}
 .hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.hr:hover img{transform:scale(1.03)}.hr:hover{border-color:rgba(255,77,77,.6)}
@@ -102,7 +95,7 @@ footer a{color:var(--teal-fg)}
 .hs b{font-size:1.05rem;align-self:end}.hs span{font-size:.86rem;color:var(--fg-3);align-self:start}
 @media (max-width:1100px){.hh-art{height:360px;right:-30px}}
 @media (max-width:860px){.hh{height:auto;padding-bottom:310px}.hh-in{padding:32px 26px 0}.hh-art{height:290px;right:50%;transform:translateX(50%)}.hh-ch{height:200px}.h2c{grid-template-columns:minmax(0,1fr)}.hs{grid-template-columns:minmax(0,1fr);gap:12px}.hr-t{font-size:clamp(.8rem,3.2vw,1.4rem)}}
-@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{height:262px}.hh-btn{width:100%;justify-content:center}.hp{padding:18px 10px 8px}.hp-g{grid-template-columns:repeat(6,minmax(0,1fr))}.hp-g a{grid-column:span 2;padding:10px 2px}.hp-g a:nth-child(4){grid-column:2/span 2}.hp-g img{height:70px;transform:scale(1.25)}.hy{padding:24px 20px}}
+@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{height:262px}.hh-btn{width:100%;justify-content:center}.hy{padding:24px 20px}}
 @media (prefers-reduced-motion:reduce){.hr img,.hh-btn svg{transition:none}}
 </style>
 <link rel="stylesheet" href="./assets/nav.css">
@@ -140,11 +133,6 @@ footer a{color:var(--teal-fg)}
 
 <aside class="pl-box" data-place="home-banner" aria-label="Партнерський блок" data-en-aria="Partner block"></aside>
 
-<section class="panel hp" aria-labelledby="hpT">
-  <h2 id="hpT" data-en="Dropping now">Зараз випадають</h2>
-  <div class="hp-g" id="hPool"></div>
-</section>
-
 <div class="h2c">
   <a class="panel hr" href="recap-2026/"><img src="assets/img/home-recap.webp" alt="" loading="lazy"><span class="hr-t"><b>CS2 Recap</b><span data-en="The year that tried<br>to <i>break</i> the market">Рік, що намагався<br><i>зламати</i> ринок</span></span></a>
   <section class="panel hy"><h2 data-en="Playing since?">З якого року граєш?</h2><p data-en="See what one drop a week added up to">Покажемо, скільки набігло з одного дропу на тиждень</p><div class="hy-g" id="hYrs"></div></section>
@@ -159,7 +147,7 @@ footer a{color:var(--teal-fg)}
 <footer data-site-footer></footer>
 </div>
 <script>
-// live number, last-3-years line, current pool with prices, year buttons
+// live number, last-3-years line, current year buttons
 (function(){
 const EN=document.documentElement.lang==='en',T=(u,e)=>EN?e:u,$=id=>document.getElementById(id);
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
@@ -177,11 +165,6 @@ get('data/history/weekly-drop.json').then(H=>{
     s.innerHTML='<defs><linearGradient id="hG" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#22d18b" stop-opacity=".45"/><stop offset="1" stop-color="#22d18b" stop-opacity=".04"/></linearGradient></defs><path d="'+d+'L'+W+','+Hh+'L0,'+Hh+'Z" fill="url(#hG)"/><path d="'+d+'" fill="none" stroke="#22d18b" stroke-width="2.2" stroke-linejoin="round"/>'};
   draw();addEventListener('resize',draw);
 }).catch(()=>{$('hNum').parentNode.hidden=true;document.querySelector('.hy').hidden=true});
-Promise.all([get('data/weekly-drop.json'),get('data/periods.json')]).then(([D,R])=>{
-  const c=R.periods.find(p=>!p.to&&p.era!=='csgo'),IM=Object.assign({},R.img||{},D.img||{});
-  const L=c.cases.map(n=>{const r=D.containers[n]||{};return{n,p:r.live??r.d24??r.d7??r.d30}}).sort((a,b)=>(b.p||0)-(a.p||0));
-  $('hPool').innerHTML=L.map(x=>'<a href="tools/weekly-drop/"><img src="'+(IM[x.n]||'')+'" alt=""><b>'+(x.p==null?'—':M(x.p))+'</b><span>'+x.n.replace(/^Sealed /,'').replace(/ Case$/,'')+'</span></a>').join('');
-}).catch(()=>{document.querySelector('.hp').hidden=true});
 })();
 </script>
 <script src="assets/site.js" data-root="./" defer></script>
