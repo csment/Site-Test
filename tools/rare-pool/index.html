@@ -342,6 +342,7 @@ footer a{color:var(--teal-fg)}
 .grid-cases{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 .rp-sum{display:flex;gap:28px;flex-wrap:wrap;padding:18px 22px;color:var(--fg-2)}.rp-sum b{display:block;font-size:1.6rem;color:var(--fg);font-weight:800}
 .card .pill.yr{background:rgba(255,255,255,.08);color:var(--fg-2)}
+.row2 .pill.yr{padding-left:7px;padding-right:7px;flex:none}.row2:has(.yr){gap:6px}
 </style>
 
 <link rel="stylesheet" href="../../assets/nav.css">
@@ -379,7 +380,7 @@ footer a{color:var(--teal-fg)}
 </section>
 
 <section class="panel">
-  <div class="panel-head"><h2 data-en="Cases in the rare pool">Кейси рідкісного пулу</h2><span class="muted" data-en="sorted by price · year = when the case entered the rare pool">за ціною · рік = коли кейс потрапив у рідкісний пул</span></div>
+  <div class="panel-head"><h2 data-en="Cases in the rare pool">Кейси рідкісного пулу</h2><span class="muted" data-en="sorted by price · year = when it stopped dropping as a regular case">за ціною · рік = коли кейс перестав падати як звичайний</span></div>
   <div class="panel-body">
     <div class="grid-cases" id="rareGrid"></div>
   </div>
@@ -401,7 +402,7 @@ Promise.all([fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.j
   $('rpSum').textContent=fmt2(rows.reduce((a,r)=>a+(r.p||0),0));
   $('rareGrid').innerHTML=rows.map(r=>`<div class="card on"><div class="name">${esc(/^CS:GO Weapon/.test(r.n)?r.n:r.n.replace(/ Weapon Case$/,'').replace(/ Case$/,''))}</div><div class="pic">${IM[r.n]?`<img src="../../${esc(IM[r.n])}" alt="" loading="lazy">`:''}</div>
     <div class="plabel">${T('Ціна на Steam','Steam price')}</div>
-    <div class="row2"><span class="price">${r.p!=null?fmt2(r.p):'—'}</span><span class="pill yr" title="${T('У рідкісному пулі з','In the rare pool since')} ${esc(r.meta.from)}">${T('з','since')} ${r.meta.from.slice(0,4)}</span></div></div>`).join('');
+    <div class="row2"><span class="price">${r.p!=null?fmt2(r.p):'—'}</span><span class="pill yr" title="${T('Перестав падати як звичайний','Stopped dropping as a regular case on')} ${esc(r.meta.from)}">${T('до','until')} ${r.meta.from.slice(0,4)}</span></div></div>`).join('');
 }).catch(()=>{});
 })();
 </script>

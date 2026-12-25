@@ -986,7 +986,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
   const npRow=()=>`<tr class="csgo np" hidden><td colspan="5"><div class="ph-np"><b>${T('До '+fd(NP.to)+' був ще дроп без Prime','Until '+fd(NP.to)+' there was also a non-Prime drop')}</b><div class="ph-ic">${NP.cases.map(n=>`<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}">${img(n,1)}</span>`).join('')}</div><p>${T('Гравцям без Prime падали ці старіші кейси. Тому Revolver траплявся аж до 2021 року, хоча з активного пулу вийшов у 2016.','Players without Prime got these older cases. That is why Revolver kept dropping until 2021, although it left the active pool in 2016.')}</p></div></td></tr>`;
   const cs2=rows.filter(p=>p.era!=='csgo'),old=rows.filter(p=>p.era==='csgo');
   const SHOW=5,more=cs2.length-SHOW;
-  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(old.length?`<tr class="era" hidden><td colspan="5">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve та архівними гайдами Steam, тому окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes and archived Steam guides, so some dates may be approximate.')}</small></td></tr>`+old.map(p=>row(p)+(NP&&NP.after===p.from?npRow():'')).join(''):'');
+  $('phBody').innerHTML=cs2.map((p,i)=>i<SHOW?row(p):row(p).replace('<tr class="','<tr hidden class="older ')).join('')+(old.length?`<tr class="era" hidden><td colspan="5">${T('Раніше, ще в CS:GO','Earlier, in CS:GO')} · 2013–2023<small>${T('Відновлено за патчнотами Valve, щоденними продажами на Steam Market та історією реальних дропів. Окремі дати можуть бути приблизними.','Reconstructed from Valve patch notes, daily Steam Market sales and the history of real drops. Some dates may be approximate.')}</small></td></tr>`+old.map(p=>row(p)+(NP&&NP.after===p.from?npRow():'')).join(''):'');
   // Three levels: 0 = latest periods, 1 = all CS2, 2 = CS2 + CS:GO. The footer sticks to the screen while open.
   const min=more>0?0:1,foot=$('phFoot');let lvl=min;
   foot.innerHTML=`<button type="button" class="ph-era-btn" data-a="more" aria-controls="phBody"></button><button type="button" class="ph-era-btn" data-a="less" aria-controls="phBody"></button>`;
@@ -1135,7 +1135,7 @@ function draw(){
   function evHtml(e){
     if(!e.ch)return `<b>${esc(e.t)}</b><span>${fdl(e)}</span><div>${esc(e.xx)}</div>`;
     const mix=e.kind!=='col'&&e.ch.some(c=>c.col);
-    const title=e.kind==='col'?T('Оновлення колекцій','Collections update'):mix?T('Оновлення пулу','Drop pool update'):T('Оновлення пулу кейсів','Case pool update');
+    const title=!e.kind?esc(e.t):e.kind==='col'?T('Оновлення колекцій','Collections update'):mix?T('Оновлення пулу','Drop pool update'):T('Оновлення пулу кейсів','Case pool update');
     const lines=e.ch.map(c=>{let it=(EN&&c.i_en||c.i).map(esc).join(', ');
       if(c.col)it=EN?it+(c.i.length>1?' collections':' Collection'):(c.i.length>1?'колекції ':'колекція ')+it;const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
       const tail=c.k==='>'?` <em>→ Rare Pool</em>`:'';

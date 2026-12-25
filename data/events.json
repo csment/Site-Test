@@ -247,8 +247,8 @@
    "src": "mixed",
    "t": "+ Gamma",
    "t_en": "+ Gamma",
-   "x": "+ Gamma; − Revolver → рідкісний пул",
-   "x_en": "+ Gamma; − Revolver → rare pool",
+   "x": "+ Gamma; − Revolver",
+   "x_en": "+ Gamma; − Revolver",
    "kind": "case",
    "ch": [
     {
@@ -259,7 +259,7 @@
      "s": "valve"
     },
     {
-     "k": ">",
+     "k": "-",
      "i": [
       "Revolver"
      ],
@@ -467,7 +467,25 @@
    "t": "CS:GO free-to-play",
    "x": "CS:GO стає безкоштовною, усі тодішні гравці отримали Prime.",
    "t_en": "CS:GO goes free-to-play",
-   "x_en": "CS:GO becomes free to play; all existing players get Prime."
+   "x_en": "CS:GO becomes free to play; all existing players get Prime.",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Danger Zone"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Glove"
+     ],
+     "s": "community"
+    }
+   ],
+   "n": "CS:GO стає безкоштовною, усі тодішні гравці отримали Prime.",
+   "n_en": "CS:GO becomes free to play; all existing players get Prime."
   },
   {
    "d": "2019-03-13",
@@ -664,14 +682,14 @@
     {
      "k": "+",
      "i": [
-      "Revolution Case"
+      "Revolution"
      ],
      "s": "valve"
     },
     {
      "k": ">",
      "i": [
-      "Clutch Case"
+      "Clutch"
      ],
      "s": "community"
     }
@@ -689,9 +707,9 @@
    "d": "2023-09-28",
    "src": "valve",
    "t": "Реліз CS2: Weekly Care Package",
-   "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Recoil, Revolution; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
+   "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
    "t_en": "CS2 release: Weekly Care Package",
-   "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Recoil, Revolution; 8 collections; ~30 old cases in the rare pool."
+   "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 collections; ~30 old cases in the rare pool."
   },
   {
    "d": "2024-02-07",
@@ -705,14 +723,14 @@
     {
      "k": "+",
      "i": [
-      "Kilowatt Case"
+      "Kilowatt"
      ],
      "s": "valve"
     },
     {
      "k": ">",
      "i": [
-      "Snakebite Case"
+      "Snakebite"
      ],
      "s": "community"
     }
@@ -750,7 +768,7 @@
       "Bank",
       "Italy",
       "Lake",
-      "Train 2013"
+      "Train"
      ],
      "s": "valve"
     }
@@ -775,7 +793,7 @@
     {
      "k": ">",
      "i": [
-      "Fracture Case"
+      "Fracture"
      ],
      "s": "community"
     }
@@ -837,7 +855,7 @@
     {
      "k": "-",
      "i": [
-      "Recoil Case"
+      "Recoil"
      ],
      "s": "community"
     }
