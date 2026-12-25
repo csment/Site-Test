@@ -79,7 +79,7 @@
   function renderFooter(el) {
     el.className = (el.className ? el.className + ' ' : '') + 'sf';
     el.innerHTML = '<div class="sf-wm" aria-hidden="true">CSMENTGG</div><div class="sf-cols">'
-      + '<div><div class="sf-logo">CSMENT</div><p class="sf-tl">' + T('Аналітика ринку скінів CS2 за реальними цінами Steam Market.', 'CS2 skin market analytics based on real Steam Market prices.') + '</p>'
+      + '<div><div class="sf-logo">CSMENT</div><p class="sf-tl">' + T('Ваш гід у світ інвестицій Steam', 'Your guide to the world of Steam investing') + '</p>'
       + '<div class="sf-soc">' + ICONS + '</div></div>'
       + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'recap-2026/">CS2 Recap 2026</a></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li><li><a href="' + ROOT + 'about/' + (en() ? '?lang=en' : '') + '">' + T('Про CSMENT', 'About CSMENT') + '</a></li></ul></div>'
       + '<div><h3>' + T('Співпраця та реклама', 'Partnerships and ads') + '</h3>'
