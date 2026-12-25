@@ -663,7 +663,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
 <section class="panel pool-hist" id="poolHist" hidden>
   <div class="panel-head"><h2 data-en="Weekly Drop pool history">Історія пулу Weekly Drop</h2></div>
   <div class="ph-wrap"><table class="ph-table">
-    <thead><tr><th data-en="Period">Період</th><th data-en="What changed">Що змінилось</th><th data-en="Cases and terminals">Кейси і термінали</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
+    <thead><tr><th data-en="Period">Період</th><th data-en="What changed">Що змінилось</th><th data-en="Active pool">Активний пул</th><th data-en="Skin collections">Колекції скінів</th><th data-en="Other">Інше</th></tr></thead>
     <tbody id="phBody"></tbody>
   </table></div>
   <div class="ph-foot" id="phFoot"></div>
@@ -972,7 +972,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
       <td class="ph-per"><div class="d">${fd(p.from)}${p.to?`<small>– ${fd(p.to)}</small>`:`<span class="tagnow">${T('Зараз','Now')}</span>`}</div></td>
       <td${chg?` data-l="${T('Що змінилось','What changed')}"><div class="ph-chg">${chg}</div>`:'>'}</td>
-      <td data-l="${T('Кейси і термінали','Cases and terminals')}">${icons('cases',1)}</td>
+      <td data-l="${T('Активний пул','Active pool')}">${icons('cases',1)}</td>
       <td data-l="${T('Колекції скінів','Skin collections')}">${cols}</td>
       <td${rare||oth?` data-l="${T('Інше','Other')}">${rare}${oth?`<div class="ph-oth">${oth}</div>`:''}`:'>'}</td>
     </tr>`};
