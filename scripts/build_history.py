@@ -152,6 +152,25 @@ def second_skin_share(day):
     return 1 / 4 if str(day) >= CHICKEN_FROM else 1 / 3
 
 
+def csgo_drop(day):
+    """(cases, skins) an active CS:GO player got per week, for a pool period that starts on `day`.
+
+    Measured on 1,558 dated case drops and 954 skin drops from four real accounts
+    (regular pool only, no operation-pass items): 1.55 cases + 0.88 skins a week
+    before December 2015, 1.04 + 0.43 after it.
+    """
+    return (1.5, 0.9) if day < "2015-12-08" else (1.0, 0.4)
+
+
+def csgo_ev(case_values, collection_values, day):
+    """Average value of one CS:GO week: every case and every collection in the pool is equally likely."""
+    if not case_values:
+        return 0
+    c, s = csgo_drop(day)
+    skin = sum(collection_values) / len(collection_values) if collection_values else 0
+    return c * sum(case_values) / len(case_values) + s * skin
+
+
 def package_ev(cv, cp, sv, sp, day):
     """Average value of the PICK most valuable items of one Weekly Care Package."""
     q, g = second_skin_share(day), net(GRAFFITI)

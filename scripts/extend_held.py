@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_history import RARITY_W, WEARS, net, package_ev  # noqa: E402
+from build_history import RARITY_W, WEARS, csgo_ev, net, package_ev  # noqa: E402
 from update_prices import fetch_prices  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -81,9 +81,8 @@ def make_model(steam, meta):
 
     def ev(p):
         cases = [net(price(c)) for c in p["cases"] if price(c) is not None]
-        if p.get("era") == "csgo":  # one item a week: every case and collection equally likely
-            vals = cases + [sum(v * q for v, q in skin_options(col)) for col in p["collections"]]
-            return sum(vals) / len(vals) if vals else 0
+        if p.get("era") == "csgo":
+            return csgo_ev(cases, [sum(v * q for v, q in skin_options(col)) for col in p["collections"]], p["from"])
         cols = p["collections"]
         sv, sp = [], []
         for col in cols:

@@ -555,7 +555,7 @@ footer a{color:var(--teal-fg)}
 
 <section class="panel earned erv3 gated" id="earned" aria-labelledby="erTitle">
   <div class="er-head">
-    <h2 id="erTitle"><span data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop?</span><span class="er-info" tabindex="0" role="button" aria-label="Як рахуємо" data-en-aria="How we calculate" aria-describedby="erInfo">i<span class="er-info-pop" id="erInfo" role="tooltip" data-en="One drop every week at Steam Market prices (market value, before the Steam fee). “Kept” is the value of all items received so far at the prices of that week (estimate).">Один дроп щотижня за ринковими цінами Steam Market (без урахування комісії). «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</span></span></h2>
+    <h2 id="erTitle"><span data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop?</span><span class="er-info" tabindex="0" role="button" aria-label="Як рахуємо" data-en-aria="How we calculate" aria-describedby="erInfo">i<span class="er-info-pop" id="erInfo" role="tooltip" data-en="One drop every week at Steam Market prices (market value, before the Steam fee). For CS:GO we count as many cases and skins as active players really got. “Kept” is the value of all items received so far at the prices of that week (estimate).">Один дроп щотижня за ринковими цінами Steam Market (без урахування комісії). Для CS:GO беремо стільки кейсів і скінів, скільки реально випадало активним гравцям. «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</span></span></h2>
     <div class="er-pick"><span class="er-q" data-en="I play CS since">Граю в CS з</span><div class="er-years" id="erYears" role="radiogroup" aria-label="Рік" data-en-aria="Year"></div></div>
   </div>
   <div class="er-stage">
@@ -1080,11 +1080,11 @@ function draw(){
   // stack badges that would overlap
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
   if(!EVM)vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
-  // CS:GO vs CS2 eras (CS:GO: 1 item a week; CS2: 2 of 4) — ?era=0..3 mockups
+  // CS:GO vs CS2 eras (CS:GO: cases + skins at the real weekly rate; CS2: 2 of 4) — ?era=0..3 mockups
   const ERA=+(new URLSearchParams(location.search).get('era')||2);
   const ci=data.findIndex(p=>!p.csgo);const lastGo=ci<0?data.length-1:ci-1;const hasGo=data[0].csgo,hasCs2=ci>=0;
   const fs=W<500?10:12,tw=t=>t.length*fs*0.56;
-  const LG=T('CS:GO · 1 предмет на тиждень','CS:GO · 1 item per week'),LC=T('CS2 · 2 з 4','CS2 · 2 of 4');
+  const LG=T('CS:GO · кейс і скіни','CS:GO · case and skins'),LC=T('CS2 · 2 з 4','CS2 · 2 of 4');
   const txt=(x0,y0,t,anchor,fill)=>`<text x="${x0}" y="${y0}" text-anchor="${anchor||'start'}" fill="${fill||'rgba(255,255,255,.5)'}" font-size="${fs}" font-weight="700" font-family="Inter,system-ui">${t}</text>`;
   const line=smoothPath(data.map((p,i)=>[x(i),y(p.v)]));
   if(ERA===0){
@@ -1259,7 +1259,7 @@ fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).then(r=>{if(!r.o
   if(go.length>1&&cs2.length>1){
     const RG=+(new URLSearchParams(location.search).get('rg')||2);
     const mk=(lbl,v,cls,html)=>{const b=document.createElement('button');b.type='button';if(html)b.innerHTML=html;else b.textContent=lbl;b.className=cls;b.setAttribute('aria-pressed','false');b._v=v;return b};
-    const E2=[['CS:GO',[0,ci-1],'go',T('1 предмет на тиждень','1 item per week')],['CS2',[ci,series.length-1],'cs',T('2 з 4','2 of 4')]];
+    const E2=[['CS:GO',[0,ci-1],'go',T('кейс і скіни','case and skins')],['CS2',[ci,series.length-1],'cs',T('2 з 4','2 of 4')]];
     if(RG===0)E2.forEach(([l,v])=>all.appendChild(mk(l,v,'era')));
     else{const box=document.createElement('div');box.className='era-sel rg'+RG;box.setAttribute('role','group');box.setAttribute('aria-label',T('Епоха','Era'));
       if(RG===1){box.classList.add('ranges');E2.forEach(([l,v])=>box.appendChild(mk(l,v,'')));all.parentNode.insertBefore(box,all)}
