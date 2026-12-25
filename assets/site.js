@@ -70,7 +70,7 @@
     + '.sf .sf-legal a{color:rgba(255,255,255,.72);text-decoration:none}'
     + '.sf .sf-legal a:hover{color:#36e3b2}'
     + '.sf a:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}'
-    + '@media (max-width:820px){.sf .sf-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sf .sf-cols>:first-child{grid-column:1/-1}}'
+    + '@media (max-width:900px){.sf .sf-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sf .sf-cols>:first-child{grid-column:1/-1}}'
     + '@media (max-width:560px){.sf{padding:26px 22px 18px}.sf .sf-cols{grid-template-columns:minmax(0,1fr)}.sf .sf-mail{font-size:.92rem;padding:0 14px}}';
   var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Oswald:wght@700&text=CSMENTG&display=swap'; document.head.appendChild(fl);
   var fst = document.createElement('style'); fst.textContent = fcss; document.head.appendChild(fst);

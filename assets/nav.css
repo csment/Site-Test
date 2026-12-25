@@ -30,7 +30,8 @@
   .snav .lg{font-size:1.55rem;order:1}
   .snav .brand{order:2;margin-left:8px}
   .snav .brand .tag{height:32px;padding:0 10px;font-size:.8rem}
-  .snav .lang-sw button{padding:0 8px}
+  .snav .lang-sw button{padding:0 9px;position:relative}
+  .snav .lang-sw button::after{content:"";position:absolute;inset:-9px 0}
   .snav .sp{order:3}
   .snav .lang-sw{order:4;height:36px;margin-left:0}
   .snav .dd{order:5}
@@ -54,3 +55,5 @@
 .ptitle .brand .tag{height:28px;padding:0 10px;font-size:.72rem;border-radius:9px}
 .ptitle p{margin:0;font-size:.85rem;line-height:1;color:var(--fg-3)}
 @media (max-width:760px){.ptitle p{display:none}}
+@media (max-width:390px){.ptitle{padding-inline:2px}.pt-l{gap:7px}.pt-l a,.ptitle h1{font-size:.88rem}.ptitle .brand{margin-left:0}.ptitle .brand .tag{padding:0 8px;font-size:.66rem}}
+@media (max-width:560px){.wrap{grid-template-columns:minmax(0,1fr)}}
