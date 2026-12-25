@@ -438,6 +438,73 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .end h2{font-size:clamp(44px,8vw,110px)}
 .end h2 span{color:var(--teal)}
 .end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
+.tgb,.apm{display:none}
+/* ---- телефони ---- */
+html{overflow-x:clip}
+@media (max-width:760px){
+html{scroll-snap-type:none}
+.sec,.sec.wide{overflow:clip;padding-top:44px;padding-bottom:44px}
+html .rec{display:none}
+/* обкладинка */
+.hero .dg{font-size:17.5vw}
+.hero .kn{--kw:31vw}
+.hero .tt.g3{left:6vw;right:6vw;bottom:12vh}
+.hero .tt.g3 h1{font-size:11.4vw}
+.hero .slg{font-size:7vw;margin-top:3.5vw}
+/* графіки */
+.ai-head{flex-direction:column;align-items:flex-start;gap:10px;padding:16px 16px 0}
+.ai-title,.wd-title{flex-wrap:wrap;font-size:1.02rem;line-height:1.3}
+.ai-src>span{text-align:left}.ai-src br{display:none}.ai-src img{width:120px;height:auto}
+.ai-src b{font-size:1rem}
+.mk-plot{height:280px;margin:6px 10px 10px}
+.ai-tools{padding:12px 16px 0}
+.ai-plot{height:240px;margin:10px 14px 0 6px}
+.ai-x{padding:10px 14px 16px;gap:6px}.ai-x span:nth-child(even){display:none}
+.ai-tiles{grid-template-columns:1fr 1fr;gap:10px}
+.ai-tiles .tile{padding:13px 14px}.ai-tiles .k{font-size:.82rem;line-height:1.3}
+.ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.78rem;margin-left:4px;vertical-align:.7em}
+.ai-tiles .ghost{font-size:3.2rem;top:-6px}
+/* предмети навколо: на телефоні лишається один у кутку */
+.aitk img{display:none}
+.aitk .t1,#wdrop .wdtk .m5{display:block;left:auto;right:-3vw;top:14px;width:31vw}
+/* weekly drop */
+.wd-grid{grid-template-columns:minmax(0,1fr)}
+.wd-panel{padding:16px 12px 10px}.wd-plot{min-height:240px}
+.wd-year li{padding:10px 0}
+/* мейджори */
+.mjs{height:auto;max-height:none;display:grid;gap:14px}
+.mjh,.mjv,.mjt{position:relative;inset:auto;left:auto;right:auto;top:auto;width:auto}
+.mjt.l,.mjt.r{left:auto;right:auto}
+.mjh{text-align:left}.mjh h2 br{display:none}.mjh h2{font-size:clamp(26px,7.6vw,34px)}
+.mjv{height:68vw}
+.mjk{top:4%;height:88%}
+.mjc{height:37vw;top:52%}.mjc.l{left:19%}.mjc.r{left:81%}
+.mjt{padding:18px 18px 14px}
+/* armory pass: замість великої картинки окремі картки */
+#armory .apw{position:absolute;width:0;height:0;overflow:hidden}
+.apm{display:grid;gap:12px}
+.apm h2{font:800 10.2vw/1 "Bebas Neue Pro SmE Eb","Bebas Neue",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.apm svg{display:block;width:100%;height:auto}
+.ap0{background:linear-gradient(120deg,#1c2426,#0f5a48);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 16px 0;overflow:hidden}
+.ap0 svg:first-child{-webkit-mask:linear-gradient(90deg,transparent,#000 4% 94%,transparent),linear-gradient(transparent,#000 12% 80%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ap0 svg+svg{height:96px;width:calc(100% + 32px);margin:4px -16px 0}
+.apr{display:flex;gap:10px;margin:0 -5vw;padding:0 5vw;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 5vw;scrollbar-width:none}
+.apr::-webkit-scrollbar,.vc::-webkit-scrollbar,.rp::-webkit-scrollbar{display:none}
+.apr svg{flex:none;width:74vw;scroll-snap-align:start}.apr.big svg{width:82vw}
+/* telegram */
+#tg{min-height:0}
+.tgx h2{font-size:clamp(28px,8vw,36px);margin-bottom:26px}
+.tgx .tgq{display:none}
+.tgb{display:block;margin-top:26px;padding:16px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;font-size:18px;text-align:center;text-decoration:none}
+.tgx .stg{display:block;height:92vw;--u:calc(92vw/660)}
+/* оновлення і команди: гортаються вбік */
+.vc,.rp{display:flex;gap:12px;width:auto;margin-left:-5vw;margin-right:-5vw;padding:0 5vw 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 5vw;scrollbar-width:none}
+.vc .c{flex:none;width:66vw;height:440px;scroll-snap-align:start}
+.vc .tx{min-height:176px}.vc h4{font-size:17px}.vc p{font-size:14.5px}
+.rp::after{display:none}
+.rp .st{flex:none;width:72vw;scroll-snap-align:center}
+.end h2{font-size:12vw}
+}
 </style>
 
 <section class="sec" id="market">
@@ -447,7 +514,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   <div class="ai-panel rv">
     <div class="ai-head">
       <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Капіталізація ринку скінів CS2 <span id="mkSub"></span></div>
-      <div class="ai-src"><span>Джерело<br>даних</span><a href="https://pricempire.com/marketcap" target="_blank" rel="noopener"><img src="img/pricempire.svg" alt="Pricempire" width="158" height="26"></a></div>
+      <div class="ai-src"><span>Джерело <br>даних</span><a href="https://pricempire.com/marketcap" target="_blank" rel="noopener"><img src="img/pricempire.svg" alt="Pricempire" width="158" height="26"></a></div>
     </div>
     <div class="mk-plot" id="mkPlot"><div class="ai-wm" aria-hidden="true">CSMENTGG</div><svg id="mkSvg" role="img" aria-label="Графік капіталізації ринку скінів CS2 за 2026 рік"></svg><div class="ai-tip" id="mkTip" hidden></div></div>
   </div>
@@ -483,17 +550,17 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   }
   sides();addEventListener('resize',sides);
   function draw(){
-    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const L=58,R=34,T0=34,B=30,PW=W-L-R,PH=H-T0-B,mn=4,mx=10;
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const sm=W<560,L=sm?42:58,R=sm?16:34,T0=34,B=30,PW=W-L-R,PH=H-T0-B,mn=4,mx=10;
     const X=i=>L+PW*i/L1,Y=v=>T0+PH*(1-(v-mn)/(mx-mn));let g='';
     for(let v=5;v<=mx;v++)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".06"/><text x="${L-12}" y="${Y(v)+4}" fill="#8a9099" font-size="13" text-anchor="end">$${v}B</text>`;
-    for(let m=1;m<=12;m++){const i=day(m,1);g+=`<text x="${X(i)}" y="${H-7}" fill="#8a9099" font-size="13" text-anchor="${m===1?'start':'middle'}">${MO[m-1]}</text>`}
+    for(let m=1;m<=12;m+=sm?2:1){const i=day(m,1);g+=`<text x="${X(i)}" y="${H-7}" fill="#8a9099" font-size="13" text-anchor="${m===1?'start':'middle'}">${MO[m-1]}</text>`}
     const P=(a,c)=>{let d='';for(let i=a;i<=c;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+','+Y(V[i]).toFixed(1);return d};
     const area=(a,c,id)=>`<path d="${P(a,c)}L${X(c)},${T0+PH}L${X(a)},${T0+PH}Z" fill="url(#${id})"/>`,gr=(id,c)=>`<linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".38"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
     const mk=(i,c,t,s,dx,dy,an)=>`<circle cx="${X(i)}" cy="${Y(V[i])}" r="6" fill="${c}" stroke="#1b1c1e" stroke-width="3"/><text x="${X(i)+dx}" y="${Y(V[i])+dy}" text-anchor="${an}" font-size="15" font-weight="700" fill="#fff">${t}<tspan x="${X(i)+dx}" dy="18" font-size="13" font-weight="500" fill="#a9b1b0">${s}</tspan></text>`;
     svg.innerHTML=`<defs>${gr('mkR','#ff4d4d')}${gr('mkG','#22d18b')}</defs>`+g+`<g class="mk-line">`+
       `<rect x="${X(m1)}" y="${T0}" width="${X(m2)-X(m1)}" height="${PH}" fill="#ff4d4d" opacity=".09"/>`+
       area(0,lo,'mkR')+area(lo,L1,'mkG')+`<path d="${P(0,lo)}" fill="none" stroke="#ff4d4d" stroke-width="3" stroke-linejoin="round"/><path d="${P(lo,L1)}" fill="none" stroke="#22d18b" stroke-width="3" stroke-linejoin="round"/></g><g class="mk-lab">`+
-      mk(hi,'#fff','Пік',b(V[hi]),0,-34,'middle')+mk(m2,'#ff4d4d','Обвал у травні','−$'+(-df(V[m1],V[m2])).toFixed(2)+'B за '+(m2-m1)+' днів',-14,24,'end')+mk(lo,'#ff4d4d','Дно',b(V[lo]),0,24,'middle')+
+      mk(hi,'#fff','Пік',b(V[hi]),0,-34,'middle')+mk(m2,'#ff4d4d','Обвал у травні','−$'+(-df(V[m1],V[m2])).toFixed(2)+'B за '+(m2-m1)+' днів',sm?10:-14,sm?-64:24,sm?'start':'end')+mk(lo,'#ff4d4d','Дно',b(V[lo]),sm?-12:0,sm?20:24,sm?'end':'middle')+
       `<circle cx="${X(L1)}" cy="${Y(V[L1])}" r="6" fill="#22d18b" stroke="#1b1c1e" stroke-width="3"/></g><g id="mkHv"></g>`;
     G={X,Y,L,PW,H};
   }
@@ -506,7 +573,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </script>
 
 <section class="sec wide" id="cases">
-  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" src="img/dn-butterfly-draw.webm" muted playsinline preload="auto" aria-hidden="true"></video><video class="kvid" id="kvLoop" src="img/dn-butterfly-loop.webm" muted playsinline loop preload="auto" aria-hidden="true"></video>
+  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" data-src="img/dn-butterfly-draw.webm" muted playsinline aria-hidden="true"></video><video class="kvid" id="kvLoop" data-src="img/dn-butterfly-loop.webm" muted playsinline loop aria-hidden="true"></video>
   <div class="kick rv"><b>2</b>Кейси року</div>
   <div class="case">
     <div class="cmw rv">
@@ -1057,7 +1124,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
 <section class="sec wide" id="majors">
   <div class="mjs">
-    <div class="mjh rv"><div class="kick"><b>4</b>Мейджори</div><h2>Капсул більше нема,<br>тепер є Major Shop</h2></div>
+    <div class="mjh rv"><div class="kick"><b>4</b>Мейджори</div><h2>Капсул більше нема, <br>тепер є Major Shop</h2></div>
     <div class="mjv rv" aria-hidden="true">
       <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
       <div class="mjk"><div class="hv a"><img src="img/mj-capsule-dome.webp" alt=""></div><div class="hv b"><img src="img/mj-capsule-dome.webp" alt=""></div></div>
@@ -1075,7 +1142,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
   <div class="ai-panel rv">
     <div class="ai-head">
       <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
-      <div class="ai-src"><span>Джерело<br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
+      <div class="ai-src"><span>Джерело <br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
     </div>
     <div class="ai-tools">
       <div class="ai-ranges" role="group" aria-label="Період"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all">Все</button></div>
@@ -1911,6 +1978,24 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 
   </div>
 </section>
+<script>
+// Телефон: великий шаблон нечитабельний, тому показуємо його ж картки окремо (<use> на групи з того самого SVG)
+(()=>{
+  const mq=matchMedia('(max-width:760px)'),w=document.querySelector('#armory .apw'),g=n=>w.querySelector('.a-c.j'+n);
+  const v=(id,b,x='')=>`<svg viewBox="${b}" ${x} fill="none" aria-hidden="true"><use href="#${id}"/></svg>`;
+  const card=n=>{const q=g(n).getBBox({stroke:false}),r=g(n).querySelector('rect')?.getBBox()||q;g(n).id='apj'+n;return v('apj'+n,[r.x-1,r.y-1,r.width+2,r.height+2].join(' '))};
+  const row=(a,c='')=>`<div class="apr ${c}">${a.map(card).join('')}</div>`;
+  function build(){
+    if(!mq.matches||document.querySelector('.apm'))return;
+    g(0).id='apj0';w.querySelector('.a-chart').id='apch';
+    const d=document.createElement('div');d.className='apm';
+    d.innerHTML=`<h2>Armory Pass Overview</h2><div class="ap0">${v('apj0','90 240 456 108')}${v('apch','611 240 253 118','preserveAspectRatio="none"')}</div>${card(1)}${card(2)}${row([3,4,5,6])}${row([7,8,9],'big')}${row([10,11,12,13])}`;
+    w.after(d);
+  }
+  build();mq.addEventListener('change',build);
+})();
+</script>
+
 
 <section class="sec" id="tg">
   <div class="tgst" aria-hidden="true"><i style="left:74.2%;top:21.3%;--z:9px;--d:-2.6s;--h:70deg"></i><i style="left:6.6%;top:75.8%;--z:14px;--d:-0.3s;--h:70deg"></i><i style="left:50.3%;top:62.4%;--z:9px;--d:-5.9s;--h:-40deg"></i><i style="left:71.3%;top:21.2%;--z:7px;--d:-4.0s;--h:0deg"></i><i style="left:15.1%;top:22.6%;--z:14px;--d:-5.0s;--h:-40deg"></i><i style="left:36.7%;top:80.6%;--z:7px;--d:-0.2s;--h:30deg"></i><i style="left:83.8%;top:53.0%;--z:18px;--d:-0.3s;--h:0deg"></i><i style="left:46.5%;top:64.5%;--z:11px;--d:-4.9s;--h:-40deg"></i><i style="left:43.3%;top:67.8%;--z:7px;--d:-5.3s;--h:30deg"></i><i style="left:20.3%;top:61.3%;--z:14px;--d:-3.6s;--h:0deg"></i><i style="left:6.8%;top:9.1%;--z:18px;--d:-3.3s;--h:0deg"></i><i style="left:5.6%;top:22.7%;--z:18px;--d:-4.7s;--h:0deg"></i><i style="left:84.7%;top:33.0%;--z:14px;--d:-4.7s;--h:-40deg"></i><i style="left:70.2%;top:57.2%;--z:7px;--d:-2.1s;--h:0deg"></i><i style="left:78.7%;top:93.3%;--z:11px;--d:-2.1s;--h:70deg"></i><i style="left:77.0%;top:88.7%;--z:14px;--d:-2.1s;--h:-40deg"></i><i style="left:60.1%;top:69.5%;--z:7px;--d:-0.9s;--h:0deg"></i><i style="left:52.2%;top:94.4%;--z:18px;--d:-5.7s;--h:-40deg"></i><i style="left:4.3%;top:19.4%;--z:18px;--d:-0.2s;--h:0deg"></i><i style="left:80.2%;top:6.6%;--z:14px;--d:-1.0s;--h:30deg"></i><i style="left:17.6%;top:11.4%;--z:18px;--d:-5.2s;--h:0deg"></i><i style="left:83.8%;top:89.3%;--z:18px;--d:-0.1s;--h:30deg"></i><i style="left:49.1%;top:91.0%;--z:18px;--d:-4.3s;--h:0deg"></i><i style="left:10.9%;top:93.8%;--z:14px;--d:-1.4s;--h:0deg"></i><i style="left:15.3%;top:58.6%;--z:14px;--d:-2.4s;--h:30deg"></i><i style="left:69.6%;top:50.9%;--z:7px;--d:-4.4s;--h:0deg"></i><i style="left:3.3%;top:39.7%;--z:11px;--d:-0.4s;--h:30deg"></i><i style="left:32.7%;top:46.7%;--z:14px;--d:-1.4s;--h:70deg"></i><i style="left:90.6%;top:69.9%;--z:7px;--d:-0.1s;--h:0deg"></i><i style="left:75.2%;top:15.6%;--z:9px;--d:-0.2s;--h:70deg"></i><i style="left:96.3%;top:71.1%;--z:9px;--d:-4.8s;--h:70deg"></i><i style="left:97.6%;top:7.0%;--z:14px;--d:-3.2s;--h:-40deg"></i><i style="left:73.9%;top:21.6%;--z:9px;--d:-1.4s;--h:70deg"></i><i style="left:2.5%;top:26.8%;--z:9px;--d:-4.0s;--h:-40deg"></i><i style="left:81.3%;top:70.5%;--z:11px;--d:-5.8s;--h:30deg"></i><i style="left:89.5%;top:29.7%;--z:18px;--d:-5.0s;--h:0deg"></i><i style="left:82.7%;top:40.4%;--z:7px;--d:-4.7s;--h:70deg"></i><i style="left:79.2%;top:19.7%;--z:11px;--d:-1.4s;--h:0deg"></i><i style="left:56.7%;top:49.9%;--z:14px;--d:-4.2s;--h:0deg"></i><i style="left:60.6%;top:32.4%;--z:9px;--d:-2.8s;--h:0deg"></i><i style="left:82.5%;top:74.4%;--z:18px;--d:-0.6s;--h:0deg"></i><i style="left:85.9%;top:72.7%;--z:18px;--d:-4.6s;--h:0deg"></i><i style="left:14.2%;top:66.9%;--z:7px;--d:-4.6s;--h:30deg"></i><i style="left:12.6%;top:39.6%;--z:9px;--d:-4.6s;--h:30deg"></i><i style="left:94.6%;top:26.8%;--z:7px;--d:-3.8s;--h:-40deg"></i><i style="left:64.7%;top:37.1%;--z:14px;--d:-1.3s;--h:0deg"></i></div>
@@ -1920,6 +2005,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
       <h2 class="rv">Не чекай підсумків року, читай нас у <span>Telegram</span></h2>
       <div class="tgc"><a class="tgq" href="https://t.me/csmentgg" target="_blank" rel="noopener"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1b1b1c"/><g transform="skewX(-8)" font-family="Bebas Neue,Oswald,sans-serif" font-size="25" letter-spacing="2.5" text-anchor="middle"><g fill="none" stroke="#8b8b8b" stroke-width=".7"><text x="58" y="15">CSMENT</text><text x="58" y="37">CSMENT</text><text x="58" y="81">CSMENT</text><text x="58" y="103">CSMENT</text></g><text x="58" y="59" fill="#fff">CSMENT</text></g></g></svg><img src="img/tg-qr.svg" alt="QR-код на t.me/csmentgg"><b>@CSMENTGG</b></a>
       <ul class="rv"><li>Новини CS2 одразу після оновлень</li><li>Інфографіка: ринок, кейси, Armory Pass, мейджори</li><li>Аналітика цін на скіни, кейси та наліпки</li></ul></div>
+      <a class="tgb" href="https://t.me/csmentgg" target="_blank" rel="noopener">Відкрити @csmentgg</a>
     </div>
     <div class="stg" aria-hidden="true"><div class="ph p2"><div class="pi"><header><b class="bk">‹</b><span><b>CSMENT 🤑</b><small>@csmentgg</small></span><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1b1b1c"/><g transform="skewX(-8)" font-family="Bebas Neue,Oswald,sans-serif" font-size="25" letter-spacing="2.5" text-anchor="middle"><g fill="none" stroke="#8b8b8b" stroke-width=".7"><text x="58" y="15">CSMENT</text><text x="58" y="37">CSMENT</text><text x="58" y="81">CSMENT</text><text x="58" y="103">CSMENT</text></g><text x="58" y="59" fill="#fff">CSMENT</text></g></g></svg></header><div class="fd"><div><figure><img src="img/tg-open.webp" alt=""><figcaption>Відкриті кейси за місяць</figcaption></figure><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure><figure><img src="img/tg-open.webp" alt=""><figcaption>Відкриті кейси за місяць</figcaption></figure><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure></div></div></div></div><div class="ph p1"><div class="pi"><header><b class="bk">‹</b><span><b>CSMENT 🤑</b><small>@csmentgg</small></span><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1b1b1c"/><g transform="skewX(-8)" font-family="Bebas Neue,Oswald,sans-serif" font-size="25" letter-spacing="2.5" text-anchor="middle"><g fill="none" stroke="#8b8b8b" stroke-width=".7"><text x="58" y="15">CSMENT</text><text x="58" y="37">CSMENT</text><text x="58" y="81">CSMENT</text><text x="58" y="103">CSMENT</text></g><text x="58" y="59" fill="#fff">CSMENT</text></g></g></svg></header><div class="fd"><div><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure><figure><img src="img/tg-market.webp" alt=""><figcaption>Огляд ринку</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure><figure><img src="img/tg-market.webp" alt=""><figcaption>Огляд ринку</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure></div></div></div></div><div class="ph p3"><div class="pi"><header><b class="bk">‹</b><span><b>CSMENT 🤑</b><small>@csmentgg</small></span><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1b1b1c"/><g transform="skewX(-8)" font-family="Bebas Neue,Oswald,sans-serif" font-size="25" letter-spacing="2.5" text-anchor="middle"><g fill="none" stroke="#8b8b8b" stroke-width=".7"><text x="58" y="15">CSMENT</text><text x="58" y="37">CSMENT</text><text x="58" y="81">CSMENT</text><text x="58" y="103">CSMENT</text></g><text x="58" y="59" fill="#fff">CSMENT</text></g></g></svg></header><div class="fd"><div><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure><figure><img src="img/tg-stick.webp" alt=""><figcaption>Наліпки мейджора</figcaption></figure><figure><img src="img/tg-armory.webp" alt=""><figcaption>Окупність Armory Pass</figcaption></figure><figure><img src="img/tg-cap.webp" alt=""><figcaption>Капіталізація ринку</figcaption></figure><figure><img src="img/tg-case.webp" alt=""><figcaption>Кейс місяця</figcaption></figure></div></div></div></div>
       <svg class="pln" viewBox="0 0 300 260"><g class="rs"><g style="filter:drop-shadow(0 0 7px rgba(120,255,160,.75))"><ellipse class="rg" style="--i:0" cx="128" cy="140" rx="92" ry="108" stroke="#ff7a4d"/><ellipse class="rg" style="--i:1" cx="150" cy="145" rx="76" ry="90" stroke="#e5d04a"/><ellipse class="rg" style="--i:2" cx="178" cy="150" rx="56" ry="68" stroke="#5ce36a"/><ellipse class="rg" style="--i:3" cx="205" cy="154" rx="36" ry="44" stroke="#3ce0c0"/></g></g>
@@ -2044,8 +2130,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 (()=>{
   const sec=document.getElementById('cases'),dr=document.getElementById('kvDraw'),lp=document.getElementById('kvLoop');
   const ua=navigator.userAgent,safari=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua);
-  if(!sec||!dr||safari||matchMedia('(prefers-reduced-motion:reduce)').matches||!dr.canPlayType('video/webm; codecs="vp9"')){dr&&dr.remove();lp&&lp.remove();return}
-  sec.classList.add('kv');
+  if(!sec||!dr||safari||matchMedia('(prefers-reduced-motion:reduce),(max-width:760px)').matches||!dr.canPlayType('video/webm; codecs="vp9"')){dr&&dr.remove();lp&&lp.remove();return}
+  sec.classList.add('kv');[dr,lp].forEach(v=>{v.preload='auto';v.src=v.dataset.src});
   dr.addEventListener('ended',()=>{lp.currentTime=0;lp.classList.add('show');lp.play().catch(()=>{});dr.classList.remove('show')});
   new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){lp.pause();lp.classList.remove('show');dr.currentTime=0;dr.classList.add('show');dr.play().catch(()=>{})}
@@ -2138,11 +2224,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
     +T('neg','↓','Дроп зараз',m(now.ev),sg((now.ev/peak.ev-1)*100)+' від піку')
     +T('pos','$','Продавав щотижня у 2026',m(s),'');
   const svg=$('wdSvg'),tip=$('wdTip');let G=null;
-  function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const L=46,R=84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
+  function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const sm=W<560,L=sm?28:46,R=sm?56:84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
     const t0=Date.parse(A[0].d),t1=Date.parse(last),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
     const mx=Math.ceil(Math.max(...A.map(p=>p.ev))),Yv=v=>T0+PH*(1-v/mx);
     let g='';for(let v=0;v<=mx;v+=mx>4?2:1){g+=`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L-8}" y="${Yv(v)+4}" fill="#8a9095" font-size="11" text-anchor="end">$${v}</text>`}
-    for(let y=2024;y<=+Y;y++)['01','07'].forEach(mo=>{const d=y+'-'+mo+'-01';if(d<A[0].d||d>last)return;g+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T0}" y2="${T0+PH}" stroke="rgba(255,255,255,${mo==='01'?.1:.04})"/><text x="${X(d)}" y="${Hh-8}" fill="#8a9095" font-size="11" text-anchor="middle">${MO[+mo-1]} ’${String(y).slice(2)}</text>`});
+    for(let y=2024;y<=+Y;y++)(sm?['01']:['01','07']).forEach(mo=>{const d=y+'-'+mo+'-01';if(d<A[0].d||d>last)return;g+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T0}" y2="${T0+PH}" stroke="rgba(255,255,255,${mo==='01'?.1:.04})"/><text x="${X(d)}" y="${Hh-8}" fill="#8a9095" font-size="11" text-anchor="middle">${MO[+mo-1]} ’${String(y).slice(2)}</text>`});
     const x26=X(Y+'-01-01');g+=`<rect x="${x26}" y="${T0}" width="${X(last)-x26}" height="${PH}" fill="rgba(255,77,77,.05)"/><text x="${x26+8}" y="${T0+14}" fill="#ff8080" font-size="11" font-weight="700">2026</text>`;
     const line=Q=>'M'+Q.map(p=>X(p.d).toFixed(1)+','+Yv(p.ev).toFixed(1)).join('L');
     const pre=A.filter(p=>p.d<=Y+'-01-01');
