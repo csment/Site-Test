@@ -202,7 +202,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -218,6 +217,10 @@
      "src": "valve"
     },
     {
+     "t": "− Mirage",
+     "src": "community"
+    },
+    {
      "t": "− Weapon Case 3 → рідкісний пул",
      "src": "community",
      "t_en": "− Weapon Case 3 → rare pool"
@@ -230,8 +233,8 @@
      "src": "mixed",
      "t": "+ Huntsman",
      "t_en": "+ Huntsman",
-     "x": "+ Huntsman; + Bank; − Weapon Case 3 → рідкісний пул",
-     "x_en": "+ Huntsman; + Bank; − Weapon Case 3 → rare pool",
+     "x": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → рідкісний пул",
+     "x_en": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -247,6 +250,14 @@
         "Bank"
        ],
        "s": "valve",
+       "col": true
+      },
+      {
+       "k": "-",
+       "i": [
+        "Mirage"
+       ],
+       "s": "community",
        "col": true
       },
       {
@@ -277,7 +288,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -329,7 +339,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -391,7 +400,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -455,7 +463,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -517,7 +524,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -585,7 +591,6 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
@@ -664,13 +669,10 @@
     "The Dust 2 Collection",
     "The Italy Collection",
     "The Lake Collection",
-    "The Mirage Collection",
     "The Safehouse Collection",
     "The Train Collection"
    ],
-   "collectionsUnsure": [
-    "The Mirage Collection"
-   ],
+   "collectionsUnsure": [],
    "rare": true,
    "changes": [
     {
@@ -681,11 +683,6 @@
      "t": "− Phoenix → рідкісний пул",
      "src": "community",
      "t_en": "− Phoenix → rare pool"
-    },
-    {
-     "t": "− Mirage (до березня 2016)",
-     "src": "community",
-     "t_en": "− Mirage (by March 2016)"
     }
    ],
    "extras": [],
@@ -695,8 +692,8 @@
      "src": "mixed",
      "t": "+ Revolver",
      "t_en": "+ Revolver",
-     "x": "+ Revolver; − Phoenix → рідкісний пул; − Mirage (до березня 2016)",
-     "x_en": "+ Revolver; − Phoenix → rare pool; − Mirage (by March 2016)",
+     "x": "+ Revolver; − Phoenix → рідкісний пул",
+     "x_en": "+ Revolver; − Phoenix → rare pool",
      "kind": "case",
      "ch": [
       {
@@ -777,14 +774,6 @@
         "Operation Breakout"
        ],
        "s": "community"
-      },
-      {
-       "k": "-",
-       "i": [
-        "Mirage"
-       ],
-       "s": "community",
-       "col": true
       }
      ]
     }
