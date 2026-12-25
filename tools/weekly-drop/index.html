@@ -157,6 +157,17 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ph-era-btn[hidden]{display:none}
 .ph-era-btn:hover{border-color:var(--teal-fg)}
 .ph-table tr[hidden]{display:none}
+.oldc{display:flex;align-items:center;gap:18px;margin-top:14px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);color:var(--fg);text-decoration:none;transition:border-color .15s,background .15s}
+.oldc[hidden]{display:none}
+.oldc:hover,.oldc:focus-visible{border-color:rgba(34,209,139,.5);background:rgba(34,209,139,.06)}
+.oldc-i{display:flex;flex:none;padding-left:12px}
+.oldc-i img{width:58px;height:46px;object-fit:contain;transform:scale(1.25);margin-left:-12px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+.oldc-t{display:grid;gap:2px;flex:1;min-width:0}
+.oldc-t b{font-size:.95rem;font-weight:700}
+.oldc-t small{font-size:.8rem;color:var(--fg-3)}
+.oldc-go{flex:none;font-size:.86rem;font-weight:700;color:var(--green)}
+.ph-rare a{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.25);text-underline-offset:3px}
+.ph-rare a:hover{color:var(--green)}
 .ph-table tr.np td{background:rgba(255,255,255,.025)}
 .ph-np{display:flex;align-items:center;gap:10px 16px}
 .ph-np b{flex:none;font-size:.82rem;font-weight:700;color:var(--fg-2)}
@@ -171,6 +182,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
   .ph-table td:first-child,.ph-table td:last-child{padding-left:16px;padding-right:16px}
   .ph-table td:empty{display:none}
   .ph-ic span{width:40px;height:36px}
+  .oldc{flex-wrap:wrap;gap:10px 14px;padding:14px}
+  .oldc-t{flex-basis:100%}
   .ph-np{flex-direction:column;align-items:flex-start}
 }
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
@@ -655,6 +668,11 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   <div class="panel-head"><h2 data-en="Cases in the pool">Кейси в пулі</h2></div>
   <div class="panel-body">
     <div class="grid-cases" id="caseGrid"></div>
+    <a class="oldc" id="oldCases" href="../rare-pool/" hidden>
+      <span class="oldc-i" aria-hidden="true"></span>
+      <span class="oldc-t"><b data-en="Old cases that no longer drop">Старі кейси, які вже не падають</b><small></small></span>
+      <span class="oldc-go"><span data-en="See the list">Дивитись перелік</span> →</span>
+    </a>
   </div>
 </section>
 
@@ -965,6 +983,10 @@ const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
   const img=(n,c)=>IM[n]?`<img src="../../${esc(IM[n])}" alt="" loading="lazy"${c?' class="case"':''}>`:'';
+  // Link to the list of old cases, with today's price range.
+  const RR=Object.entries(D.rare||{}).map(([n,r])=>({n,p:r.live??r.d24??r.d7??r.d30})).filter(r=>r.p>0&&IM[r.n]).sort((a,b)=>b.p-a.p);
+  if(RR.length){const o=$('oldCases');o.querySelector('.oldc-i').innerHTML=RR.slice(0,5).map(r=>img(r.n,0)).join('');
+    o.querySelector('small').textContent=T(`${RR.length} кейсів колишнього рідкісного пулу, від ${M(RR[RR.length-1].p)} до ${M(RR[0].p)}`,`${RR.length} cases from the former rare pool, from ${M(RR[RR.length-1].p)} to ${M(RR[0].p)}`);o.hidden=false}
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
   const row=p=>{
@@ -972,7 +994,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
     const pv=rows[rows.indexOf(p)+1];
     const icons=(k,c)=>`<div class="ph-ic">${p[k].map(n=>{const nw=pv&&!pv[k].includes(n);return `<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}"${nw?' class="new"':''}>${img(n,c)}</span>`}).join('')}</div>`;
     const cols=icons('collections',0);
-    const rare=p.rare?`<div class="ph-rare">${T('Рідкісний пул','Rare pool')}</div>`:'';
+    const rare=p.rare?`<div class="ph-rare"><a href="../rare-pool/">${T('Рідкісний пул','Rare pool')}</a></div>`:'';
     const oth=(p.extras||[]).map(e=>esc(EN&&e.t_en||e.t)).map(t=>t.length>24?t:t.replace(/ /g,'\u00a0')).join(', ');
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
       <td class="ph-per"><div class="d">${fd(p.from)}${p.to?`<small>– ${fd(p.to)}</small>`:`<span class="tagnow">${T('Зараз','Now')}</span>`}</div></td>
