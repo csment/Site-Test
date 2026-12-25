@@ -99,7 +99,7 @@ def make_model(steam, meta):
 def main():
     held = json.load(open(HELD, encoding="utf-8"))
     periods = [p for p in json.load(open(PERIODS, encoding="utf-8"))["periods"]
-               if p.get("era") != "csgo" or (p["to"] >= CSGO_FROM and not p.get("collectionsUnknown"))]
+               if p.get("era") != "csgo" or p["to"] >= CSGO_FROM]
     periods.sort(key=lambda p: p["from"])
     hp = held["periods"]
     t0, step, today = dt.date.fromisoformat(held["t0"]), held["step"], dt.date.today()

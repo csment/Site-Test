@@ -23,7 +23,16 @@
     "eSports 2013 Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Assault Collection",
+    "The Aztec Collection",
+    "The Dust Collection",
+    "The Inferno Collection",
+    "The Militia Collection",
+    "The Nuke Collection",
+    "The Office Collection",
+    "The Vertigo Collection"
+   ],
    "collectionsUnsure": [],
    "rare": null,
    "changes": [
@@ -35,11 +44,14 @@
     {
      "t": "+ Weapon Case, eSports 2013",
      "src": "valve"
+    },
+    {
+     "t": "+ 8 перших колекцій скінів",
+     "t_en": "+ first 8 skin collections"
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1035,
@@ -52,7 +64,16 @@
     "Operation Bravo Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Assault Collection",
+    "The Aztec Collection",
+    "The Dust Collection",
+    "The Inferno Collection",
+    "The Militia Collection",
+    "The Nuke Collection",
+    "The Office Collection",
+    "The Vertigo Collection"
+   ],
    "collectionsUnsure": [],
    "rare": null,
    "changes": [
@@ -62,8 +83,7 @@
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1001,
@@ -77,7 +97,16 @@
     "Operation Bravo Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Assault Collection",
+    "The Aztec Collection",
+    "The Dust Collection",
+    "The Inferno Collection",
+    "The Militia Collection",
+    "The Nuke Collection",
+    "The Office Collection",
+    "The Vertigo Collection"
+   ],
    "collectionsUnsure": [],
    "rare": null,
    "changes": [
@@ -87,8 +116,7 @@
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1002,
@@ -101,7 +129,14 @@
     "Operation Bravo Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
    "collectionsUnsure": [],
    "rare": true,
    "changes": [
@@ -109,11 +144,18 @@
      "t": "− Weapon Case → рідкісний пул",
      "src": "community",
      "t_en": "− Weapon Case → rare pool"
+    },
+    {
+     "t": "+ Dust 2, Italy, Lake, Mirage, Safehouse, Train",
+     "t_en": "+ Dust 2, Italy, Lake, Mirage, Safehouse, Train"
+    },
+    {
+     "t": "− 8 перших колекцій скінів",
+     "t_en": "− first 8 skin collections"
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1003,
@@ -127,7 +169,14 @@
     "Operation Bravo Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
    "collectionsUnsure": [],
    "rare": true,
    "changes": [
@@ -141,8 +190,7 @@
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1036,
@@ -155,7 +203,14 @@
     "eSports 2013 Winter Case"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
    "collectionsUnsure": [],
    "rare": true,
    "changes": [
@@ -166,8 +221,7 @@
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1004,
@@ -180,7 +234,14 @@
     "CS:GO Weapon Case 3"
    ],
    "casesUnsure": [],
-   "collections": [],
+   "collections": [
+    "The Dust 2 Collection",
+    "The Italy Collection",
+    "The Lake Collection",
+    "The Mirage Collection",
+    "The Safehouse Collection",
+    "The Train Collection"
+   ],
    "collectionsUnsure": [],
    "rare": true,
    "changes": [
@@ -195,8 +256,7 @@
     }
    ],
    "extras": [],
-   "show": true,
-   "collectionsUnknown": true
+   "show": true
   },
   {
    "n": 1005,
@@ -2586,6 +2646,14 @@
   "CS20 Case": "assets/img/c_35026f0e.webp",
   "Prisma 2 Case": "assets/img/c_310ebd29.webp",
   "The Mirage Collection": "assets/img/set_mirage.png",
-  "Operation Bravo Case": "assets/img/c_e3eeb9bd.webp"
+  "Operation Bravo Case": "assets/img/c_e3eeb9bd.webp",
+  "The Assault Collection": "assets/img/set_assault.png",
+  "The Aztec Collection": "assets/img/set_aztec.png",
+  "The Dust Collection": "assets/img/set_dust.png",
+  "The Inferno Collection": "assets/img/set_inferno.png",
+  "The Militia Collection": "assets/img/set_militia.png",
+  "The Nuke Collection": "assets/img/set_nuke.png",
+  "The Office Collection": "assets/img/set_office.png",
+  "The Vertigo Collection": "assets/img/set_vertigo.png"
  }
 }

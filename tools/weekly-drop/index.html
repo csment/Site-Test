@@ -162,7 +162,6 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .ph-np b{flex:none;font-size:.82rem;font-weight:700;color:var(--fg-2)}
 .ph-np .ph-ic{flex:none}
 .ph-np p{margin:0;font-size:.78rem;line-height:1.4;color:var(--fg-3)}
-.ph-unk{font-size:.82rem;color:var(--fg-3);line-height:1.4}
 @media (max-width:760px){
   .ph-table thead{display:none}
   .ph-table,.ph-table tbody,.ph-table tr,.ph-table td{display:block;width:100%}
@@ -971,8 +970,8 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
   const row=p=>{
     const chg=(p.changes||[]).map(c=>{const t=esc(EN&&c.t_en||c.t).replace(/^\+ /,'<span class="plus">+</span> ').replace(/^− /,'<span class="minus">−</span> ');return `<div>${t}</div>`}).join('');
     const pv=rows[rows.indexOf(p)+1];
-    const icons=(k,c)=>`<div class="ph-ic">${p[k].map(n=>{const nw=pv&&!(k==='collections'&&pv.collectionsUnknown)&&!pv[k].includes(n);return `<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}"${nw?' class="new"':''}>${img(n,c)}</span>`}).join('')}</div>`;
-    const cols=p.collectionsUnknown?`<div class="ph-unk">${T('Склад колекцій на цей період ще уточнюємо','Collections for this period are still being verified')}</div>`:icons('collections',0);
+    const icons=(k,c)=>`<div class="ph-ic">${p[k].map(n=>{const nw=pv&&!pv[k].includes(n);return `<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}"${nw?' class="new"':''}>${img(n,c)}</span>`}).join('')}</div>`;
+    const cols=icons('collections',0);
     const rare=p.rare?`<div class="ph-rare">${T('Рідкісний пул','Rare pool')}</div>`:'';
     const oth=(p.extras||[]).map(e=>esc(EN&&e.t_en||e.t)).map(t=>t.length>24?t:t.replace(/ /g,'\u00a0')).join(', ');
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
