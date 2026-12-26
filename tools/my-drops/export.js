@@ -21,7 +21,8 @@
   const FIRST_DROPS = Date.UTC(2013, 7, 13) / 1000; // Arms Deal update: no drops before it
   const DAY = 86400;
   const PAUSE = 1200;                                // between pages, to be gentle with Steam
-  const KINDS = { 'got an item drop': 'drop', 'earned a new rank and got a drop': 'rank', 'mission reward': 'mission' };
+  const KINDS = { 'got an item drop': 'drop', 'earned a new rank and got a drop': 'rank' };
+  // "Mission reward" is left out on purpose: those are Armory Pass purchases, not drops
   const TZ = new Date().getTimezoneOffset() * 60;   // Steam shows local time
   const MONTHS = 'janfebmaraprmayjunjulaugsepoctnovdec';
 
@@ -42,7 +43,8 @@
   title.textContent = t('CSMENT читає твої дропи', 'CSMENT is reading your drops');
 
   let stopped = false;
-  btn.onclick = () => { stopped = true; note.textContent = t('Зупиняю…', 'Stopping…'); };
+  const stop = new AbortController();
+  btn.onclick = () => { stopped = true; stop.abort(); note.textContent = t('Зупиняю…', 'Stopping…'); };
 
   /* ---------- helpers ---------- */
   const sleep = async (ms) => { for (let i = 0; i < ms && !stopped; i += 200) await new Promise((r) => setTimeout(r, 200)); };
@@ -98,7 +100,7 @@
     for (let tries = 0; tries < 6 && !stopped; tries++) {
       let status = 0;
       try {
-        const r = await fetch(PATH + '?' + q, { credentials: 'same-origin' });
+        const r = await fetch(PATH + '?' + q, { credentials: 'same-origin', signal: AbortSignal.any([stop.signal, AbortSignal.timeout(30000)]) });
         status = r.status;
         if (r.ok) {
           const data = await r.json().catch(() => null);
@@ -120,22 +122,29 @@
   /* ---------- walk the history from today back to 2013 ---------- */
   const langCookie = (document.cookie.match(/(?:^|; )Steam_Language=([^;]*)/) || [])[1];
   let cursor = { time: Math.floor(Date.now() / 1000) + DAY };
-  let jump = 1, complete = true, problem = '';
+  const used = new Set();
+  let events = 0, jump = 1, complete = true, problem = '';
   try {
     while (!stopped && cursor.time > FIRST_DROPS) {
       const data = await request(cursor);
       if (stopped) break;
       if (!data) { complete = false; problem = t('Steam перестав відповідати.', 'Steam stopped answering.'); break; }
-      const rows = readPage(data);
+      const before = oldest;
+      events += readPage(data);
       count.textContent = drops.size;
-      note.textContent = t('дропів знайдено, дійшли до ', 'drops found, back to ') + new Date(Math.min(oldest, cursor.time) * 1000).toISOString().slice(0, 7).split('-').reverse().join('.');
+      // days with mass listings or storage unit moves take many pages: show that it is not stuck
+      note.textContent = t('дропів знайдено. Дійшли до ', 'drops found. Back to ') + new Date(Math.min(oldest, cursor.time) * 1000).toISOString().slice(0, 10).split('-').reverse().join('.')
+        + t(`, прочитано подій: ${events}`, `, events read: ${events}`);
       if (data.cursor && data.cursor.time) {
-        // Steam sometimes repeats a cursor: never go forward
-        cursor = data.cursor.time <= cursor.time ? data.cursor : { time: cursor.time - 3600 };
-        jump = 1;
+        // After a jump Steam may answer with a slightly newer page: follow its cursor anyway,
+        // it leads back in time. A cursor we have already used would be a loop: jump over it.
+        const id = [data.cursor.time, data.cursor.time_frac, data.cursor.s].join();
+        cursor = used.has(id) ? { time: Math.min(cursor.time, data.cursor.time) - DAY * jump } : data.cursor;
+        jump = used.has(id) ? jump * 4 : 1;
+        used.add(id);
       } else {
         // No cursor means the end, but Steam also loses it halfway. Look further back to be sure.
-        if (rows) {
+        if (oldest < before) {
           cursor = { time: Math.min(cursor.time - 1800, oldest + TZ + 7200) };
           jump = 1;
         } else {

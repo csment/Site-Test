@@ -65,7 +65,7 @@
     let f;
     try { f = JSON.parse(text); } catch (e) { throw new Error(T('Це не схоже на файл csment-drops.json. Спробуй зберегти його ще раз.', 'This does not look like csment-drops.json. Try saving it again.')); }
     if (!f || f.app !== 'csment-drops' || !Array.isArray(f.drops)) throw new Error(T('Це інший файл. Потрібен csment-drops.json, який зберіг наш скрипт.', 'This is a different file. You need csment-drops.json saved by our script.'));
-    const drops = f.drops.filter((d) => Array.isArray(d) && /^20\d\d-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && typeof d[1] === 'string').slice(0, 50000);
+    const drops = f.drops.filter((d) => Array.isArray(d) && /^20\d\d-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && typeof d[1] === 'string' && d[2] !== 'mission').slice(0, 50000);
     return { drops, complete: f.complete !== false };
   }
 
