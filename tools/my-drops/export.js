@@ -71,12 +71,15 @@
     const doc = new DOMParser().parseFromString(data.html || '', 'text/html');
     const info = (data.descriptions || {})[730] || {};
     const rows = doc.querySelectorAll('.tradehistoryrow');
+    let newest = -Infinity, lowest = Infinity;
     rows.forEach((row) => {
       const timeEl = row.querySelector('.tradehistory_timestamp');
       const time = text(timeEl);
       const when = parseDate(text(row.querySelector('.tradehistory_date')).replace(time, ''), time);
       if (!when) return;
       oldest = Math.min(oldest, when.unix);
+      lowest = Math.min(lowest, when.unix);
+      newest = Math.max(newest, when.unix);
       const kind = KINDS[text(row.querySelector('.tradehistory_event_description')).toLowerCase().replace(/[.!]$/, '')];
       if (!kind) return;
       const same = {};
@@ -88,7 +91,7 @@
         drops.set(when.unix + '|' + name + '|' + same[name], [when.day, name, kind]);
       });
     });
-    return rows.length;
+    return { rows: rows.length, span: newest - lowest };
   }
 
   async function request(cursor) {
@@ -105,11 +108,13 @@
         if (r.ok) {
           const data = await r.json().catch(() => null);
           if (data && data.success) return data;
-          if (!data && /\/login/.test(r.url)) throw new Error('login');
+          if (!data && tries > 1 && /\/login/.test(r.url)) throw new Error('login');
         }
       } catch (e) {
         if (e.message === 'login') throw e;
       }
+      // 500 is how Steam says "nothing here": after two of them look further back
+      if (status === 500 && tries) return { success: true, html: '' };
       const wait = status === 429 ? 60 * (tries + 1) : 4 * (tries + 1);
       note.textContent = status === 429
         ? t(`Steam просить паузу, чекаю ${wait} с. Не закривай вкладку.`, `Steam asked for a break, waiting ${wait} s. Keep this tab open.`)
@@ -122,38 +127,46 @@
   /* ---------- walk the history from today back to 2013 ---------- */
   const langCookie = (document.cookie.match(/(?:^|; )Steam_Language=([^;]*)/) || [])[1];
   let cursor = { time: Math.floor(Date.now() / 1000) + DAY };
-  const used = new Set();
+  const HOUR = 3600;
+  const START = cursor;
+  const asked = new Set();
+  const key = (c) => [c.time, c.time_frac || 0, c.s || 0].join();
   let events = 0, jump = 1, complete = true, problem = '';
   try {
     while (!stopped && cursor.time > FIRST_DROPS) {
+      asked.add(key(cursor));
       const data = await request(cursor);
       if (stopped) break;
       if (!data) { complete = false; problem = t('Steam перестав відповідати.', 'Steam stopped answering.'); break; }
       const before = oldest;
-      events += readPage(data);
+      const page = readPage(data);
+      events += page.rows;
       count.textContent = drops.size;
       // days with mass listings or storage unit moves take many pages: show that it is not stuck
       note.textContent = t('дропів знайдено. Дійшли до ', 'drops found. Back to ') + new Date(Math.min(oldest, cursor.time) * 1000).toISOString().slice(0, 10).split('-').reverse().join('.')
         + t(`, прочитано подій: ${events}`, `, events read: ${events}`);
-      if (data.cursor && data.cursor.time) {
-        // After a jump Steam may answer with a slightly newer page: follow its cursor anyway,
-        // it leads back in time. A cursor we have already used would be a loop: jump over it.
-        const id = [data.cursor.time, data.cursor.time_frac, data.cursor.s].join();
-        cursor = used.has(id) ? { time: Math.min(cursor.time, data.cursor.time) - DAY * jump } : data.cursor;
-        jump = used.has(id) ? jump * 4 : 1;
-        used.add(id);
+
+      // Where to look next, best option first. Steam's own cursor can skip events when it leaves
+      // a busy day, so it is used only inside such days; elsewhere we ask by time.
+      const own = data.cursor && data.cursor.time ? data.cursor : null;
+      const next = [];
+      if (cursor.s && page.span > HOUR) next.push({ time: cursor.time + 1 });
+      if (own && page.span > 120 && own.time + 1 < cursor.time) next.push({ time: own.time + 1 });
+      if (own) next.push(own);
+      // No cursor means the end, but Steam also loses it halfway: look further back to be sure
+      else if (oldest < before) next.push({ time: Math.min(cursor.time - 1800, oldest + TZ + 7200) });
+      const go = next.find((c) => !asked.has(key(c)));
+      if (go) {
+        cursor = go;
+        jump = 1;
       } else {
-        // No cursor means the end, but Steam also loses it halfway. Look further back to be sure.
-        if (oldest < before) {
-          cursor = { time: Math.min(cursor.time - 1800, oldest + TZ + 7200) };
-          jump = 1;
-        } else {
-          cursor = { time: cursor.time - DAY * jump };
-          jump *= 4;
-        }
+        cursor = { time: Math.min(cursor.time, own ? own.time : Infinity) - HOUR * jump };
+        jump *= 4;
       }
       await sleep(PAUSE);
     }
+    // reached 2013 on empty answers only because Steam is down? The newest page tells
+    if (!stopped && !((await request(START)) || {}).html) { complete = false; problem = t('Steam перестав відповідати.', 'Steam stopped answering.'); }
   } catch (e) {
     complete = false;
     problem = e.message === 'login' ? t('Увійди у свій акаунт Steam і запусти скрипт ще раз.', 'Sign in to Steam and run the script again.') : String(e.message || e);
