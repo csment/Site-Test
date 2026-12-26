@@ -2226,7 +2226,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const svg=$('wdSvg'),tip=$('wdTip');let G=null;
   function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const sm=W<560,L=sm?28:46,R=sm?56:84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
     const t0=Date.parse(A[0].d),t1=Date.parse(last),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
-    const mx=Math.ceil(Math.max(...A.map(p=>p.ev))),Yv=v=>T0+PH*(1-v/mx);
+    const mx0=Math.ceil(Math.max(...A.map(p=>p.ev))),mx=mx0>4?mx0+mx0%2:mx0,Yv=v=>T0+PH*(1-v/mx);
     let g='';for(let v=0;v<=mx;v+=mx>4?2:1){g+=`<line x1="${L}" x2="${W-R}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="rgba(255,255,255,.07)"/><text x="${L-8}" y="${Yv(v)+4}" fill="#8a9095" font-size="11" text-anchor="end">$${v}</text>`}
     for(let y=2024;y<=+Y;y++)(sm?['01']:['01','07']).forEach(mo=>{const d=y+'-'+mo+'-01';if(d<A[0].d||d>last)return;g+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T0}" y2="${T0+PH}" stroke="rgba(255,255,255,${mo==='01'?.1:.04})"/><text x="${X(d)}" y="${Hh-8}" fill="#8a9095" font-size="11" text-anchor="middle">${MO[+mo-1]} ’${String(y).slice(2)}</text>`});
     const x26=X(Y+'-01-01');g+=`<rect x="${x26}" y="${T0}" width="${X(last)-x26}" height="${PH}" fill="rgba(255,77,77,.05)"/><text x="${x26+8}" y="${T0+14}" fill="#ff8080" font-size="11" font-weight="700">2026</text>`;
