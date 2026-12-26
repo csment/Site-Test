@@ -354,12 +354,11 @@ footer a{color:var(--teal-fg)}
 .faq-i summary:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px;border-radius:6px}
 .faq-i p{margin:0 0 16px;color:var(--fg-2);max-width:80ch}
 .earned{overflow:hidden}
-.soon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 32px;padding:26px;overflow:hidden;background:radial-gradient(480px 260px at 88% 50%,rgba(241,199,91,.10),transparent),linear-gradient(180deg,var(--panel-2),var(--panel))}
-.soon-tag{display:inline-block;font:700 .78rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.1em;color:var(--yellow);border:1px solid rgba(241,199,91,.45);border-radius:8px;padding:7px 10px}
-.soon h2{font:800 clamp(1.25rem,2.8vw,1.75rem)/1.15 var(--f-body);margin:12px 0 8px}
+.soon{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 32px;padding:26px;overflow:hidden}
+.soon h2{font:800 clamp(1.25rem,2.8vw,1.75rem)/1.15 var(--f-body);margin:0 0 8px}
 .soon p{margin:0;color:var(--fg-2);max-width:56ch}
 .soon a{display:inline-block;margin-top:16px;font-weight:700;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:11px 16px}
-.soon a:hover{border-color:rgba(241,199,91,.6)}
+.soon a:hover{border-color:var(--fg-3)}
 .soon-pic{display:flex;align-items:center;user-select:none;pointer-events:none}
 .soon-pic img{width:190px;height:auto;margin:-14px 0 -14px -72px;filter:blur(3.5px) brightness(.62)}
 .soon-pic img:nth-child(2){position:relative;z-index:1;width:220px}
@@ -585,9 +584,8 @@ footer a{color:var(--teal-fg)}
 </section>
 <section class="panel soon" id="soon" aria-labelledby="soonTitle">
   <div>
-    <span class="soon-tag" data-en="Coming soon">Скоро</span>
-    <h2 id="soonTitle" data-en="And how much did your own account earn?">А скільки заробив саме твій акаунт?</h2>
-    <p data-en="The chart above is the average. Soon you will be able to check your own account: what it got and what it is worth today.">Графік вище рахує в середньому. Скоро ти зможеш перевірити саме свій акаунт: що випало і скільки це коштує зараз.</p>
+    <h2 id="soonTitle" data-en="Soon: how much your own account earned">Скоро порахуємо саме твій акаунт</h2>
+    <p data-en="The chart above is the average. Here you will see what dropped for you and what it is worth today.">Графік вище рахує в середньому. А тут буде видно, що випало саме тобі і скільки це коштує зараз.</p>
     <a id="soonLink" href="https://t.me/csmentgg" target="_blank" rel="noopener" data-en="Find out first on X →">Дізнатись першим у Telegram →</a>
   </div>
   <div class="soon-pic" aria-hidden="true"><img src="../../assets/img/c_f7d0547a.webp" alt=""><img src="../../assets/img/c_670ab336.webp" alt=""><img src="../../assets/img/c_e2d7b715.webp" alt=""><b>$???</b></div>
