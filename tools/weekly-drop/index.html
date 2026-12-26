@@ -873,6 +873,13 @@ function evTopK(slots,k){
   }
   return tot;
 }
+// Exact chance that the 2 most valuable of 4 items are worth more than x dollars together
+// (values grouped by cent, so the result does not wobble like a simulation).
+function chanceOver(cv,cp,sv,sp,g,x){
+  const c100=v=>Math.round(v*100),grp=(v,p)=>{const m=new Map();v.forEach((a,i)=>m.set(c100(a),(m.get(c100(a))||0)+p[i]));return [...m]};
+  const G=c100(g),X=c100(x),C=grp(cv,cp),S=grp(sv,sp),T3=grp([...sv,g],[...sp.map(p=>p*SKIN2),1-SKIN2]);let q=0;
+  for(const [a,pa] of C)for(const [b,pb] of S)for(const [t,pt] of T3){const o=[a,b,t,G].sort((m,n)=>n-m);if(o[0]+o[1]>X)q+=pa*pb*pt}
+  return q}
 function cdf(p){const c=new Float64Array(p.length);let a=0;for(let i=0;i<p.length;i++){a+=p[i];c[i]=a}return c}
 function draw(c,r){r*=c[c.length-1];let lo=0,hi=c.length-1;while(lo<hi){const m=(lo+hi)>>1;if(c[m]<r)lo=m+1;else hi=m}return lo}
 
@@ -928,7 +935,7 @@ function run(){
   const primeM=Math.round(primeW*7/30.44);
   $('sPrimeS').textContent=ev>0?T('≈ '+primeM+' міс. · Prime\u00a0650\u00a0₴','≈ '+primeM+' months · Prime $14.99'):'';
   $('sYearUah').textContent='';
-  const po=over/ITER;
+  const po=nC===1&&nS===1&&nG===1&&k===2?chanceOver(D.cv,D.cp,D.sv,D.sp,g,1):over/ITER;
   $('sOver').textContent=(po*100).toFixed(2)+'%';
   $('sOverS').textContent=po>0?T('приблизно раз на '+Math.round(1/po)+' тиж.','about once every '+Math.round(1/po)+' weeks'):T('не трапляється','never happens');
   $('sMax').textContent=fmt2(mx);
