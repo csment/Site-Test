@@ -1096,7 +1096,8 @@ function draw(){
   let g='<defs><linearGradient id="chFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d18b" stop-opacity=".42"/><stop offset="1" stop-color="#22d18b" stop-opacity="0"/></linearGradient></defs>';
   const dp=2;for(let t=ns.lo;t<=ns.hi+1e-9;t+=ns.step){const yy=y(t);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.06)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" fill="rgba(255,255,255,.55)" font-size="${W<500?10:12}" font-family="Inter,system-ui">${M(t,CUR==='uah'?0:dp)}</text>`}
   // event lines (under the series)
-  vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
+  // updates ship in the evening (UTC), so the price jump often shows up a day later: put the marker on the top of that jump
+  vis.forEach(e=>{let i=data.findIndex(p=>p.d>=e.dd);const i0=i;for(let j=i0+1;j<=i0+2&&j<data.length;j++)if(data[j].v>data[i].v&&data[j].v>data[i0].v*1.25)i=j;e.i=i;e.x=L+(W-L-R)*i/(data.length-1)});
   // stack badges that would overlap
   const rows=[];vis.forEach(e=>{let r=0;while(rows[r]!==undefined&&e.x-rows[r]<24)r++;rows[r]=e.x;e.row=r});
   if(!EVM)vis.forEach(e=>{g+=`<line x1="${e.x}" x2="${e.x}" y1="${12+e.row*22}" y2="${H-B}" stroke="${EVC[e.src]}" stroke-opacity=".45" stroke-dasharray="4 4"/>`});
