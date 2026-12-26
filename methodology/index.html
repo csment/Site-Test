@@ -30,7 +30,7 @@ gtag('js',new Date());</script>
 <script src="../assets/i18n.js"></script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -44,7 +44,6 @@ gtag('js',new Date());</script>
 html,body{margin:0}
 body{background:var(--ground) url("../assets/img/topo.svg") center top/1600px auto repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px;position:relative}
-.watermark{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:var(--f-display);font-size:clamp(120px,22vw,300px);line-height:1;color:rgba(255,255,255,.025);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
 h1,h2,p{margin:0}
 .panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:22px;position:relative;min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 22px 18px 32px}
@@ -61,11 +60,11 @@ h1,h2,p{margin:0}
 .tag.icon:hover{border-color:rgba(54,227,178,.6)}
 .tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hero{padding:44px 36px;display:grid;gap:14px}
-.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
-.hero h1 em{font-style:normal;background:linear-gradient(180deg,#3df0a6,var(--green) 45%,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.12;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--green)}
 .hero p{color:var(--fg-2);max-width:60ch;font-size:1.05rem}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px}
-.section-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.section-head h2{font-size:1.2rem;font-weight:700}
 .section-head span{color:var(--fg-3);font-size:.85rem}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;position:relative;overflow:hidden;min-height:190px}
@@ -86,8 +85,8 @@ footer a{color:var(--teal-fg)}
 @media (max-width:480px){.tool{grid-template-columns:minmax(0,1fr) 96px;padding:18px}.tool img{width:96px}.tool .ico{font-size:2.6rem;overflow:hidden}.hero{padding:30px 20px}.topbar{padding:16px 18px}}
 .doc{padding:36px;display:grid;gap:18px;max-width:none}
 .doc[hidden]{display:none}
-.doc h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;text-transform:uppercase}
-.doc h2{font-size:1.1rem;font-weight:700;margin-top:10px}
+.doc h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+.doc h2{font-size:1.2rem;font-weight:700;margin-top:10px}
 .doc p,.doc li{color:var(--fg-2);max-width:75ch}
 .doc ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .doc a{color:var(--teal-fg)}
@@ -106,7 +105,7 @@ footer a{color:var(--teal-fg)}
   <nav class="dd" aria-label="Інструменти" data-en-aria="Tools"><button type="button" class="mi dd-b" aria-haspopup="true" aria-expanded="false" aria-label="Меню" data-en-aria="Menu"><span class="dd-l" data-en="Tools">Інструменти</span><svg class="bur" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
     <div class="dd-m">
       <a href="../tools/weekly-drop/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg></span><b>Weekly Drop Index</b><small data-en="What the weekly drop is worth">Скільки коштує щотижневий дроп</small></a>
-      <a href="../recap-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Recap 2026</b><small data-en="The skin market year in review">Підсумки року на ринку скінів</small></a>
+      <a href="../recap-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Recap 2026</b><small data-en="Year in review, coming soon">Підсумки року, скоро</small></a>
       <a class="mob" href="../methodology/" data-en="How we calculate">Як ми рахуємо</a>
       <a class="mob" href="../about/" data-en="About">Про нас</a>
     </div>

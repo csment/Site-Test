@@ -49,12 +49,11 @@
   var fcss = ''
     + '.sf{position:relative;overflow:hidden;display:grid;gap:26px;justify-content:stretch;max-width:none;width:100%;box-sizing:border-box;margin:0;padding:32px 36px 22px;border-radius:22px;border:1px solid rgba(255,255,255,.08);'
     + 'background:linear-gradient(180deg,#252528,#1d1d1f);color:#f4f4f5;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}'
-    + '.sf .sf-wm{position:absolute;right:-10px;bottom:-40px;font:700 170px/1 Oswald,"Arial Narrow",Impact,sans-serif;color:rgba(255,255,255,.03);pointer-events:none;user-select:none;white-space:nowrap}'
     + '.sf .sf-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.3fr);gap:28px;position:relative}'
     + '.sf .sf-logo{font:700 2.6rem/1 Oswald,"Arial Narrow",Impact,sans-serif;letter-spacing:.02em}'
     + '.sf p{margin:0;color:rgba(255,255,255,.72);max-width:34ch}'
     + '.sf .sf-tl{margin-top:8px}'
-    + '.sf h3{margin:0 0 12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.48);font-weight:700}'
+    + '.sf h3{margin:0 0 12px;font-size:.9rem;color:rgba(255,255,255,.55);font-weight:600}'
     + '.sf ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}'
     + '.sf ul a{color:#f4f4f5;text-decoration:none;font-weight:500}'
     + '.sf ul a:hover{color:#36e3b2}'
@@ -72,16 +71,16 @@
     + '.sf a:focus-visible{outline:2px solid #36e3b2;outline-offset:2px}'
     + '@media (max-width:900px){.sf .sf-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sf .sf-cols>:first-child{grid-column:1/-1}}'
     + '@media (max-width:560px){.sf{padding:26px 22px 18px}.sf .sf-cols{grid-template-columns:minmax(0,1fr)}.sf .sf-mail{font-size:.92rem;padding:0 14px}}';
-  var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Oswald:wght@700&text=CSMENTG&display=swap'; document.head.appendChild(fl);
+  var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Oswald:wght@700&text=CSMENT&display=swap'; document.head.appendChild(fl);
   var fst = document.createElement('style'); fst.textContent = fcss; document.head.appendChild(fst);
   var MAIL = 'csment.business@gmail.com';
   var ICONS = '<a class="sf-ico" href="https://t.me/csmentgg" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg></a><a class="sf-ico" href="https://x.com/csmentgg" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="358 18 34 32" fill="currentColor" aria-hidden="true"><path d="M384.071 19.6816H388.908L378.341 31.8116L390.773 48.3178H381.039L373.414 38.3069L364.69 48.3178H359.85L371.154 35.3434L359.227 19.6816H369.209L376.1 28.832L384.071 19.6816ZM382.374 45.4101H385.054L367.752 22.4366H364.876L382.374 45.4101Z"/></svg></a><a class="sf-ico" href="https://www.youtube.com/@CSMENT" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a>';
   function renderFooter(el) {
     el.className = (el.className ? el.className + ' ' : '') + 'sf';
-    el.innerHTML = '<div class="sf-wm" aria-hidden="true">CSMENTGG</div><div class="sf-cols">'
+    el.innerHTML = '<div class="sf-cols">'
       + '<div><div class="sf-logo">CSMENT</div><p class="sf-tl">' + T('Ваш гід у світ інвестицій Steam', 'Your guide to the world of Steam investing') + '</p>'
       + '<div class="sf-soc">' + ICONS + '</div></div>'
-      + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'recap-2026/">CS2 Recap 2026</a></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li><li><a href="' + ROOT + 'about/' + (en() ? '?lang=en' : '') + '">' + T('Про CSMENT', 'About CSMENT') + '</a></li></ul></div>'
+      + '<div><h3>' + T('Інструменти', 'Tools') + '</h3><ul><li><a href="' + ROOT + 'tools/weekly-drop/">Weekly Drop</a></li><li><a href="' + ROOT + 'recap-2026/">CS2 Recap 2026</a> <span style="color:rgba(255,255,255,.48)">' + T('скоро', 'soon') + '</span></li><li><a href="' + ROOT + 'methodology/' + (en() ? '?lang=en' : '') + '">' + T('Як ми рахуємо', 'How we calculate') + '</a></li><li><a href="' + ROOT + 'about/' + (en() ? '?lang=en' : '') + '">' + T('Про CSMENT', 'About CSMENT') + '</a></li></ul></div>'
       + '<div><h3>' + T('Співпраця та реклама', 'Partnerships and ads') + '</h3>'
       + '<a class="sf-mail" href="mailto:' + MAIL + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>' + MAIL + '</a>'
       + '<a class="sf-mail sf-tgm" href="https://t.me/martin_csment" target="_blank" rel="noopener"><svg viewBox="277 18 37 32" fill="currentColor" aria-hidden="true"><path d="M310.266 19.6447C310.266 19.6447 313.569 18.359 313.293 21.4847C313.2 22.7732 312.376 27.2802 311.731 32.1529L309.531 46.591C309.531 46.591 309.349 48.7066 307.697 49.0752C306.046 49.4409 303.57 47.7866 303.111 47.4209C302.746 47.1452 296.233 43.004 293.94 40.9812C293.296 40.4297 292.561 39.3269 294.03 38.0384L303.66 28.8416C304.763 27.7387 305.863 25.1645 301.277 28.2902L288.434 37.0284C288.434 37.0284 286.968 37.9484 284.214 37.1184L278.258 35.2813C278.258 35.2813 276.055 33.9028 279.817 32.5214C288.988 28.1973 300.27 23.7832 310.268 19.6447H310.266Z"/></svg>@martin_csment</a></div>'
