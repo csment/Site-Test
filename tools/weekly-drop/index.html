@@ -468,7 +468,8 @@ footer a{color:var(--teal-fg)}
 .tile .ghost.pic{top:50%;right:14px;transform:translateY(-50%);width:82px;height:100px;background:rgba(255,255,255,.07);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .tile .ghost.medal{--m:url(../../assets/img/prime-medal-mask.png);width:66px;height:80px;right:20px}
 .tile .ghost.g-case{--m:url(../../assets/img/ghost-case-mask.png);width:110px;right:6px;background:rgba(255,255,255,.075)}
-.tile .ghost.g-star{--m:url(../../assets/img/ghost-star-mask.svg);width:84px;height:84px}
+.tile .ghost.g-usd{--m:url(../../assets/img/ghost-dollar-mask.svg);width:56px;height:80px;right:18px}
+.hero .tile .ghost.pic.g-usd{background:rgba(255,255,255,.085)}
 .tile .ghost.g-max{width:200px;height:100px;right:-14px;-webkit-mask-mode:luminance;mask-mode:luminance;background:rgba(255,255,255,.16)}
 .hero .tile{box-shadow:none;border-color:rgba(255,255,255,.1)}
 .hero .tile .ghost.pic{background:rgba(255,255,255,.13)}
@@ -535,7 +536,7 @@ footer a{color:var(--teal-fg)}
     <span hidden><span id="sMed"></span><span id="sP90"></span><span id="sRand"></span></span>
     <div class="tile"><span class="ghost pic g-case" aria-hidden="true"></span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
     <div class="tile"><span class="ghost pic medal" aria-hidden="true"></span><span class="k" data-en="Prime pays for itself in">Prime окупиться за</span><span class="v" id="sPrime">…</span><span class="s" id="sPrimeS"></span></div>
-    <div class="tile"><span class="ghost pic g-star" aria-hidden="true"></span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
+    <div class="tile"><span class="ghost pic g-usd" aria-hidden="true"></span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
     <div class="tile"><span class="ghost pic g-max" id="gMax" aria-hidden="true"></span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
   </div>
 </section>
