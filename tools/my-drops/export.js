@@ -94,6 +94,14 @@
     return { rows: rows.length, span: newest - lowest };
   }
 
+  // a week gives several items, so say what the number is made of
+  function kinds() {
+    const names = [...drops.values()].map((d) => d[1]);
+    const cases = names.filter((n) => /( Case( \d)?| Terminal)$/.test(n)).length;
+    const skins = names.filter((n) => /\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/.test(n)).length;
+    return t(`предметів із дропу: кейси ${cases}, скіни ${skins}, графіті та інше ${names.length - cases - skins}`, `dropped items: cases ${cases}, skins ${skins}, graffiti and other ${names.length - cases - skins}`);
+  }
+
   async function request(cursor) {
     const q = new URLSearchParams({ ajax: 1, l: 'english', sessionid: window.g_sessionID || '' });
     q.append('cursor[time]', cursor.time);
@@ -143,7 +151,7 @@
       events += page.rows;
       count.textContent = drops.size;
       // days with mass listings or storage unit moves take many pages: show that it is not stuck
-      note.textContent = t('дропів знайдено. Дійшли до ', 'drops found. Back to ') + new Date(Math.min(oldest, cursor.time) * 1000).toISOString().slice(0, 10).split('-').reverse().join('.')
+      note.textContent = kinds() + t('. Дійшли до ', '. Back to ') + new Date(Math.min(oldest, cursor.time) * 1000).toISOString().slice(0, 10).split('-').reverse().join('.')
         + t(`, прочитано подій: ${events}`, `, events read: ${events}`);
 
       // Where to look next, best option first. Steam's own cursor can skip events when it leaves
