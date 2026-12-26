@@ -206,6 +206,12 @@
   $('again').addEventListener('click', () => { store(null); $('result').hidden = true; $('start').hidden = false; scrollTo(0, 0); });
   const script = fetch('./export.js', { cache: 'no-cache' }).then((r) => r.text());
   script.catch(() => {});
+  // The bookmark holds the whole script (without comments), so it loads nothing from our site
+  script.then((code) => {
+    const small = code.replace(/^\/\*[\s\S]*?\*\/\s*/, '').replace(/^\s*\/\/.*$/gm, '').replace(/\n\s*/g, '\n').trim();
+    $('bm').href = 'javascript:' + encodeURIComponent('void ' + small);
+  }).catch(() => {});
+  $('bm').addEventListener('click', (e) => { e.preventDefault(); $('bmTip').hidden = false; });
   $('copy').addEventListener('click', async (e) => {
     const b = e.currentTarget, old = b.textContent;
     try {

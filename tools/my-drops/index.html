@@ -366,6 +366,9 @@ kbd{font:600 .82rem ui-monospace,Menlo,Consolas,monospace;background:var(--chip)
 .md-drop b{color:var(--fg);font-size:1rem}
 .md-drop:hover,.md-drop.over{background:rgba(34,209,139,.08);border-color:var(--green)}
 .md-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.md-grab{cursor:grab}.md-grab:active{cursor:grabbing}
+.md-steps p.md-tip{color:var(--yellow);font-weight:600}
+.md-alt{font-size:.88rem;color:var(--fg-2)}.md-alt summary{cursor:pointer;color:var(--fg-3)}.md-alt p{margin:8px 0}
 .md-err{color:var(--red);font-weight:600;font-size:.9rem}
 .md-safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 24px;color:var(--fg-2);font-size:.88rem}
 .md-safe b{display:block;color:var(--fg);margin-bottom:3px;font-size:.95rem}
@@ -429,12 +432,14 @@ kbd{font:600 .82rem ui-monospace,Menlo,Consolas,monospace;background:var(--chip)
   <div><button type="button" class="md-link" id="demo" data-en="See an example first">Спершу подивитися приклад</button></div>
 </section>
 <ol class="md-steps">
-  <li class="panel"><span class="n">1</span><h3 data-en="Open your history on Steam">Відкрий свою історію у Steam</h3>
-    <p data-en="Do it on a computer, in the browser where you are signed in to Steam.">На компʼютері, у браузері, де ти вже увійшов у Steam.</p>
-    <div class="acts"><a class="md-btn" href="https://steamcommunity.com/my/inventoryhistory/?app%5B%5D=730" target="_blank" rel="noopener" data-en="Open history">Відкрити історію</a></div></li>
-  <li class="panel"><span class="n">2</span><h3 data-en="Run the script there">Запусти там скрипт</h3>
-    <p data-en="Copy it, press <kbd>F12</kbd> on the Steam page (<kbd>⌥ ⌘ J</kbd> on a Mac), open the Console tab, paste and press Enter. If Chrome blocks pasting, type <kbd>allow pasting</kbd> first. It usually takes a few minutes, up to half an hour if you sold a lot on the market. Keep the tab open. Then csment-drops.json is in your downloads.">Скопіюй його, на сторінці Steam натисни <kbd>F12</kbd> (на Mac <kbd>⌥ ⌘ J</kbd>), відкрий вкладку Console, встав і натисни Enter. Якщо Chrome не дає вставити, спершу набери <kbd>allow pasting</kbd>. Зазвичай це кілька хвилин, а якщо ти багато торгував на маркеті, то до пів години. Вкладку не закривай. Потім у завантаженнях буде файл csment-drops.json.</p>
-    <div class="acts"><button type="button" class="md-btn" id="copy" data-en="Copy script">Скопіювати скрипт</button><a href="./export.js" target="_blank" data-en="Read the code">Подивитися код</a></div></li>
+  <li class="panel"><span class="n">1</span><h3 data-en="Drag the button to your bookmarks">Перетягни кнопку в закладки</h3>
+    <p data-en="Grab it with the mouse and drop it on the bookmarks bar at the top of the browser. If there is no bar, press <kbd>Ctrl+Shift+B</kbd> (<kbd>⌘ ⇧ B</kbd> on a Mac). Works on a computer only.">Візьми її мишкою і кинь на панель закладок угорі браузера. Якщо панелі немає, натисни <kbd>Ctrl+Shift+B</kbd> (на Mac <kbd>⌘ ⇧ B</kbd>). Працює тільки на компʼютері.</p>
+    <p class="md-tip" id="bmTip" role="status" hidden data-en="Do not click it here: drag it to the bookmarks bar.">Тут її не натискають: перетягни її на панель закладок.</p>
+    <div class="acts"><a class="md-btn md-grab" id="bm" href="#" draggable="true"><svg width="12" height="16" viewBox="0 0 12 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="8" r="1.6"/><circle cx="9" cy="8" r="1.6"/><circle cx="3" cy="13" r="1.6"/><circle cx="9" cy="13" r="1.6"/></svg><span data-en="CSMENT drops">CSMENT дропи</span></a><a href="./export.js" target="_blank" data-en="Read the code">Подивитися код</a></div></li>
+  <li class="panel"><span class="n">2</span><h3 data-en="Click it on Steam">Натисни її у Steam</h3>
+    <p data-en="Open your history in the browser where you are signed in to Steam and click the new bookmark. A window with a counter appears. It usually takes a few minutes, up to half an hour if you sold a lot on the market. Keep the tab open: csment-drops.json will land in your downloads.">Відкрий історію в браузері, де ти увійшов у Steam, і натисни нову закладку. Зʼявиться віконце з лічильником. Зазвичай це кілька хвилин, а якщо ти багато торгував на маркеті, то до пів години. Вкладку не закривай: файл csment-drops.json сам збережеться в завантаження.</p>
+    <div class="acts"><a class="md-btn" href="https://steamcommunity.com/my/inventoryhistory/?app%5B%5D=730" target="_blank" rel="noopener" data-en="Open history">Відкрити історію</a></div>
+    <details class="md-alt"><summary data-en="Bookmark does not work?">Закладка не працює?</summary><p data-en="Copy the script, press <kbd>F12</kbd> on the Steam page (<kbd>⌥ ⌘ J</kbd> on a Mac), open the Console tab, paste and press Enter. If Chrome blocks pasting, type <kbd>allow pasting</kbd> first.">Скопіюй скрипт, на сторінці Steam натисни <kbd>F12</kbd> (на Mac <kbd>⌥ ⌘ J</kbd>), відкрий вкладку Console, встав і натисни Enter. Якщо Chrome не дає вставити, спершу набери <kbd>allow pasting</kbd>.</p><button type="button" class="md-link" id="copy" data-en="Copy script">Скопіювати скрипт</button></details></li>
   <li class="panel"><span class="n">3</span><h3 data-en="Drop the file here">Перетягни файл сюди</h3>
     <label class="md-drop" id="drop"><input type="file" id="file" accept=".json,application/json"><b>csment-drops.json</b><span data-en="drag it here or click to choose">перетягни або натисни, щоб вибрати</span></label>
     <p class="md-err" id="err" role="alert" hidden></p></li>
@@ -442,7 +447,7 @@ kbd{font:600 .82rem ui-monospace,Menlo,Consolas,monospace;background:var(--chip)
 <section class="panel md-safe">
   <div><b data-en="The file stays with you">Файл лишається в тебе</b><span data-en="Everything is counted in your browser. Nothing is uploaded to our site.">Усе рахується у твоєму браузері. На наш сайт нічого не завантажується.</span></div>
   <div><b data-en="No password or sign-in">Без пароля і входу</b><span data-en="The file holds only dates and item names. No nickname, no Steam ID.">У файлі тільки дати й назви предметів. Без ніка і Steam ID.</span></div>
-  <div><b data-en="Be careful with other scripts">Обережно з чужими скриптами</b><span data-en="A script in the console can act on your account. Run only code that you or someone you trust has read.">Скрипт у консолі може діяти від твого імені. Запускай лише той код, який прочитав ти або той, кому ти довіряєш.</span></div>
+  <div><b data-en="Be careful with other scripts">Обережно з чужими скриптами</b><span data-en="A script like this can act on your account. Run only code that you or someone you trust has read.">Такий скрипт може діяти від твого імені. Запускай лише той код, який прочитав ти або той, кому ти довіряєш.</span></div>
 </section>
 </div>
 
