@@ -7,6 +7,8 @@
  * the Steam page makes itself, does not touch your items, trades or market, and does
  * not read or save your password, cookies, nickname or Steam ID.
  * The file holds only dates and item names. You can open it in any text editor.
+ * Until it is done, the progress is kept in this browser (on steamcommunity.com), so that
+ * you can close the tab and continue later. It is deleted once the file is complete.
  */
 (async () => {
   'use strict';
@@ -14,7 +16,9 @@
     alert('CSMENT: відкрий сторінку steamcommunity.com/my/inventoryhistory і запусти скрипт там.\nOpen steamcommunity.com/my/inventoryhistory and run the script there.');
     return;
   }
-  if (document.getElementById('csment-export')) return;
+  const open = document.getElementById('csment-export');
+  if (open && !open.dataset.done) return;
+  if (open) open.remove();
 
   const UK = /uk|ru/.test(navigator.language || '');
   const t = (uk, en) => (UK ? uk : en);
@@ -47,7 +51,12 @@
   btn.onclick = () => { stopped = true; stop.abort(); note.textContent = t('Зупиняю…', 'Stopping…'); };
 
   /* ---------- helpers ---------- */
-  const sleep = async (ms) => { for (let i = 0; i < ms && !stopped; i += 200) await new Promise((r) => setTimeout(r, 200)); };
+// One timer per pause, not a chain of short ones: browsers slow those down in a hidden tab
+  const sleep = (ms) => new Promise((r) => {
+    if (stopped) return r();
+    setTimeout(r, ms);
+    stop.signal.addEventListener('abort', r, { once: true });
+  });
 
   // "24 Dec, 2026" + "3:49pm" -> {day: "2026-12-24", unix}
   function parseDate(date, time) {
@@ -108,7 +117,7 @@
     q.append('cursor[time_frac]', cursor.time_frac || 0);
     q.append('cursor[s]', cursor.s || 0);
     q.append('app[]', 730);
-    for (let tries = 0; tries < 6 && !stopped; tries++) {
+    for (let tries = 0; tries < 8 && !stopped; tries++) {
       let status = 0;
       try {
         const r = await fetch(PATH + '?' + q, { credentials: 'same-origin', signal: AbortSignal.any([stop.signal, AbortSignal.timeout(30000)]) });
@@ -123,7 +132,7 @@
       }
       // 500 is how Steam says "nothing here": after two of them look further back
       if (status === 500 && tries) return { success: true, html: '' };
-      const wait = status === 429 ? 60 * (tries + 1) : 4 * (tries + 1);
+      const wait = status === 429 ? [20, 30, 45, 60, 90, 120, 180, 240][tries] : status === 500 ? 1.5 : 4 * (tries + 1);
       note.textContent = status === 429
         ? t(`Steam просить паузу, чекаю ${wait} с. Не закривай вкладку.`, `Steam asked for a break, waiting ${wait} s. Keep this tab open.`)
         : t('Steam не відповів, пробую ще раз…', 'Steam did not answer, trying again…');
@@ -140,6 +149,26 @@
   const asked = new Set();
   const key = (c) => [c.time, c.time_frac || 0, c.s || 0].join();
   let events = 0, jump = 1, complete = true, problem = '';
+
+  // continue where the last run on this account stopped (kept for a day)
+  const SAVED = 'csment-drops-' + [...PATH.toLowerCase()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  try {
+    // "/my/" does not say whose history it is, so nothing is kept there
+    const old = PATH.startsWith('/my/') ? null : JSON.parse(localStorage.getItem(SAVED));
+    if (old && Date.now() - old.at < DAY * 1000) {
+      old.drops.forEach(([k, d]) => drops.set(k, d));
+      old.asked.forEach((k) => asked.add(k));
+      ({ cursor, events, jump } = old);
+      oldest = old.oldest || Infinity;   // JSON has no Infinity
+    }
+  } catch (e) { /* nothing saved */ }
+  const remember = () => {
+    if (PATH.startsWith('/my/')) return;
+    try { localStorage.setItem(SAVED, JSON.stringify({ at: Date.now(), drops: [...drops], asked: [...asked], cursor, oldest, events, jump })); } catch (e) { /* storage is full or off */ }
+  };
+  const pageTitle = document.title;
+  const warn = (e) => { e.preventDefault(); e.returnValue = ''; };
+  addEventListener('beforeunload', warn);
   try {
     while (!stopped && cursor.time > FIRST_DROPS) {
       asked.add(key(cursor));
@@ -171,6 +200,8 @@
         cursor = { time: Math.min(cursor.time, own ? own.time : Infinity) - HOUR * jump };
         jump *= 4;
       }
+      remember();
+      document.title = `${drops.size} · CSMENT`;
       await sleep(PAUSE);
     }
     // reached 2013 on empty answers only because Steam is down? The newest page tells
@@ -180,6 +211,10 @@
     problem = e.message === 'login' ? t('Увійди у свій акаунт Steam і запусти скрипт ще раз.', 'Sign in to Steam and run the script again.') : String(e.message || e);
   }
   if (stopped) complete = false;
+  removeEventListener('beforeunload', warn);
+  box.dataset.done = '1';
+  if (complete) try { localStorage.removeItem(SAVED); } catch (e) { /* off */ }
+  document.title = (complete ? '✓ ' + t('Готово', 'Done') + ' · CSMENT · ' : '') + pageTitle;
   // requests above ask Steam for English item names: put the site language back
   if (langCookie) document.cookie = `Steam_Language=${langCookie}; path=/; max-age=31536000; secure`;
 
@@ -194,6 +229,20 @@
     a.click();
     a.remove();
   }
+  // two short notes, so that you hear it from another tab
+  function chime() {
+    try {
+      const au = new AudioContext();
+      [660, 880].forEach((hz, i) => {
+        const o = au.createOscillator(), g = au.createGain(), at = au.currentTime + i * 0.18;
+        o.frequency.value = hz;
+        g.gain.setValueAtTime(0.12, at);
+        g.gain.exponentialRampToValueAtTime(0.001, at + 0.35);
+        o.connect(g).connect(au.destination);
+        o.start(at); o.stop(at + 0.36);
+      });
+    } catch (e) { /* no sound */ }
+  }
   count.textContent = list.length;
   if (!list.length) {
     title.textContent = t('Дропів не знайдено', 'No drops found');
@@ -203,8 +252,9 @@
     return;
   }
   save();
+  if (complete) chime();
   title.textContent = complete ? t('Готово!', 'Done!') : t('Збережено не всю історію', 'Saved part of the history');
-  note.textContent = (problem ? problem + ' ' : '') + t('Файл csment-drops.json у завантаженнях. Перетягни його на сторінку CSMENT.', 'csment-drops.json is in your downloads. Drop it onto the CSMENT page.');
+  note.textContent = (problem ? problem + ' ' : '') + (complete ? '' : t('Щоб дочитати решту, натисни закладку ще раз. ', 'Click the bookmark again to read the rest. ')) + t('Файл csment-drops.json у завантаженнях. Перетягни його на сторінку CSMENT.', 'csment-drops.json is in your downloads. Drop it onto the CSMENT page.');
   btn.textContent = t('Зберегти ще раз', 'Save again');
   btn.onclick = save;
 })();
