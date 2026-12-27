@@ -3,11 +3,11 @@
  "events": [
   {
    "d": "2014-05-01",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Huntsman",
    "t_en": "+ Huntsman",
-   "x": "+ Huntsman; + Bank",
-   "x_en": "+ Huntsman; + Bank",
+   "x": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → рідкісний пул",
+   "x_en": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -24,6 +24,21 @@
      ],
      "s": "valve",
      "col": true
+    },
+    {
+     "k": "-",
+     "i": [
+      "Mirage"
+     ],
+     "s": "community",
+     "col": true
+    },
+    {
+     "k": ">",
+     "i": [
+      "Weapon Case 3"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -97,11 +112,11 @@
   },
   {
    "d": "2015-01-08",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Chroma",
    "t_en": "+ Chroma",
-   "x": "+ Chroma",
-   "x_en": "+ Chroma",
+   "x": "+ Chroma; − eSports 2014 Summer",
+   "x_en": "+ Chroma; − eSports 2014 Summer",
    "kind": "case",
    "ch": [
     {
@@ -110,6 +125,13 @@
       "Chroma"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "eSports 2014 Summer"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -118,8 +140,8 @@
    "src": "mixed",
    "t": "+ Chroma 2",
    "t_en": "+ Chroma 2",
-   "x": "+ Chroma 2; − Weapon Case 3, Huntsman → рідкісний пул",
-   "x_en": "+ Chroma 2; − Weapon Case 3, Huntsman → rare pool",
+   "x": "+ Chroma 2; − Huntsman → рідкісний пул",
+   "x_en": "+ Chroma 2; − Huntsman → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -128,13 +150,6 @@
       "Chroma 2"
      ],
      "s": "valve"
-    },
-    {
-     "k": ">",
-     "i": [
-      "Weapon Case 3"
-     ],
-     "s": "community"
     },
     {
      "k": ">",
@@ -150,8 +165,8 @@
    "src": "mixed",
    "t": "+ Shadow",
    "t_en": "+ Shadow",
-   "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул; − eSports 2014 Summer",
-   "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool; − eSports 2014 Summer",
+   "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул",
+   "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -169,13 +184,6 @@
      "s": "community"
     },
     {
-     "k": "-",
-     "i": [
-      "eSports 2014 Summer"
-     ],
-     "s": "community"
-    },
-    {
      "k": ">",
      "i": [
       "Chroma"
@@ -189,8 +197,8 @@
    "src": "mixed",
    "t": "+ Revolver",
    "t_en": "+ Revolver",
-   "x": "+ Revolver; − Phoenix → рідкісний пул; − Mirage (до березня 2016)",
-   "x_en": "+ Revolver; − Phoenix → rare pool; − Mirage (by March 2016)",
+   "x": "+ Revolver; − Phoenix → рідкісний пул",
+   "x_en": "+ Revolver; − Phoenix → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -210,38 +218,12 @@
    ]
   },
   {
-   "d": "2016-04-20",
-   "src": "community",
-   "t": "− Breakout → рідкісний пул",
-   "t_en": "− Breakout → rare pool",
-   "x": "− Breakout → рідкісний пул",
-   "x_en": "− Breakout → rare pool",
-   "kind": "case",
-   "ch": [
-    {
-     "k": ">",
-     "i": [
-      "Operation Breakout"
-     ],
-     "s": "community"
-    },
-    {
-     "k": "-",
-     "i": [
-      "Mirage"
-     ],
-     "s": "community",
-     "col": true
-    }
-   ]
-  },
-  {
    "d": "2016-04-27",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Chroma 3",
    "t_en": "+ Chroma 3",
-   "x": "+ Chroma 3",
-   "x_en": "+ Chroma 3",
+   "x": "+ Chroma 3; − Breakout → рідкісний пул",
+   "x_en": "+ Chroma 3; − Breakout → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -250,6 +232,13 @@
       "Chroma 3"
      ],
      "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Operation Breakout"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -258,8 +247,8 @@
    "src": "mixed",
    "t": "+ Gamma",
    "t_en": "+ Gamma",
-   "x": "+ Gamma; − Falchion, Revolver → рідкісний пул",
-   "x_en": "+ Gamma; − Falchion, Revolver → rare pool",
+   "x": "+ Gamma; − Revolver",
+   "x_en": "+ Gamma; − Revolver",
    "kind": "case",
    "ch": [
     {
@@ -270,10 +259,34 @@
      "s": "valve"
     },
     {
+     "k": "-",
+     "i": [
+      "Revolver"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
+   "d": "2016-07-15",
+   "src": "community",
+   "t": "+ Wildfire",
+   "t_en": "+ Wildfire",
+   "x": "+ Wildfire (після завершення операції); − Falchion → рідкісний пул",
+   "x_en": "+ Wildfire (after the operation ended); − Falchion → rare pool",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Operation Wildfire"
+     ],
+     "s": "community"
+    },
+    {
      "k": ">",
      "i": [
-      "Falchion",
-      "Revolver"
+      "Falchion"
      ],
      "s": "community"
     }
@@ -309,8 +322,8 @@
    "src": "mixed",
    "t": "+ Glove",
    "t_en": "+ Glove",
-   "x": "+ Glove; + Wildfire (після завершення операції)",
-   "x_en": "+ Glove; + Wildfire (after the operation ended)",
+   "x": "+ Glove; − Wildfire → рідкісний пул",
+   "x_en": "+ Glove; − Wildfire → rare pool",
    "kind": "case",
    "ch": [
     {
@@ -321,7 +334,7 @@
      "s": "valve"
     },
     {
-     "k": "+",
+     "k": ">",
      "i": [
       "Operation Wildfire"
      ],
@@ -359,8 +372,8 @@
    "src": "mixed",
    "t": "+ Spectrum 2",
    "t_en": "+ Spectrum 2",
-   "x": "+ Spectrum 2; − Wildfire → рідкісний пул",
-   "x_en": "+ Spectrum 2; − Wildfire → rare pool",
+   "x": "+ Spectrum 2; − Chroma 3",
+   "x_en": "+ Spectrum 2; − Chroma 3",
    "kind": "case",
    "ch": [
     {
@@ -371,16 +384,16 @@
      "s": "valve"
     },
     {
-     "k": ">",
+     "k": "-",
      "i": [
-      "Operation Wildfire"
+      "Chroma 3"
      ],
      "s": "community"
     }
    ]
   },
   {
-   "d": "2018-02-14",
+   "d": "2018-02-15",
    "src": "mixed",
    "t": "+ Clutch",
    "t_en": "+ Clutch",
@@ -405,12 +418,12 @@
    ]
   },
   {
-   "d": "2018-08-01",
-   "src": "valve",
+   "d": "2018-08-02",
+   "src": "mixed",
    "t": "+ Horizon",
    "t_en": "+ Horizon",
-   "x": "+ Horizon",
-   "x_en": "+ Horizon",
+   "x": "+ Horizon; − Gamma 2",
+   "x_en": "+ Horizon; − Gamma 2",
    "kind": "case",
    "ch": [
     {
@@ -419,6 +432,13 @@
       "Horizon"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Gamma 2"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -445,9 +465,27 @@
    "d": "2018-12-06",
    "src": "valve",
    "t": "CS:GO free-to-play",
-   "x": "CS:GO стає free-to-play; з'являється окремий non-prime пул дропу.",
+   "x": "CS:GO стає безкоштовною, усі тодішні гравці отримали Prime.",
    "t_en": "CS:GO goes free-to-play",
-   "x_en": "CS:GO becomes free-to-play; a separate non-prime drop pool appears."
+   "x_en": "CS:GO becomes free to play; all existing players get Prime.",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "Danger Zone"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": ">",
+     "i": [
+      "Glove"
+     ],
+     "s": "community"
+    }
+   ],
+   "n": "CS:GO стає безкоштовною, усі тодішні гравці отримали Prime.",
+   "n_en": "CS:GO becomes free to play; all existing players get Prime."
   },
   {
    "d": "2019-03-13",
@@ -475,12 +513,37 @@
    ]
   },
   {
+   "d": "2019-10-18",
+   "src": "mixed",
+   "t": "+ CS20",
+   "t_en": "+ CS20",
+   "x": "+ CS20; − Horizon",
+   "x_en": "+ CS20; − Horizon",
+   "kind": "case",
+   "ch": [
+    {
+     "k": "+",
+     "i": [
+      "CS20"
+     ],
+     "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Horizon"
+     ],
+     "s": "community"
+    }
+   ]
+  },
+  {
    "d": "2020-03-31",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Prisma 2",
    "t_en": "+ Prisma 2",
-   "x": "+ Prisma 2",
-   "x_en": "+ Prisma 2",
+   "x": "+ Prisma 2; − Spectrum 2",
+   "x_en": "+ Prisma 2; − Spectrum 2",
    "kind": "case",
    "ch": [
     {
@@ -489,16 +552,23 @@
       "Prisma 2"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "Spectrum 2"
+     ],
+     "s": "community"
     }
    ]
   },
   {
    "d": "2020-08-06",
-   "src": "valve",
+   "src": "mixed",
    "t": "+ Fracture",
    "t_en": "+ Fracture",
-   "x": "+ Fracture",
-   "x_en": "+ Fracture",
+   "x": "+ Fracture; − CS20",
+   "x_en": "+ Fracture; − CS20",
    "kind": "case",
    "ch": [
     {
@@ -507,6 +577,13 @@
       "Fracture"
      ],
      "s": "valve"
+    },
+    {
+     "k": "-",
+     "i": [
+      "CS20"
+     ],
+     "s": "community"
     }
    ]
   },
@@ -536,12 +613,12 @@
    ]
   },
   {
-   "d": "2021-06-03",
+   "d": "2021-06-04",
    "src": "valve",
    "t": "Кінець дропу для non-prime",
-   "x": "Дропи для non-prime гравців припинено, non-prime пул кейсів прибрано (його кейси перейшли в рідкісний пул).",
+   "x": "Гравці без Prime більше не отримують дроп.",
    "t_en": "Drops end for non-prime",
-   "x_en": "Drops for non-prime players stop; the non-prime case pool is removed (its cases move to the rare pool)."
+   "x_en": "Players without Prime no longer get drops."
   },
   {
    "d": "2022-01-20",
@@ -605,14 +682,14 @@
     {
      "k": "+",
      "i": [
-      "Revolution Case"
+      "Revolution"
      ],
      "s": "valve"
     },
     {
      "k": ">",
      "i": [
-      "Clutch Case"
+      "Clutch"
      ],
      "s": "community"
     }
@@ -630,9 +707,9 @@
    "d": "2023-09-28",
    "src": "valve",
    "t": "Реліз CS2: Weekly Care Package",
-   "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Recoil, Revolution; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
+   "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
    "t_en": "CS2 release: Weekly Care Package",
-   "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Recoil, Revolution; 8 collections; ~30 old cases in the rare pool."
+   "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 collections; ~30 old cases in the rare pool."
   },
   {
    "d": "2024-02-07",
@@ -646,14 +723,14 @@
     {
      "k": "+",
      "i": [
-      "Kilowatt Case"
+      "Kilowatt"
      ],
      "s": "valve"
     },
     {
      "k": ">",
      "i": [
-      "Snakebite Case"
+      "Snakebite"
      ],
      "s": "community"
     }
@@ -691,7 +768,7 @@
       "Bank",
       "Italy",
       "Lake",
-      "Train 2013"
+      "Train"
      ],
      "s": "valve"
     }
@@ -716,7 +793,7 @@
     {
      "k": ">",
      "i": [
-      "Fracture Case"
+      "Fracture"
      ],
      "s": "community"
     }
@@ -778,7 +855,7 @@
     {
      "k": "-",
      "i": [
-      "Recoil Case"
+      "Recoil"
      ],
      "s": "community"
     }

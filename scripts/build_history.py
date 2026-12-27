@@ -35,7 +35,12 @@ WEARS = {
     "Battle-Scarred": (0.45, 1),
 }
 RARITY_W = {"Consumer Grade": 80, "Industrial Grade": 16, "Mil-Spec Grade": 3.2, "Restricted": 0.64, "Classified": 0.128, "Covert": 0.0256}
-SLOTS = {"case": 1, "skin": 2, "graffiti": 1}
+# A package always has 1 case, 1 skin, 1 graffiti and a third item that varies.
+# How often the third item is a second skin (estimate from 254 community drop
+# screenshots, Apr 2025 - Dec 2026): 1 in 3, and 1 in 4 since chicken items joined the pool.
+# The other options (graffiti, Charm Detachments, chicken items) never beat the case or the
+# skin, so they are counted as graffiti.
+CHICKEN_FROM = "2026-09-23"
 PICK = 2
 GRAFFITI = 0.03
 SMOOTH = 7
@@ -142,6 +147,37 @@ def ev_top_k(slots, k):
     return total
 
 
+def second_skin_share(day):
+    """day: ISO date string (or date) of the package."""
+    return 1 / 4 if str(day) >= CHICKEN_FROM else 1 / 3
+
+
+def csgo_drop(day):
+    """(cases, skins) an active CS:GO player got per week, for a pool period that starts on `day`.
+
+    Measured on 1,558 dated case drops and 954 skin drops from four real accounts
+    (regular pool only, no operation-pass items): 1.55 cases + 0.88 skins a week
+    before December 2015, 1.04 + 0.43 after it.
+    """
+    return (1.5, 0.9) if day < "2015-12-08" else (1.0, 0.4)
+
+
+def csgo_ev(case_values, collection_values, day):
+    """Average value of one CS:GO week: every case and every collection in the pool is equally likely."""
+    if not case_values:
+        return 0
+    c, s = csgo_drop(day)
+    skin = sum(collection_values) / len(collection_values) if collection_values else 0
+    return c * sum(case_values) / len(case_values) + s * skin
+
+
+def package_ev(cv, cp, sv, sp, day):
+    """Average value of the PICK most valuable items of one Weekly Care Package."""
+    q, g = second_skin_share(day), net(GRAFFITI)
+    third = (sv + [g], [p * q for p in sp] + [1 - q])
+    return ev_top_k([(cv, cp), (sv, sp), third, ([g], [1.0])], PICK)
+
+
 def main():
     pool = json.load(open(POOL, encoding="utf-8"))
     recs = {}
@@ -192,8 +228,7 @@ def main():
                                     break
                         sv.append(net(p or 0))
                         sp.append((1 / len(cols)) * (RARITY_W[r] / rw) * (1 / len(inr)) * (ov / span))
-        slots = [(cv, cp)] * SLOTS["case"] + [(sv, sp)] * SLOTS["skin"] + [([net(GRAFFITI)], [1.0])] * SLOTS["graffiti"]
-        ev = ev_top_k(slots, PICK)
+        ev = package_ev(cv, cp, sv, sp, d)
         points.append({"d": d.isoformat(), "ev": round(ev, 4)})
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

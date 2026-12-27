@@ -30,7 +30,7 @@ gtag('js',new Date());</script>
 <script src="../assets/i18n.js"></script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -44,7 +44,6 @@ gtag('js',new Date());</script>
 html,body{margin:0}
 body{background:var(--ground) url("../assets/img/topo.svg") center top/1600px auto repeat;color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
 .wrap{max-width:1240px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px;position:relative}
-.watermark{position:absolute;left:0;right:0;top:250px;text-align:center;font-family:var(--f-display);font-size:clamp(120px,22vw,300px);line-height:1;color:rgba(255,255,255,.025);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
 h1,h2,p{margin:0}
 .panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:22px;position:relative;min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 22px 18px 32px}
@@ -61,11 +60,11 @@ h1,h2,p{margin:0}
 .tag.icon:hover{border-color:rgba(54,227,178,.6)}
 .tag:focus-visible,.tool:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
 .hero{padding:44px 36px;display:grid;gap:14px}
-.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;text-transform:uppercase;max-width:16ch}
-.hero h1 em{font-style:normal;background:linear-gradient(180deg,#3df0a6,var(--green) 45%,var(--green-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(2.2rem,4.5vw,3.5rem);line-height:1.12;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--green)}
 .hero p{color:var(--fg-2);max-width:60ch;font-size:1.05rem}
 .section-head{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px}
-.section-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.section-head h2{font-size:1.2rem;font-weight:700}
 .section-head span{color:var(--fg-3);font-size:.85rem}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:inherit;text-decoration:none;position:relative;overflow:hidden;min-height:190px}
@@ -86,8 +85,8 @@ footer a{color:var(--teal-fg)}
 @media (max-width:480px){.tool{grid-template-columns:minmax(0,1fr) 96px;padding:18px}.tool img{width:96px}.tool .ico{font-size:2.6rem;overflow:hidden}.hero{padding:30px 20px}.topbar{padding:16px 18px}}
 .doc{padding:36px;display:grid;gap:18px;max-width:none}
 .doc[hidden]{display:none}
-.doc h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;text-transform:uppercase}
-.doc h2{font-size:1.1rem;font-weight:700;margin-top:10px}
+.doc h1{font-weight:800;letter-spacing:-.02em;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+.doc h2{font-size:1.2rem;font-weight:700;margin-top:10px}
 .doc p,.doc li{color:var(--fg-2);max-width:75ch}
 .doc ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .doc a{color:var(--teal-fg)}
@@ -96,80 +95,95 @@ footer a{color:var(--teal-fg)}
 .crumbs a{color:var(--teal-fg);text-decoration:none;font-weight:600}
 @media (max-width:480px){.doc{padding:24px 20px}}
 </style>
+<link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
 <div class="wrap">
-<nav class="crumbs" aria-label="Навігація" data-en-aria="Breadcrumbs" style="display:flex;justify-content:space-between;align-items:center;gap:12px"><a href="../" data-en="← CSMENT tools">← CSMENT інструменти</a><div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div></nav>
+<header class="panel snav">
+  <a class="lg" href="../" aria-label="CSMENT: головна" data-en-aria="CSMENT: home">CSMENT</a>
+  <span class="sp"></span>
+  <nav class="dd" aria-label="Інструменти" data-en-aria="Tools"><button type="button" class="mi dd-b" aria-haspopup="true" aria-expanded="false" aria-label="Меню" data-en-aria="Menu"><span class="dd-l" data-en="Tools">Інструменти</span><svg class="bur" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+    <div class="dd-m">
+      <a href="../tools/weekly-drop/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg></span><b>Weekly Drop Index</b><small data-en="What the weekly drop is worth">Скільки коштує щотижневий дроп</small></a>
+      <a href="../recap-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Recap 2026</b><small data-en="Year in review, coming soon">Підсумки року, скоро</small></a>
+      <a class="mob" href="../methodology/" data-en="How we calculate">Як ми рахуємо</a>
+      <a class="mob" href="../about/" data-en="About">Про нас</a>
+    </div>
+  </nav>
+  <a class="mi" href="../methodology/" aria-current="page" data-en="How we calculate">Як ми рахуємо</a>
+  <a class="mi" href="../about/" data-en="About">Про нас</a>
+  <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
+</header>
 <section class="panel doc" lang="uk" data-l="uk">
 <h1>Як ми рахуємо</h1>
-<p>Оновлено 20 грудня 2026 року. Тут описано, звідки беруться цифри у <a href="../tools/weekly-drop/">Weekly Drop Index</a>, що з них точні дані, а що оцінка.</p>
+<p>Оновлено 27 грудня 2026 року. Тут описано, звідки беруться цифри у <a href="../tools/weekly-drop/">Weekly Drop Index</a>, що з них точні дані, а що оцінка.</p>
 <h2>1. Що випадає: пул дропу</h2>
-<p>Список кейсів і колекцій, які зараз випадають, ми ведемо в таблиці періодів на сторінці Weekly Drop Index. Кожна зміна має дату і джерело: оновлення Valve, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, гайди та трекери спільноти. Періоди CS:GO (2013–2023) відновлені за архівними гайдами Steam, і там, де дата чи склад неточні, ми це позначаємо.</p>
-<p>Valve не публікує шанси дропу. Тому ваги кейсів, склад пакета і шанси рідкісності нижче є оцінками спільноти, а не офіційними даними.</p>
+<p>Список кейсів і колекцій, які зараз випадають, ми ведемо в таблиці періодів на сторінці Weekly Drop Index. Зміни збираємо з оновлень Valve, гайдів і трекерів спільноти. Періоди CS:GO (2013–2023) відновлені за патчнотами Valve і щоденними продажами на Steam Market та звірені з історією реальних дропів. Окремі дати можуть бути приблизними.</p>
+<p>Valve не публікує шанси дропу. Склад пакета і кількість предметів ми оцінили за реальними дропами, а шанси рідкісності скінів є оцінкою спільноти. Це не офіційні дані.</p>
 <h2>2. Як рахуємо вартість пакета</h2>
 <ul>
-<li>Пакет складається з 4 предметів: 1 кейс, 2 скіни з колекцій і 1 графіті (графіті рахуємо за $0.03).</li>
+<li>Пакет складається з 4 предметів: 1 кейс, 1 скін, 1 графіті і ще один, який змінюється: другий скін, графіті, Charm Detachments, а з 23.09.2026 і курячі предмети. За 254 реальними дропами спільноти другий скін трапляється приблизно в 1 з 3 пакетів, а з 23.09.2026 в 1 з 4. Скріншоти є з квітня 2025, для раніших дат беремо ту саму частку. Графіті рахуємо за $0.03.</li>
 <li>Кожен активний кейс і кожна колекція випадають з однаковою ймовірністю.</li>
 <li>Рідкісність скіна всередині колекції: Ширпотреб 80%, Промислове 16%, Армійське 3.2%, Заборонене 0.64%, Засекречене 0.128%, Таємне 0.0256%.</li>
 <li>Зношення (float) рівномірне в межах діапазону кожного скіна, і від нього залежить ціна.</li>
-<li>Ти забираєш 2 найдорожчі предмети з 4. Окремо показуємо, скільки вийде, якщо брати навмання.</li>
-<li>Середню вартість рахуємо точно, за ймовірностями всіх предметів, тому вона збігається з графіком історії. Окремо розігруємо 200 000 пакетів, щоб оцінити, як часто трапляються дорогі тижні (шанс дропу дорожче $1).</li>
+<li>Ти забираєш 2 найдорожчі предмети з 4. Скільки вийде, якщо брати навмання, пишемо в частих питаннях на сторінці Weekly Drop Index.</li>
+<li>Середню вартість і шанс дорогого дропу рахуємо точно, за ймовірностями всіх предметів, тому середня збігається з графіком історії. Частки кейсів і скінів у ній оцінюємо, розігравши 200 000 пакетів.</li>
 </ul>
 <h2>3. Ціни</h2>
-<p>Ціни беремо зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Середні ціни продажу за 24 години, 7 і 30 днів можна обрати в налаштуваннях розрахунку. Це ринкова вартість предметів: комісію Steam (близько 13%) не віднімаємо, тож якщо продаватимеш, на гаманець прийде приблизно на 13% менше. Віднімати комісію можна в налаштуваннях розрахунку. Ціни оновлюються щогодини. Гривні рахуємо за курсом, вказаним біля цифри.</p>
+<p>Ціни беремо зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Це ринкова вартість предметів: комісію Steam (близько 13%) не віднімаємо, тож якщо продаватимеш, на гаманець прийде приблизно на 13% менше. Ціни оновлюються щогодини. Суми в гривнях рахуємо за сталим курсом 45 ₴ за $1.</p>
 <h2>4. Історія з 2014 року</h2>
 <ul>
 <li>Історичні ціни: щоденні ціни Steam Market для кожного предмета пулу.</li>
 <li>Одиничні дивні продажі (коли скін за $0.03 раптом продали за $10) відсіюємо: для кожного предмета беремо медіану за попередні 7 днів.</li>
-<li>CS:GO (до 27 вересня 2023): гравець отримував один предмет на тиждень, тому рахуємо середню вартість одного предмета з тодішнього пулу.</li>
+<li>CS:GO (до 27 вересня 2023): рахуємо стільки предметів, скільки активні гравці реально отримували за тиждень. За історією понад 2 500 дропів з реальних акаунтів це в середньому 1,5 кейса і 0,9 скіна до грудня 2015, а далі 1 кейс і 0,4 скіна (приблизно два скіни на п’ять тижнів).</li>
 <li>CS2 (з 28 вересня 2023): пакет «2 з 4», як описано вище.</li>
 <li>З грудня 2026 року точки графіка додаються щодня з тих самих цін, що й головна цифра.</li>
 <li>Блок «Скільки ти заробив»: «продавав одразу» — сума середньої вартості дропу кожного тижня на момент дропу; «тримав досі» — вартість усіх отриманих на той момент дропів за цінами Steam того самого тижня (для CS2 знову 2 найдорожчі з 4). Лінія щотижня оновлюється за свіжими цінами, тож рухається разом із ринком. Обидва числа є очікуваними значеннями, а не дропом конкретної людини.</li>
 </ul>
 <h2>5. Обмеження</h2>
 <ul>
-<li>Шанси дропу є оцінками спільноти. Якщо Valve змінить їх або склад пакета, цифра може відрізнятися від реальної.</li>
+<li>Шанси дропу є оцінками. Якщо Valve змінить їх або склад пакета, цифра може відрізнятися від реальної.</li>
 <li>Ціни дешевих предметів на Steam коливаються на 1–2 центи, а дорогі скіни продаються рідко, тому їхня ціна менш точна.</li>
-<li>Склад пулу в ранні роки CS:GO відомий не повністю.</li>
+<li>Для CS:GO показуємо звичайний дроп: ексклюзивні дропи для власників паса операцій і окремий дроп без Prime у вартості не враховуємо.</li>
 <li>Ми не враховуємо старий рідкісний пул (~1%), який за даними трекерів вимкнули 17 грудня 2025.</li>
 </ul>
-<p>Знайшли помилку? Пишіть на <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> або в <a href="https://t.me/csmentgg" target="_blank" rel="noopener">Telegram</a>.</p>
+<p>Знайшли помилку? Пишіть на <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> або в Telegram <a href="https://t.me/martin_csment" target="_blank" rel="noopener">@martin_csment</a>.</p>
 <p>CSMENT не повʼязаний з Valve Corporation. Counter-Strike і Steam є торговими марками Valve.</p>
 </section>
 <section class="panel doc" lang="en" data-l="en" hidden>
 <h1>How we calculate</h1>
-<p>Updated 20 December 2026. This page explains where the numbers in the <a href="../tools/weekly-drop/?lang=en">Weekly Drop Index</a> come from, which of them are hard data and which are estimates.</p>
+<p>Updated 27 December 2026. This page explains where the numbers in the <a href="../tools/weekly-drop/?lang=en">Weekly Drop Index</a> come from, which of them are hard data and which are estimates.</p>
 <h2>1. What drops: the pool</h2>
-<p>We keep the list of cases and collections that currently drop in the period table on the Weekly Drop Index page. Each change has a date and a source: Valve updates, <a href="https://steamdb.com/en/skins/cs2/drop-pool" target="_blank" rel="noopener">SteamDB</a>, community guides and trackers. CS:GO periods (2013–2023) are reconstructed from archived Steam guides, and we flag dates or contents that are uncertain.</p>
-<p>Valve does not publish drop odds. So the case weights, package makeup and rarity odds below are community estimates, not official data.</p>
+<p>We keep the list of cases and collections that currently drop in the period table on the Weekly Drop Index page. Changes are compiled from Valve updates, community guides and trackers. CS:GO periods (2013–2023) are reconstructed from Valve patch notes and daily Steam Market sales, and checked against the history of real drops. Some dates may be approximate.</p>
+<p>Valve does not publish drop odds. We estimated the package makeup and the number of items from real drops, while the skin rarity odds are a community estimate. None of this is official data.</p>
 <h2>2. How we value a package</h2>
 <ul>
-<li>A package has 4 items: 1 case, 2 skins from collections and 1 graffiti (graffiti counted at $0.03).</li>
+<li>A package has 4 items: 1 case, 1 skin, 1 graffiti and one that varies: a second skin, graffiti, Charm Detachments or, since September 23, 2026, chicken items. Based on 254 real community drops, a second skin shows up in about 1 of 3 packages, and in 1 of 4 since September 23, 2026. Screenshots start in April 2025; earlier dates use the same share. Graffiti is counted at $0.03.</li>
 <li>Every active case and every collection is equally likely.</li>
 <li>Skin rarity within a collection: Consumer 80%, Industrial 16%, Mil-Spec 3.2%, Restricted 0.64%, Classified 0.128%, Covert 0.0256%.</li>
 <li>Wear (float) is uniform within each skin's range, and the price depends on it.</li>
-<li>You keep the 2 most valuable of the 4 items. We also show what you get if you pick at random.</li>
-<li>The average value is calculated exactly from the probabilities of every item, so it matches the history chart. Separately we simulate 200,000 packages to estimate how often expensive weeks happen (chance of a drop over $1).</li>
+<li>You keep the 2 most valuable of the 4 items. What you get if you pick at random is in the FAQ on the Weekly Drop Index page.</li>
+<li>The average value and the chance of an expensive drop are calculated exactly from the probabilities of every item, so the average matches the history chart. The shares of cases and skins in it are estimated by simulating 200,000 packages.</li>
 </ul>
 <h2>3. Prices</h2>
-<p>Prices come from the Steam Market: the lowest current listing, i.e. what the item costs to buy right now. 24-hour, 7-day and 30-day average sale prices are available in the calculation settings. This is the market value: we do not subtract the Steam fee (about 13%), so if you sell, your wallet gets roughly 13% less. You can switch the fee on in the calculation settings. Prices update every hour.</p>
+<p>Prices come from the Steam Market: the lowest current listing, i.e. what the item costs to buy right now. This is the market value: we do not subtract the Steam fee (about 13%), so if you sell, your wallet gets roughly 13% less. Prices update every hour. Amounts in hryvnias use a fixed rate of ₴45 per $1.</p>
 <h2>4. History since 2014</h2>
 <ul>
 <li>Historical prices: daily Steam Market prices for every item in the pool.</li>
 <li>We filter out one-off odd sales (a $0.03 skin suddenly selling for $10) by using each item's median over the previous 7 days.</li>
-<li>CS:GO (until 27 September 2023): players got one item a week, so we use the average value of one item from the pool at the time.</li>
+<li>CS:GO (until 27 September 2023): we count as many items as active players really got per week. Based on more than 2,500 drops from real accounts, that is on average 1.5 cases and 0.9 skins until December 2015, then 1 case and 0.4 skins (about two skins every five weeks).</li>
 <li>CS2 (from 28 September 2023): the "keep 2 of 4" package described above.</li>
 <li>Since December 2026, a new point is added every day from the same prices as the headline number.</li>
 <li>The "How much has the Weekly Drop earned you" block: "sold right away" adds up the average drop value of each week at the time of the drop; "kept until today" values all drops received so far at the Steam prices of that same week (for CS2 again the 2 most valuable of 4). The line gets a new point every week at fresh prices, so it moves with the market. Both are expected values, not any specific player's drops.</li>
 </ul>
 <h2>5. Limitations</h2>
 <ul>
-<li>Drop odds are community estimates. If Valve changes them or the package makeup, the real value may differ.</li>
+<li>Drop odds are estimates. If Valve changes them or the package makeup, the real value may differ.</li>
 <li>Steam prices of cheap items move by 1–2 cents, and expensive skins sell rarely, so their prices are less precise.</li>
-<li>The pool in the early CS:GO years is not fully known.</li>
+<li>For CS:GO we show the regular drop: exclusive drops for operation pass holders and the separate non-Prime drop are not included in the value.</li>
 <li>We do not include the old rare pool (~1%), which trackers report was switched off on 17 December 2025.</li>
 </ul>
-<p>Found a mistake? Email <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> or message us on <a href="https://t.me/csmentgg" target="_blank" rel="noopener">Telegram</a>.</p>
+<p>Found a mistake? Email <a href="mailto:csment.business@gmail.com">csment.business@gmail.com</a> or message on Telegram <a href="https://t.me/martin_csment" target="_blank" rel="noopener">@martin_csment</a>.</p>
 <p>CSMENT is not affiliated with Valve Corporation. Counter-Strike and Steam are trademarks of Valve.</p>
 </section>
 <footer data-site-footer></footer>

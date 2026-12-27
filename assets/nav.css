@@ -1,0 +1,59 @@
+/* shared site header (logo | page title + LIVE ... menu, UA/EN) */
+.snav{display:flex;align-items:center;gap:6px;padding:12px 14px 12px 28px;flex-wrap:wrap;position:relative;z-index:30}
+.snav .lg{font-family:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:2.1rem;line-height:1;letter-spacing:.02em;color:var(--fg);text-decoration:none;position:relative;top:2px}
+.snav .sep{width:1px;height:34px;background:var(--line);margin:0 16px 0 18px}
+.snav h1{font-family:var(--f-display);font-weight:400;font-size:2.4rem;line-height:1;text-transform:uppercase;letter-spacing:.01em;position:relative;top:3px;margin:0 12px 0 0}
+.snav .brand .tag{height:42px}
+.snav .sp{flex:1}
+.snav .mi{color:var(--fg-2);text-decoration:none;font:600 .92rem var(--f-body);padding:10px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer}
+.snav .mi:hover,.snav .dd:focus-within>.mi,.snav .dd:hover>.mi{background:rgba(255,255,255,.05);color:var(--fg)}
+.snav .mi[aria-current="page"]{color:var(--fg)}
+.snav .mi svg{transition:transform .15s}
+.snav .dd:hover>.mi svg,.snav .dd:focus-within>.mi svg{transform:rotate(180deg)}
+.snav .mi:focus-visible,.snav .lg:focus-visible,.dd-m a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
+.snav .lang-sw{height:42px;margin-left:6px}
+.dd{position:relative}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px}
+.dd-m{display:none;position:absolute;top:calc(100% + 8px);right:0;width:330px;background:#151517;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);gap:2px}
+.dd:hover .dd-m,.dd:focus-within .dd-m{display:grid}
+.dd-m a{display:grid;grid-template-columns:38px 1fr;gap:2px 12px;padding:10px;border-radius:10px;text-decoration:none;color:var(--fg)}
+.dd-m a:hover,.dd-m a[aria-current="page"]{background:rgba(255,255,255,.05)}
+.dd-m .ic{grid-row:span 2;width:38px;height:38px;border-radius:10px;background:var(--teal-bg);display:grid;place-items:center;color:var(--teal-fg)}
+.dd-m .ic svg{width:18px;height:18px}
+.dd-m b{font-size:.92rem}.dd-m small{color:var(--fg-3);font-size:.78rem}
+@media (max-width:900px){.snav{padding:12px 14px}.snav .sep{display:none}.snav h1{order:9;width:100%;margin:8px 0 0}}
+.snav .bur{display:none}
+.dd-m a.mob{display:none}
+.dd.open .dd-m{display:grid}
+@media (max-width:760px){
+  .snav{padding:10px 10px 12px 16px;gap:4px}
+  .snav .lg{font-size:1.55rem;order:1}
+  .snav .brand{order:2;margin-left:8px}
+  .snav .brand .tag{height:32px;padding:0 10px;font-size:.8rem}
+  .snav .lang-sw button{padding:0 9px;position:relative}
+  .snav .lang-sw button::after{content:"";position:absolute;inset:-9px 0}
+  .snav .sp{order:3}
+  .snav .lang-sw{order:4;height:36px;margin-left:0}
+  .snav .dd{order:5}
+  .snav h1{order:9;width:100%;margin:10px 0 0;font-size:2rem}
+  .snav>a.mi{display:none}
+  .snav .dd-l,.snav .dd-b>svg:not(.bur){display:none}
+  .snav .bur{display:block}
+  .snav .dd-b{padding:9px 10px}
+  .dd-m{width:min(330px,calc(100vw - 24px));right:-4px}
+  .dd-m a.mob{display:block;padding:12px 10px;font-weight:600;font-size:.92rem;border-top:1px solid var(--line);border-radius:0}
+  .dd:hover .dd-m{display:none}.dd.open .dd-m,.dd:focus-within .dd-m{display:grid}
+}
+/* page title under the site header: Tools / Name ● LIVE ........ note */
+.ptitle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 8px 0;min-height:32px}
+.pt-l{display:flex;align-items:center;gap:10px;line-height:1}
+.pt-l a{color:var(--teal-fg);text-decoration:none;font-weight:600;font-size:.95rem}
+.pt-l a:hover{text-decoration:underline}
+.pt-sep{color:var(--fg-3);font-size:.95rem}
+.ptitle h1{white-space:nowrap;font:700 .95rem/1 var(--f-body);color:var(--fg);margin:0;text-transform:none;letter-spacing:0}
+.ptitle .brand{display:flex;margin-left:4px}
+.ptitle .brand .tag{height:28px;padding:0 10px;font-size:.72rem;border-radius:9px}
+.ptitle p{margin:0;font-size:.85rem;line-height:1;color:var(--fg-3)}
+@media (max-width:760px){.ptitle p{display:none}}
+@media (max-width:390px){.ptitle{padding-inline:2px}.pt-l{gap:7px}.pt-l a,.ptitle h1{font-size:.88rem}.ptitle .brand{margin-left:0}.ptitle .brand .tag{padding:0 8px;font-size:.66rem}}
+@media (max-width:560px){.wrap{grid-template-columns:minmax(0,1fr)}}

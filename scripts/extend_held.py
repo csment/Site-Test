@@ -20,7 +20,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_history import GRAFFITI, PICK, RARITY_W, SLOTS, WEARS, ev_top_k, net  # noqa: E402
+from build_history import RARITY_W, WEARS, csgo_ev, net, package_ev  # noqa: E402
 from update_prices import fetch_prices  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -81,9 +81,8 @@ def make_model(steam, meta):
 
     def ev(p):
         cases = [net(price(c)) for c in p["cases"] if price(c) is not None]
-        if p.get("era") == "csgo":  # one item a week: every case and collection equally likely
-            vals = cases + [sum(v * q for v, q in skin_options(col)) for col in p["collections"]]
-            return sum(vals) / len(vals) if vals else 0
+        if p.get("era") == "csgo":
+            return csgo_ev(cases, [sum(v * q for v, q in skin_options(col)) for col in p["collections"]], p["from"])
         cols = p["collections"]
         sv, sp = [], []
         for col in cols:
@@ -91,8 +90,7 @@ def make_model(steam, meta):
                 sv.append(v)
                 sp.append(q / len(cols))
         cp = [1 / len(cases)] * len(cases)
-        slots = [(cases, cp)] * SLOTS["case"] + [(sv, sp)] * SLOTS["skin"] + [([net(GRAFFITI)], [1.0])] * SLOTS["graffiti"]
-        return ev_top_k(slots, PICK)
+        return package_ev(cases, cp, sv, sp, p["from"])
 
     return ev
 
@@ -100,7 +98,7 @@ def make_model(steam, meta):
 def main():
     held = json.load(open(HELD, encoding="utf-8"))
     periods = [p for p in json.load(open(PERIODS, encoding="utf-8"))["periods"]
-               if p.get("era") != "csgo" or (p["to"] >= CSGO_FROM and not p.get("collectionsUnknown"))]
+               if p.get("era") != "csgo" or p["to"] >= CSGO_FROM]
     periods.sort(key=lambda p: p["from"])
     hp = held["periods"]
     t0, step, today = dt.date.fromisoformat(held["t0"]), held["step"], dt.date.today()
