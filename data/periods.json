@@ -143,7 +143,7 @@
     {
      "t": "− Weapon Case → рідкісний пул",
      "src": "community",
-     "t_en": "− Weapon Case → rare pool"
+     "t_en": "− Weapon Case → rare drop pool"
     },
     {
      "t": "+ Dust 2, Italy, Lake, Mirage, Safehouse, Train",
@@ -217,7 +217,7 @@
     {
      "t": "− Operation Bravo → рідкісний пул",
      "src": "community",
-     "t_en": "− Operation Bravo → rare pool"
+     "t_en": "− Operation Bravo → rare drop pool"
     }
    ],
    "extras": [],
@@ -252,7 +252,7 @@
     {
      "t": "− Weapon Case 2 → рідкісний пул",
      "src": "community",
-     "t_en": "− Weapon Case 2 → rare pool"
+     "t_en": "− Weapon Case 2 → rare drop pool"
     }
    ],
    "extras": [],
@@ -295,7 +295,7 @@
     {
      "t": "− Weapon Case 3 → рідкісний пул",
      "src": "community",
-     "t_en": "− Weapon Case 3 → rare pool"
+     "t_en": "− Weapon Case 3 → rare drop pool"
     }
    ],
    "extras": [],
@@ -306,7 +306,7 @@
      "t": "+ Huntsman",
      "t_en": "+ Huntsman",
      "x": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → рідкісний пул",
-     "x_en": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → rare pool",
+     "x_en": "+ Huntsman; + Bank; − Mirage; − Weapon Case 3 → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -481,12 +481,12 @@
     {
      "t": "+ Breakout (для всіх гравців з 02.10)",
      "src": "valve",
-     "t_en": "+ Breakout (for all players from 02.10)"
+     "t_en": "+ Breakout (for all players from 2 Oct)"
     },
     {
      "t": "− Winter Offensive → рідкісний пул",
      "src": "community",
-     "t_en": "− Winter Offensive → rare pool"
+     "t_en": "− Winter Offensive → rare drop pool"
     }
    ],
    "extras": [],
@@ -497,7 +497,7 @@
      "t": "+ Breakout",
      "t_en": "+ Breakout",
      "x": "+ Breakout (для всіх гравців з 02.10); − Winter Offensive → рідкісний пул",
-     "x_en": "+ Breakout (for all players from 02.10); − Winter Offensive → rare pool",
+     "x_en": "+ Breakout (for all players from 2 Oct); − Winter Offensive → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -609,7 +609,7 @@
     {
      "t": "− Huntsman → рідкісний пул",
      "src": "community",
-     "t_en": "− Huntsman → rare pool"
+     "t_en": "− Huntsman → rare drop pool"
     }
    ],
    "extras": [],
@@ -620,7 +620,7 @@
      "t": "+ Chroma 2",
      "t_en": "+ Chroma 2",
      "x": "+ Chroma 2; − Huntsman → рідкісний пул",
-     "x_en": "+ Chroma 2; − Huntsman → rare pool",
+     "x_en": "+ Chroma 2; − Huntsman → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -681,7 +681,7 @@
     {
      "t": "− Chroma → рідкісний пул",
      "src": "community",
-     "t_en": "− Chroma → rare pool"
+     "t_en": "− Chroma → rare drop pool"
     }
    ],
    "extras": [],
@@ -692,7 +692,7 @@
      "t": "+ Shadow",
      "t_en": "+ Shadow",
      "x": "+ Shadow; + Falchion (після Operation Bloodhound); − Chroma → рідкісний пул",
-     "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare pool",
+     "x_en": "+ Shadow; + Falchion (after Operation Bloodhound); − Chroma → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -754,7 +754,7 @@
     {
      "t": "− Phoenix → рідкісний пул",
      "src": "community",
-     "t_en": "− Phoenix → rare pool"
+     "t_en": "− Phoenix → rare drop pool"
     }
    ],
    "extras": [],
@@ -765,7 +765,7 @@
      "t": "+ Revolver",
      "t_en": "+ Revolver",
      "x": "+ Revolver; − Phoenix → рідкісний пул",
-     "x_en": "+ Revolver; − Phoenix → rare pool",
+     "x_en": "+ Revolver; − Phoenix → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -819,7 +819,7 @@
     {
      "t": "− Breakout → рідкісний пул",
      "src": "community",
-     "t_en": "− Breakout → rare pool"
+     "t_en": "− Breakout → rare drop pool"
     }
    ],
    "extras": [],
@@ -830,7 +830,7 @@
      "t": "+ Chroma 3",
      "t_en": "+ Chroma 3",
      "x": "+ Chroma 3; − Breakout → рідкісний пул",
-     "x_en": "+ Chroma 3; − Breakout → rare pool",
+     "x_en": "+ Chroma 3; − Breakout → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -949,7 +949,7 @@
     {
      "t": "− Falchion → рідкісний пул",
      "src": "community",
-     "t_en": "− Falchion → rare pool"
+     "t_en": "− Falchion → rare drop pool"
     }
    ],
    "extras": [],
@@ -960,7 +960,7 @@
      "t": "+ Wildfire",
      "t_en": "+ Wildfire",
      "x": "+ Wildfire (після завершення операції); − Falchion → рідкісний пул",
-     "x_en": "+ Wildfire (after the operation ended); − Falchion → rare pool",
+     "x_en": "+ Wildfire (after the operation ended); − Falchion → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1012,7 +1012,7 @@
     {
      "t": "− Shadow → рідкісний пул",
      "src": "community",
-     "t_en": "− Shadow → rare pool"
+     "t_en": "− Shadow → rare drop pool"
     }
    ],
    "extras": [],
@@ -1023,7 +1023,7 @@
      "t": "+ Gamma 2",
      "t_en": "+ Gamma 2",
      "x": "+ Gamma 2; − Shadow → рідкісний пул",
-     "x_en": "+ Gamma 2; − Shadow → rare pool",
+     "x_en": "+ Gamma 2; − Shadow → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1075,7 +1075,7 @@
     {
      "t": "− Wildfire → рідкісний пул",
      "src": "community",
-     "t_en": "− Wildfire → rare pool"
+     "t_en": "− Wildfire → rare drop pool"
     }
    ],
    "extras": [],
@@ -1086,7 +1086,7 @@
      "t": "+ Glove",
      "t_en": "+ Glove",
      "x": "+ Glove; − Wildfire → рідкісний пул",
-     "x_en": "+ Glove; − Wildfire → rare pool",
+     "x_en": "+ Glove; − Wildfire → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1138,7 +1138,7 @@
     {
      "t": "− Chroma 2 → рідкісний пул",
      "src": "community",
-     "t_en": "− Chroma 2 → rare pool"
+     "t_en": "− Chroma 2 → rare drop pool"
     }
    ],
    "extras": [],
@@ -1149,7 +1149,7 @@
      "t": "+ Spectrum",
      "t_en": "+ Spectrum",
      "x": "+ Spectrum; − Chroma 2 → рідкісний пул",
-     "x_en": "+ Spectrum; − Chroma 2 → rare pool",
+     "x_en": "+ Spectrum; − Chroma 2 → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1263,7 +1263,7 @@
     {
      "t": "− Gamma → рідкісний пул",
      "src": "community",
-     "t_en": "− Gamma → rare pool"
+     "t_en": "− Gamma → rare drop pool"
     }
    ],
    "extras": [],
@@ -1274,7 +1274,7 @@
      "t": "+ Clutch",
      "t_en": "+ Clutch",
      "x": "+ Clutch; − Gamma → рідкісний пул",
-     "x_en": "+ Clutch; − Gamma → rare pool",
+     "x_en": "+ Clutch; − Gamma → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1456,7 +1456,7 @@
     {
      "t": "− Glove → рідкісний пул",
      "src": "community",
-     "t_en": "− Glove → rare pool"
+     "t_en": "− Glove → rare drop pool"
     }
    ],
    "extras": [],
@@ -1525,7 +1525,7 @@
     {
      "t": "− Spectrum → рідкісний пул",
      "src": "community",
-     "t_en": "− Spectrum → rare pool"
+     "t_en": "− Spectrum → rare drop pool"
     }
    ],
    "extras": [],
@@ -1536,7 +1536,7 @@
      "t": "+ Prisma",
      "t_en": "+ Prisma",
      "x": "+ Prisma; − Spectrum → рідкісний пул",
-     "x_en": "+ Prisma; − Spectrum → rare pool",
+     "x_en": "+ Prisma; − Spectrum → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1787,7 +1787,7 @@
     {
      "t": "− Prisma → рідкісний пул",
      "src": "community",
-     "t_en": "− Prisma → rare pool"
+     "t_en": "− Prisma → rare drop pool"
     }
    ],
    "extras": [],
@@ -1798,7 +1798,7 @@
      "t": "+ Snakebite",
      "t_en": "+ Snakebite",
      "x": "+ Snakebite; − Prisma → рідкісний пул",
-     "x_en": "+ Snakebite; − Prisma → rare pool",
+     "x_en": "+ Snakebite; − Prisma → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1822,7 +1822,7 @@
      "src": "valve",
      "t": "Кінець дропу для non-prime",
      "x": "Гравці без Prime більше не отримують дроп.",
-     "t_en": "Drops end for non-prime",
+     "t_en": "No more drops without Prime",
      "x_en": "Players without Prime no longer get drops."
     }
    ]
@@ -1860,7 +1860,7 @@
     {
      "t": "− Danger Zone → рідкісний пул",
      "src": "community",
-     "t_en": "− Danger Zone → rare pool"
+     "t_en": "− Danger Zone → rare drop pool"
     }
    ],
    "extras": [],
@@ -1871,7 +1871,7 @@
      "t": "+ Dreams & Nightmares",
      "t_en": "+ Dreams & Nightmares",
      "x": "+ Dreams & Nightmares; − Danger Zone → рідкісний пул",
-     "x_en": "+ Dreams & Nightmares; − Danger Zone → rare pool",
+     "x_en": "+ Dreams & Nightmares; − Danger Zone → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1925,7 +1925,7 @@
     {
      "t": "− Prisma 2 → рідкісний пул",
      "src": "community",
-     "t_en": "− Prisma 2 → rare pool"
+     "t_en": "− Prisma 2 → rare drop pool"
     }
    ],
    "extras": [],
@@ -1936,7 +1936,7 @@
      "t": "+ Recoil",
      "t_en": "+ Recoil",
      "x": "+ Recoil; − Prisma 2 → рідкісний пул",
-     "x_en": "+ Recoil; − Prisma 2 → rare pool",
+     "x_en": "+ Recoil; − Prisma 2 → rare drop pool",
      "kind": "case",
      "ch": [
       {
@@ -1990,7 +1990,7 @@
     {
      "t": "− Clutch → рідкісний пул",
      "src": "community",
-     "t_en": "− Clutch → rare pool"
+     "t_en": "− Clutch → rare drop pool"
     }
    ],
    "extras": [],
@@ -2000,8 +2000,8 @@
      "src": "mixed",
      "t": "+ Revolution, Clutch → рідкісний пул",
      "x": "Revolution Case додано в дроп (Valve); Clutch Case переходить з активного пулу в рідкісний (трекери спільноти, підтверджено падінням продажів Clutch з лютого 2023).",
-     "t_en": "+ Revolution, Clutch → rare pool",
-     "x_en": "Revolution Case added to the drop (Valve); Clutch Case moves from the active pool to the rare pool (community trackers, confirmed by Clutch sales falling from February 2023).",
+     "t_en": "+ Revolution, Clutch → rare drop pool",
+     "x_en": "Revolution Case added to the drop (Valve); Clutch Case moves from the active pool to the rare drop pool (community trackers, confirmed by Clutch sales falling from February 2023).",
      "kind": "case",
      "ch": [
       {
@@ -2051,7 +2051,7 @@
     {
      "t": "Кейс лише за перше підвищення рівня за тиждень",
      "src": "community",
-     "t_en": "A case only for the first level-up of the week"
+     "t_en": "A case only for the first rank-up of the week"
     }
    ],
    "extras": [],
@@ -2061,8 +2061,8 @@
      "src": "community",
      "t": "Кейс за перший рівень тижня",
      "x": "Кейс можна отримати лише за перше підвищення рівня за тиждень, а не за випадковий час гри.",
-     "t_en": "Case for the first level-up",
-     "x_en": "A case can only drop for the first level-up of the week, not for random playtime."
+     "t_en": "Case for the first rank-up",
+     "x_en": "A case can only drop for the first rank-up of the week, not for random playtime."
     }
    ]
   },
@@ -2102,7 +2102,7 @@
     {
      "t": "Реліз CS2: Weekly Care Package з вибором винагороди",
      "src": "valve",
-     "t_en": "CS2 release: Weekly Care Package with a choice of rewards"
+     "t_en": "CS2 launch: Weekly Care Package, pick 2 of 4 items"
     }
    ],
    "show": true,
@@ -2111,8 +2111,8 @@
      "src": "valve",
      "t": "Реліз CS2: Weekly Care Package",
      "x": "Щотижневі дропи замінено на Weekly Care Package з вибором винагороди. Кейси Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 колекцій; ~30 старих кейсів у рідкісному пулі.",
-     "t_en": "CS2 release: Weekly Care Package",
-     "x_en": "Weekly drops are replaced by the Weekly Care Package with a choice of rewards. Cases Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 collections; ~30 old cases in the rare pool."
+     "t_en": "CS2 launch: Weekly Care Package, pick 2 of 4 items",
+     "x_en": "Weekly drops are replaced by the Weekly Care Package: you pick 2 of 4 items. Cases Dreams & Nightmares, Fracture, Recoil, Revolution, Snakebite; 8 collections; ~30 discontinued cases in the rare drop pool."
     }
    ]
   },
@@ -2152,7 +2152,7 @@
     {
      "t": "− Snakebite → рідкісний пул",
      "src": "community",
-     "t_en": "− Snakebite → rare pool"
+     "t_en": "− Snakebite → rare drop pool"
     }
    ],
    "show": true,
@@ -2162,7 +2162,7 @@
      "t": "+ Kilowatt Case",
      "x": "Kilowatt Case додано в активний пул (Valve); Snakebite Case → рідкісний пул (трекери).",
      "t_en": "+ Kilowatt Case",
-     "x_en": "Kilowatt Case added to the active pool (Valve); Snakebite Case → rare pool (trackers).",
+     "x_en": "Kilowatt Case added to the active pool (Valve); Snakebite Case → rare drop pool (trackers).",
      "kind": "case",
      "ch": [
       {
@@ -2346,7 +2346,7 @@
     {
      "t": "− Fracture → рідкісний пул",
      "src": "community",
-     "t_en": "− Fracture → rare pool"
+     "t_en": "− Fracture → rare drop pool"
     }
    ],
    "show": true,
@@ -2356,7 +2356,7 @@
      "t": "+ Genesis Terminal",
      "x": "Sealed Genesis Terminal додано в дроп (Valve); Fracture Case → рідкісний пул (трекери).",
      "t_en": "+ Genesis Terminal",
-     "x_en": "Sealed Genesis Terminal added to the drop (Valve); Fracture Case → rare pool (trackers).",
+     "x_en": "Sealed Genesis Terminal added to the drop (Valve); Fracture Case → rare drop pool (trackers).",
      "kind": "case",
      "ch": [
       {
@@ -2412,7 +2412,7 @@
     {
      "t": "Рідкісний пул вимкнено",
      "src": "community",
-     "t_en": "Rare pool switched off"
+     "t_en": "Rare drop pool removed"
     }
    ],
    "show": true,
@@ -2422,8 +2422,8 @@
      "src": "community",
      "t": "Рідкісний пул вимкнено",
      "x": "Valve без оголошення вимикає рідкісний пул: ~30 старих кейсів перестають випадати. Після цього ціни на старі кейси пішли вгору.",
-     "t_en": "Rare pool switched off",
-     "x_en": "Valve silently switches off the rare pool: ~30 old cases stop dropping. Old case prices went up afterwards."
+     "t_en": "Rare drop pool removed",
+     "x_en": "Valve quietly removes the rare drop pool: ~30 discontinued cases stop dropping. Their prices went up afterwards."
     }
    ]
   },

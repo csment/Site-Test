@@ -103,11 +103,11 @@ footer a{color:var(--teal-fg)}
     <div class="dd-m">
       <a href="./tools/weekly-drop/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg></span><b>Weekly Drop Index</b><small data-en="What the weekly drop is worth">Скільки коштує щотижневий дроп</small></a>
       <a href="./recap-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Recap 2026</b><small data-en="Year in review, coming soon">Підсумки року, скоро</small></a>
-      <a class="mob" href="./methodology/" data-en="How we calculate">Як ми рахуємо</a>
+      <a class="mob" href="./methodology/" data-en="Methodology">Як ми рахуємо</a>
       <a class="mob" href="./about/" data-en="About">Про нас</a>
     </div>
   </nav>
-  <a class="mi" href="./methodology/" data-en="How we calculate">Як ми рахуємо</a>
+  <a class="mi" href="./methodology/" data-en="Methodology">Як ми рахуємо</a>
   <a class="mi" href="./about/" data-en="About">Про нас</a>
   <div class="lang-sw cur-sw" role="group" aria-label="Валюта" data-en-aria="Currency"><button type="button" data-cur="usd">$</button><button type="button" data-cur="uah">₴</button></div>
   <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
@@ -143,7 +143,7 @@ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return
 get('data/history/weekly-drop.json').then(H=>{
   const P=H.points,last=P[P.length-1],ago=P[P.length-366];
   $('hNum').textContent=M(last.ev);
-  if(ago){const c=(last.ev/ago.ev-1)*100;$('hYear').innerHTML='<b class="'+(c<0?'dn':'up')+'">'+(c<0?'−':'+')+Math.abs(c).toFixed(1)+'%</b> '+T('за рік','in a year')}
+  if(ago){const c=(last.ev/ago.ev-1)*100;$('hYear').innerHTML='<b class="'+(c<0?'dn':'up')+'">'+(c<0?'−':'+')+Math.abs(c).toFixed(1)+'%</b> '+T('за рік','past year')}
   const V=P.filter(p=>p.era!=='csgo').map(p=>p.ev),mx=Math.max(...V),s=$('hCh');
   const draw=()=>{const W=s.clientWidth,Hh=s.clientHeight;if(!W)return;
     const y=v=>Hh-6-(Hh-16)*Math.pow(v/mx,.72),d='M'+V.map((v,i)=>(i*W/(V.length-1)).toFixed(1)+','+y(v).toFixed(1)).join('L');
