@@ -96,9 +96,21 @@
     var g = v === 'granted' ? 'granted' : 'denied';
     gt('consent', 'update', { analytics_storage: g, ad_storage: g, ad_user_data: g, ad_personalization: g });
   }
+  // "Decline" also removes the Google Analytics cookies that were set before the choice
+  function dropGa() {
+    var h = location.hostname, past = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(n)) return;
+      document.cookie = n + past;
+      document.cookie = n + past + '; domain=' + h;
+      document.cookie = n + past + '; domain=.' + h;
+    });
+  }
   function choose(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
     apply(v);
+    if (v === 'denied') dropGa();
     var b = document.querySelector('.cs-consent'); if (b) b.remove();
   }
   function showBanner() {
@@ -107,8 +119,8 @@
     d.className = 'cs-consent'; d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', T('Файли cookie', 'Cookies'));
     d.innerHTML = '<p>' + T(
-      'Ми використовуємо cookie Google Analytics, щоб рахувати відвідування і бачити, які інструменти корисні. Реєстрації немає, і ми не знаємо, хто саме заходить. <a href="' + ROOT + 'privacy/">Докладніше</a>',
-      'We use Google Analytics cookies to count visits and see which tools are useful. There is no sign-up and we don\'t know who you are. <a href="' + ROOT + 'privacy/?lang=en">Learn more</a>'
+      'Ми використовуємо cookie Google Analytics, щоб рахувати відвідування і розуміти нашу аудиторію: країна, пристрій, вік та інтереси, лише загальними цифрами. Хто саме заходить, ми не бачимо. Якщо відхилите, сайт працюватиме так само. <a href="' + ROOT + 'privacy/">Докладніше</a>',
+      'We use Google Analytics cookies to count visits and understand our audience: country, device, age and interests, as overall numbers only. We can\'t see who you are. If you decline, the site works just the same. <a href="' + ROOT + 'privacy/?lang=en">Learn more</a>'
     ) + '</p><div class="b"><button type="button" class="ok">' + T('Прийняти', 'Accept') + '</button><button type="button" class="no">' + T('Відхилити', 'Decline') + '</button></div>';
     d.querySelector('.ok').addEventListener('click', function () { choose('granted'); });
     d.querySelector('.no').addEventListener('click', function () { choose('denied'); });
