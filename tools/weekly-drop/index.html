@@ -31,7 +31,7 @@ gtag('js',new Date());</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <title>Weekly Drop Index · CSMENT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 html,body{margin:0}
 [hidden]{display:none!important}
@@ -46,7 +46,7 @@ html,body{margin:0}
   --green:#22d18b; --green-2:#0f9a63; --teal-bg:#0f3a31; --teal-fg:#36e3b2;
   --red:#ff5d5d; --pink:#f0838a; --orange:#f0702c; --yellow:#f1c75b;
   --r-consumer:#b0c3d9; --r-industrial:#5e98d9; --r-milspec:#4b69ff; --r-restricted:#8847ff; --r-classified:#d32ce6; --r-covert:#eb4b4b;
-  --f-display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --f-display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --radius:22px;
 }
@@ -56,7 +56,7 @@ body{background:var(--ground) url("../../assets/img/topo.svg") center top/1600px
 h1,h2,h3,p{margin:0}
 .panel{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);position:relative;min-width:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
-.panel-head h2{font-size:1.2rem;font-weight:700}
+.panel-head h2{font-size:1.05rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .panel-body{padding:20px 24px;display:grid;gap:16px}
 .hint{font-size:.85rem;color:var(--fg-3);max-width:70ch}
 
@@ -81,7 +81,7 @@ h1,h2,h3,p{margin:0}
 .hero-main{padding:26px 30px;display:grid;gap:10px;align-content:start;border-right:1px solid var(--line)}
 .kicker{display:flex;gap:10px;align-items:center;font-size:1.2rem;font-weight:700;color:var(--fg)}
 .kicker svg{width:20px;height:20px;color:var(--fg)}
-.bignum{font-weight:800;font-size:clamp(3.4rem,9vw,6.2rem);line-height:1;letter-spacing:-.02em;color:var(--green)}
+.bignum{font-weight:800;font-size:clamp(3.4rem,9vw,6.2rem);line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#3df0a6 0%,var(--green) 45%,var(--green-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .uah{font-size:1.5rem;font-weight:700;color:var(--fg)}
 .uah span{color:var(--fg-3);font-weight:500;font-size:1rem;margin-left:6px}
 .rule{color:var(--fg-2);font-size:.92rem;max-width:none}
@@ -365,7 +365,7 @@ footer a{color:var(--teal-fg)}
 .soon-pic b{position:absolute;z-index:2;left:0;width:100%;text-align:center;font:800 3.4rem/1 var(--f-body);color:var(--yellow);text-shadow:0 4px 22px rgba(0,0,0,.8);letter-spacing:.02em}
 @media(max-width:760px){.soon{grid-template-columns:minmax(0,1fr);padding:22px 20px}.soon-pic{justify-content:center;order:-1;padding-left:52px}.soon-pic img{width:138px;margin-left:-52px}.soon-pic img:nth-child(2){width:160px}}
 .er-head{padding:24px 24px 8px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-.er-head h2{font:800 clamp(1.4rem,3vw,1.9rem)/1.2 var(--f-body);overflow-wrap:anywhere}
+.er-head h2{font:800 clamp(1.4rem,3.6vw,2.2rem)/1.1 var(--f-body);text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
 .er-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
 .er-q{font-weight:700;font-size:1.15rem}
 .er-years{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;max-width:100%}
@@ -462,6 +462,8 @@ footer a{color:var(--teal-fg)}
 /* compact hero (4 tiles): tiles keep their natural height, left side tightened to match */
 .hero .tiles{align-content:center;grid-auto-rows:min-content}
 .hero-main{padding:20px 30px;gap:6px}
+.hero .kicker{font-weight:500}
+@media (min-width:761px){.hero .kicker{font-size:1.15rem}}
 .hero .bignum{font-size:clamp(3.2rem,7vw,5rem)}
 .hero .mix{margin-top:4px}
 .tile .ghost.pic{top:50%;right:14px;transform:translateY(-50%);width:82px;height:100px;background:rgba(255,255,255,.07);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
