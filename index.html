@@ -75,7 +75,7 @@ footer a{color:var(--teal-fg)}
 .hh-btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:14px;background:var(--green);color:#06281b;font-weight:800;text-decoration:none;width:max-content;margin-top:4px;transition:background .15s}
 .hh-btn:hover{background:#3df0a6}.hh-btn svg{transition:transform .15s}.hh-btn:hover svg{transform:translateX(3px)}
 .hh-btn:focus-visible,a.hr:focus-visible,.hs a:focus-visible{outline:2px solid var(--teal-fg);outline-offset:2px}
-.hh-art{position:absolute;right:22px;bottom:0;height:430px;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.hh-art{position:absolute;right:64px;top:52px;width:460px;height:auto;z-index:2;pointer-events:none}
 .hh-ch{position:absolute;left:0;right:0;bottom:0;width:100%;height:290px;z-index:1}
 .hr{display:block;aspect-ratio:1208/460;overflow:hidden;text-decoration:none;color:#f3f5f4;border-color:rgba(255,77,77,.28)}
 .hr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.hr:hover img{transform:scale(1.03)}.hr:hover{border-color:rgba(255,77,77,.6)}
@@ -86,9 +86,9 @@ footer a{color:var(--teal-fg)}
 .hs a:hover{border-color:rgba(54,227,178,.45)}
 .hs i{grid-row:span 2;width:46px;height:46px;border-radius:13px;background:var(--teal-bg);color:var(--teal-fg);display:grid;place-items:center}.hs svg{width:22px;height:22px}
 .hs b{font-size:1.05rem;align-self:end}.hs span{font-size:.86rem;color:var(--fg-3);align-self:start}
-@media (max-width:1100px){.hh-art{height:360px;right:-30px}}
-@media (max-width:860px){.hh{height:auto;padding-bottom:310px}.hh-in{padding:32px 26px 0}.hh-art{height:290px;right:50%;transform:translateX(50%)}.hh-ch{height:200px}.hr{aspect-ratio:1200/640}.hs{grid-template-columns:minmax(0,1fr);gap:12px}.hr-t{font-size:clamp(.8rem,3.2vw,1.4rem)}}
-@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{height:262px}.hh-btn{width:100%;justify-content:center}}
+@media (max-width:1100px){.hh-art{width:360px;right:24px;top:84px}}
+@media (max-width:860px){.hh{height:auto;padding-bottom:310px}.hh-in{padding:32px 26px 0}.hh-art{width:min(340px,82%);top:auto;bottom:56px;right:50%;transform:translateX(50%)}.hh-ch{height:200px}.hr{aspect-ratio:1200/640}.hs{grid-template-columns:minmax(0,1fr);gap:12px}.hr-t{font-size:clamp(.8rem,3.2vw,1.4rem)}}
+@media (max-width:560px){.hh{padding-bottom:270px}.hh-in{padding:26px 20px 0;gap:14px}.hh h1{font-size:9.6vw}.hh-val{gap:6px}.hh-num{font-size:3rem;min-width:0;flex:none}.hh-note{max-width:none;font-size:.82rem;padding-bottom:3px;width:100%}.hr-t{font-size:3vw;gap:5px;bottom:7%}.hh-art{width:min(290px,80%);bottom:52px}.hh-btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.hr img,.hh-btn svg{transition:none}}
 </style>
 <link rel="stylesheet" href="./assets/nav.css">
@@ -117,9 +117,9 @@ footer a{color:var(--teal-fg)}
   <div class="hh-in">
     <h1 data-en="What is your<br><em>Weekly Drop worth?</em>">Скільки коштує<br><em>твій Weekly Drop?</em></h1>
     <div class="hh-val"><b class="hh-num" id="hNum">&nbsp;</b><span class="hh-note"><span id="hYear"></span> <span data-en="on average, at Steam prices">у середньому, за&nbsp;цінами Steam</span></span></div>
-    <a class="hh-btn" href="tools/weekly-drop/"><span data-en="Check your drop">Порахувати свій дроп</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="hh-btn" href="tools/weekly-drop/"><span data-en="See prices and history">Дивитись ціни й історію</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
-  <img class="hh-art" src="assets/img/hero-agent.webp" alt="">
+  <img class="hh-art" src="assets/img/hero-cases.webp" width="1100" height="787" alt="">
   <svg class="hh-ch" id="hCh" aria-hidden="true"></svg>
 </section>
 
