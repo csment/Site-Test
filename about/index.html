@@ -175,7 +175,7 @@ footer a{color:var(--teal-fg)}
 </div>
 <script>if(EN){document.querySelector('[data-l=uk]').hidden=true;document.querySelector('[data-l=en]').hidden=false}</script>
 <script>
-fetch('../data/about.json',{cache:'no-cache'}).then(r=>r.json()).then(A=>{const fmt=n=>n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.0','')+(EN?'K':' тис.'):n.toLocaleString(LOC);
+fetch('../data/about.json',{cache:'no-cache'}).then(r=>r.json()).then(A=>{const fmt=v=>{const s=v>=1e5?1e3:v>=1e3?100:10,n=Math.floor(v/s)*s;/* rounded down, so the plus is always true */return(n>=1e4?(n/1e3).toFixed(n>=1e5?0:1).replace('.0','')+(EN?'K':' тис.'):n.toLocaleString(LOC))+'+'};
 const L=[['youtube','YouTube',T('підписників','subscribers')],['telegram','Telegram',T('підписників','subscribers')],['x','X',T('читачів','followers')]];
 const got=L.filter(([k])=>A[k]);const tot=got.reduce((a,[k])=>a+A[k],0);
 const h=(got.length>1?`<div class="ab-stat"><b>${fmt(tot)}</b><span>${T('разом у соцмережах','total across socials')}</span></div>`:'')+got.map(([k,n,s])=>`<div class="ab-stat"><b>${fmt(A[k])}</b><span>${n} · ${s}</span></div>`).join('');
