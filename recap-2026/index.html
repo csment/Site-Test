@@ -251,9 +251,9 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .mkbg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);overflow:hidden;pointer-events:none;--s:300px;--m:linear-gradient(90deg,#000 0,#000 calc(var(--s)*.6),transparent var(--s),transparent calc(100% - var(--s)),#000 calc(100% - var(--s)*.6))}
 .mkbg{-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
 .mkn,.mkc{position:absolute;inset:0;-webkit-mask-image:var(--m);mask-image:var(--m)}
-.mkn{opacity:.3;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}.mkn div{position:absolute;top:0;width:88px;text-align:right;animation:mkn var(--t) linear infinite}.mkn b{display:block;height:34px;line-height:34px;font-weight:600}
+.mkn{opacity:0;transition:opacity 1.4s ease 3.4s;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}.mkn div{position:absolute;top:0;width:88px;text-align:right;animation:mkn var(--t) linear infinite}.mkn b{display:block;height:34px;line-height:34px;font-weight:600}
 @keyframes mkn{from{transform:translateY(calc(var(--h)*-1))}to{transform:none}}
-.mkc{opacity:.62}.mkc g{opacity:0;transform:translateY(-24px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(.5s + var(--i)*.12s)}#market:has(.ai-panel.on) .mkc g{opacity:1;transform:none}
+.mkc{opacity:.62}.mkc g{opacity:0;transform:translateY(-24px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(.4s + var(--i)*.11s)}#market:has(.ai-panel.on) .mkc g{opacity:1;transform:none}#market:has(.ai-panel.on) .mkn{opacity:.3}
 .ai-tiles .tile.mq{box-shadow:none}.mq .bar{height:7px;border-radius:7px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:6px}
 .mq .bar i{display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(90deg,#ff8a7a,#ff3b3b);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.3,.7,.2,1) .9s}.ai-tiles.on .bar i{transform:none}
 .mk-plot{position:relative;height:clamp(240px,calc(52vh - 76px),520px);margin:8px 22px 14px}.mk-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -515,7 +515,7 @@ html .rec{display:none}
 <section class="sec" id="market">
   <div class="mkbg" id="mkBg" aria-hidden="true"></div>
   <div class="kick rv"><b>1</b>Ринок за рік</div>
-  <h2 class="rv">За 2026 рік ринок скінів схуд на <span class="neg" id="mkH">$3.40B</span></h2>
+  <h2 class="rv">За 2026 рік ринок скінів схуд на <span class="neg" id="mkH">$3.04B</span></h2>
   <div class="ai-panel rv">
     <div class="ai-head">
       <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Капіталізація ринку скінів CS2 <span id="mkSub"></span></div>
@@ -539,17 +539,17 @@ html .rec{display:none}
   $('mkTiles').innerHTML=['Січень – березень','Квітень – червень','Липень – вересень','Жовтень – грудень'].map((n,i)=>`<div class="tile ${Q[i][0]<0?'neg':'pos'} mq"><span class="ghost" aria-hidden="true">${i+1}</span><span class="k">${n}</span><span class="v">${Q[i][0]<0?'−':'+'}$${Math.abs(Q[i][0]).toFixed(2)}B<sup>${Q[i][1]}</sup></span><span class="bar"><i style="--w:${Math.abs(Q[i][0])/qm*100}%"></i></span></div>`).join('');
   const svg=$('mkSvg'),plot=$('mkPlot'),tip=$('mkTip');let G=null;
   // боки: зміни по днях, свічки по 5 днів
-  const bg=$('mkBg'),ch=V.slice(1).map((v,i)=>Math.round((v-V[i])*1000)),wk=[];for(let i=0;i<L1-4;i+=5)wk.push(V.slice(i,i+6));
+  const bg=$('mkBg'),ch=V.slice(1).map((v,i)=>Math.round((v-V[i])*1000)),wk=[];const w0=L1%5;for(let i=w0;i<=L1-5;i+=5)wk.push(V.slice(i,i+6));
   function sides(){
     const W=bg.clientWidth,H=bg.clientHeight,S=plot.closest('.ai-panel').getBoundingClientRect().left;if(S<150){bg.innerHTML='';return}
     const rows=Math.ceil(H/34)+1,cols=Math.floor((S-10)/98);let nums='';
     for(let k=0;k<cols*2;k++){let c='';for(let q=0;q<rows;q++){const v=ch[(k*rows+q)%ch.length];c+=`<b style="color:${v<0?'#ff4d4d':'#22d18b'};opacity:${Math.min(1,.3+Math.abs(v)/200).toFixed(2)}">${v<0?'−':'+'}$${Math.abs(v)}M</b>`}
       nums+=`<div style="${k<cols?'left':'right'}:${12+(k<cols?k:cols*2-1-k)*98}px;--t:${44+k*13%26}s;--h:${rows*34}px">${c+c}</div>`}
     const n=Math.min(12,Math.floor((S-24)/32));let cd='';
-    const put=(A,x0,top,h)=>{const mx=Math.max(...A.flat()),mn=Math.min(...A.flat()),Yy=v=>top+h*(mx-v)/(mx-mn);A.forEach((a,i)=>{const x=x0+i*32,o=a[0],c=a[a.length-1],k=c<o?'#ff4d4d':'#22d18b',t=Yy(Math.max(o,c)),e=(mx-mn)*.03;
-      cd+=`<g style="--i:${i}"><line x1="${x}" x2="${x}" y1="${Yy(Math.max(...a)+e)}" y2="${Yy(Math.min(...a)-e)}" stroke="${k}" stroke-width="2"/><rect x="${x-10}" y="${t}" width="20" height="${Math.max(5,Math.abs(Yy(o)-Yy(c)))}" rx="3" fill="${k}"/></g>`})};
-    const e=Math.ceil(m2/5)+1;const A=wk.slice(e-n,e),Z=wk.slice(-n),rg=q=>Math.max(...q.flat())-Math.min(...q.flat()),hz=H*.72*rg(Z)/rg(A);
-    put(A,24,H*.1,H*.72);put(Z,W-24-(n-1)*32,H*.86-hz,hz); // однаковий масштаб з обох боків
+    const put=(A,x0,top,h,k0)=>{const mx=Math.max(...A.flat()),mn=Math.min(...A.flat()),Yy=v=>top+h*(mx-v)/(mx-mn);A.forEach((a,i)=>{const x=x0+i*32,o=a[0],c=a[a.length-1],k=c<o?'#ff4d4d':'#22d18b',t=Yy(Math.max(o,c)),e=(mx-mn)*.03;
+      cd+=`<g style="--i:${k0-i}"><line x1="${x}" x2="${x}" y1="${Yy(Math.max(...a)+e)}" y2="${Yy(Math.min(...a)-e)}" stroke="${k}" stroke-width="2"/><rect x="${x-10}" y="${t}" width="20" height="${Math.max(5,Math.abs(Yy(o)-Yy(c)))}" rx="3" fill="${k}"/></g>`})};
+    const e=Math.ceil((m2-w0)/5)+1;const A=wk.slice(e-n,e),Z=wk.slice(-n),rg=q=>Math.max(...q.flat())-Math.min(...q.flat()),hz=H*.72*rg(Z)/rg(A);
+    put(A,24,H*.1,H*.72,n*2-1);put(Z,W-24-(n-1)*32,H*.86-hz,hz,n-1); // однаковий масштаб з обох боків; з'являються по одній справа наліво
     bg.innerHTML=`<div class="mkn">${nums}</div><svg class="mkc" width="${W}" height="${H}">${cd}</svg>`;
     bg.style.setProperty('--s',S+'px');
   }
