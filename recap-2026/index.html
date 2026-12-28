@@ -548,9 +548,9 @@ window.mkReady=(async()=>{
       nums+=`<div style="${k<cols?'left':'right'}:${12+(k<cols?k:cols*2-1-k)*98}px;--t:${44+k*13%26}s;--h:${rows*34}px">${c+c}</div>`}
     const n=Math.min(12,Math.floor((S-24)/32));let cd='';
     const put=(A,x0,top,h,k0)=>{const mx=Math.max(...A.flat()),mn=Math.min(...A.flat()),Yy=v=>top+h*(mx-v)/(mx-mn);A.forEach((a,i)=>{const x=x0+i*32,o=a[0],c=a[a.length-1],k=c<o?'#ff4d4d':'#22d18b',t=Yy(Math.max(o,c)),e=(mx-mn)*.03;
-      cd+=`<g style="--i:${k0-i}"><line x1="${x}" x2="${x}" y1="${Yy(Math.max(...a)+e)}" y2="${Yy(Math.min(...a)-e)}" stroke="${k}" stroke-width="2"/><rect x="${x-10}" y="${t}" width="20" height="${Math.max(5,Math.abs(Yy(o)-Yy(c)))}" rx="3" fill="${k}"/></g>`})};
+      cd+=`<g style="--i:${k0+i}"><line x1="${x}" x2="${x}" y1="${Yy(Math.max(...a)+e)}" y2="${Yy(Math.min(...a)-e)}" stroke="${k}" stroke-width="2"/><rect x="${x-10}" y="${t}" width="20" height="${Math.max(5,Math.abs(Yy(o)-Yy(c)))}" rx="3" fill="${k}"/></g>`})};
     const e=Math.ceil((m2-w0)/5)+1;const A=wk.slice(e-n,e),Z=wk.slice(-n),rg=q=>Math.max(...q.flat())-Math.min(...q.flat()),hz=H*.72*rg(Z)/rg(A);
-    put(A,24,H*.1,H*.72,n*2-1);put(Z,W-24-(n-1)*32,H*.86-hz,hz,n-1); // однаковий масштаб з обох боків; з'являються по одній справа наліво
+    put(A,24,H*.1,H*.72,0);put(Z,W-24-(n-1)*32,H*.86-hz,hz,n); // однаковий масштаб з обох боків; з'являються по одній зліва направо
     bg.innerHTML=`<div class="mkn">${nums}</div><svg class="mkc" width="${W}" height="${H}">${cd}</svg>`;
     bg.style.setProperty('--s',S+'px');
   }
