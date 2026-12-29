@@ -309,13 +309,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cs h2 .dn{color:#e3907d}
 .why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
 .why b{color:#7ff0d4;font-weight:500}
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cg .tile .big{font-size:clamp(26px,2.6vw,40px)}
-.cg .tile span:not(.big){display:block;line-height:1.4}
-.rpx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:grid;gap:10px}
-.rpx .rh{font-size:16px}.rpx .rh b{color:var(--gold);font-weight:500}
+.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}.ai-tiles.cg .k{font-size:1rem}.ai-tiles.cg .v{font-size:2.35rem}.ai-tiles.cg .s{font-size:.9rem}.ai-tiles .dnv .v{color:#e3907d}
+.rpx{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:10px}
+.rpx .rh{font-size:1rem;color:#c3c7cc}.rpx .rh b{color:#fff;font-weight:600}
 .rb{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
-.rb i{display:block;height:14px;border-radius:7px;background:#e3907d;transition:width 1s ease .3s}
+.rb i{display:block;height:10px;border-radius:5px;background:#e3907d;transition:width 1s ease .3s}
 .rb.rt i{background:#3f4a4f}
 .rb b{color:var(--ink);text-align:right;font-weight:700}
 .rpx .rn{font-size:14px;color:var(--mut)}.rpx .rn b{color:var(--ink);font-weight:500}
@@ -464,6 +462,7 @@ html .rec{display:none}
 .ai-tiles .tile{padding:13px 14px}.ai-tiles .k{font-size:.82rem;line-height:1.3}
 .ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.78rem;margin-left:4px;vertical-align:.7em}
 .ai-tiles .ghost{font-size:3.2rem;top:-6px}
+.ai-tiles.cg{gap:10px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
 /* предмети навколо: на телефоні лишається один у кутку */
 .aitk img{display:none}
 .aitk .t1,#wdrop .wdtk .m5{display:block;left:auto;right:-3vw;top:14px;width:31vw}
@@ -1089,11 +1088,11 @@ window.mkReady=(async()=>{
     <div class="cs">
       <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
       <p class="why rv">Його відкривають заради мрії: смарагдового метелика, тобто <b>Butterfly Knife | Gamma Doppler Emerald</b>. Навіть якщо ніж не випав, червоні скіни, що випали, можна скрафтити в ніж. А сам кейс майже нічого не коштує.</p>
-      <div class="cg">
-        <div class="tile rv"><span class="big gold">≈$124M</span><span>заробила Valve лише на ключах до D&amp;N у 2026</span></div>
-        <div class="tile rv"><span class="big" data-count="104">104</span><span>кейси щохвилини, цілодобово, весь рік</span></div>
-        <div class="tile rv"><span class="big">≈130K</span><span>ножів мало випасти з D&amp;N за рік (шанс 0.26%)</span></div>
-        <div class="tile rv"><span class="big">28%</span><span>усіх відкритих кейсів у листопаді були D&amp;N. У січні було 13%</span></div>
+      <div class="ai-tiles cg rv">
+        <div class="tile mf dnv"><span class="k">Valve заробила на ключах</span><span class="v">≈$124M</span><span class="s">49.9M відкриттів, ключ $2.49</span></div>
+        <div class="tile mf"><span class="k">Щохвилини відкривали</span><span class="v">104 кейси</span><span class="s">цілодобово, з січня по листопад</span></div>
+        <div class="tile mf"><span class="k">Мало випасти ножів</span><span class="v">≈130K</span><span class="s">шанс 0.26%</span></div>
+        <div class="tile mf"><span class="k">Частка серед усіх кейсів</span><span class="v">28%</span><span class="s">у листопаді, у січні було 13%</span></div>
       </div>
       <div class="rpx rv">
         <div class="rh">Ті самі ножі є в <b>Operation Riptide</b>, але відкривати його дорожче:</div>
@@ -2119,7 +2118,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   if(rt&&rt.price)set('N/A',money(rt.price));
   if(dn&&dn.price&&rt&&rt.price){const K=2.49,a=dn.price+K,b=rt.price+K,q=id=>document.getElementById(id);
     q('cmpDn').textContent=money(a);q('cmpRt').textContent=money(b);q('cmpRtCase').textContent=money(rt.price);
-    q('cmpX').textContent='у '+(b/a).toFixed(1).replace('.',',')+' раза';q('cmpDnBar').style.width=(a/b*100).toFixed(0)+'%'}
+    const x=(b/a).toFixed(1);q('cmpX').textContent=x.endsWith('.0')?'у '+(+x)+(+x<5?' рази':' разів'):'у '+x.replace('.',',')+' раза';q('cmpDnBar').style.width=(a/b*100).toFixed(0)+'%'}
 })();
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
