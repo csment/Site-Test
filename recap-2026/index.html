@@ -86,7 +86,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 <!-- Стилі всіх слайдів, у сталому порядку: слайди нижче можна переставляти, не чіпаючи стилів -->
 <style>
 /* Armory Pass: вітрина Armory, як у грі */
-#armory{max-width:1340px}
+#armory,#armnew{max-width:1340px}
 .arh h2{font-size:clamp(26px,2.5vw,44px);max-width:none}.arh h2 .new{color:var(--teal)}.arh p{margin:10px 0 0;color:#a9b1b0;font-size:.95rem}.arh p a{color:inherit}
 .arg{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.4svh,14px);margin-top:clamp(14px,2.6svh,26px)}
 .arc{grid-column:span 3;position:relative;overflow:hidden;height:clamp(118px,18.6svh,210px);border-radius:8px;background:linear-gradient(200deg,#3f7a70 0%,#2b5a57 45%,#203f45 100%);transition-delay:calc(var(--i)*50ms)}
@@ -100,6 +100,12 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .arc .b{position:absolute;z-index:2;left:14px;right:14px;bottom:9px;display:grid;gap:1px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .arc .b b{font-size:clamp(20px,1.5vw,27px);font-weight:800;line-height:1.15}.arc .pos{color:#35e59c}.arc .neg{color:#ff8a8a}
 .arc .b span{display:flex;align-items:center;gap:5px;color:#d3dcda;font-size:clamp(12.5px,.85vw,15px);font-weight:500;white-space:nowrap}.arc .b em{font-style:normal;font-weight:700;color:#fff}.arc .st{width:15px;height:15px;color:#4fd08f;margin-right:5px}
+/* Що покладуть в Armory у 2027: та сама вітрина, але предмети невідомі */
+#armnew .arc{grid-column:span 4;height:clamp(150px,25svh,280px);background:radial-gradient(75% 70% at 50% 50%,#4d8b81 0%,#2f625d 55%,#1f4246 100%)}#armnew .arc:after{height:38%;background:linear-gradient(transparent,rgba(9,20,23,.6))}
+#armnew .arc.g{grid-column:span 7;height:clamp(190px,36svh,400px)}#armnew .arc.g2{grid-column:span 5;height:clamp(190px,36svh,400px)}
+#armnew h3{padding:14px 18px;font-size:clamp(17px,1.35vw,24px)}#armnew .b{left:18px;right:18px;bottom:13px}#armnew .b span{white-space:normal}
+#armnew .it img{left:6%;right:6%;width:88%;height:62%;bottom:18%;object-position:center}
+.arc .qq{position:absolute;left:0;right:0;bottom:19%;text-align:center;font:800 clamp(80px,14.5svh,170px)/1 "Unbounded",sans-serif;font-style:normal;color:#10272b;text-shadow:0 -1px 0 rgba(140,214,200,.35)}
 .mcw{display:flex;justify-content:center}
 .mc{display:block;aspect-ratio:1920/1322;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--hd));border-radius:22px;overflow:hidden}
 .mcw [class^="a-"]{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
@@ -487,6 +493,7 @@ html .rec{display:none}
 .mjc{height:37vw;top:52%}.mjc.l{left:19%}.mjc.r{left:81%}
 .mjt{padding:18px 18px 14px}.mjt h3.org{font-size:min(18px,4.5vw);letter-spacing:0;gap:10px;white-space:nowrap}.mjt .mjd{position:static;display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.mjd b{font-size:24px}.mjd span{font-size:15px;order:0}.mjt li{padding-top:10px;padding-bottom:10px}.mjt li::before{top:calc(10px + .74em - .2em)}
 /* armory pass: дві картки в ряд, колекції на всю ширину */
+#armnew .arc,#armnew .arc.g,#armnew .arc.g2{grid-column:span 12;height:172px}#armnew h3{padding:11px 13px;font-size:17px}#armnew .b{left:13px;right:13px;bottom:10px}#armnew .it img{height:58%;bottom:22%}#armnew .qq{font-size:84px;bottom:22%}
 .arh br{display:none}.arh h2{font-size:clamp(26px,7.4vw,34px)}
 .arg{gap:8px}.arc{grid-column:span 6;height:150px}.arc.g{grid-column:span 12;height:178px}.arc.fever{grid-column:span 6}
 .arc h3{padding:9px 10px;font-size:13.5px;gap:7px}.arc .ic{width:31px;height:28px;margin:0}.arc .it img{width:94%;height:58%;bottom:25%;right:2%}.arc.g .it img{height:64%;bottom:16%}.arc.fever .it img{width:70%}
@@ -1172,14 +1179,25 @@ window.mkReady=(async()=>{
     <div class="arc c25 rv" style="--i:10"><h3><img class="ic" src="img/ari-c25.webp" alt="">2025 Community Stickers</h3><div class="it" aria-hidden="true"><img class=on src="img/ar-c25-1.webp" alt=""><img data-src="img/ar-c25-2.webp" alt=""><img data-src="img/ar-c25-3.webp" alt=""></div><div class="b"><b class="neg">−25.8%</b><span>1 <svg class="st" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 4.6l1.9 5.1 5.4.2-4.3 3.4 1.5 5.2L12 15.5l-4.5 3 1.5-5.2-4.3-3.4 5.4-.2z"/></svg> $0.40 → <em>$0.30</em></span></div></div>
   </div>
 </section>
+<section class="sec" id="armnew">
+  <!-- Відомо станом на 29.12.2026: Valve лише сказала, що в січні колекції Armory замінять. Коли вийде оновлення, слайд переписати -->
+  <div class="arh rv"><h2>Що Valve покладе <br>в Armory <span class="new">у&nbsp;2027 році?</span></h2><p>Відомо лише одне: у січні все нинішнє замінять. Що саме додадуть, Valve не каже</p></div>
+  <div class="arg">
+    <div class="arc g n-gun rv" style="--i:0"><h3>Які скіни прийдуть на заміну?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-gun-1.webp" alt=""><img data-src="img/arq-gun-2.webp" alt=""><img data-src="img/arq-gun-3.webp" alt=""><img data-src="img/arq-gun-4.webp" alt=""></div><div class="b"><span>Зараз у вітрині три колекції: Spy Tech, Arabesque і Overpass 2024</span></div></div>
+    <div class="arc g2 n-case rv" style="--i:1"><h3>Кейс чи термінал?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-case-1.webp" alt=""><img data-src="img/arq-case-2.webp" alt=""></div><div class="b"><span>Останній новий кейс, Fever, вийшов ще навесні 2025</span></div></div>
+    <div class="arc t n-charm rv" style="--i:2"><h3>Які брелоки?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-charm-1.webp" alt=""><img data-src="img/arq-charm-2.webp" alt=""></div><div class="b"><span>Зараз їх чотири набори</span></div></div>
+    <div class="arc t n-stick rv" style="--i:3"><h3>Які наліпки?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-stick-1.webp" alt=""><img data-src="img/arq-stick-2.webp" alt=""></div><div class="b"><span>Зараз їх три набори</span></div></div>
+    <div class="arc t n-q rv" style="--i:4"><h3>Чи щось зовсім нове?</h3><div class="it" aria-hidden="true"><i class="qq">?</i></div><div class="b"><span>Брелоки теж прийшли саме з Armory</span></div></div>
+  </div>
+</section>
 <script>
-// Armory Pass: предмети в картках змінюються по черзі, як у вітрині Armory в грі
-(()=>{
-  const sec=document.getElementById('armory'),cs=[...sec.querySelectorAll('.arc')].map(c=>[...c.querySelectorAll('.it img')]).filter(a=>a.length>1);let t=0,k=0;
+// Armory Pass і «Що у 2027»: предмети в картках змінюються по черзі, як у вітрині Armory в грі
+['armory','armnew'].forEach(id=>{
+  const sec=document.getElementById(id),cs=[...sec.querySelectorAll('.arc')].map(c=>[...c.querySelectorAll('.it img')]).filter(a=>a.length>1);let t=0,k=0;
   const load=()=>sec.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
   const step=()=>{k++;cs.forEach((a,q)=>setTimeout(()=>{const n=a[k%a.length];if(n.complete&&n.naturalWidth)a.forEach(x=>x.classList.toggle('on',x===n))},q*90))};
   new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;clearInterval(t);t=0;if(v){load();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(step,10000)}},{threshold:.15}).observe(sec);
-})();
+});
 </script>
 
 
