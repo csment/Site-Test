@@ -141,6 +141,10 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .sl button{position:relative;flex:0 1 var(--w);min-width:0;margin:0;padding:0;border:0;border-radius:8px;overflow:hidden;background:#15191a;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:flex-grow .6s cubic-bezier(.3,.75,.25,1)}
 .sl button.a{flex-grow:1;cursor:default}
 .sl img{position:absolute;left:50%;top:0;height:100%;width:calc(100cqw - 7*(var(--w) + var(--g)));max-width:none;object-fit:cover;transform:translateX(-50%);filter:saturate(.4) brightness(.5);transition:filter .5s ease}
+/* справжній скріншот Steam Market: цілі картки зверху, текст під ними */
+.sl .mk{background:#141a21}.sl .mk:after{display:none}
+.sl .mk img{top:10px;height:calc(100% - clamp(150px,19.5svh,190px));object-fit:contain;transition:filter .5s ease,transform .6s cubic-bezier(.3,.75,.25,1)}
+.sl .mk:not(.a) img{transform:translateX(-27%)}
 .sl button:hover img{filter:saturate(.8) brightness(.72)}.sl button.a img{filter:none}
 .sl button:after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(8,12,13,.92))}
 .sl button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -446,6 +450,7 @@ html .rec{display:none}
 /* оновлення: смуги одна під одною; команди гортаються вбік */
 .rp{display:flex;gap:12px;width:auto;margin-left:-5vw;margin-right:-5vw;padding:0 5vw 6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 5vw;scrollbar-width:none}
 .sl{--w:46px;--g:6px;flex-direction:column;height:668px}.sl img{left:0;top:50%;width:100%;height:330px;transform:translateY(-50%)}
+.sl .mk img,.sl .mk:not(.a) img{top:0;height:164px;object-fit:cover;object-position:50% 0;transform:none}.sl .mk:not(.a) img{transform:translateY(-62px)}
 .sl .v{writing-mode:horizontal-tb;left:14px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}.sl .t{left:16px;bottom:16px;width:calc(100cqw - 32px)}.sl button:not(.a):after{height:100%;background:rgba(8,12,13,.25)}
 .rp::after{display:none}
 .rp .st{flex:none;width:72vw;scroll-snap-align:center}
@@ -1151,7 +1156,7 @@ window.mkReady=(async()=>{
   <div class="sl rv">
     <button type="button" class="a" aria-expanded="true"><img src="img/up-xray.webp" alt="" loading="lazy"><span class="v">X-Ray Scanner</span><span class="t"><small>березень</small><b>X-Ray Scanner</b><span>У Німеччині й Нідерландах, а з листопада і в Швейцарії, спершу бачиш, що в кейсі, а потім вирішуєш, чи купувати ключ</span></span></button>
     <button type="button" aria-expanded="false"><img src="img/up-reload.webp" alt="" loading="lazy"><span class="v">Нова перезарядка</span><span class="t"><small>березень</small><b>Нова перезарядка</b><span>Набої, що лишились у магазині, тепер згорають</span></span></button>
-    <button type="button" aria-expanded="false"><img src="img/up-market.webp" alt="" loading="lazy"><span class="v">Новий Steam Market</span><span class="t"><small>травень</small><b>Новий Steam Market</b><span>Видно float, патерн і наліпки саме того предмета, який купуєш</span></span></button>
+    <button type="button" class="mk" aria-expanded="false"><picture><source media="(min-width:1101px) and (max-width:1499px)" srcset="img/up-market3.webp"><img src="img/up-market.webp" alt="" loading="lazy"></picture><span class="v">Новий Steam Market</span><span class="t"><small>травень</small><b>Новий Steam Market</b><span>Видно float, патерн і наліпки саме того предмета, який купуєш</span></span></button>
     <button type="button" aria-expanded="false"><img src="img/up-c4.webp" alt="" loading="lazy"><span class="v">Вибух C4</span><span class="t"><small>липень</small><b>Вибух C4</b><span>Тепер це хвиля: за кутом шкода менша, а стіни її зупиняють</span></span></button>
     <button type="button" aria-expanded="false"><img src="img/up-rush.webp" alt="" loading="lazy"><span class="v">Rush 3v3</span><span class="t"><small>вересень</small><b>Rush 3v3</b><span>Новий режим: сім випадкових арен і замок суперника в кінці</span></span></button>
     <button type="button" aria-expanded="false"><img src="img/up-premier.webp" alt="" loading="lazy"><span class="v">Вибір мап у Premier</span><span class="t"><small>вересень</small><b>Вибір мап у Premier</b><span>Замість банів команди обирають чотири мапи, а одну з них визначає випадок</span></span></button>
