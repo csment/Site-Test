@@ -44,10 +44,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,system-
 h1,h2,.big{font-family:Unbounded,Rubik,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
 h2{font-size:clamp(30px,4.4vw,52px)}
 .sec{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,5vh,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--teal);margin-bottom:18px}
-.kick b{font-family:Unbounded,sans-serif;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--teal);display:grid;place-items:center;font-size:13px}
-.sec.wide{max-width:none;padding-top:16px;padding-bottom:16px;--hd:84px}
-.sec.wide>.kick{margin-bottom:10px}
+.sec.wide{max-width:none;padding-top:28px;padding-bottom:28px;--hd:56px}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
 .grid{display:grid;gap:14px;margin-top:32px}
@@ -127,7 +124,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 </style>
 <style>
 #updates{max-width:none}
-#updates>.kick,#updates>h2{width:min(1740px,100%);margin-left:auto;margin-right:auto}
+#updates>h2{width:min(1740px,100%);margin-left:auto;margin-right:auto}
 .vc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;width:min(1740px,100%);margin:22px auto 0}
 .vc.rv{opacity:1;transform:none}
 .vc .c{--c:#00EBB8;position:relative;height:min(520px,56vh);background:#1E1E1E;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 -3px 0 var(--c);opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.9,.3,1.15),border-color .25s;transition-delay:calc(var(--i)*70ms)}
@@ -162,10 +159,9 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .coin .ar{font-size:36px;color:var(--mut)}
 </style>
 <style>
-#majors{position:relative}
+#majors.wide{position:relative;padding-top:16px;padding-bottom:16px}
 .mjs{position:relative;width:100%;height:calc(100svh - 32px);max-height:1080px}
 .mjh{position:absolute;left:0;right:0;top:3%;text-align:center;z-index:4}
-.mjh .kick{justify-content:center;margin-bottom:10px}
 .mjh h2{font-size:clamp(32px,2.9vw,54px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .mjv{position:absolute;inset:0}
 .mjc{position:absolute;top:36%;height:47%;aspect-ratio:390/384;perspective:1100px;z-index:1;transition:opacity .8s ease,transform 1.1s cubic-bezier(.3,1.3,.5,1);transform:translate(-50%,-50%)}
@@ -344,7 +340,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.22);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
 #cases .kvid.show{visibility:visible}
 #cases.kv .kimg{display:none}
-#cases>.kick,#cases .case{position:relative;z-index:1}
+#cases .case{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
 <style>
@@ -385,7 +381,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .rp .mj i{display:flex;gap:5px;height:12px}.rp .mj i u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .rp .res b.w{color:#fff!important}.rp .res em{display:block;font-style:normal;font-size:.72rem;color:var(--mut);margin-top:3px;white-space:nowrap}
 .rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
-@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}#rip .kick{margin-bottom:8px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
+@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
 @media (max-width:900px){.rp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
@@ -513,7 +509,6 @@ html .rec{display:none}
 
 <section class="sec" id="market">
   <div class="mkbg" id="mkBg" aria-hidden="true"></div>
-  <div class="kick rv"><b>1</b>Ринок за рік</div>
   <h2 class="rv">За 2026 рік ринок скінів схуд на <span class="neg" id="mkH">$3.04B</span></h2>
   <div class="ai-panel rv">
     <div class="ai-head">
@@ -580,7 +575,6 @@ window.mkReady=(async()=>{
 
 <section class="sec wide" id="cases">
   <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" data-src="img/dn-butterfly-draw.webm" muted playsinline aria-hidden="true"></video><video class="kvid" id="kvLoop" data-src="img/dn-butterfly-loop.webm" muted playsinline loop aria-hidden="true"></video>
-  <div class="kick rv"><b>2</b>Кейси року</div>
   <div class="case">
     <div class="cmw rv">
 <svg class="cm" role="img" aria-label="Case of the Year: Dreams &amp; Nightmares" viewBox="0 0 1080 1280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -1113,7 +1107,6 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="wdrop">
   <div class="aitk wdtk" aria-hidden="true"><img class="m1" src="img/wd-kilowatt.webp" alt=""><img class="m2" src="img/wd-revolution.webp" alt=""><img class="m3" src="img/wd-deadhand.webp" alt=""><img class="m4" src="img/wd-dn.webp" alt=""><img class="m5" src="img/wd-genesis.webp" alt=""><img class="m6" src="img/wd-revolution.webp" alt=""><img class="s1" src="img/wd-dn.webp" alt=""><img class="s2" src="img/wd-genesis.webp" alt=""><img class="s3" src="img/wd-kilowatt.webp" alt=""><img class="s4" src="img/wd-deadhand.webp" alt=""><img class="s5" src="img/wd-kilowatt.webp" alt=""><img class="s6" src="img/wd-revolution.webp" alt=""></div>
-  <div class="kick rv"><b>3</b>Weekly Drop</div>
   <h2 class="rv">Weekly Drop закінчує рік біля історичного мінімуму CS2: <span class="neg" id="wdNowH">$0.40</span></h2>
   <div class="wd-grid rv">
     <div class="wd-panel">
@@ -1130,7 +1123,7 @@ window.mkReady=(async()=>{
 
 <section class="sec wide" id="majors">
   <div class="mjs">
-    <div class="mjh rv"><div class="kick"><b>4</b>Мейджори</div><h2>Капсул більше нема, <br>тепер є Major Shop</h2></div>
+    <div class="mjh rv"><h2>Капсул більше нема, <br>тепер є Major Shop</h2></div>
     <div class="mjv rv" aria-hidden="true">
       <div class="mjc l"><div class="c3"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-1.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-3.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-4.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-6.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-7.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-9.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-10.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-12.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-13.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-15.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-16.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-18.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-19.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-21.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-22.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-24.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-25.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-27.0px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-28.5px)"><img class="e" src="img/mj-coin-cologne.webp" alt="" style="transform:translateZ(-30.0px)"><img class="f" src="img/mj-coin-cologne.webp" alt=""></div></div>
       <div class="mjk"><div class="hv a"><img src="img/mj-capsule-dome.webp" alt=""></div><div class="hv b"><img src="img/mj-capsule-dome.webp" alt=""></div></div>
@@ -1143,7 +1136,6 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="armidx">
   <div class="aitk" aria-hidden="true"><img class="t1" src="img/armory-pass-ticket.webp" alt=""><img class="t2" src="img/armory-pass-ticket.webp" alt=""><img class="t3" src="img/armory-pass-ticket.webp" alt=""><img class="t4" src="img/armory-pass-ticket.webp" alt=""><img class="t5" src="img/armory-pass-ticket.webp" alt=""><img class="t6" src="img/armory-pass-ticket.webp" alt=""></div>
-  <div class="kick rv"><b>5</b>Індекс Armory</div>
   <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
   <div class="ai-panel rv">
     <div class="ai-head">
@@ -1161,7 +1153,6 @@ window.mkReady=(async()=>{
 </section>
 
 <section class="sec wide" id="armory">
-  <div class="kick rv"><b>6</b>Armory Pass</div>
   <div class="apw rv">
 <svg class="ap" role="img" aria-label="Armory Pass Overview: індекс $3,767, мінус 15.16% за 30 днів; усі нагороди в мінусі, від −40.1% (Fever Case) до −70.7% (Overpass Collection)" viewBox="0 0 1920 1209" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="ARMORY PASS" clip-path="url(#clip0_2780_910)">
@@ -2007,7 +1998,6 @@ window.mkReady=(async()=>{
   <div class="tgst" aria-hidden="true"><i style="left:74.2%;top:21.3%;--z:9px;--d:-2.6s;--h:70deg"></i><i style="left:6.6%;top:75.8%;--z:14px;--d:-0.3s;--h:70deg"></i><i style="left:50.3%;top:62.4%;--z:9px;--d:-5.9s;--h:-40deg"></i><i style="left:71.3%;top:21.2%;--z:7px;--d:-4.0s;--h:0deg"></i><i style="left:15.1%;top:22.6%;--z:14px;--d:-5.0s;--h:-40deg"></i><i style="left:36.7%;top:80.6%;--z:7px;--d:-0.2s;--h:30deg"></i><i style="left:83.8%;top:53.0%;--z:18px;--d:-0.3s;--h:0deg"></i><i style="left:46.5%;top:64.5%;--z:11px;--d:-4.9s;--h:-40deg"></i><i style="left:43.3%;top:67.8%;--z:7px;--d:-5.3s;--h:30deg"></i><i style="left:20.3%;top:61.3%;--z:14px;--d:-3.6s;--h:0deg"></i><i style="left:6.8%;top:9.1%;--z:18px;--d:-3.3s;--h:0deg"></i><i style="left:5.6%;top:22.7%;--z:18px;--d:-4.7s;--h:0deg"></i><i style="left:84.7%;top:33.0%;--z:14px;--d:-4.7s;--h:-40deg"></i><i style="left:70.2%;top:57.2%;--z:7px;--d:-2.1s;--h:0deg"></i><i style="left:78.7%;top:93.3%;--z:11px;--d:-2.1s;--h:70deg"></i><i style="left:77.0%;top:88.7%;--z:14px;--d:-2.1s;--h:-40deg"></i><i style="left:60.1%;top:69.5%;--z:7px;--d:-0.9s;--h:0deg"></i><i style="left:52.2%;top:94.4%;--z:18px;--d:-5.7s;--h:-40deg"></i><i style="left:4.3%;top:19.4%;--z:18px;--d:-0.2s;--h:0deg"></i><i style="left:80.2%;top:6.6%;--z:14px;--d:-1.0s;--h:30deg"></i><i style="left:17.6%;top:11.4%;--z:18px;--d:-5.2s;--h:0deg"></i><i style="left:83.8%;top:89.3%;--z:18px;--d:-0.1s;--h:30deg"></i><i style="left:49.1%;top:91.0%;--z:18px;--d:-4.3s;--h:0deg"></i><i style="left:10.9%;top:93.8%;--z:14px;--d:-1.4s;--h:0deg"></i><i style="left:15.3%;top:58.6%;--z:14px;--d:-2.4s;--h:30deg"></i><i style="left:69.6%;top:50.9%;--z:7px;--d:-4.4s;--h:0deg"></i><i style="left:3.3%;top:39.7%;--z:11px;--d:-0.4s;--h:30deg"></i><i style="left:32.7%;top:46.7%;--z:14px;--d:-1.4s;--h:70deg"></i><i style="left:90.6%;top:69.9%;--z:7px;--d:-0.1s;--h:0deg"></i><i style="left:75.2%;top:15.6%;--z:9px;--d:-0.2s;--h:70deg"></i><i style="left:96.3%;top:71.1%;--z:9px;--d:-4.8s;--h:70deg"></i><i style="left:97.6%;top:7.0%;--z:14px;--d:-3.2s;--h:-40deg"></i><i style="left:73.9%;top:21.6%;--z:9px;--d:-1.4s;--h:70deg"></i><i style="left:2.5%;top:26.8%;--z:9px;--d:-4.0s;--h:-40deg"></i><i style="left:81.3%;top:70.5%;--z:11px;--d:-5.8s;--h:30deg"></i><i style="left:89.5%;top:29.7%;--z:18px;--d:-5.0s;--h:0deg"></i><i style="left:82.7%;top:40.4%;--z:7px;--d:-4.7s;--h:70deg"></i><i style="left:79.2%;top:19.7%;--z:11px;--d:-1.4s;--h:0deg"></i><i style="left:56.7%;top:49.9%;--z:14px;--d:-4.2s;--h:0deg"></i><i style="left:60.6%;top:32.4%;--z:9px;--d:-2.8s;--h:0deg"></i><i style="left:82.5%;top:74.4%;--z:18px;--d:-0.6s;--h:0deg"></i><i style="left:85.9%;top:72.7%;--z:18px;--d:-4.6s;--h:0deg"></i><i style="left:14.2%;top:66.9%;--z:7px;--d:-4.6s;--h:30deg"></i><i style="left:12.6%;top:39.6%;--z:9px;--d:-4.6s;--h:30deg"></i><i style="left:94.6%;top:26.8%;--z:7px;--d:-3.8s;--h:-40deg"></i><i style="left:64.7%;top:37.1%;--z:14px;--d:-1.3s;--h:0deg"></i></div>
   <div class="tgx">
     <div>
-      <div class="kick rv"><b>7</b>Наш Telegram</div>
       <h2 class="rv">Не чекай підсумків року, читай нас у <span>Telegram</span></h2>
       <div class="tgc"><a class="tgq" href="https://t.me/csmentgg" target="_blank" rel="noopener"><svg class="av" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="avc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#avc)"><rect width="100" height="100" fill="#1b1b1c"/><g transform="skewX(-8)" font-family="Bebas Neue,Oswald,sans-serif" font-size="25" letter-spacing="2.5" text-anchor="middle"><g fill="none" stroke="#8b8b8b" stroke-width=".7"><text x="58" y="15">CSMENT</text><text x="58" y="37">CSMENT</text><text x="58" y="81">CSMENT</text><text x="58" y="103">CSMENT</text></g><text x="58" y="59" fill="#fff">CSMENT</text></g></g></svg><img src="img/tg-qr.svg" alt="QR-код на t.me/csmentgg"><b>@CSMENTGG</b></a>
       <ul class="rv"><li>Новини CS2 одразу після оновлень</li><li>Інфографіка: ринок, кейси, Armory Pass, мейджори</li><li>Аналітика цін на скіни, кейси та наліпки</li></ul></div>
@@ -2022,19 +2012,16 @@ window.mkReady=(async()=>{
 <script>(()=>{const e=document.getElementById('tg');new IntersectionObserver(x=>e.classList.toggle('go',x[0].intersectionRatio>=.35),{threshold:[0,.35]}).observe(e)})();</script>
 
 <section class="sec" id="updates">
-  <div class="kick rv"><b>8</b>Оновлення року</div>
   <h2 class="rv">2026 рік в оновленнях CS2</h2>
   <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
 </section>
 
 <section class="sec" id="funny">
-  <div class="kick rv"><b>9</b>Смішні ціни</div>
   <h2 class="rv">Найсмішніші ціни року</h2>
   <div class="fun rv"><h3>Смішні ціни 2026</h3><div class="fl" id="funList"></div></div>
 </section>
 
 <section class="sec" id="rip">
-  <div class="kick rv"><b>10</b>Ті, хто пішов</div>
   <h2 class="rv">Організації, які пішли зі сцени</h2>
   <div id="ripBody"></div>
   <p class="rp-n rv">Стікери <b>EG</b> і <b>ENCE</b> злетіли одразу після новини, але за 40 днів майже повернулись назад. <b>Complexity</b> і <b>Fluxo</b> ринок ледь помітив, а по <b>OG</b> новина ще свіжа.</p>
@@ -2058,7 +2045,6 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 </script>
 
 <section class="sec end" id="end">
-  <div class="kick rv" style="justify-content:center"><b>11</b>Фінал</div>
   <h2 class="rv">До зустрічі в <span>2027</span></h2>
   <p class="rv" style="color:var(--mut);max-width:30em">Дякуємо, що були з CSMENT цього року. Підписуйтесь, далі буде ще цікавіше.</p>
   <a class="rv" href="https://t.me/csmentgg">t.me/csmentgg</a>
