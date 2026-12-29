@@ -179,10 +179,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .c3 .f{transform:translateZ(1px);filter:drop-shadow(0 0 1px rgba(0,0,0,.4))}
 .mjc::after{content:"";position:absolute;left:10%;right:10%;bottom:-12%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
 .mjk{position:absolute;left:49.4%;top:22%;height:63%;aspect-ratio:286/363;transform:translateX(-50%);z-index:0}
+.mjk::before{content:'';position:absolute;left:4%;right:4%;bottom:-7%;height:18%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
 .mjk .hv{position:absolute;inset:0;transform-origin:50% 100%;transition:transform 1s cubic-bezier(.3,1.4,.5,1) .9s,opacity .6s ease .3s}
 .mjk .hv img{width:100%;height:100%;object-fit:contain;display:block;transition:filter .6s ease 1.2s}
-.mjk .a{clip-path:polygon(0 0,50% 0,45.5% 11%,53.5% 22%,44.5% 35%,55% 48%,46% 61%,53% 74%,47% 87%,51% 100%,0 100%);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
-.mjk .b{clip-path:polygon(50% 0,100% 0,100% 100%,51% 100%,47% 87%,53% 74%,46% 61%,55% 48%,44.5% 35%,53.5% 22%,45.5% 11%,50% 0);filter:drop-shadow(0 18px 36px rgba(0,0,0,.6))}
+.mjk .a{clip-path:polygon(0 0,50% 0,45.5% 11%,53.5% 22%,44.5% 35%,55% 48%,46% 61%,53% 74%,47% 87%,51% 100%,0 100%)}
+.mjk .b{clip-path:polygon(50% 0,100% 0,100% 100%,51% 100%,47% 87%,53% 74%,46% 61%,55% 48%,44.5% 35%,53.5% 22%,45.5% 11%,50% 0)}
 .mjv.on .mjk .a{transform:translateX(-3%) rotate(-5deg)}
 .mjv.on .mjk .b{transform:translateX(3%) rotate(5deg)}
 .mjv.on .mjk .hv img{filter:grayscale(.55) brightness(.72)}
