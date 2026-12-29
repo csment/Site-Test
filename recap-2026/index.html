@@ -285,6 +285,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-tiles .k{color:#c3c7cc;font-size:.92rem}
 .ai-tiles .v{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
 .ai-tiles .v sup{font-size:.95rem;font-weight:600;margin-left:6px;vertical-align:.9em}
+@media(max-width:1200px){.ai-tiles .fr{display:none}}
 .ai-tiles .s{color:var(--mut);font-size:.8rem}
 .ai-tiles .ghost{position:absolute;right:10px;top:-10px;font-weight:800;font-size:4.4rem;color:rgba(255,255,255,.035);pointer-events:none;line-height:1.2}
 .mjt{position:absolute;bottom:48px;width:37.5%;z-index:3;background:rgba(27,28,30,.86);border:1px solid var(--line);border-radius:14px;padding:20px 28px 14px}
@@ -1134,7 +1135,7 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="armidx">
   <div class="aitk" aria-hidden="true"><img class="t1" src="img/armory-pass-ticket.webp" alt=""><img class="t2" src="img/armory-pass-ticket.webp" alt=""><img class="t3" src="img/armory-pass-ticket.webp" alt=""><img class="t4" src="img/armory-pass-ticket.webp" alt=""><img class="t5" src="img/armory-pass-ticket.webp" alt=""><img class="t6" src="img/armory-pass-ticket.webp" alt=""></div>
-  <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">−43%</span> за рік</h2>
+  <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">31%</span> за рік</h2>
   <div class="ai-panel rv">
     <div class="ai-head">
       <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
@@ -2155,10 +2156,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   // tiles
   const A=D.v.all,y26=pct(A[i26],A[N-1]),tot=A[N-1]-100;
   const best=CATS.slice(1).map(([k,n])=>{const v=D.v[k];return [n,pct(v[i26],v[v.length-1])]}).sort((a,b)=>b[1]-a[1]);
-  $('aiYearH').textContent='−'+Math.round(Math.abs(y26))+'%';
+  $('aiYearH').textContent=Math.round(Math.abs(y26))+'%';
   const T=(g,k,v,sup,sub)=>`<div class="tile neg"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}<sup>${sup}</sup></span></div>`;
   const dv=A[N-1]-A[i26],lo=best[best.length-1];
-  $('aiTiles').innerHTML=T('100','Індекс зараз',A[N-1].toFixed(1),sg(pct(100,A[N-1])),'старт Armory = 100')
+  // відскок від дна року
+  let lw=i26;for(let i=i26;i<N;i++)if(A[i]<A[lw])lw=i;
+  const MG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  $('aiTiles').innerHTML=T('↗','Відскок від дна '+dt(lw).getUTCDate()+' '+MG[dt(lw).getUTCMonth()],'<span class="fr">'+A[lw].toFixed(1)+' → </span>'+A[N-1].toFixed(1),sg(pct(A[lw],A[N-1]))).replace('tile neg','tile pos')
    +T('26','Зміна за 2026 рік',(dv<0?'−':'+')+Math.abs(dv).toFixed(1),sg(y26),'')
    +T('↘','Найкраще тримались у 2026',best[0][0],sg(best[0][1]),'за 2026 рік')
    +T('↓','Найбільше впали у 2026',lo[0],sg(lo[1]),'за 2026 рік');
@@ -2177,6 +2181,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
     ks.slice().reverse().forEach(([k,n,c])=>{const v=D.v[k];const e=Math.min(b,v.length-1);let d='';for(let i=a;i<=e;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+','+Y(v[i]).toFixed(1);
       if(k==='all'&&ks.length===1){p+=`<defs><linearGradient id="aiG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(e)},${T+PH}L${X(a)},${T+PH}Z" fill="url(#aiG)"/>`}
       p+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='all'?2.6:1.8}" stroke-linejoin="round"/><circle cx="${X(e)}" cy="${Y(v[e])}" r="4.5" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`});
+    // 17.12.2026 (Київ): Valve позначила колекції Armory як «last chance», у січні їх замінять
+    const ev=Math.round((Date.UTC(2026,11,17)-t0)/day);
+    if(range==='2026'&&ks.length===1&&ks[0][0]==='all'&&ev<b){const x=X(ev),sm=W<560,fs=sm?12.5:15,tx=W-2,n=b-ev+1,up=pct(A[ev-1],A[b]);
+      const ln=sm?['17 грудня: Valve оголосила','заміну всіх колекцій']:['17 грудня: Valve оголосила заміну всіх колекцій'];let y=T+16;
+      p+=ln.map((t,j)=>`<text x="${tx}" y="${y+j*(fs+4)}" text-anchor="end" fill="#fff" font-size="${fs}" font-weight="700">${t}</text>`).join('');y+=(ln.length-1)*(fs+4)+(sm?18:22);
+      p+=`<text x="${tx}" y="${y}" text-anchor="end" fill="${up<0?'#ff5d5d':'#22d18b'}" font-size="${fs-1}" font-weight="600">${up<0?'−':'+'}${Math.abs(up).toFixed(0)}% за ${n} ${n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дні':'днів'}</text><line x1="${x}" x2="${x}" y1="${y+12}" y2="${T+PH}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 4"/><circle cx="${x}" cy="${Y(A[ev])}" r="5" fill="#fff" stroke="#1b1c1e" stroke-width="2"/>`}
     svg.innerHTML=g+p+'<g id="aiHv"></g>';geo={a,b,X,Y,L,PW,ks};
     const xs=$('aiX');const n=range==='2026'?6:7;let s='';for(let j=0;j<n;j++){const i=Math.round(a+(b-a)*j/(n-1));s+=`<span>${fmt(i)}</span>`}xs.innerHTML=s;
   }
