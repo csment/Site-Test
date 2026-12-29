@@ -24,7 +24,7 @@ gtag('js',new Date());</script>
 <meta name="twitter:site" content="@csmentgg">
 <link rel="canonical" href="https://csmentgg.com/tools/weekly-drop/">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop is worth on average, calculated from Steam Market prices by CSMENT.">
+<meta name="description" content="Скільки в середньому коштує Weekly Drop у CS2: розрахунок за цінами Steam Market від CSMENT." data-en-content="How much the CS2 Weekly Drop (Weekly Care Package) is worth on average, calculated from Steam Market prices by CSMENT.">
 <meta name="title-en" content="Weekly Drop Index · CSMENT">
 <script src="../../assets/i18n.js"></script>
 <script src="../../assets/currency.js"></script>
@@ -507,11 +507,11 @@ footer a{color:var(--teal-fg)}
     <div class="dd-m">
       <a href="../../tools/weekly-drop/" aria-current="page"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg></span><b>Weekly Drop Index</b><small data-en="What the weekly drop is worth">Скільки коштує щотижневий дроп</small></a>
       <a href="../../recap-2026/"><span class="ic"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.5 6 .7-4.4 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.4 7.7l6-.7z"/></svg></span><b>CS2 Recap 2026</b><small data-en="Year in review, coming soon">Підсумки року, скоро</small></a>
-      <a class="mob" href="../../methodology/" data-en="How we calculate">Як ми рахуємо</a>
+      <a class="mob" href="../../methodology/" data-en="Methodology">Як ми рахуємо</a>
       <a class="mob" href="../../about/" data-en="About">Про нас</a>
     </div>
   </nav>
-  <a class="mi" href="../../methodology/" data-en="How we calculate">Як ми рахуємо</a>
+  <a class="mi" href="../../methodology/" data-en="Methodology">Як ми рахуємо</a>
   <a class="mi" href="../../about/" data-en="About">Про нас</a>
   <div class="lang-sw cur-sw" role="group" aria-label="Валюта" data-en-aria="Currency"><button type="button" data-cur="usd">$</button><button type="button" data-cur="uah">₴</button></div>
   <div class="lang-sw" role="group" aria-label="Мова" data-en-aria="Language"><button type="button" data-lang="uk">UA</button><button type="button" data-lang="en">EN</button></div>
@@ -534,10 +534,10 @@ footer a{color:var(--teal-fg)}
   </div>
   <div class="tiles">
     <span hidden><span id="sMed"></span><span id="sP90"></span><span id="sRand"></span></span>
-    <div class="tile"><span class="ghost pic g-case" aria-hidden="true"></span><span class="k" data-en="Per year">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
+    <div class="tile"><span class="ghost pic g-case" aria-hidden="true"></span><span class="k" data-en="A year of drops">За рік</span><span class="v" id="sYear">…</span><span class="s" id="sYearUah"></span></div>
     <div class="tile"><span class="ghost pic medal" aria-hidden="true"></span><span class="k" data-en="Prime pays for itself in">Prime окупиться за</span><span class="v" id="sPrime">…</span><span class="s" id="sPrimeS"></span></div>
-    <div class="tile"><span class="ghost pic g-usd" aria-hidden="true"></span><span class="k" data-en="Chance of a drop over $1">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
-    <div class="tile"><span class="ghost pic g-max" id="gMax" aria-hidden="true"></span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="2 most valuable possible items">2 найдорожчі можливі предмети</span></div>
+    <div class="tile"><span class="ghost pic g-usd" aria-hidden="true"></span><span class="k" data-en="Chance of a $1+ drop">Шанс дропу дорожче $1</span><span class="v" id="sOver">…</span><span class="s" id="sOverS"></span></div>
+    <div class="tile"><span class="ghost pic g-max" id="gMax" aria-hidden="true"></span><span class="k" data-en="Best possible week">Максимум за тиждень</span><span class="v" id="sMax">…</span><span class="s" data-en="The 2 priciest items you can get">2 найдорожчі можливі предмети</span></div>
   </div>
 </section>
 
@@ -558,7 +558,7 @@ footer a{color:var(--teal-fg)}
     </div><button type="button" class="ch-reset" id="chReset" hidden data-en="Reset zoom">Скинути зум</button></div>
     <span class="ch-hint" data-en="Scroll to zoom, drag to move, Shift + drag to select">Коліщатко: зум · ЛКМ: рухати · Shift + ЛКМ: виділити</span>
   </div>
-  <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу"></svg><div class="ch-tip" id="chTip" hidden></div><div class="ch-tip" id="chPv" hidden></div></div>
+  <div class="ch-plot" id="chPlot"><div class="ch-wm" aria-hidden="true">CSMENTGG</div><svg id="chSvg" role="img" aria-label="Графік середньої вартості дропу" data-en-aria="Average drop value chart"></svg><div class="ch-tip" id="chTip" hidden></div><div class="ch-tip" id="chPv" hidden></div></div>
   <div class="ch-x" id="chX"></div>
   <div class="ch-nav"><div class="nv-in" id="nvIn"><svg id="nvSvg" aria-hidden="true"></svg><div class="nv-shade" id="nvSl"></div><div class="nv-shade" id="nvSr"></div><div class="nv-win" id="nvWin" tabindex="0" role="slider" aria-label="Вибраний період" data-en-aria="Selected range"><i class="h l" data-h="l"></i><i class="h r" data-h="r"></i></div></div></div>
 </section>
@@ -567,15 +567,15 @@ footer a{color:var(--teal-fg)}
 
 <section class="panel earned erv3 gated" id="earned" aria-labelledby="erTitle">
   <div class="er-head">
-    <h2 id="erTitle"><span data-en="How much has the Weekly Drop earned you?">Скільки ти заробив на Weekly Drop?</span><span class="er-info" tabindex="0" role="button" aria-label="Як рахуємо" data-en-aria="How we calculate" aria-describedby="erInfo">i<span class="er-info-pop" id="erInfo" role="tooltip" data-en="One drop every week at Steam Market prices (market value, before the Steam fee). For CS:GO we count as many cases and skins as active players really got. “Kept” is the value of all items received so far at the prices of that week (estimate).">Один дроп щотижня за ринковими цінами Steam Market (без урахування комісії). Для CS:GO беремо стільки кейсів і скінів, скільки реально випадало активним гравцям. «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</span></span></h2>
-    <div class="er-pick"><span class="er-q" data-en="I play CS since">Граю в CS з</span><div class="er-years" id="erYears" role="radiogroup" aria-label="Рік" data-en-aria="Year"></div></div>
+    <h2 id="erTitle"><span data-en="How much have your Weekly Drops made you?">Скільки ти заробив на Weekly Drop?</span><span class="er-info" tabindex="0" role="button" aria-label="Як рахуємо" data-en-aria="How we calculate this" aria-describedby="erInfo">i<span class="er-info-pop" id="erInfo" role="tooltip" data-en="One drop every week at Steam Market prices (market value, before the Steam fee). For CS:GO we count as many cases and skins as active players actually got. “Held” is the value of all items received so far at the prices of that week (estimate).">Один дроп щотижня за ринковими цінами Steam Market (без урахування комісії). Для CS:GO беремо стільки кейсів і скінів, скільки реально випадало активним гравцям. «Тримав» означає вартість усіх отриманих на той момент предметів за цінами того тижня (оцінка).</span></span></h2>
+    <div class="er-pick"><span class="er-q" data-en="Playing CS since">Граю в CS з</span><div class="er-years" id="erYears" role="radiogroup" aria-label="Рік" data-en-aria="Year"></div></div>
   </div>
   <div class="er-stage">
     <div class="er-vals">
       <div class="er-val sold"><span class="k" data-en="Sold every drop right away">Продавав кожен дроп одразу</span><b id="erSold">$0.00</b><span class="s" id="erSoldS"></span></div>
-      <div class="er-val held"><span class="k" data-en="Kept everything until today">Тримав усе досі</span><b id="erHeld">$0.00</b><span class="s" id="erHeldS"></span></div>
+      <div class="er-val held"><span class="k" data-en="Held everything">Тримав усе досі</span><b id="erHeld">$0.00</b><span class="s" id="erHeldS"></span></div>
     </div>
-    <div class="er-gate" id="erGate"><div class="er-gate-card"><h3 data-en="Since when do you play CS?">З якого року ти граєш у CS?</h3><p data-en="Pick a year and see what one drop a week added up to">Обери рік і подивись, скільки набігло з одного дропу на тиждень</p><div class="er-gate-years" id="erGateYears"></div></div></div>
+    <div class="er-gate" id="erGate"><div class="er-gate-card"><h3 data-en="When did you start playing CS?">З якого року ти граєш у CS?</h3><p data-en="Pick a year and see what one drop a week added up to">Обери рік і подивись, скільки набігло з одного дропу на тиждень</p><div class="er-gate-years" id="erGateYears"></div></div></div>
     <div class="er-chart"><canvas id="erCanvas" aria-hidden="true"></canvas><div class="er-tip" id="erTip" hidden></div><span class="er-date" id="erDate"></span></div>
   </div>
   <div class="er-foot">
@@ -585,9 +585,9 @@ footer a{color:var(--teal-fg)}
 </section>
 <section class="panel soon" id="soon" aria-labelledby="soonTitle">
   <div>
-    <h2 id="soonTitle" data-en="Soon: how much your own account earned">Скоро порахуємо саме твій акаунт</h2>
-    <p data-en="The chart above is the average. Here you will see what dropped for you and what it is worth today.">Графік вище рахує в середньому. А тут буде видно, що випало саме тобі і скільки це коштує зараз.</p>
-    <a id="soonLink" href="https://t.me/csmentgg" target="_blank" rel="noopener" data-en="Find out first on X →">Дізнатись першим у Telegram →</a>
+    <h2 id="soonTitle" data-en="Coming soon: check your own account">Скоро порахуємо саме твій акаунт</h2>
+    <p data-en="The chart above is the average. Here you'll see what you actually got and what it's worth today.">Графік вище рахує в середньому. А тут буде видно, що випало саме тобі і скільки це коштує зараз.</p>
+    <a id="soonLink" href="https://t.me/csmentgg" target="_blank" rel="noopener" data-en="Be the first to know on X →">Дізнатись першим у Telegram →</a>
   </div>
   <div class="soon-pic" aria-hidden="true"><img src="../../assets/img/c_f7d0547a.webp" alt=""><img src="../../assets/img/c_670ab336.webp" alt=""><img src="../../assets/img/c_e2d7b715.webp" alt=""><b>$???</b></div>
 </section>
@@ -661,7 +661,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   let raf=null,shown=0,zMax=0,zSpan=0;
   function finish(){const e=W[W.length-1];if(!e)return;shown=W.length;draw(W.length);
     $('erSoldS').textContent=[weeks(W.length),uah(e.s)].filter(Boolean).join(' · ');$('erHeldS').textContent=[weeks(W.length),uah(e.h)].filter(Boolean).join(' · ');
-    const r=e.h/e.s;$('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Keeping paid ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away paid ${(1/r).toFixed(1)}× more: most of those items got cheaper since.`):T('Різниці майже немає.','Almost no difference.');
+    const r=e.h/e.s;$('erVerdict').textContent=r>=1.05?T(`Тримати було вигідніше в ${r.toFixed(1)} раза.`,`Holding made ${r.toFixed(1)}× more.`):r<=0.95?T(`Продавати одразу було вигідніше в ${(1/r).toFixed(1)} раза: більшість предметів з того часу подешевшала.`,`Selling right away made ${(1/r).toFixed(1)}× more: most of those items have dropped in price since.`):T('Різниці майже немає.','Almost no difference.');
     $('erVerdict').classList.add('on')}
   function play(){cancelAnimationFrame(raf);shown=0;zMax=0;zSpan=0;hov=null;$('erTip').hidden=true;$('erVerdict').classList.remove('on');$('erSoldS').textContent='';$('erHeldS').textContent='';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
@@ -683,7 +683,7 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
   const fdy=d=>{const x=new Date(d+'T00:00:00Z');return x.getUTCDate()+' '+MO[x.getUTCMonth()]+' '+x.getUTCFullYear()};
   cv.addEventListener('pointermove',ev=>{if(!G||shown<W.length||W.length<2)return;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left;
     const i=Math.max(0,Math.min(W.length-1,Math.round((x-G.L)/(G.R-G.L)*(W.length-1))));if(i===hov)return;hov=i;draw(W.length);
-    const p=W[i];const rs=`<span class="r"><i style="background:${C.g}"></i>${T('Продавав одразу','Sold right away')}<b>${money(p.s)}</b></span>`,rh=`<span class="r"><i style="background:${C.y}"></i>${T('Тримав','Kept')}<b>${money(p.h)}</b></span>`;
+    const p=W[i];const rs=`<span class="r"><i style="background:${C.g}"></i>${T('Продавав одразу','Sold right away')}<b>${money(p.s)}</b></span>`,rh=`<span class="r"><i style="background:${C.y}"></i>${T('Тримав','Held')}<b>${money(p.h)}</b></span>`;
     tip.innerHTML=`<span class="d">${fdy(p.d)}</span>`+(p.h>p.s?rh+rs:rs+rh);$('erDate').style.visibility='hidden';
     tip.hidden=false;const hx=G.L+(G.R-G.L)*i/(W.length-1),tw=tip.offsetWidth;const tl=hx+14+tw>r.width?hx-14-tw:hx+14;tip.style.left=tl+'px';
     // keep the tooltip clear of the sums in the top-left corner
@@ -696,12 +696,12 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
 </script>
 
 <section class="panel">
-  <div class="panel-head"><h2 data-en="Cases in the pool">Кейси в пулі</h2></div>
+  <div class="panel-head"><h2 data-en="Cases in the active drop pool">Кейси в пулі</h2></div>
   <div class="panel-body">
     <div class="grid-cases" id="caseGrid"></div>
     <a class="oldc" id="oldCases" href="../rare-pool/" hidden>
       <span class="oldc-i" aria-hidden="true"></span>
-      <span class="oldc-t"><b data-en="Old cases that no longer drop">Старі кейси, які вже не падають</b><small></small></span>
+      <span class="oldc-t"><b data-en="Discontinued cases">Старі кейси, які вже не падають</b><small></small></span>
       <span class="oldc-go"><span data-en="See the list">Дивитись перелік</span> →</span>
     </a>
   </div>
@@ -753,24 +753,24 @@ Promise.all([fetch('../../data/history/weekly-drop.json',{cache:'no-cache'}).the
 </div>
 
 <section class="panel">
-  <div class="panel-head"><h2 data-en="Most valuable skins in the drop">Найдорожчі скіни з дропу</h2></div>
+  <div class="panel-head"><h2 data-en="Most expensive skins you can get">Найдорожчі скіни з дропу</h2></div>
   <div class="panel-body"><div class="grid-top" id="topGrid"></div></div>
 </section>
 
 <section class="panel faq" id="faq">
   <div class="panel-head"><h2 data-en="FAQ">Часті питання</h2></div>
   <div class="panel-body">
-<details class="faq-i"><summary data-en="What is the Weekly Drop?">Що таке Weekly Drop?</summary><p data-en="A weekly CS2 reward for Prime accounts. After your first level-up of the week, the game offers a package of 4 items and you keep 2.">Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2.</p></details>
-<details class="faq-i"><summary data-en="How do I get the Weekly Drop?">Як отримати Weekly Drop?</summary><p data-en="You need Prime. Earn enough XP to reach a new level in any mode that gives XP. The week resets every Wednesday at 00:00 GMT.">Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється щосереди о 02:00 за Києвом.</p></details>
+<details class="faq-i"><summary data-en="What is the Weekly Drop?">Що таке Weekly Drop?</summary><p data-en="The Weekly Drop (officially the Weekly Care Package) is a weekly CS2 reward for Prime accounts. After your first rank-up of the week, the game offers a package of 4 items and you keep 2.">Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2.</p></details>
+<details class="faq-i"><summary data-en="How do I get the Weekly Drop?">Як отримати Weekly Drop?</summary><p data-en="You need Prime. Earn enough XP to rank up your profile in any mode that gives XP. The week resets on Wednesday at about 01:00 GMT. The in-game timer shows the exact time.">Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється вночі з вівторка на середу.</p></details>
 <details class="faq-i"><summary data-en="What drops right now?">Що випадає зараз?</summary><p data-en="<span id=&quot;faqPool&quot;>5 active cases, skins from 5 collections and graffiti.</span> See the period table above for the full history of changes."><span id="faqPool">5 активних кейсів, скіни з 5 колекцій і графіті.</span> Повну історію змін дивись у таблиці періодів вище.</p></details>
 <details class="faq-i"><summary data-en="What is the average drop worth?">Скільки в середньому коштує дроп?</summary><p data-en="<span id=&quot;faqEv&quot;>We recalculate it every hour at Steam prices: see the big number at the top of the page.</span>"><span id="faqEv">Ми перераховуємо це щогодини за цінами Steam: дивись велику цифру вгорі сторінки.</span></p></details>
 <details class="faq-i"><summary data-en="Why do other sites show a different amount?">Чому на інших сайтах інша сума?</summary><p data-en="Other sites often count one item or all 4, or use prices from other marketplaces. We count the 2 most valuable of 4 items at Steam Market prices.">Інші сайти часто рахують один предмет або всі 4, чи беруть ціни інших маркетплейсів. Ми рахуємо 2 найдорожчі предмети з 4 за цінами Steam Market.</p></details>
 <details class="faq-i"><summary data-en="Where do the prices come from?">Звідки ціни?</summary><p data-en="From the Steam Market: the lowest current listing price, i.e. what the item costs to buy right now. This is the market value; if you sell, Steam keeps about 13% as a fee.">Зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Це ринкова вартість; якщо продаватимеш, Steam утримає близько 13% комісії.</p></details>
 <details class="faq-i"><summary data-en="How often is the data updated?">Як часто оновлюються дані?</summary><p data-en="Every hour.">Щогодини.</p></details>
-<details class="faq-i"><summary data-en="Can I influence what drops?">Чи можна вплинути на те, що випаде?</summary><p data-en="No, the drop is random. Valve does not publish the odds, so the case and rarity weights on this page are community estimates.">Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти.</p></details>
+<details class="faq-i"><summary data-en="Can I improve my odds?">Чи можна вплинути на те, що випаде?</summary><p data-en="No, the drop is random. Valve does not publish the odds, so the case and rarity weights on this page are community estimates.">Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти.</p></details>
   </div>
 </section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Що таке Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2."}}, {"@type": "Question", "name": "Як отримати Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється щосереди о 02:00 за Києвом."}}, {"@type": "Question", "name": "Що випадає зараз?", "acceptedAnswer": {"@type": "Answer", "text": "5 активних кейсів, скіни з 5 колекцій і графіті. Повну історію змін дивись у таблиці періодів вище."}}, {"@type": "Question", "name": "Скільки в середньому коштує дроп?", "acceptedAnswer": {"@type": "Answer", "text": "Ми перераховуємо це щогодини за цінами Steam: дивись велику цифру вгорі сторінки."}}, {"@type": "Question", "name": "Чому на інших сайтах інша сума?", "acceptedAnswer": {"@type": "Answer", "text": "Інші сайти часто рахують один предмет або всі 4, чи беруть ціни інших маркетплейсів. Ми рахуємо 2 найдорожчі предмети з 4 за цінами Steam Market."}}, {"@type": "Question", "name": "Звідки ціни?", "acceptedAnswer": {"@type": "Answer", "text": "Зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Це ринкова вартість; якщо продаватимеш, Steam утримає близько 13% комісії."}}, {"@type": "Question", "name": "Як часто оновлюються дані?", "acceptedAnswer": {"@type": "Answer", "text": "Щогодини."}}, {"@type": "Question", "name": "Чи можна вплинути на те, що випаде?", "acceptedAnswer": {"@type": "Answer", "text": "Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "uk", "mainEntity": [{"@type": "Question", "name": "Що таке Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Щотижнева нагорода в CS2 для Prime-акаунтів. Після першого підвищення рівня за тиждень гра пропонує пакет з 4 предметів, з якого ти забираєш 2."}}, {"@type": "Question", "name": "Як отримати Weekly Drop?", "acceptedAnswer": {"@type": "Answer", "text": "Потрібен Prime. Набери досвід до нового рівня в будь-якому режимі, де дають XP. Тиждень оновлюється вночі з вівторка на середу."}}, {"@type": "Question", "name": "Що випадає зараз?", "acceptedAnswer": {"@type": "Answer", "text": "5 активних кейсів, скіни з 5 колекцій і графіті. Повну історію змін дивись у таблиці періодів вище."}}, {"@type": "Question", "name": "Скільки в середньому коштує дроп?", "acceptedAnswer": {"@type": "Answer", "text": "Ми перераховуємо це щогодини за цінами Steam: дивись велику цифру вгорі сторінки."}}, {"@type": "Question", "name": "Чому на інших сайтах інша сума?", "acceptedAnswer": {"@type": "Answer", "text": "Інші сайти часто рахують один предмет або всі 4, чи беруть ціни інших маркетплейсів. Ми рахуємо 2 найдорожчі предмети з 4 за цінами Steam Market."}}, {"@type": "Question", "name": "Звідки ціни?", "acceptedAnswer": {"@type": "Answer", "text": "Зі Steam Market: мінімальна ціна лоту зараз, тобто скільки предмет коштує купити просто зараз. Це ринкова вартість; якщо продаватимеш, Steam утримає близько 13% комісії."}}, {"@type": "Question", "name": "Як часто оновлюються дані?", "acceptedAnswer": {"@type": "Answer", "text": "Щогодини."}}, {"@type": "Question", "name": "Чи можна вплинути на те, що випаде?", "acceptedAnswer": {"@type": "Answer", "text": "Ні, дроп випадковий. Valve не публікує шанси, тому ваги кейсів і рідкісності на цій сторінці є оцінками спільноти."}}]}</script>
 <script>
 // FAQ: fill today's pool and value once the calculator has run
 (function(){let n=0;const t=setInterval(()=>{const ev=document.getElementById('ev'),r=document.getElementById('sRand');
@@ -953,7 +953,7 @@ function renderCases(){
     return `<div class="card ${c.on?'on':'off'}"><div class="name">${esc(k.replace(/^Sealed /,''))}</div><div class="pic">${img(k)}</div>
     <div class="plabel">${T('Ціна на Steam','Steam price')}</div>
     <div class="row2"><span class="price">${p!=null?fmt2(p):'—'}</span><span class="pill${c.on?'':' dark'}" title="${T('Шанс у слоті кейса','Chance in the case slot')}">${share}</span></div>
-    <div class="muted">${(d.volume||0).toLocaleString(LOC)} ${T('продажів за 24 год','sales in 24 h')}</div></div>`}).join('');
+    <div class="muted">${(d.volume||0).toLocaleString(LOC)} ${T('продажів за 24 год','sold in 24h')}</div></div>`}).join('');
 }
 function renderCols(avg){
   const tw=cols.reduce((a,c)=>a+(S.cols[c].on?+S.cols[c].w||0:0),0);
@@ -963,7 +963,7 @@ function renderCols(avg){
     const share=o.on&&tw?(o.w/tw*100).toFixed(0)+'%':T('вимк.','off');
     const logo=IMG[c]?`<img class="set-logo" src="${esc(IMG[c])}" alt="" loading="lazy">`:'';
     return `<div class="card ${o.on?'on':'off'}"><div class="name">${esc(COL_UA(c))}</div><div class="pic">${logo}</div>
-    <div class="plabel">${T('Середній скін з дропу','Average skin you get')}</div>
+    <div class="plabel">${T('Середній скін з дропу','Average skin value')}</div>
     <div class="row2"><span class="price">${avg[c]!=null?fmt(avg[c]):'—'}</span><span class="pill${o.on?'':' dark'}" title="${T('Частка слотів скінів','Share of skin slots')}">${share}</span></div>
     <div class="muted">${T('з урахуванням шансів рідкісності','weighted by rarity odds')} · ${skins.length} ${T('скінів','skins')}</div></div>`}).join('');
 }
@@ -981,7 +981,7 @@ function renderTop(meta,nS){
   $('topGrid').innerHTML=top.map(m=>{const pw=1-Math.pow(1-m.p,nS)*(1-m.p*SKIN2);const once=pw>0?Math.round(1/pw):Infinity;
     return `<div class="skin" style="--c:var(${RAR_VAR[m.s.rarity]})"><div class="top"><div class="nm"><i></i><span>${esc(m.s.name)}</span></div><div class="pr">${fmt2(m.v)}</div></div>
     <div class="img">${img(m.s.name)}</div>
-    <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>${T('раз на','once per')} <b>${isFinite(once)?once.toLocaleString(LOC):'—'}</b> ${T('тиж.','wks')}</span></div></div>`}).join('');
+    <div class="ft"><span>${WEAR_UA[m.w]} · ${esc(COL_UA(m.s.collection))}</span><span>${T('раз на','once in')} <b>${isFinite(once)?once.toLocaleString(LOC):'—'}</b> ${T('тиж.','weeks')}</span></div></div>`}).join('');
 }
 // Re-render rebuilds the cards, so keep focus on the field being edited.
 function runKeepFocus(){const a=document.activeElement&&document.activeElement.id;run();if(a&&$(a)&&document.activeElement!==$(a)){const el=$(a);el.focus();if(el.type==='number'){try{const l=el.value.length;el.setSelectionRange&&el.setSelectionRange(l,l)}catch(e){}}}}
@@ -1016,7 +1016,7 @@ setTimeout(run,30);
 (function(){
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fd=s=>s.split('-').reverse().join('.');
+const fd=s=>EN?new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).replace('Sept','Sep'):s.split('-').reverse().join('.');
 const short=n=>n.replace(/^Sealed /,'').replace(/^The /,'').replace(/ Collection$/,'').replace(/^Operation /,'').replace(/( Weapon)? Case$/,'').replace(/^CS:GO Weapon( Case)?/,'Weapon Case').replace(/^CS:GO$/,'Weapon Case');
 Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json()),fetch('../../data/weekly-drop.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>({}))]).then(([P,D])=>{
   const IM=Object.assign({},P.img||{},D.img||{});
@@ -1024,7 +1024,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
   // Link to the list of old cases, with today's price range.
   const RR=Object.entries(D.rare||{}).map(([n,r])=>({n,p:r.live??r.d24??r.d7??r.d30})).filter(r=>r.p>0&&IM[r.n]).sort((a,b)=>b.p-a.p);
   if(RR.length){const o=$('oldCases');o.querySelector('.oldc-i').innerHTML=RR.slice(0,5).map(r=>img(r.n,0)).join('');
-    o.querySelector('small').textContent=T(`${RR.length} кейсів колишнього рідкісного пулу, від ${M(RR[RR.length-1].p)} до ${M(RR[0].p)}`,`${RR.length} cases from the former rare pool, from ${M(RR[RR.length-1].p)} to ${M(RR[0].p)}`);o.hidden=false}
+    o.querySelector('small').textContent=T(`${RR.length} кейсів колишнього рідкісного пулу, від ${M(RR[RR.length-1].p)} до ${M(RR[0].p)}`,`${RR.length} discontinued cases from the old rare drop pool, from ${M(RR[RR.length-1].p)} to ${M(RR[0].p)}`);o.hidden=false}
   const rows=P.periods.filter(p=>p.show).sort((a,b)=>b.from.localeCompare(a.from));
   if(!rows.length)return;
   const row=p=>{
@@ -1032,7 +1032,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
     const pv=rows[rows.indexOf(p)+1];
     const icons=(k,c)=>`<div class="ph-ic">${p[k].map(n=>{const nw=pv&&!pv[k].includes(n);return `<span tabindex="0" role="img" aria-label="${esc(short(n))}" data-n="${esc(short(n))}"${nw?' class="new"':''}>${img(n,c)}</span>`}).join('')}</div>`;
     const cols=icons('collections',0);
-    const rare=p.rare?`<div class="ph-rare"><a href="../rare-pool/">${T('Рідкісний пул','Rare pool')}</a></div>`:'';
+    const rare=p.rare?`<div class="ph-rare"><a href="../rare-pool/">${T('Рідкісний пул','Rare drop pool')}</a></div>`:'';
     const oth=(p.extras||[]).map(e=>esc(EN&&e.t_en||e.t)).map(t=>t.length>24?t:t.replace(/ /g,'\u00a0')).join(', ');
     return `<tr class="${p.to?'':'now'}${p.era==='csgo'?' csgo':''}"${p.era==='csgo'?' hidden':''}>
       <td class="ph-per"><div class="d">${fd(p.from)}${p.to?`<small>– ${fd(p.to)}</small>`:`<span class="tagnow">${T('Зараз','Now')}</span>`}</div></td>
@@ -1057,7 +1057,7 @@ Promise.all([fetch('../../data/periods.json',{cache:'no-cache'}).then(r=>r.json(
     bMore.hidden=lvl===2||(lvl===1&&!old.length);
     bMore.textContent=lvl===0?T('Показати всі періоди ('+more+' ще)','Show all periods ('+more+' more)'):T('Показати періоди CS:GO ('+old.length+')','Show CS:GO periods ('+old.length+')');
     bLess.hidden=lvl===min;
-    bLess.textContent=T('Згорнути ↑','Collapse ↑');
+    bLess.textContent=T('Згорнути ↑','Show less ↑');
     foot.classList.toggle('open',lvl>min);
     foot.hidden=bMore.hidden&&bLess.hidden;
   };
@@ -1211,7 +1211,7 @@ function draw(){
     const title=!e.kind?esc(e.t):e.kind==='col'?T('Оновлення колекцій','Collections update'):mix?T('Оновлення пулу','Drop pool update'):T('Оновлення пулу кейсів','Case pool update');
     const lines=e.ch.map(c=>{let it=(EN&&c.i_en||c.i).map(esc).join(', ');
       if(c.col)it=EN?it+(c.i.length>1?' collections':' Collection'):(c.i.length>1?'колекції ':'колекція ')+it;const op=c.k==='+'?['add','+']:c.k==='-'?['del','−']:['mv','−'];
-      const tail=c.k==='>'?` <em>→ Rare Pool</em>`:'';
+      const tail=c.k==='>'?` <em>→ ${T('Rare Pool','rare drop pool')}</em>`:'';
       return `<div class="ln"><b class="op ${op[0]}">${op[1]}</b><span>${it}${tail}</span></div>`}).join('');
     const nt=(EN?e.n_en:e.n);
     return `<b>${title}</b><span>${fdl(e)}</span>${lines}${nt?`<div class="nt">${esc(nt)}</div>`:''}`}
@@ -1269,9 +1269,9 @@ $('chPlot').addEventListener('wheel',e=>{const n=N();if(n<3||!geo)return;const r
   const a=Math.round(va+fx*wd-fx*nw);setView(a,a+nw)},{passive:false});
 function changes(){
   const now=series[series.length-1].v;
-  const n=series.length-1;const per=[['24h',T('24 год','24 h'),1],['7d',T('7 днів','7 days'),7],['30d',T('30 днів','30 days'),30],n>=365?['1y',T('1 рік','1 year'),365]:['all',T('весь час','all time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
+  const n=series.length-1;const per=[['24h',T('24 год','24h'),1],['7d',T('7 днів','7-day'),7],['30d',T('30 днів','30-day'),30],n>=365?['1y',T('1 рік','1-year'),365]:['all',T('весь час','all-time'),n]].filter(([g,,d],i,a)=>d<=n&&!(g==='all'&&a.some(x=>x[2]===n&&x[0]!=='all')));
   $('chChg').innerHTML=per.map(([g,l,d])=>{const was=series[series.length-1-d].v;const dv=now-was,pc=dv/was*100;const cls=dv<0?'neg':'pos';const s=dv<0?'−':'+';
-    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за','Change,')} ${l}</span><span class="v">${s}${Math.abs(pc).toFixed(Math.abs(pc)<9.995?2:Math.abs(pc)<99.95?1:0)}%${Math.abs(dv)*(CUR==='uah'?RATE():1)>=0.005?`<sup>${s}${M(Math.abs(dv))}</sup>`:''}</span></div>`}).join('');
+    return `<div class="tile ${cls}"><span class="ghost">${g.replace(/\D/g,'')}</span><span class="k">${T('Зміна за '+l,l+' change')}</span><span class="v">${s}${Math.abs(pc).toFixed(Math.abs(pc)<9.995?2:Math.abs(pc)<99.95?1:0)}%${Math.abs(dv)*(CUR==='uah'?RATE():1)>=0.005?`<sup>${s}${M(Math.abs(dv))}</sup>`:''}</span></div>`}).join('');
 }
 let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,100)});
 const evP=fetch('../../data/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{events:[]}).then(j=>{events=(j.events||[]).map(e=>({...e,t:EN&&e.t_en||e.t,xx:EN&&e.x_en||e.x,x:undefined}))}).catch(()=>{});

@@ -240,7 +240,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .wd-cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,235,184,.18)}
 .wd-cta span{display:grid;gap:3px;font-size:.85rem;color:#cfeee6;line-height:1.35}.wd-cta b{font-size:1.05rem;color:#fff}
 .wd-cta i{font-style:normal;font-size:1.6rem;color:#5ff0c8;margin-left:auto}
-#wdrop .ai-tiles .tile.pos{--edge:#22d18b}#wdrop .ai-tiles .tile.pos sup{color:#22d18b}
 #market h2{font-size:clamp(28px,2.9vw,50px)}#market h2 .neg{color:var(--red)}
 .ai-src a{display:block;line-height:0;transition:filter .2s}.ai-src a:hover{filter:brightness(1.8)}
 #market{position:relative}#market>*:not(.mkbg){position:relative;z-index:1}
@@ -1099,7 +1098,7 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="wdrop">
   <div class="aitk wdtk" aria-hidden="true"><img class="m1" src="img/wd-kilowatt.webp" alt=""><img class="m2" src="img/wd-revolution.webp" alt=""><img class="m3" src="img/wd-deadhand.webp" alt=""><img class="m4" src="img/wd-dn.webp" alt=""><img class="m5" src="img/wd-genesis.webp" alt=""><img class="m6" src="img/wd-revolution.webp" alt=""><img class="s1" src="img/wd-dn.webp" alt=""><img class="s2" src="img/wd-genesis.webp" alt=""><img class="s3" src="img/wd-kilowatt.webp" alt=""><img class="s4" src="img/wd-deadhand.webp" alt=""><img class="s5" src="img/wd-kilowatt.webp" alt=""><img class="s6" src="img/wd-revolution.webp" alt=""></div>
-  <h2 class="rv">Weekly Drop закінчує рік біля історичного мінімуму CS2: <span class="neg" id="wdNowH">$0.40</span></h2>
+  <h2 class="rv">Weekly Drop закінчує рік біля історичного мінімуму CS2: <span class="neg" id="wdNowH">$0.42</span></h2>
   <div class="wd-grid rv">
     <div class="wd-panel">
       <div class="wd-head"><div class="wd-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Вартість одного Weekly Drop <span>· з виходу CS2, ціни Steam Market</span></div></div>
@@ -2205,11 +2204,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   $('wdEv').innerHTML=row('22 січ','Harlequin і Achroma','Дві нові колекції замість чотирьох старих','../assets/img/set_set_timed_drops_exuberant.svg','../assets/img/set_set_timed_drops_achroma.svg')
     +row('12 бер','Dead Hand Terminal','Новий термінал замість Recoil Case','img/wd-deadhand.webp')
     +row('23 вер','Курячі предмети','У наборі з’явились яйця та корм','img/wd-chicken-item.webp');
-  const T=(cls,g,k,v,sup)=>`<div class="tile ${cls}"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}${sup?`<sup>${sup}</sup>`:''}</span></div>`;
-  $('wdTiles').innerHTML=T('pos','↑','Найдорожчий дроп року',m(peak.ev),dd(peak.d))
-    +T('neg','0','Без нових кейсів',days+' '+pl(days),'з 12 бер')
-    +T('neg','↓','Дроп зараз',m(now.ev),sg((now.ev/peak.ev-1)*100)+' від піку')
-    +T('pos','$','Продавав щотижня у 2026',m(s),'');
+  const MG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],dg=d=>+d.slice(8)+' '+MG[+d.slice(5,7)-1];
+  const T=(cls,k,v,x)=>`<div class="tile mf ${cls}"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${x}</span></div>`;
+  $('wdTiles').innerHTML=T('pos','Найдорожчий дроп року',m(peak.ev),dg(peak.d))
+    +T('','Без нових кейсів',days+' '+pl(days),'з 12 березня')
+    +T('neg','Дроп зараз',m(now.ev),sg((now.ev/peak.ev-1)*100)+' від піку')
+    +T('','Продавав щотижня у 2026',m(s),'разом за рік');
   const svg=$('wdSvg'),tip=$('wdTip');let G=null;
   function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const sm=W<560,L=sm?28:46,R=sm?56:84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
     const t0=Date.parse(A[0].d),t1=Date.parse(last),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
