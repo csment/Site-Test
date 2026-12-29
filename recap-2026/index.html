@@ -1196,11 +1196,16 @@ window.mkReady=(async()=>{
 </section>
 <script>
 // Armory Pass і «Що у 2027»: предмети в картках змінюються по черзі, як у вітрині Armory в грі
+// armory: разом; armnew: кожен блок у свій випадковий момент, але з однаковим інтервалом
 ['armory','armnew'].forEach(id=>{
-  const sec=document.getElementById(id),cs=[...sec.querySelectorAll('.arc')].map(c=>[...c.querySelectorAll('.it img')]).filter(a=>a.length>1);let t=0,k=0;
+  const P=10000,sec=document.getElementById(id),cs=[...sec.querySelectorAll('.arc')].map(c=>[...c.querySelectorAll('.it img')]).filter(a=>a.length>1),k=cs.map(()=>0);let ts=[];
   const load=()=>sec.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
-  const step=()=>{k++;cs.forEach((a,q)=>setTimeout(()=>{const n=a[k%a.length];if(n.complete&&n.naturalWidth)a.forEach(x=>x.classList.toggle('on',x===n))},q*90))};
-  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;clearInterval(t);t=0;if(v){load();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(step,10000)}},{threshold:.15}).observe(sec);
+  const step=q=>{const a=cs[q],n=a[++k[q]%a.length];if(n.complete&&n.naturalWidth)a.forEach(x=>x.classList.toggle('on',x===n))};
+  // черга блоків перемішується, а паузи між ними трохи різні, щоб двоє не змінились одночасно
+  const delays=()=>{if(id=='armory')return cs.map((_,q)=>P+q*90);const o=cs.map((_,q)=>q);for(let i=o.length-1;i>0;i--){const r=Math.random()*(i+1)|0;[o[i],o[r]]=[o[r],o[i]]}const d=[];o.forEach((q,i)=>d[q]=3000+(i+Math.random()*.6)*P/o.length);return d};
+  const stop=()=>{ts.forEach(t=>{clearTimeout(t);clearInterval(t)});ts=[]};
+  const start=()=>delays().forEach((d,q)=>ts.push(setTimeout(()=>{step(q);ts.push(setInterval(()=>step(q),P))},d)));
+  new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(!v)return stop();load();if(!ts.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches)start()},{threshold:.15}).observe(sec);
 });
 </script>
 
