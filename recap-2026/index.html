@@ -107,6 +107,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #armnew .it img{left:6%;right:6%;width:88%;height:62%;bottom:18%;object-position:center}
 .arc .qq{position:absolute;left:0;right:0;bottom:19%;text-align:center;font:800 clamp(80px,14.5svh,170px)/1 "Unbounded",sans-serif;font-style:normal;color:#10272b;text-shadow:0 -1px 0 rgba(140,214,200,.35)}
 #armnew .qq.tx{bottom:auto;top:47%;transform:translateY(-50%);font-size:11.2cqw;line-height:1.15}#armnew .it{container-type:inline-size}#armnew .n-day .qq{font-size:21cqw}
+#armnew .mp{position:absolute;inset:18% 18px 25%;display:flex;align-items:center;justify-content:center;gap:7%}#armnew .mp img{min-width:0;max-width:46%;height:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(6,18,20,.4))}
 #armnew .b span{line-height:1.35}
 .mcw{display:flex;justify-content:center}
 .mc{display:block;aspect-ratio:1920/1322;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--hd));border-radius:22px;overflow:hidden}
@@ -495,7 +496,7 @@ html .rec{display:none}
 .mjc{height:37vw;top:52%}.mjc.l{left:19%}.mjc.r{left:81%}
 .mjt{padding:18px 18px 14px}.mjt h3.org{font-size:min(18px,4.5vw);letter-spacing:0;gap:10px;white-space:nowrap}.mjt .mjd{position:static;display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.mjd b{font-size:24px}.mjd span{font-size:15px;order:0}.mjt li{padding-top:10px;padding-bottom:10px}.mjt li::before{top:calc(10px + .74em - .2em)}
 /* armory pass: дві картки в ряд, колекції на всю ширину */
-#armnew .arc,#armnew .arc.w1,#armnew .arc.w2,#armnew .arc.w3{grid-column:span 12;height:178px}#armnew .qq.tx{font-size:32px;top:46%}#armnew .n-day .qq{font-size:50px}#armnew h3{padding:11px 13px;font-size:17px}#armnew .b{left:13px;right:13px;bottom:10px}#armnew .it img{height:58%;bottom:22%}#armnew .qq{font-size:84px;bottom:22%}
+#armnew .arc,#armnew .arc.w1,#armnew .arc.w2,#armnew .arc.w3{grid-column:span 12;height:178px}#armnew .qq.tx{font-size:32px;top:46%}#armnew .n-day .qq{font-size:50px}#armnew .mp{inset:36px 13px 50px}#armnew h3{padding:11px 13px;font-size:17px}#armnew .b{left:13px;right:13px;bottom:10px}#armnew .it img{height:58%;bottom:22%}#armnew .qq{font-size:84px;bottom:22%}
 .arh br{display:none}.arh h2{font-size:clamp(26px,7.4vw,34px)}
 .arg{gap:8px}.arc{grid-column:span 6;height:150px}.arc.g{grid-column:span 12;height:178px}.arc.fever{grid-column:span 6}
 .arc h3{padding:9px 10px;font-size:13.5px;gap:7px}.arc .ic{width:31px;height:28px;margin:0}.arc .it img{width:94%;height:58%;bottom:25%;right:2%}.arc.g .it img{height:64%;bottom:16%}.arc.fever .it img{width:70%}
@@ -1186,7 +1187,7 @@ window.mkReady=(async()=>{
   <div class="arh rv"><h2>Що Valve покладе <br>в Armory <span class="new">у&nbsp;2027 році?</span></h2><p>Valve вже назвала три нові теми, а минулого разу в Armory потрапили всі названі. Решта поки загадка</p></div>
   <div class="arg">
     <div class="arc w1 n-gun rv" style="--i:0"><h3>Скіни Fairy Tales</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-gun-1.webp" alt=""><img data-src="img/arq-gun-2.webp" alt=""><img data-src="img/arq-gun-3.webp" alt=""><img data-src="img/arq-gun-4.webp" alt=""></div><div class="b"><span>Прийом робіт від авторів до 31 грудня</span></div></div>
-    <div class="arc w2 n-map rv" style="--i:1"><h3>Колекція для мапи?</h3><div class="it" aria-hidden="true"><i class="qq tx">Cache<br>Cobblestone</i></div><div class="b"><span>Нових колекцій у них немає. Cache вже в Premier, Cobblestone може повернутись</span></div></div>
+    <div class="arc w2 n-map rv" style="--i:1"><h3>Колекція для мапи?</h3><div class="mp"><img src="img/arq-cache.webp" alt="Cache"><img src="img/arq-cobble.webp" alt="Cobblestone"></div><div class="b"><span>Нових колекцій у них немає. Cache вже в Premier, Cobblestone може повернутись</span></div></div>
     <div class="arc w3 n-day rv" style="--i:2"><h3>Після 11 січня?</h3><div class="it" aria-hidden="true"><i class="qq tx">11.01</i></div><div class="b"><span>Кінець 5 сезону Premier. Минулого разу Armory оновили зі стартом сезону</span></div></div>
     <div class="arc t n-cry rv" style="--i:3"><h3>Наліпки Cryptids</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-cry-1.webp" alt=""><img data-src="img/arq-cry-2.webp" alt=""></div><div class="b"><span>Істоти з легенд, як-от снігова людина</span></div></div>
     <div class="arc t n-pop rv" style="--i:4"><h3>Наліпки Pop Art</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-pop-1.webp" alt=""><img data-src="img/arq-pop-2.webp" alt=""></div><div class="b"><span>У стилі коміксів і яскравих плакатів</span></div></div>
