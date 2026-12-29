@@ -260,7 +260,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-panel{background:#1b1c1e;border:1px solid var(--line);border-radius:22px;margin-top:18px;overflow:hidden}
 .ai-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 26px 0}
 .ai-title{display:flex;align-items:center;gap:10px;font-size:1.2rem;font-weight:600}
-.ai-title svg{width:20px;height:20px}.ai-title span{color:var(--mut);font-weight:400;font-size:.9rem}
+.ai-title svg{width:20px;height:20px}.ai-title{white-space:nowrap}.ai-title span{white-space:normal;text-wrap:balance;color:var(--mut);font-weight:400;font-size:.9rem}
 .ai-src{display:flex;align-items:center;gap:10px;color:#6f7477;font-size:.72rem;line-height:1.1}.ai-src>span{text-align:right}
 .ai-src b{display:inline-flex;align-items:center;gap:8px;font-size:1.35rem;font-weight:800;color:rgba(255,255,255,.28);letter-spacing:.06em;text-transform:uppercase}
 .ai-src b svg{width:28px;height:28px;fill:currentColor}
@@ -285,7 +285,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-tiles .k{color:#c3c7cc;font-size:.92rem}
 .ai-tiles .v{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
 .ai-tiles .v sup{font-size:.95rem;font-weight:600;margin-left:6px;vertical-align:.9em}
-@media(max-width:1200px){.ai-tiles .fr{display:none}}
 .ai-tiles .s{color:var(--mut);font-size:.8rem}
 .ai-tiles .ghost{position:absolute;right:10px;top:-10px;font-weight:800;font-size:4.4rem;color:rgba(255,255,255,.035);pointer-events:none;line-height:1.2}
 .mjt{position:absolute;bottom:48px;width:37.5%;z-index:3;background:rgba(27,28,30,.86);border:1px solid var(--line);border-radius:14px;padding:20px 28px 14px}
@@ -523,6 +522,12 @@ html .rec{display:none}
   <div class="ai-tiles rv" id="mkTiles"></div>
 </section>
 <script>
+// підказка графіка не виходить за його краї: зсувається вбік, а високу ставимо поруч із лінією
+function tipFit(t,x,y){const W=t.parentNode.clientWidth,w=t.offsetWidth,h=t.offsetHeight;
+  if(y-1.18*h<0){y=1.18*h;x+=(x>W/2?-1:1)*(w/2+14)}
+  t.style.left=Math.max(w/2,Math.min(W-w/2,x))+'px';t.style.top=y+'px'}
+</script>
+<script>
 // Ринок за рік: капіталізація з data/history/market-cap.json ($B по днях)
 window.mkReady=(async()=>{
   let D;try{D=await (await fetch('../data/history/market-cap.json',{cache:'no-cache'})).json()}catch(e){return}
@@ -570,7 +575,7 @@ window.mkReady=(async()=>{
   }
   plot.addEventListener('mousemove',e=>{if(!G)return;const r=svg.getBoundingClientRect(),{X,Y,L,PW,H}=G,i=Math.max(0,Math.min(L1,Math.round((e.clientX-r.left-L)/PW*L1)));
     $('mkHv').innerHTML=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${H-26}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/><circle cx="${X(i)}" cy="${Y(V[i])}" r="5" fill="#fff" stroke="#1b1c1e" stroke-width="2"/>`;
-    tip.innerHTML=`<b>${b(V[i])}</b><span>${dd(i)} 2026</span>`;tip.hidden=false;tip.style.left=X(i)+'px';tip.style.top=Y(V[i])+'px'});
+    tip.innerHTML=`<b>${b(V[i])}</b><span>${dd(i)} 2026</span>`;tip.hidden=false;tipFit(tip,X(i),Y(V[i]))});
   plot.addEventListener('mouseleave',()=>{tip.hidden=true;const h=$('mkHv');if(h)h.innerHTML=''});
   draw();addEventListener('resize',draw);
 })();
@@ -1138,8 +1143,8 @@ window.mkReady=(async()=>{
   <h2 class="rv">Усе, що будь-коли давав Armory, подешевшало на <span class="neg" id="aiYearH">31%</span> за рік</h2>
   <div class="ai-panel rv">
     <div class="ai-head">
-      <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span>· 720 предметів, старт 2 жовтня 2024 = 100</span></div>
-      <div class="ai-src"><span>Джерело <br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg>Steam</b></div>
+      <div class="ai-title"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="2" y="9" width="3" height="9" rx="1"/><rect x="8.5" y="3" width="3" height="15" rx="1"/><rect x="15" y="7" width="3" height="11" rx="1"/></svg>Індекс Armory <span id="aiSub">Як змінились ціни всіх 720 предметів з початку 2026 року</span></div>
+      <div class="ai-src"><span>Джерело <br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
     </div>
     <div class="ai-tools">
       <div class="ai-ranges" role="group" aria-label="Період"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all">Все</button></div>
@@ -2012,7 +2017,7 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="updates">
   <h2 class="rv">2026 рік в оновленнях CS2</h2>
-  <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
+  <div class="vc rv" id="updCards"><div class="c t-s" style="--i:0"><div class="dt">21<span>січ</span></div><div class="art"><img src="img/upd-ak.webp" alt="AK-47 | Aphrodite"></div><div class="tx"><span class="tg">Скіни</span><h4>Anubis і нові колекції</h4><p>Harlequin і Achroma у Weekly Drop, AK-47 | Aphrodite в Armory</p></div></div><div class="c t-s" style="--i:1"><div class="dt">11<span>бер</span></div><div class="art"><img src="img/upd-dh.webp" alt="Dead Hand Terminal"></div><div class="tx"><span class="tg">Скіни</span><h4>Dead Hand Terminal</h4><p>Новий термінал у дропі, 22 рукавиці</p></div></div><div class="c t-m" style="--i:2"><div class="dt nod"><span>бер</span></div><div class="art"><img class="xr" src="img/upd-fv.webp" alt=""></div><div class="tx"><span class="tg">Ринок</span><h4>X-Ray Scanner</h4><p>У Німеччині й Нідерландах кейси тільки через сканер</p></div></div><div class="c t-g" style="--i:3"><div class="dt">29<span>кві</span></div><div class="art"><div class="ty">de_<br>cache</div></div><div class="tx"><span class="tg">Гра</span><h4>de_Cache</h4><p>Повернувся в Casual і Competitive, з липня в Active Duty</p></div></div><div class="c t-m" style="--i:4"><div class="dt">12<span>тра</span></div><div class="art"><div class="ic"><svg viewBox="0 0 24 24" fill="#c7d5e0" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></div></div><div class="tx"><span class="tg">Ринок</span><h4>Новий Steam Market</h4><p>Рендери, флоат і наліпки видно одразу</p></div></div><div class="c t-j" style="--i:5"><div class="dt nod"><span>чер</span></div><div class="art"><img src="img/mj-coin-cologne.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Cologne Major</h4><p>Наліпки напряму, без капсул, ціна за попитом</p></div></div><div class="c t-s" style="--i:6"><div class="dt">9<span>лип</span></div><div class="art"><img src="img/upd-awp.webp" alt="AWP | Sovereign Flame"></div><div class="tx"><span class="tg">Скіни</span><h4>Сезон 5</h4><p>Arabesque і Spy Tech в Armory, нові наліпки</p></div></div><div class="c t-g" style="--i:7"><div class="dt">22<span>вер</span></div><div class="art"><div class="ty big">3v3</div></div><div class="tx"><span class="tg">Гра</span><h4>Rush Hour</h4><p>3v3, наліпки на C4, клан-теги, курчата з яйцями</p></div></div><div class="c t-j" style="--i:8"><div class="dt">18<span>лис</span></div><div class="art"><img src="img/mj-coin-singapore.webp" alt=""></div><div class="tx"><span class="tg">Мейджор</span><h4>Singapore Major</h4><p>Cobblestone і наліпки за фіксованими цінами</p></div></div><div class="c t-s" style="--i:9"><div class="dt">16<span>гру</span></div><div class="art"><img src="img/armory-pass-ticket.webp" alt=""></div><div class="tx"><span class="tg">Скіни</span><h4>Last Chance</h4><p>FURIA чемпіони, −75% на наліпки, ротація Armory</p></div></div></div>
 </section>
 
 <section class="sec" id="funny">
@@ -2158,12 +2163,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const best=CATS.slice(1).map(([k,n])=>{const v=D.v[k];return [n,pct(v[i26],v[v.length-1])]}).sort((a,b)=>b[1]-a[1]);
   $('aiYearH').textContent=Math.round(Math.abs(y26))+'%';
   const T=(g,k,v,sup,sub)=>`<div class="tile neg"><span class="ghost" aria-hidden="true">${g}</span><span class="k">${k}</span><span class="v">${v}<sup>${sup}</sup></span></div>`;
-  const dv=A[N-1]-A[i26],lo=best[best.length-1];
+  const lo=best[best.length-1];
   // відскок від дна року
   let lw=i26;for(let i=i26;i<N;i++)if(A[i]<A[lw])lw=i;
   const MG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
-  $('aiTiles').innerHTML=T('↗','Відскок від дна '+dt(lw).getUTCDate()+' '+MG[dt(lw).getUTCMonth()],'<span class="fr">'+A[lw].toFixed(1)+' → </span>'+A[N-1].toFixed(1),sg(pct(A[lw],A[N-1]))).replace('tile neg','tile pos')
-   +T('26','Зміна за 2026 рік',(dv<0?'−':'+')+Math.abs(dv).toFixed(1),sg(y26),'')
+  $('aiTiles').innerHTML=T('26','Зміна за 2026 рік',sg(y26),'')
+   +T('↗','Відскок від дна '+dt(lw).getUTCDate()+' '+MG[dt(lw).getUTCMonth()],sg(pct(A[lw],A[N-1])),'').replace('tile neg','tile pos')
    +T('↘','Найкраще тримались у 2026',best[0][0],sg(best[0][1]),'за 2026 рік')
    +T('↓','Найбільше впали у 2026',lo[0],sg(lo[1]),'за 2026 рік');
   let geo=null;
@@ -2171,33 +2176,43 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
     const svg=$('aiSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
     const a=range==='2026'?i26:0,b=N-1,L=48,T=10,B=8,PW=W-L-4,PH=H-T-B;
     const ks=CATS.filter(([k])=>on[k]);let mx=0,mn=1e9;
-    ks.forEach(([k])=>{const v=D.v[k];for(let i=a;i<=Math.min(b,v.length-1);i++){mx=Math.max(mx,v[i]);mn=Math.min(mn,v[i])}});
-    if(range==='all'){mn=0;mx=100}else{const pad=(mx-mn)*.12;mn=Math.max(0,Math.floor((mn-pad)/5)*5);mx=Math.ceil((mx+pad)/5)*5}
+    // показуємо не бали індексу, а % зміни від початку вибраного періоду
+    const pv={};CATS.forEach(([k])=>pv[k]=D.v[k].map(x=>(x/D.v[k][a]-1)*100));
+    $('aiSub').textContent='Як змінились ціни всіх '+D.items.all+' предметів '+(range==='2026'?'з початку 2026 року':'від запуску Armory 2 жовтня 2024');
+    ks.forEach(([k])=>{const v=pv[k];for(let i=a;i<=Math.min(b,v.length-1);i++){mx=Math.max(mx,v[i]);mn=Math.min(mn,v[i])}});
+    if(range==='all'){mn=-100;mx=0}else{mn=Math.floor((mn-(ks.length===1?9:3))/10)*10;mx=Math.ceil((mx+1)/10)*10}
     const X=i=>L+PW*(i-a)/(b-a),Y=v=>T+PH*(1-(v-mn)/(mx-mn));
-    let g='';const step=range==='all'?25:5;
-    for(let v=mn;v<=mx+.01;v+=step){g+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity=".06"/><text x="${L-10}" y="${Y(v)+4}" fill="#8a9099" font-size="12" text-anchor="end">${Math.round(v)}</text>`}
+    let g='';const step=range==='all'?25:10,fp=x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+'%';
+    for(let v=mn;v<=mx+.01;v+=step){g+=`<line x1="${L}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" stroke-opacity="${v===0?.22:.06}"/><text x="${L-10}" y="${Y(v)+4}" fill="#8a9099" font-size="12" text-anchor="end">${fp(Math.round(v))}</text>`}
     if(range==='all'){g+=`<rect x="${X(i26)}" y="${T}" width="${W-X(i26)}" height="${PH}" fill="#2fc9a0" opacity=".05"/><text x="${X(i26)+8}" y="${T+16}" fill="#2fc9a0" font-size="12">2026</text>`}
     let p='';
-    ks.slice().reverse().forEach(([k,n,c])=>{const v=D.v[k];const e=Math.min(b,v.length-1);let d='';for(let i=a;i<=e;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+','+Y(v[i]).toFixed(1);
-      if(k==='all'&&ks.length===1){p+=`<defs><linearGradient id="aiG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${X(e)},${T+PH}L${X(a)},${T+PH}Z" fill="url(#aiG)"/>`}
+    // лише «Усі предмети»: до дна червоним, після дна зеленим, як на графіку капіталізації
+    const solo=k=>k==='all'&&ks.length===1;
+    if(ks.length===1&&ks[0][0]==='all'){const P=(q,e)=>{let d='';for(let i=q;i<=e;i++)d+=(i===q?'M':'L')+X(i).toFixed(1)+','+Y(pv.all[i]).toFixed(1);return d};
+      const sg2=(q,e,c,id)=>`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".38"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${P(q,e)}L${X(e)},${T+PH}L${X(q)},${T+PH}Z" fill="url(#${id})"/><path d="${P(q,e)}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"/>`;
+      const up=lw>a&&lw<b;p+=sg2(a,up?lw:b,'#ff4d4d','aiG')+(up?sg2(lw,b,'#22d18b','aiGr'):'');
+      if(up){p+=`<circle cx="${X(lw)}" cy="${Y(pv.all[lw])}" r="${range==='2026'?6:4.5}" fill="#ff4d4d" stroke="#1b1c1e" stroke-width="3"/>`;
+        if(range==='2026'){const sm=W<560,x=X(lw)+(sm?4:0);p+=`<text x="${x}" y="${Y(pv.all[lw])+24}" text-anchor="${sm?'end':'middle'}" font-size="15" font-weight="700" fill="#fff">Дно<tspan x="${x}" dy="18" font-size="13" font-weight="500" fill="#a9b1b0">${sg(pv.all[lw])}</tspan></text>`}}
+      p+=`<circle cx="${X(b)}" cy="${Y(pv.all[b])}" r="6" fill="${up?'#22d18b':'#ff4d4d'}" stroke="#1b1c1e" stroke-width="3"/>`}
+    ks.slice().reverse().filter(([k])=>!solo(k)).forEach(([k,n,c])=>{const v=pv[k];const e=Math.min(b,v.length-1);let d='';for(let i=a;i<=e;i++)d+=(i===a?'M':'L')+X(i).toFixed(1)+','+Y(v[i]).toFixed(1);
       p+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${k==='all'?2.6:1.8}" stroke-linejoin="round"/><circle cx="${X(e)}" cy="${Y(v[e])}" r="4.5" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`});
     // 17.12.2026 (Київ): Valve позначила колекції Armory як «last chance», у січні їх замінять
     const ev=Math.round((Date.UTC(2026,11,17)-t0)/day);
     if(range==='2026'&&ks.length===1&&ks[0][0]==='all'&&ev<b){const x=X(ev),sm=W<560,fs=sm?12.5:15,tx=W-2,n=b-ev+1,up=pct(A[ev-1],A[b]);
       const ln=sm?['17 грудня: Valve оголосила','заміну всіх колекцій']:['17 грудня: Valve оголосила заміну всіх колекцій'];let y=T+16;
       p+=ln.map((t,j)=>`<text x="${tx}" y="${y+j*(fs+4)}" text-anchor="end" fill="#fff" font-size="${fs}" font-weight="700">${t}</text>`).join('');y+=(ln.length-1)*(fs+4)+(sm?18:22);
-      p+=`<text x="${tx}" y="${y}" text-anchor="end" fill="${up<0?'#ff5d5d':'#22d18b'}" font-size="${fs-1}" font-weight="600">${up<0?'−':'+'}${Math.abs(up).toFixed(0)}% за ${n} ${n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дні':'днів'}</text><line x1="${x}" x2="${x}" y1="${y+12}" y2="${T+PH}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 4"/><circle cx="${x}" cy="${Y(A[ev])}" r="5" fill="#fff" stroke="#1b1c1e" stroke-width="2"/>`}
-    svg.innerHTML=g+p+'<g id="aiHv"></g>';geo={a,b,X,Y,L,PW,ks};
+      p+=`<text x="${tx}" y="${y}" text-anchor="end" fill="${up<0?'#ff5d5d':'#22d18b'}" font-size="${fs-1}" font-weight="600">${up<0?'−':'+'}${Math.abs(up).toFixed(0)}% за ${n} ${n%10===1&&n%100!==11?'день':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'дні':'днів'}</text><line x1="${x}" x2="${x}" y1="${y+12}" y2="${Y(pv.all[ev])}" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 4"/><circle cx="${x}" cy="${Y(pv.all[ev])}" r="5" fill="#fff" stroke="#1b1c1e" stroke-width="2"/>`}
+    svg.innerHTML=g+p+'<g id="aiHv"></g>';geo={a,b,X,Y,L,PW,ks,pv};
     const xs=$('aiX');const n=range==='2026'?6:7;let s='';for(let j=0;j<n;j++){const i=Math.round(a+(b-a)*j/(n-1));s+=`<span>${fmt(i)}</span>`}xs.innerHTML=s;
   }
   const plot=$('aiPlot'),tip=$('aiTip');
-  plot.addEventListener('mousemove',e=>{if(!geo)return;const r=plot.getBoundingClientRect();const {a,b,X,Y,L,PW,ks}=geo;
+  plot.addEventListener('mousemove',e=>{if(!geo)return;const r=plot.getBoundingClientRect();const {a,b,X,Y,L,PW,ks,pv}=geo;
     let i=Math.round(a+(e.clientX-r.left-L)/PW*(b-a));i=Math.max(a,Math.min(b,i));
     let hv=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${r.height}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>`;let rows='';
-    ks.forEach(([k,n,c])=>{const v=D.v[k][i];if(v==null)return;hv+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`;rows+=`<div class="r"><span style="color:${c}">${n}</span><em>${v.toFixed(1)}</em></div>`});
+    ks.forEach(([k,n,c])=>{const v=pv[k][i];if(v==null)return;hv+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`;rows+=`<div class="r"><span style="color:${c}">${n}</span><em>${sg(v)}</em></div>`});
     $('aiHv').innerHTML=hv;const top=ks.length===1;
-    tip.innerHTML=top?`<b>${D.v[ks[0][0]][i].toFixed(1)}</b><span>${fmt(i,1)}</span>`:`<span>${fmt(i,1)}</span>${rows}`;
-    tip.hidden=false;tip.style.left=X(i)+'px';tip.style.top=Y(D.v[ks[0][0]][i]??D.v.all[i])+'px'});
+    tip.innerHTML=top?`<b>${sg(pv[ks[0][0]][i])}</b><span>${fmt(i,1)}</span>`:`<span>${fmt(i,1)}</span>${rows}`;
+    tip.hidden=false;tipFit(tip,X(i),Y(pv[ks[0][0]][i]))});
   plot.addEventListener('mouseleave',()=>{tip.hidden=true;const h=$('aiHv');if(h)h.innerHTML=''});
   draw();addEventListener('resize',draw);
 })();
@@ -2247,7 +2262,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   $('wdPlot').addEventListener('mousemove',e=>{if(!G)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left;const t=G.t0+(x-G.L)/G.PW*(G.t1-G.t0);
     let b=A[0];for(const p of A)if(Math.abs(Date.parse(p.d)-t)<Math.abs(Date.parse(b.d)-t))b=p;
     const cx=G.X(b.d),c=$('wdCur');c.setAttribute('x1',cx);c.setAttribute('x2',cx);c.setAttribute('visibility','visible');
-    tip.hidden=false;tip.style.left=cx+'px';tip.style.top=G.Yv(b.ev)+'px';tip.innerHTML=`<b>${m(b.ev)}</b><span>${ddy(b.d)}</span>`});
+    tip.hidden=false;tip.innerHTML=`<b>${m(b.ev)}</b><span>${ddy(b.d)}</span>`;tipFit(tip,cx,G.Yv(b.ev))});
   $('wdPlot').addEventListener('mouseleave',()=>{tip.hidden=true;const c=$('wdCur');if(c)c.setAttribute('visibility','hidden')});
 })();
 </script>
