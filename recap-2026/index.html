@@ -87,8 +87,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 <style>
 /* Armory Pass: вітрина Armory, як у грі */
 #armory{max-width:1340px}
-.arh{display:flex;align-items:center;justify-content:space-between;gap:40px}.arh h2{font-size:clamp(26px,2.5vw,44px);max-width:none}.arh p{margin:10px 0 0;color:#a9b1b0;font-size:.95rem}.arh p a{color:inherit}
-.arh img{width:clamp(130px,13vw,230px);height:auto;transform:rotate(-4deg);filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.arh h2{font-size:clamp(26px,2.5vw,44px);max-width:none}.arh h2 .new{color:var(--teal)}.arh p{margin:10px 0 0;color:#a9b1b0;font-size:.95rem}.arh p a{color:inherit}
 .arg{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.4svh,14px);margin-top:clamp(14px,2.6svh,26px)}
 .arc{grid-column:span 3;position:relative;overflow:hidden;height:clamp(118px,18.6svh,210px);border-radius:8px;background:linear-gradient(200deg,#3f7a70 0%,#2b5a57 45%,#203f45 100%);transition-delay:calc(var(--i)*50ms)}
 .arc:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.09) 1.3px,transparent 1.6px) 0 0/9px 9px;-webkit-mask:linear-gradient(215deg,#000,transparent 55%);mask:linear-gradient(215deg,#000,transparent 55%)}
@@ -488,7 +487,7 @@ html .rec{display:none}
 .mjc{height:37vw;top:52%}.mjc.l{left:19%}.mjc.r{left:81%}
 .mjt{padding:18px 18px 14px}.mjt h3.org{font-size:min(18px,4.5vw);letter-spacing:0;gap:10px;white-space:nowrap}.mjt .mjd{position:static;display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.mjd b{font-size:24px}.mjd span{font-size:15px;order:0}.mjt li{padding-top:10px;padding-bottom:10px}.mjt li::before{top:calc(10px + .74em - .2em)}
 /* armory pass: дві картки в ряд, колекції на всю ширину */
-.arh img{display:none}.arh h2{font-size:clamp(26px,7.4vw,34px)}
+.arh br{display:none}.arh h2{font-size:clamp(26px,7.4vw,34px)}
 .arg{gap:8px}.arc{grid-column:span 6;height:150px}.arc.g{grid-column:span 12;height:178px}.arc.fever{grid-column:span 6}
 .arc h3{padding:9px 10px;font-size:13.5px;gap:7px}.arc .ic{width:31px;height:28px;margin:0}.arc .it img{width:94%;height:58%;bottom:25%;right:2%}.arc.g .it img{height:64%;bottom:16%}.arc.fever .it img{width:70%}
 .arc .b{left:10px;right:10px;bottom:8px}.arc .b b{font-size:19px}.arc .b span{font-size:12.5px}
@@ -1158,7 +1157,7 @@ window.mkReady=(async()=>{
 
 <section class="sec" id="armory">
   <!-- Окупність: csroi.com/armory, 29.12.2026 (Star ROI − 100). Перед релізом оновити -->
-  <div class="arh rv"><div><h2>Останні дні цього Armory Pass: у січні всі нагороди зміняться</h2><p>Відсоток показує, скільки в середньому приносить кожна нагорода. Дані <a href="https://csroi.com/armory" target="_blank" rel="noopener">csroi.com</a> за 29 грудня</p></div><img src="img/armory-pass-ticket.webp" alt=""></div>
+  <div class="arh rv"><h2><span class="neg">Останні дні</span> цього Armory Pass: <br>у січні <span class="new">всі нагороди зміняться</span></h2><p>Відсоток показує, скільки в середньому приносить кожна нагорода. Дані <a href="https://csroi.com/armory" target="_blank" rel="noopener">csroi.com</a> за 29 грудня</p></div>
   <div class="arg">
     <div class="arc boom rv" style="--i:0"><h3><img class="ic" src="img/ari-boom.webp" alt="">Dr Boom Charms</h3><div class="it" aria-hidden="true"><img class=on src="img/ar-boom-1.webp" alt=""><img data-src="img/ar-boom-2.webp" alt=""><img data-src="img/ar-boom-3.webp" alt=""></div><div class="b"><b class="neg">−29.0%</b><span>3 <svg class="st" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 4.6l1.9 5.1 5.4.2-4.3 3.4 1.5 5.2L12 15.5l-4.5 3 1.5-5.2-4.3-3.4 5.4-.2z"/></svg> $1.20 → <em>$0.85</em></span></div></div>
     <div class="arc comm rv" style="--i:1"><h3><img class="ic" src="img/ari-comm.webp" alt="">Missing Link Community Charms</h3><div class="it" aria-hidden="true"><img class=on src="img/ar-comm-1.webp" alt=""><img data-src="img/ar-comm-2.webp" alt=""><img data-src="img/ar-comm-3.webp" alt=""></div><div class="b"><b class="neg">−17.5%</b><span>3 <svg class="st" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 4.6l1.9 5.1 5.4.2-4.3 3.4 1.5 5.2L12 15.5l-4.5 3 1.5-5.2-4.3-3.4 5.4-.2z"/></svg> $1.20 → <em>$0.99</em></span></div></div>
