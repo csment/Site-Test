@@ -102,10 +102,12 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .arc .b span{display:flex;align-items:center;gap:5px;color:#d3dcda;font-size:clamp(12.5px,.85vw,15px);font-weight:500;white-space:nowrap}.arc .b em{font-style:normal;font-weight:700;color:#fff}.arc .st{width:15px;height:15px;color:#4fd08f;margin-right:5px}
 /* Що покладуть в Armory у 2027: та сама вітрина, але предмети невідомі */
 #armnew .arc{grid-column:span 4;height:clamp(150px,25svh,280px);background:radial-gradient(75% 70% at 50% 50%,#4d8b81 0%,#2f625d 55%,#1f4246 100%)}#armnew .arc:after{height:38%;background:linear-gradient(transparent,rgba(9,20,23,.6))}
-#armnew .arc.g{grid-column:span 7;height:clamp(190px,36svh,400px)}#armnew .arc.g2{grid-column:span 5;height:clamp(190px,36svh,400px)}
+#armnew .arc.w1,#armnew .arc.w2,#armnew .arc.w3{grid-column:span 5;height:clamp(200px,36svh,400px)}#armnew .arc.w2{grid-column:span 4}#armnew .arc.w3{grid-column:span 3}
 #armnew h3{padding:14px 18px;font-size:clamp(17px,1.35vw,24px)}#armnew .b{left:18px;right:18px;bottom:13px}#armnew .b span{white-space:normal}
 #armnew .it img{left:6%;right:6%;width:88%;height:62%;bottom:18%;object-position:center}
 .arc .qq{position:absolute;left:0;right:0;bottom:19%;text-align:center;font:800 clamp(80px,14.5svh,170px)/1 "Unbounded",sans-serif;font-style:normal;color:#10272b;text-shadow:0 -1px 0 rgba(140,214,200,.35)}
+#armnew .qq.tx{bottom:auto;top:47%;transform:translateY(-50%);font-size:11.2cqw;line-height:1.15}#armnew .it{container-type:inline-size}#armnew .n-day .qq{font-size:21cqw}
+#armnew .b span{line-height:1.35}
 .mcw{display:flex;justify-content:center}
 .mc{display:block;aspect-ratio:1920/1322;width:auto;max-width:100%;height:auto;max-height:calc(100svh - var(--hd));border-radius:22px;overflow:hidden}
 .mcw [class^="a-"]{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transform-box:fill-box}
@@ -493,7 +495,7 @@ html .rec{display:none}
 .mjc{height:37vw;top:52%}.mjc.l{left:19%}.mjc.r{left:81%}
 .mjt{padding:18px 18px 14px}.mjt h3.org{font-size:min(18px,4.5vw);letter-spacing:0;gap:10px;white-space:nowrap}.mjt .mjd{position:static;display:flex;align-items:baseline;gap:8px;margin:0 0 6px}.mjd b{font-size:24px}.mjd span{font-size:15px;order:0}.mjt li{padding-top:10px;padding-bottom:10px}.mjt li::before{top:calc(10px + .74em - .2em)}
 /* armory pass: дві картки в ряд, колекції на всю ширину */
-#armnew .arc,#armnew .arc.g,#armnew .arc.g2{grid-column:span 12;height:172px}#armnew h3{padding:11px 13px;font-size:17px}#armnew .b{left:13px;right:13px;bottom:10px}#armnew .it img{height:58%;bottom:22%}#armnew .qq{font-size:84px;bottom:22%}
+#armnew .arc,#armnew .arc.w1,#armnew .arc.w2,#armnew .arc.w3{grid-column:span 12;height:178px}#armnew .qq.tx{font-size:32px;top:46%}#armnew .n-day .qq{font-size:50px}#armnew h3{padding:11px 13px;font-size:17px}#armnew .b{left:13px;right:13px;bottom:10px}#armnew .it img{height:58%;bottom:22%}#armnew .qq{font-size:84px;bottom:22%}
 .arh br{display:none}.arh h2{font-size:clamp(26px,7.4vw,34px)}
 .arg{gap:8px}.arc{grid-column:span 6;height:150px}.arc.g{grid-column:span 12;height:178px}.arc.fever{grid-column:span 6}
 .arc h3{padding:9px 10px;font-size:13.5px;gap:7px}.arc .ic{width:31px;height:28px;margin:0}.arc .it img{width:94%;height:58%;bottom:25%;right:2%}.arc.g .it img{height:64%;bottom:16%}.arc.fever .it img{width:70%}
@@ -1180,14 +1182,15 @@ window.mkReady=(async()=>{
   </div>
 </section>
 <section class="sec" id="armnew">
-  <!-- Відомо станом на 29.12.2026: Valve лише сказала, що в січні колекції Armory замінять. Коли вийде оновлення, слайд переписати -->
-  <div class="arh rv"><h2>Що Valve покладе <br>в Armory <span class="new">у&nbsp;2027 році?</span></h2><p>Відомо лише одне: у січні все нинішнє замінять. Що саме додадуть, Valve не каже</p></div>
+  <!-- Станом на 29.12.2026. Без знака питання: теми, які назвала Valve (Call II Arms-ory, 16.07.2026; прийом робіт до 31.12, пост 17.11). Зі знаком: здогади. Перший заклик: Arabesque, Spy Tech, Auto Racing, Fruits and Veggies, усі додані 8.07.2026. Коли вийде оновлення, слайд переписати -->
+  <div class="arh rv"><h2>Що Valve покладе <br>в Armory <span class="new">у&nbsp;2027 році?</span></h2><p>Valve вже назвала три нові теми, а минулого разу в Armory потрапили всі названі. Решта поки загадка</p></div>
   <div class="arg">
-    <div class="arc g n-gun rv" style="--i:0"><h3>Які скіни прийдуть на заміну?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-gun-1.webp" alt=""><img data-src="img/arq-gun-2.webp" alt=""><img data-src="img/arq-gun-3.webp" alt=""><img data-src="img/arq-gun-4.webp" alt=""></div><div class="b"><span>Зараз у вітрині три колекції: Spy Tech, Arabesque і Overpass 2024</span></div></div>
-    <div class="arc g2 n-case rv" style="--i:1"><h3>Кейс чи термінал?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-case-1.webp" alt=""><img data-src="img/arq-case-2.webp" alt=""></div><div class="b"><span>Останній новий кейс, Fever, вийшов ще навесні 2025</span></div></div>
-    <div class="arc t n-charm rv" style="--i:2"><h3>Які брелоки?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-charm-1.webp" alt=""><img data-src="img/arq-charm-2.webp" alt=""></div><div class="b"><span>Зараз їх чотири набори</span></div></div>
-    <div class="arc t n-stick rv" style="--i:3"><h3>Які наліпки?</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-stick-1.webp" alt=""><img data-src="img/arq-stick-2.webp" alt=""></div><div class="b"><span>Зараз їх три набори</span></div></div>
-    <div class="arc t n-q rv" style="--i:4"><h3>Чи щось зовсім нове?</h3><div class="it" aria-hidden="true"><i class="qq">?</i></div><div class="b"><span>Брелоки теж прийшли саме з Armory</span></div></div>
+    <div class="arc w1 n-gun rv" style="--i:0"><h3>Скіни Fairy Tales</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-gun-1.webp" alt=""><img data-src="img/arq-gun-2.webp" alt=""><img data-src="img/arq-gun-3.webp" alt=""><img data-src="img/arq-gun-4.webp" alt=""></div><div class="b"><span>Прийом робіт від авторів до 31 грудня</span></div></div>
+    <div class="arc w2 n-map rv" style="--i:1"><h3>Колекція для мапи?</h3><div class="it" aria-hidden="true"><i class="qq tx">Cache<br>Cobblestone</i></div><div class="b"><span>Нових колекцій у них немає. Cache вже в Premier, Cobblestone може повернутись</span></div></div>
+    <div class="arc w3 n-day rv" style="--i:2"><h3>Після 11 січня?</h3><div class="it" aria-hidden="true"><i class="qq tx">11.01</i></div><div class="b"><span>Кінець 5 сезону Premier. Минулого разу Armory оновили зі стартом сезону</span></div></div>
+    <div class="arc t n-cry rv" style="--i:3"><h3>Наліпки Cryptids</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-cry-1.webp" alt=""><img data-src="img/arq-cry-2.webp" alt=""></div><div class="b"><span>Істоти з легенд, як-от снігова людина</span></div></div>
+    <div class="arc t n-pop rv" style="--i:4"><h3>Наліпки Pop Art</h3><div class="it" aria-hidden="true"><img class=on src="img/arq-pop-1.webp" alt=""><img data-src="img/arq-pop-2.webp" alt=""></div><div class="b"><span>У стилі коміксів і яскравих плакатів</span></div></div>
+    <div class="arc t n-q rv" style="--i:5"><h3>Щось іще?</h3><div class="it" aria-hidden="true"><i class="qq">?</i></div><div class="b"><span>Кейс, термінал чи нові брелоки</span></div></div>
   </div>
 </section>
 <script>
