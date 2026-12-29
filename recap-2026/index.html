@@ -301,7 +301,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .letter .big{font-size:clamp(34px,5vw,56px);color:var(--red)}
 </style>
 <style>
-.case{display:grid;grid-template-columns:auto minmax(0,560px);justify-content:center;gap:clamp(24px,4vw,80px);align-items:center}
+.case{display:grid;grid-template-columns:auto minmax(0,780px);justify-content:center;gap:clamp(24px,4vw,80px);align-items:center}
 .cmw{display:flex;justify-content:center}
 .cm{display:block;aspect-ratio:1080/1280;height:min(calc(100svh - var(--hd)),calc((100vw - 10vw) * 1280 / 1080));width:auto;max-width:100%;border-radius:18px;overflow:hidden}
 .cs{display:grid;gap:14px}
@@ -309,15 +309,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cs h2 .dn{color:#e3907d}
 .why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
 .why b{color:#7ff0d4;font-weight:500}
-.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}.ai-tiles.cg .k{font-size:1rem}.ai-tiles.cg .v{font-size:2.35rem}.ai-tiles.cg .s{font-size:.9rem}.ai-tiles .dnv .v{color:#e3907d}
-.cs{gap:12px}.cg-src{justify-content:flex-end}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
-.rpx{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:10px}
-.rpx .rh{font-size:1rem;color:#c3c7cc}.rpx .rh b{color:#fff;font-weight:600}
-.rb{display:grid;grid-template-columns:70px 1fr 76px;align-items:center;gap:12px;font-size:15px;color:var(--mut)}
-.rb i{display:block;height:10px;border-radius:5px;background:#e3907d;transition:width 1s ease .3s}
-.rb.rt i{background:#3f4a4f}
-.rb b{color:var(--ink);text-align:right;font-weight:700}
-.rpx .rn{font-size:14px;color:var(--mut)}.rpx .rn b{color:var(--ink);font-weight:500}
+.ai-tiles.cg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
+.kph{display:none}
+@media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg .k{min-height:2.7em;line-height:1.35;display:flex;align-items:flex-end}}
+@media(min-width:901px) and (max-width:1699px){.ai-tiles.cg{grid-template-columns:1fr 1fr}.ai-tiles.cg .k{min-height:0}section#cases .kvid{height:92%;right:-7%;bottom:0}section#cases .kimg{height:88%;right:-5%}}
+.cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .cmw:not(.on) .a-hdr{opacity:0;transform:translateY(-40px)}
@@ -335,8 +331,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cmw .k8{transition-delay:2.35s}.cmw .k9a{transition-delay:2.55s}.cmw .k9b{transition-delay:2.65s}.cmw .k9c{transition-delay:2.75s}
 #cases{position:relative;overflow:hidden}
 #cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-#cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.22;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
-#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.22);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
+#cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.92;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.92);z-index:0;pointer-events:none;filter:saturate(1.3);visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
 #cases .kvid.show{visibility:visible}
 #cases.kv .kimg{display:none}
 #cases .case{position:relative;z-index:1}
@@ -463,7 +459,7 @@ html .rec{display:none}
 .ai-tiles .tile{padding:13px 14px}.ai-tiles .k{font-size:.82rem;line-height:1.3}
 .ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.78rem;margin-left:4px;vertical-align:.7em}
 .ai-tiles .ghost{font-size:3.2rem;top:-6px}
-.ai-tiles.cg{gap:10px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
+#cases .kimg{display:none}.kph{display:block;width:88%;height:auto;margin:-6px -4px 0 auto;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent);filter:saturate(1.3)}.cs .ai-tiles.cg{margin-top:-46px;position:relative}.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:10px}.ai-tiles.cg .tile{padding:13px 14px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
 /* предмети навколо: на телефоні лишається один у кутку */
 .aitk img{display:none}
 .aitk .t1,#wdrop .wdtk .m5{display:block;left:auto;right:-3vw;top:14px;width:31vw}
@@ -1088,18 +1084,13 @@ window.mkReady=(async()=>{
     </div>
     <div class="cs">
       <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
-      <p class="why rv">Його відкривають заради мрії: смарагдового метелика, тобто <b>Butterfly Knife | Gamma Doppler Emerald</b>. Навіть якщо ніж не випав, червоні скіни, що випали, можна скрафтити в ніж. А сам кейс майже нічого не коштує.</p>
+      <p class="why rv">Його відкривають заради мрії: <b>Butterfly Knife | Gamma Doppler Emerald</b>.</p>
+      <img class="kph rv" src="img/dn-butterfly.webp" alt="" width="774" height="927" loading="lazy">
       <div class="ai-tiles cg rv">
         <div class="tile mf dnv"><span class="k">Valve заробила на ключах</span><span class="v">≈$124M</span><span class="s">49.9M відкриттів, ключ $2.49</span></div>
         <div class="tile mf"><span class="k">Щохвилини відкривали</span><span class="v">104 кейси</span><span class="s">цілодобово, з січня по листопад</span></div>
         <div class="tile mf"><span class="k">Мало випасти ножів</span><span class="v">≈130K</span><span class="s">шанс 0.26%</span></div>
         <div class="tile mf"><span class="k">Частка серед усіх кейсів</span><span class="v">15%</span><span class="s">49.9M із 336M відкриттів</span></div>
-      </div>
-      <div class="rpx rv">
-        <div class="rh">Ті самі ножі є в <b>Operation Riptide</b>, але відкривати його дорожче:</div>
-        <div class="rb"><span>D&amp;N</span><i style="width:28%" id="cmpDnBar"></i><b id="cmpDn">$3.32</b></div>
-        <div class="rb rt"><span>Riptide</span><i style="width:100%" id="cmpRtBar"></i><b id="cmpRt">$11.71</b></div>
-        <div class="rn">Кейс плюс ключ за $2.49. Riptide це кейс операції, його вже не дропають, тому він коштує <b id="cmpRtCase">$9.22</b>. Відкрити D&amp;N <b id="cmpX">у 3.5 раза</b> дешевше.</div>
       </div>
       <div class="ai-src cg-src rv"><span>Джерело даних про відкриття</span><a href="https://csgocasetracker.com/" target="_blank" rel="noopener">CS2 Case Tracker</a></div>
     </div>
@@ -2118,9 +2109,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const dn=d.items['Dreams & Nightmares Case'],rt=d.items['Operation Riptide Case'];
   if(dn&&dn.price){set('$16.45',money(dn.price));set('+8.9%',...pct(dn.d30));set('+34.6%',...pct(dn.d365))}
   if(rt&&rt.price)set('N/A',money(rt.price));
-  if(dn&&dn.price&&rt&&rt.price){const K=2.49,a=dn.price+K,b=rt.price+K,q=id=>document.getElementById(id);
-    q('cmpDn').textContent=money(a);q('cmpRt').textContent=money(b);q('cmpRtCase').textContent=money(rt.price);
-    const x=(b/a).toFixed(1);q('cmpX').textContent=x.endsWith('.0')?'у '+(+x)+(+x<5?' рази':' разів'):'у '+x.replace('.',',')+' раза';q('cmpDnBar').style.width=(a/b*100).toFixed(0)+'%'}
 })();
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
