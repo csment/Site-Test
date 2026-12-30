@@ -414,19 +414,18 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .nx b{display:block;margin:6px 0 10px;font:700 clamp(17px,1.2vw,23px)/1.25 Unbounded,sans-serif;color:#fff}
 .nx p{margin:0;color:#b4bdbb;font-size:clamp(14.5px,.89vw,17px);line-height:1.4}
 .nxf{display:flex;align-items:center;gap:26px;margin-top:clamp(16px,3.2svh,28px)}.nxf p{margin:0;font-size:clamp(17px,1.15vw,22px);font-weight:600}
-.btn{display:inline-block;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}.btn.g{background:#22282b;color:#f1f3f4}
+.btn{display:inline-block;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
 /* Аутро: графік обкладинки, але з відскоком у 2027 (малює скрипт з market-cap.json) */
 #end{max-width:none;width:100%;padding:0;position:relative;display:block;overflow:hidden}
 #end svg{position:absolute;inset:0;width:100%;height:100%}#end path{fill:none;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 #end .r{stroke:#ff4d4d}#end .t{stroke:var(--teal)}#end .ar{fill:url(#ea);stroke:none}#end .q{stroke:var(--teal);stroke-width:3;stroke-dasharray:3 13;stroke-linecap:round;opacity:.55}
 #end .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff}
 #end .yy{position:absolute;right:6vw;top:14%;font:800 7.4vw/1 Unbounded,sans-serif;color:var(--teal);white-space:nowrap}#end .yy i{font-style:normal;color:#f3f5f4}
-#end .tx{position:absolute;left:7vw;right:7vw;bottom:8%}#end h2{margin:0;max-width:none;font-size:clamp(28px,2.6vw,64px);line-height:1.18}#end h2 span{color:var(--teal)}
-#end .tx p{margin:.8em 0 1.2em;font-size:clamp(16px,1.1vw,26px);color:#c3cbc9}#end .ct{display:flex;flex-wrap:wrap;gap:12px}
+#end .tx{position:absolute;left:7vw;right:7vw;bottom:14%}#end h2{margin:0;max-width:none;font-size:clamp(28px,2.6vw,64px);line-height:1.18}#end h2 span{color:var(--teal)}
 #end .cl{clip-path:inset(0 100% 0 0)}#end .cq{clip-path:inset(0 100% 0 0)}#end .dot,#end .yy,#end .tx>*{opacity:0}
 #end.go .cl{clip-path:inset(0 0 0 0);transition:clip-path 2.8s cubic-bezier(.45,.05,.45,1) .3s}#end.go .cq{clip-path:inset(0 0 0 0);transition:clip-path 1.6s ease-out 2.5s}
 #end.go .dot{opacity:1;transition:opacity .4s ease 2.2s}#end.go .yy{opacity:1;transition:opacity 1.2s ease 3.1s}
-#end.go .tx>*{opacity:1;transition:opacity .9s ease 1s}#end.go .tx h2 span{animation:enn 1s ease 2.4s both}#end.go .tx p{transition-delay:3.4s}#end.go .tx .ct{transition-delay:3.7s}@keyframes enn{from{opacity:0}}
+#end.go .tx>*{opacity:1;transition:opacity .9s ease 1s}#end.go .tx h2 span{animation:enn 1s ease 2.4s both}@keyframes enn{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#end *{transition:none!important;animation:none!important}}
 /* ---- телефони ---- */
 html{overflow-x:clip}
@@ -490,7 +489,7 @@ html .rec{display:none}
 .rp .st{flex:none;width:72vw;scroll-snap-align:center}
 /* 2027 і аутро */
 .nx{grid-template-columns:1fr}.nx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:14px 16px}.nx img{grid-row:1/4;height:84px;margin:0;align-self:center}.nx b{margin:3px 0 5px;font-size:16.5px}.nxf{flex-wrap:wrap;gap:14px}
-#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:6%}#end h2{font-size:5.8vw}#end path{stroke-width:3}#end .q{stroke-width:2.5;stroke-dasharray:2 10}
+#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end path{stroke-width:3}#end .q{stroke-width:2.5;stroke-dasharray:2 10}
 }
 </style>
 
@@ -1262,7 +1261,7 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 <section class="sec" id="end">
   <div id="endG" aria-hidden="true"></div>
   <b class="yy" aria-hidden="true">2027<i>?</i></b>
-  <div class="tx"><h2>Рік, який похитнув<br>навіть недоторканних,<br><span>але точно не зламав</span></h2><p>Далі буде цікавіше. До зустрічі у 2027!</p><div class="ct"><a class="btn" href="https://t.me/csmentgg">t.me/csmentgg</a><a class="btn g" href="https://csmentgg.com/">csmentgg.com</a></div></div>
+  <div class="tx"><h2>Рік, який похитнув<br>навіть недоторканних,<br><span>але точно не зламав</span></h2></div>
 </section>
 <script>
 fetch('../data/history/market-cap.json').then(r=>r.json()).then(({v:V})=>{
