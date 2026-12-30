@@ -373,11 +373,12 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .rp.on .st{opacity:1;transform:none}
 .rp .up{--c:#ff5a5a}
 .rp .lg{height:138px;display:grid;place-items:center}
-.rp .lg img{max-height:134px;max-width:180px;filter:grayscale(1) brightness(.85) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:filter .5s ease}
-.rp .st:hover .lg img{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.rp .lg img{max-height:134px;max-width:180px;filter:grayscale(0) brightness(1) drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+/* логотипи кольорові, потім по черзі згасають (.out ставить скрипт) */
+.rp .out .lg img{filter:grayscale(1) brightness(.72) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:filter 1.6s ease}
+.rp .st:hover .lg img{filter:grayscale(0) brightness(1) drop-shadow(0 8px 14px rgba(0,0,0,.6));transition-duration:.4s}
 .rp h3{margin:14px 0 4px;font:800 19px/1.15 Unbounded,sans-serif;color:#e9eeec;text-shadow:0 -1px 0 #000}
-.rp .yr{font:600 14px Inter,sans-serif;color:#aab4b2;letter-spacing:.08em}
-.rp .why{margin:6px 0 12px;min-height:2.7em;font-size:.86rem;line-height:1.35;color:var(--mut)}
+.rp .why{margin:4px 0 0;font-size:.86rem;line-height:1.35;color:var(--mut)}
 .rp svg{display:block;width:100%;height:96px;overflow:visible}
 .rp .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rp .ar{fill:var(--c);opacity:.13}
@@ -387,12 +388,17 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .rp .res div+div{border-left:1px solid rgba(255,255,255,.09)}
 .rp .res small{display:block;color:var(--mut);font-size:.74rem;margin-bottom:3px}
 .rp .res b{font:800 19px Unbounded,sans-serif;color:#fff}.rp .res div:first-child b{color:var(--c)}
+.rp .dt{margin-bottom:12px}.rp .dt b,.rp .res.dt div:first-child b{font:700 15.5px Inter,sans-serif;color:#e9eeec;white-space:nowrap}
+.rp .cap{margin:0 0 4px;font-size:.74rem;color:var(--mut)}
+.rp .pk{grid-template-columns:auto auto;justify-content:center;align-items:baseline;gap:8px;border-top:0;padding-top:0}.rp .pk span{font-size:.86rem;color:#aab4b2}.rp .pk b{color:var(--c)}
 .rp .mj{display:grid;justify-items:center;gap:7px;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0 12px;margin-bottom:12px;color:#aab4b2;font-size:.86rem}
 .rp .mj b{font:800 19px Unbounded,sans-serif;color:#fff;margin-right:4px}
-.rp .mj i{display:flex;gap:5px;height:12px}.rp .mj i u{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rp .mj i{display:flex;justify-content:center;gap:min(5px,1.8%);width:100%}.rp .mj i u{flex:0 1 12px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a636 55%,#8a6212);box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .rp .res b.w{color:#fff!important}.rp .res em{display:block;font-style:normal;font-size:.72rem;color:var(--mut);margin-top:3px;white-space:nowrap}
 .rp-n{color:var(--mut);margin:26px 0 0;position:relative;z-index:1}.rp-n b{color:#fff;font-weight:600}
-@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .why{margin-bottom:9px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
+@media (max-height:900px) and (min-width:901px){#rip{padding-top:20px;padding-bottom:20px}.rp{margin-top:16px}.rp .st{padding:22px 16px 14px}.rp .lg{height:104px}.rp .lg img{max-height:102px;max-width:156px}.rp h3{margin-top:10px}.rp .mj{padding:8px 0 9px;margin-bottom:9px;gap:5px}.rp svg{height:74px}.rp .res{margin-top:8px;padding-top:9px}.rp-n{margin-top:18px}}
+@media (max-height:720px) and (min-width:901px){#rip{padding-top:12px;padding-bottom:12px}#rip h2{font-size:38px}.rp{margin-top:10px}.rp .st{padding:14px 14px 10px}.rp .lg{height:84px}.rp .lg img{max-height:82px}.rp h3{margin-top:6px}.rp svg{height:52px}.rp .res{margin-top:6px;padding-top:7px}.rp .dt{margin-bottom:7px}.rp .mj{padding:6px 0 7px;margin-bottom:7px}.rp-n{margin-top:10px}}
+@media (max-width:1180px) and (min-width:901px){.rp{gap:10px}.rp .st{padding-left:11px;padding-right:11px}.rp .lg img{max-width:100%}.rp h3{font-size:15px;min-height:2.3em;display:grid;place-content:center}.rp .why{min-height:2.7em}.rp .dt{grid-template-columns:1fr;gap:4px}.rp .dt div{display:flex;justify-content:space-between;align-items:baseline}.rp .res.dt div+div{border-left:0}.rp .res.dt div b,.rp .res.dt div:first-child b{font-size:12.5px}.rp .dt small{white-space:nowrap;font-size:.7rem}.rp .cap{min-height:2.4em}.rp .res small{min-height:2.4em}.rp .dt small{min-height:0;margin:0}.rp .pk b{font-size:16px}.rp .res em{white-space:normal;min-height:2.4em}}
 @media (max-width:900px){.rp{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
@@ -1194,23 +1200,28 @@ document.querySelector('.sl').addEventListener('click',e=>{const b=e.target.clos
 <section class="sec" id="rip">
   <h2 class="rv">Організації, які пішли зі сцени</h2>
   <div id="ripBody"></div>
-  <p class="rp-n rv">Стікери <b>EG</b> і <b>ENCE</b> злетіли одразу після новини, але за 40 днів майже повернулись назад. <b>Complexity</b> і <b>Fluxo</b> ринок ледь помітив, а по <b>OG</b> новина ще свіжа.</p>
+  <p class="rp-n rv">Стікери <b>EG</b> і <b>ENCE</b> злетіли одразу після новини, але за півтора місяця майже повернулись назад. На <b>Complexity</b> ринок ледь відреагував.</p>
 </section>
 <script>
 fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
-  // за датою новини; OG: збанкрутувала компанія, що тримала склад CS, сама організація працює далі
-  const I=[['col','Complexity','2003 – 2026','Закриття організації','23 вер'],['eg','Evil Geniuses','1999 – 2026','Закриття назавжди','20 жов'],['ence','ENCE','2013 – 2026','Банкрутство','26 жов'],['fluxo','Fluxo','4 роки в CS','Склад CS2 на паузі','10 лис'],['og','OG','7 років у CS','Банкрутство підрозділу CS','18 гру']];
+  // за кількістю мейджорів, при рівності за роками в CS. Роки: перший і останній рік зі складом CS (HLTV; в EG і ENCE були перерви).
+  // Дата: коли про це оголосили. OG: збанкрутувала компанія, що тримала склад CS, сама організація працює далі; Fluxo офіційно на паузі
+  const I=[['col','Complexity','2004 – 2025','Закриття організації','23.09.2026'],['ence','ENCE','2013 – 2026','Банкрутство організації','26.10.2026'],['og','OG','2019 – 2026','Банкрутство підрозділу CS','18.12.2026'],['fluxo','Fluxo','2022 – 2026','Склад CS2 на паузі','10.11.2026'],['eg','Evil Geniuses','2001 – 2024','Закриття організації','20.10.2026']];
   const mw=n=>n%10===1&&n%100!==11?'мейджор':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'мейджори':'мейджорів';
   const pl=n=>n%10===1&&n%100!==11?'день':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'дні':'днів';
-  const x100=v=>'×'+(v/100).toFixed(1),pc=v=>{const n=Math.round(v-100);return (n<0?'−':'+')+Math.abs(n)+'%'};
+  const pc=v=>{const n=Math.round(v-100);return (n<0?'−':'+')+Math.abs(n)+'%'};
   const n=D.to-D.from,box=document.getElementById('ripBody');
   const path=(v,X,Y)=>v.map((y,i)=>(i?'L':'M')+X(i+D.from).toFixed(1)+' '+Y(y).toFixed(1)).join('');
   const X=d=>(d-D.from)/n*240,Y=v=>92-(v-60)/400*88;
   box.innerHTML='<div class="rp">'+I.map((t,i)=>{const q=D.teams[t[0]],l=path(q.v,X,Y);
-    return `<article class="st${q.peak>=200?' up':''}" style="--i:${i}"><div class="lg"><img src="img/rip-${t[0]}.webp" alt=""></div><h3>${t[1]}</h3><div class="yr">${t[2]}</div><p class="why">${t[3]}<br>${t[4]}</p><div class="mj"><span><b>${q.majors}</b>${mw(q.majors)}</span><i aria-hidden="true">${'<u></u>'.repeat(q.majors)}</i></div>`
-    +`<svg viewBox="0 0 240 96" preserveAspectRatio="none" role="img" aria-label="Ціна стікерів ${t[1]}: на піку ${x100(q.peak)}, через ${q.lastDay} ${pl(q.lastDay)} ${pc(q.last)}"><line class="bs" x1="0" x2="240" y1="${Y(100)}" y2="${Y(100)}"/><line class="nw" x1="${X(0)}" x2="${X(0)}" y1="0" y2="96"/><path class="ar" d="${l}L${X(q.lastDay)} ${Y(100)}L0 ${Y(100)}Z"/><path class="ln" d="${l}"/></svg>`
-    +`<div class="res"><div><small>Пік стікерів</small><b>${x100(q.peak)}</b></div><div><small>Через ${q.lastDay} ${pl(q.lastDay)}</small><b>${pc(q.last)}</b></div></div><div class="res"><div><small>Лотів у Steam</small><b class="w">${Math.round(q.offers/1000)}K</b><em>усі стікери</em></div><div><small>Найменше лотів</small><b>${q.rare[1]}</b><em>${q.rare[0].replace(/ 20(\d\d)$/,' ’$1')}</em></div></div></article>`}).join('')+'</div>';
+    return `<article class="st${q.peak>=200?' up':''}" style="--i:${i}"><div class="lg"><img src="img/rip-${t[0]}.webp" alt=""></div><h3>${t[1]}</h3><p class="why">${t[3]}</p><div class="res dt"><div><small>Грали в CS</small><b>${t[2]}</b></div><div><small>Оголосили</small><b>${t[4]}</b></div></div><div class="mj"><span><b>${q.majors}</b>${mw(q.majors)}</span><i aria-hidden="true">${'<u></u>'.repeat(q.majors)}</i></div>`
+    +`<p class="cap">Ціна стікерів до і після новини</p><svg viewBox="0 0 240 96" preserveAspectRatio="none" role="img" aria-label="Ціна стікерів ${t[1]}: ${pc(q.peak)} за ${q.peakDay} ${pl(q.peakDay)} після новини"><line class="bs" x1="0" x2="240" y1="${Y(100)}" y2="${Y(100)}"/><line class="nw" x1="${X(0)}" x2="${X(0)}" y1="0" y2="96"/><path class="ar" d="${l}L${X(q.lastDay)} ${Y(100)}L0 ${Y(100)}Z"/><path class="ln" d="${l}"/></svg>`
+    +`<div class="res pk"><b>${pc(q.peak)}</b><span>за ${q.peakDay} ${pl(q.peakDay)}</span></div><div class="res"><div><small>Лотів у Steam</small><b class="w">${Math.round(q.offers/1000)}K</b><em>усі стікери</em></div><div><small>Найменше лотів</small><b>${q.rare[1]}</b><em>${q.rare[0].replace(/ 20(\d\d)$/,' ’$1')}</em></div></div></article>`}).join('')+'</div>';
   const g=box.firstChild;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){g.classList.add('on');o.disconnect()}},{threshold:.2}).observe(g);
+  // згасання щоразу, як слайд зʼявляється; на телефоні кожна картка гасне, коли до неї догортали
+  const T=new Map(),ph=matchMedia('(max-width:760px)').matches;
+  const io=new IntersectionObserver(E=>E.forEach(({target:c,isIntersecting:v})=>{clearTimeout(T.get(c));if(v)T.set(c,setTimeout(()=>c.classList.add('out'),ph?1300:2000+1100*[...g.children].indexOf(c)));else c.classList.remove('out')}),{threshold:ph?.6:.25});
+  [...g.children].forEach(c=>io.observe(c));
 }).catch(()=>{});
 </script>
 
