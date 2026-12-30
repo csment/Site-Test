@@ -405,15 +405,41 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
 <style>
-/* Що вирішить 2027: чотири питання */
-#next{max-width:1560px}#next h2{font-size:clamp(28px,2.8vw,54px);margin:0;max-width:none}#next h2 span{color:var(--teal)}
-.nx{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,.85vw,16px);margin-top:clamp(16px,3.2svh,30px)}
-.nx>div{background:#17191a;border-radius:14px;padding:clamp(16px,2.6svh,24px) clamp(16px,1.25vw,24px) clamp(18px,3svh,28px)}
-.nx img{display:block;width:100%;height:clamp(110px,22svh,240px);object-fit:contain;margin-bottom:clamp(14px,2.5svh,24px)}
-.nx small{display:block;color:var(--teal);font-size:clamp(14px,.94vw,18px);font-weight:600}
-.nx b{display:block;margin:6px 0 10px;font:700 clamp(17px,1.2vw,23px)/1.25 Unbounded,sans-serif;color:#fff}
-.nx p{margin:0;color:#b4bdbb;font-size:clamp(14.5px,.89vw,17px);line-height:1.4}
-.nxf{display:flex;align-items:center;gap:26px;margin-top:clamp(16px,3.2svh,28px)}.nxf p{margin:0;font-size:clamp(17px,1.15vw,22px);font-weight:600}
+/* Онлайн гравців за рік */
+#online{max-width:max(1560px,74vw)}#online h2{font-size:clamp(28px,2.4vw,60px);margin:0;max-width:none}
+.on-src{color:#8a9099;font-size:.86rem;text-align:right}.on-src a{color:#c9cccd}
+@media (min-width:1100px){#online h2{white-space:nowrap}}
+.onp{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(6px,.8vw,16px);height:clamp(230px,calc(52vh - 118px),640px);margin:20px 26px 18px;position:relative}
+.onp .m{display:grid;grid-template-rows:1fr auto;min-width:0;text-align:center;position:relative}
+.onp .pl{position:relative}.onp .pl i{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 3px 3px;background:#ff5d5d;height:0;transition:height .9s cubic-bezier(.2,.8,.3,1) calc(.3s + var(--i)*.09s)}
+.onp .up .pl i{background:#22d18b}.onp .fl .pl i{background:#8a9099}.onp .pl u{position:absolute;left:-3px;right:-3px;border-top:2px dashed rgba(255,255,255,.42)}
+.onp .pl b{position:absolute;left:0;right:0;bottom:10px;font-size:clamp(14px,1.05vw,24px);font-weight:700;color:#14100f;z-index:1;opacity:0;transition:opacity .5s ease calc(.9s + var(--i)*.09s)}
+.ai-panel.on .onp .pl i{height:var(--h)}.ai-panel.on .onp .pl b{opacity:1}
+.onp .m>span{padding-top:9px;color:#a9b1b0;font-size:clamp(13px,.9vw,16px);white-space:nowrap}
+.onl{display:flex;gap:26px;padding:14px 26px 0;color:#a9b1b0;font-size:.92rem;flex-wrap:wrap}.onl span{display:flex;align-items:center;gap:9px}.onl i{width:14px;height:14px;border-radius:4px;background:#ff5d5d}.onl u{width:22px;border-top:2px dashed rgba(255,255,255,.5)}
+.onw{margin:16px 0 0;color:#b4bdbb;font-size:clamp(15px,1vw,18px);line-height:1.45;max-width:none}.onw b{color:#fff}
+@media (max-height:720px) and (min-width:901px){#online{padding-top:14px;padding-bottom:14px}.onp{height:210px;margin-top:28px}#online .tile{padding:10px 18px}#online .ai-tiles .v{font-size:1.6rem}.onw{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){.onp .pl i,.onp .pl b{transition:none}}
+/* Що вирішить 2027: шість питань, у кожному свій маленький графік */
+#next{max-width:max(1720px,82vw)}.nxh{display:flex;justify-content:space-between;align-items:center;gap:30px}#next h2{font-size:clamp(28px,2.8vw,54px);margin:0;max-width:none}#next h2 span{color:var(--teal)}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,.85vw,16px);margin-top:clamp(12px,2.6svh,28px)}
+.nx>div{background:#17191a;border-radius:14px;padding:clamp(12px,2.1svh,24px) clamp(15px,1.25vw,26px) clamp(13px,2.2svh,26px);display:flex;flex-direction:column}
+.nx small{color:var(--teal);font-size:clamp(13.5px,.88vw,17px);font-weight:600}
+.nx h3{margin:3px 0 0;font:700 clamp(16.5px,1.18vw,26px)/1.25 Unbounded,sans-serif;color:#fff}
+.nx p{margin:0;color:#b4bdbb;font-size:clamp(14px,.87vw,22px);line-height:1.42}.nx p b{color:#fff;font-weight:600}
+.nx .g{height:clamp(78px,14.5svh,190px);margin:clamp(8px,1.6svh,18px) 0 clamp(9px,1.7svh,18px)}
+.nx .cl{display:flex;align-items:stretch;gap:clamp(3px,.35vw,7px)}.nx .cl div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.nx .cl b{font-size:clamp(13px,.86vw,17px);color:#dfe4e3;line-height:1.3}.nx .cl i{height:calc(var(--h)*(100% - 44px));min-height:3px;border-radius:5px 5px 2px 2px;background:#565d60;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.8,.3,1) .35s}
+.nx .cl span{font-size:clamp(12px,.76vw,15px);color:#8f9896;padding-top:4px;white-space:nowrap;line-height:1.25}.nx .cl .k i{background:#ff5d5d}.nx .cl .k b{color:#ff7373}.nx .on .cl i,.nx .on .rw i{transform:none}
+.nx .rw{display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1svh,11px)}.nx .rw em{font-style:normal;color:#8f9896;font-size:clamp(12.5px,.8vw,16px)}
+.nx .rw div{display:grid;grid-template-columns:clamp(84px,6.4vw,124px) minmax(0,1fr);align-items:center;gap:10px;font-size:clamp(13px,.84vw,16.5px);color:#c3c9c7}.nx .rw div>span:last-child{display:flex;align-items:center;gap:10px}
+.nx .rw i{display:block;width:calc(var(--h)*(100% - 74px));min-width:4px;height:clamp(15px,2.7svh,32px);border-radius:3px 6px 6px 3px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.3,1) .35s}.nx .rw .n i{background:#ff5d5d}.nx .rw b{color:#fff;font-size:clamp(16px,1.15vw,24px);font-weight:700}
+.nx .sk div{grid-template-columns:1fr;gap:3px}.nx .sk i{height:clamp(12px,2svh,24px)}
+.nxs{margin:clamp(8px,1.4svh,16px) 0 0;color:#7f8886;font-size:clamp(12px,.74vw,14px);max-width:none}.nxs a{color:#a9b1b0}
+.nxf{display:flex;align-items:center;gap:22px}.nxf p{margin:0;font-size:clamp(15px,1.05vw,21px);font-weight:600}#next .btn{padding:11px 22px;font-size:clamp(15px,.95vw,18px);white-space:nowrap}
+@media (max-height:720px) and (min-width:901px){#next{padding-top:8px;padding-bottom:6px}#next h2{font-size:30px}#next .btn{padding:7px 18px}.nx{margin-top:8px;gap:9px}.nx>div{padding:9px 15px 10px}.nx .g{height:88px;margin:7px 0 9px}.nx .sk{gap:3px}.nx .sk div{gap:0}.nx p{line-height:1.34}.nxs{margin-top:6px}}
+@media (max-width:1100px) and (min-width:761px){.nx{grid-template-columns:1fr 1fr}.nxf p{display:none}}
+@media (prefers-reduced-motion:reduce){.nx .cl i,.nx .rw i{transform:none;transition:none}}
 .btn{display:inline-block;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
 /* Аутро: графік обкладинки, але з відскоком у 2027 (малює скрипт з market-cap.json) */
 #end{max-width:none;width:100%;padding:0;position:relative;display:block;overflow:hidden}
@@ -488,7 +514,8 @@ html .rec{display:none}
 .rp::after{display:none}
 .rp .st{flex:none;width:72vw;scroll-snap-align:center}
 /* 2027 і аутро */
-.nx{grid-template-columns:1fr}.nx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:14px 16px}.nx img{grid-row:1/4;height:84px;margin:0;align-self:center}.nx b{margin:3px 0 5px;font-size:16.5px}.nxf{flex-wrap:wrap;gap:14px}
+.nx{grid-template-columns:1fr}.nx .g{height:112px}.nx>div{padding:16px}.nx p{font-size:15px}#next .nxh{display:contents}#next .nx{order:1}#next .nxs{order:2}#next .nxf{order:3;flex-wrap:wrap;gap:12px;margin-top:18px}
+.onp{height:auto;margin:16px;grid-template-columns:1fr;gap:7px}.onp .m{grid-template-rows:none;grid-template-columns:44px 1fr;align-items:center;text-align:left}.onp .m>span{grid-column:1;grid-row:1;padding:0}.onp .pl{height:22px;grid-column:2;grid-row:1}.onp .pl i{top:0;right:auto;width:0;height:auto;border-radius:3px 6px 6px 3px;transition-property:width}.ai-panel.on .onp .pl i{height:auto;width:calc(var(--w)*.84)}.onp .pl b{inset:0 auto 0 10px;font-size:13px;line-height:22px;color:#14100f}.onp .pl u{border-top:0;border-left:2px dashed rgba(255,255,255,.6);inset:-3px auto -3px calc(var(--lw)*.84)!important}.onl{padding:12px 16px 0;gap:8px 20px}.on-src{text-align:left}
 #end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end path{stroke-width:3}
 }
 </style>
@@ -1219,6 +1246,35 @@ document.getElementById('prDays').textContent=Math.floor((Date.now()-Date.UTC(20
 document.querySelector('.sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentNode.querySelectorAll('button').forEach(x=>{const o=x===b;x.classList.toggle('a',o);x.setAttribute('aria-expanded',o)})});
 </script>
 
+<section class="sec" id="online">
+  <!-- Steam Charts, середній онлайн за місяць; грудень = останні 30 днів на 29.12.2026, оновити перед релізом -->
+  <h2 class="rv">Онлайн CS2 падав <span class="neg">девʼять місяців поспіль</span></h2>
+  <div class="ai-panel rv">
+    <div class="ai-head"><div class="ai-title">Середній онлайн за місяць <span>· 2026 рік, грудень за останні 30 днів</span></div><div class="on-src">Дані Steam: <a href="https://steamcharts.com/app/730" target="_blank" rel="noopener">Steam Charts</a></div></div>
+    <div class="onl"><span><i style="background:#22d18b"></i>більше, ніж місяцем раніше</span><span><i></i>менше</span><span><u></u>той самий місяць 2025 року</span></div>
+    <div class="onp">
+      <div class="m up" style="--i:0;--h:97.3%;--w:97.3%;--lw:83.1%" title="Пік: 1,654,355"><div class="pl"><i></i><b>1.07M</b><u style="bottom:83.1%"></u></div><span>січ</span></div>
+      <div class="m up" style="--i:1;--h:98.5%;--w:98.5%;--lw:91.2%" title="Пік: 1,627,561"><div class="pl"><i></i><b>1.08M</b><u style="bottom:91.2%"></u></div><span>лют</span></div>
+      <div class="m" style="--i:2;--h:97.2%;--w:97.2%;--lw:94.5%" title="Пік: 1,717,624"><div class="pl"><i></i><b>1.07M</b><u style="bottom:94.5%"></u></div><span>бер</span></div>
+      <div class="m" style="--i:3;--h:88.6%;--w:88.6%;--lw:95.0%" title="Пік: 1,564,830"><div class="pl"><i></i><b>975K</b><u style="bottom:95.0%"></u></div><span>кві</span></div>
+      <div class="m" style="--i:4;--h:84.8%;--w:84.8%;--lw:94.4%" title="Пік: 1,489,217"><div class="pl"><i></i><b>933K</b><u style="bottom:94.4%"></u></div><span>тра</span></div>
+      <div class="m" style="--i:5;--h:83.3%;--w:83.3%;--lw:91.9%" title="Пік: 1,573,727"><div class="pl"><i></i><b>917K</b><u style="bottom:91.9%"></u></div><span>чер</span></div>
+      <div class="m" style="--i:6;--h:77.6%;--w:77.6%;--lw:83.7%" title="Пік: 1,420,896"><div class="pl"><i></i><b>853K</b><u style="bottom:83.7%"></u></div><span>лип</span></div>
+      <div class="m" style="--i:7;--h:75.1%;--w:75.1%;--lw:84.4%" title="Пік: 1,331,274"><div class="pl"><i></i><b>825K</b><u style="bottom:84.4%"></u></div><span>сер</span></div>
+      <div class="m" style="--i:8;--h:73.2%;--w:73.2%;--lw:84.2%" title="Пік: 1,450,705"><div class="pl"><i></i><b>806K</b><u style="bottom:84.2%"></u></div><span>вер</span></div>
+      <div class="m" style="--i:9;--h:72.4%;--w:72.4%;--lw:86.2%" title="Пік: 1,402,441"><div class="pl"><i></i><b>797K</b><u style="bottom:86.2%"></u></div><span>жов</span></div>
+      <div class="m" style="--i:10;--h:68.9%;--w:68.9%;--lw:89.2%" title="Пік: 1,300,237"><div class="pl"><i></i><b>759K</b><u style="bottom:89.2%"></u></div><span>лис</span></div>
+      <div class="m up" style="--i:11;--h:72.9%;--w:72.9%;--lw:90.1%" title="Пік: 1,365,652"><div class="pl"><i></i><b>801K</b><u style="bottom:90.1%"></u></div><span>гру</span></div>
+    </div>
+  </div>
+  <div class="ai-tiles rv">
+    <div class="tile mf neg"><span class="k">З лютого по листопад</span><span class="v">−30%</span><span class="s">з 1.08M до 759K гравців</span></div>
+    <div class="tile mf neg"><span class="k">Найслабший місяць</span><span class="v">759K</span><span class="s">листопад, найменше за три роки</span></div>
+    <div class="tile mf pos"><span class="k">Найвищий пік року</span><span class="v">1.72M</span><span class="s">березень, рекорд гри 1.86M</span></div>
+    <div class="tile mf pos"><span class="k">Боти, забанені за день</span><span class="v">960,000</span><span class="s">26 березня, у квітні онлайн −94K</span></div>
+  </div>
+</section>
+
 <section class="sec" id="rip">
   <h2 class="rv">Організації, які пішли зі сцени</h2>
   <div id="ripBody"></div>
@@ -1248,14 +1304,16 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 </script>
 
 <section class="sec" id="next">
-  <h2 class="rv">Що вирішить <span>2027 рік</span></h2>
+  <div class="nxh rv"><h2>Що вирішить <span>2027 рік</span></h2><div class="nxf"><p>А як думаєш ти? Пиши в коментарях.</p><a class="btn" href="https://t.me/csmentgg">t.me/csmentgg</a></div></div>
   <div class="nx">
-    <div class="rv"><img src="img/armory-pass-ticket.webp" alt=""><small>11 січня</small><b>Кінець сезону Premier</b><p>Чи оновлять Armory зі стартом нового сезону, як минулого разу?</p></div>
-    <div class="rv" style="transition-delay:.12s"><img src="img/next-fever.webp" alt=""><small>Будь-коли</small><b>Перший кейс після Fever</b><p>Останній вийшов 31 березня 2025. Чи буде новий узагалі?</p></div>
-    <div class="rv" style="transition-delay:.24s"><img src="img/wd-deadhand.webp" alt=""><small>Протягом року</small><b>Рішення судів у США</b><p>Нью-Йорк і Сіетл: чи залишаться кейси такими, як зараз?</p></div>
-    <div class="rv" style="transition-delay:.36s"><img src="img/mj-coin-singapore.webp" alt=""><small>31 травня та 22 листопада</small><b>Два мейджори</b><p>Буенос-Айрес і Шанхай. Чи повернуться капсули?</p></div>
+    <div class="rv" style="transition-delay:0.00s"><small>Чітери</small><h3>Чи не повернуться чітери?</h3><div class="g rw"><div class="n"><span>До 9 жовтня</span><span><i style="--h:1.000"></i><b>37.1%</b></span></div><div><span>Після</span><span><i style="--h:0.018"></i><b>0.66%</b></span></div><em>матчів із явним чітером, рейтинг 25,000+</em></div><p>Після 9 жовтня грубі чити майже зникли, і це тримається вже <b>два місяці</b>. Valve цього не пояснила, а обережних чітерів ця цифра не бачить.</p></div>
+    <div class="rv" style="transition-delay:0.08s"><small>Боти</small><h3>Чи повернуться ботоферми?</h3><div class="g rw"><div class="n"><span>Раніше</span><span><i style="--h:1.000"></i><b>1,400</b></span></div><div><span>Тепер</span><span><i style="--h:0.219"></i><b>307</b></span></div><em>AFK-лобі з ботами на тиждень</em></div><p>У березні Valve забанила <b>960,000 ботів</b> за день. Кейси подешевшали, тож Prime на фермі окупається за 192 тижні замість 40. Зростуть ціни, і ферми можуть повернутись.</p></div>
+    <div class="rv" style="transition-delay:0.16s"><small>Перепустка мейджору</small><h3>Чи оживе перепустка?</h3><div class="g cl"><div><b>1.1M</b><i style="--h:1.000"></i><span>Остін</span></div><div><b>950K</b><i style="--h:0.864"></i><span>Будапешт</span></div><div><b>906K</b><i style="--h:0.824"></i><span>Кельн</span></div><div class="k"><b>580K</b><i style="--h:0.527"></i><span>Сінгапур</span></div></div><p>За півтора року перепусток стало <b>майже вдвічі менше</b>. 13 команд просять Valve подумати про призовий фонд із їх продажу, як у Dota 2. Перша перевірка в Буенос-Айресі, 31 травня.</p></div>
+    <div class="rv" style="transition-delay:0.24s"><small>Кейси</small><h3>Чи буде новий кейс?</h3><div class="g cl"><div><b>6</b><i style="--h:1.000"></i><span>’13</span></div><div><b>6</b><i style="--h:1.000"></i><span>’14</span></div><div><b>5</b><i style="--h:0.833"></i><span>’15</span></div><div><b>5</b><i style="--h:0.833"></i><span>’16</span></div><div><b>3</b><i style="--h:0.500"></i><span>’17</span></div><div><b>3</b><i style="--h:0.500"></i><span>’18</span></div><div><b>3</b><i style="--h:0.500"></i><span>’19</span></div><div><b>3</b><i style="--h:0.500"></i><span>’20</span></div><div><b>2</b><i style="--h:0.333"></i><span>’21</span></div><div><b>2</b><i style="--h:0.333"></i><span>’22</span></div><div><b>1</b><i style="--h:0.167"></i><span>’23</span></div><div><b>2</b><i style="--h:0.333"></i><span>’24</span></div><div><b>1</b><i style="--h:0.167"></i><span>’25</span></div><div class="k"><b>0</b><i style="--h:0.000"></i><span>’26</span></div></div><p>2026-й став <b>першим роком без нового кейса</b>, замість них виходять термінали. А суди в Нью-Йорку й Сіетлі ще не вирішили, чи законно продавати кейси.</p></div>
+    <div class="rv" style="transition-delay:0.32s"><small>Раптові оновлення</small><h3>Що знову переверне ринок?</h3><div class="g rw sk"><div class="n"><span>Обмін на ножі, 22.10.2025</span><span><i style="--h:0.910"></i><b>−30%</b></span></div><div><span>Новина про Armory, 17.12.2026</span><span><i style="--h:1.000"></i><b>+33%</b></span></div></div><p>Перше обвалило весь ринок за добу, друге за 11 днів підняло ціни предметів з Armory. Про 2027 рік Valve каже лише, що <b>працює над новим</b>.</p></div>
+    <div class="rv" style="transition-delay:0.40s"><small>Операція</small><h3>Чи повернеться операція?</h3><div class="g cl"><div><b>2</b><i style="--h:0.667"></i><span>’13</span></div><div><b>3</b><i style="--h:1.000"></i><span>’14</span></div><div><b>1</b><i style="--h:0.333"></i><span>’15</span></div><div><b>1</b><i style="--h:0.333"></i><span>’16</span></div><div><b>1</b><i style="--h:0.333"></i><span>’17</span></div><div><b>0</b><i style="--h:0.000"></i><span>’18</span></div><div><b>1</b><i style="--h:0.333"></i><span>’19</span></div><div><b>1</b><i style="--h:0.333"></i><span>’20</span></div><div><b>1</b><i style="--h:0.333"></i><span>’21</span></div><div><b>0</b><i style="--h:0.000"></i><span>’22</span></div><div><b>0</b><i style="--h:0.000"></i><span>’23</span></div><div><b>0</b><i style="--h:0.000"></i><span>’24</span></div><div><b>0</b><i style="--h:0.000"></i><span>’25</span></div><div class="k"><b>0</b><i style="--h:0.000"></i><span>’26</span></div></div><p>Остання, Riptide, почалась у <b>вересні 2021</b>. У лютому у файлах гри знайшли місії та очки за них, але Valve нічого не підтвердила.</p></div>
   </div>
-  <div class="nxf rv"><p>А як думаєш ти? Пиши в коментарях.</p><a class="btn" href="https://t.me/csmentgg">t.me/csmentgg</a></div>
+  <p class="nxs rv">Дані: чітери й лобі ботів <a href="https://pley.gg/cs2/blatant-cheaters-have-almost-vanished-from-premier-leetify-data-shows/" target="_blank" rel="noopener">Leetify</a>, окупність Prime <a href="https://talkesport.com/editorials/cs2-player-count-falling-maths-bots-skins-editorial" target="_blank" rel="noopener">TalkEsport</a>, перепустки Richard Lewis, обвал 2025 року Bloomberg, решта: підрахунок CSMENT.</p>
 </section>
 
 <section class="sec" id="end">
