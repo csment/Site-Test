@@ -335,7 +335,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-tiles.cg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
 .kph{display:none}
 @media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg .k{min-height:2.7em;line-height:1.35;display:flex;align-items:flex-end}}
-@media(min-width:901px) and (max-width:1699px){.ai-tiles.cg{grid-template-columns:1fr 1fr}.ai-tiles.cg .k{min-height:0}section#cases .kvid{height:92%;right:-7%;bottom:0}section#cases .kimg{height:88%;right:-5%}}
+@media(min-width:901px) and (max-width:1699px){.ai-tiles.cg{grid-template-columns:1fr 1fr}.ai-tiles.cg .k{min-height:0}section#cases .kimg{height:88%;right:-5%}}
 .cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
@@ -354,10 +354,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cmw .k8{transition-delay:2.35s}.cmw .k9a{transition-delay:2.55s}.cmw .k9b{transition-delay:2.65s}.cmw .k9c{transition-delay:2.75s}
 #cases{position:relative;overflow:hidden}
 #cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-#cases .kimg{position:absolute;right:2%;top:6%;height:100%;opacity:.92;z-index:0;pointer-events:none;filter:saturate(1.3);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
-#cases .kvid{position:absolute;right:2%;bottom:-6%;height:105%;transform:translateX(10.4%);opacity:var(--kop,.92);z-index:0;pointer-events:none;visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 76%,transparent),linear-gradient(to right,transparent,#000 30%);mask-composite:intersect}
-#cases .kvid.show{visibility:visible}
-#cases.kv .kimg{display:none}
+/* ніж виїжджає знизу вгору щоразу, коли слайд з'являється; низ картинки вже м'яко згасає в самому файлі */
+.kup{overflow:hidden}.kup img{display:block}
+#cases .kimg{position:absolute;right:1%;bottom:0;height:98%;z-index:0;pointer-events:none}#cases .kimg img{height:100%;width:auto}
+.kup.pre img{transform:translateY(102%)}
+.kup.in img{transform:none;transition:transform 1.3s cubic-bezier(.16,.84,.3,1) .15s}
 #cases .case{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
@@ -480,7 +481,7 @@ html .rec{display:none}
 .ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.78rem;margin-left:4px;vertical-align:.7em}
 .ai-tiles .ghost{font-size:3.2rem;top:-6px}.ai-tiles .gar{width:46px;height:46px;margin-top:-23px;right:10px}
 @media (max-width:375px){#wdTiles .v{font-size:1.3rem}#wdTiles .v sup{font-size:.66rem;margin-left:3px}}
-#cases .kimg{display:none}.kph{display:block;width:88%;height:auto;margin:-6px -4px 0 auto;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent);filter:saturate(1.3)}.cs .ai-tiles.cg{margin-top:-46px;position:relative}.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:10px}.ai-tiles.cg .tile{padding:13px 14px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
+#cases .kimg{display:none}.kph{display:block;width:88%;margin:-6px -4px 0 auto}.kph img{width:100%;height:auto}.cs .ai-tiles.cg{margin-top:-46px;position:relative}.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:10px}.ai-tiles.cg .tile{padding:13px 14px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
 /* предмети навколо: на телефоні лишається один у кутку */
 .aitk img{display:none}
 .aitk .t1,#wdrop .wdtk .m5{display:block;left:auto;right:-3vw;top:14px;width:31vw}
@@ -594,7 +595,7 @@ window.mkReady=(async()=>{
 </script>
 
 <section class="sec wide" id="cases">
-  <div class="kbg"></div><img class="kimg" src="img/dn-butterfly.webp" alt="" aria-hidden="true"><video class="kvid" id="kvDraw" data-src="img/dn-butterfly-draw.webm" muted playsinline aria-hidden="true"></video><video class="kvid" id="kvLoop" data-src="img/dn-butterfly-loop.webm" muted playsinline loop aria-hidden="true"></video>
+  <div class="kbg"></div><div class="kup kimg" aria-hidden="true"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
   <div class="case">
     <div class="cmw rv">
 <div class="cmb"><svg class="cm" role="img" aria-label="Case of the Year: Dreams &amp; Nightmares" viewBox="0 0 1080 1280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -1109,7 +1110,7 @@ window.mkReady=(async()=>{
     <div class="cs">
       <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
       <p class="why rv">Його відкривають заради мрії: <b>Butterfly Knife | Gamma Doppler Emerald</b>.</p>
-      <img class="kph rv" src="img/dn-butterfly.webp" alt="" width="774" height="927" loading="lazy">
+      <div class="kup kph"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
       <div class="ai-tiles cg rv">
         <div class="tile mf dnv"><span class="k">Valve заробила на ключах</span><span class="v">≈$124M</span><span class="s">49.9M відкриттів, ключ $2.49</span></div>
         <div class="tile mf"><span class="k">Щохвилини відкривали</span><span class="v">104 кейси</span><span class="s">цілодобово, з січня по листопад</span></div>
@@ -1416,17 +1417,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
 <script>
-// Кейс року: метелик дістається при вході в секцію, далі "дихає" по колу (WebM з прозорістю; Safari і reduced-motion лишаються з картинкою)
+// Кейс року: картинка ножа виїжджає знизу вгору при кожному вході на слайд
 (()=>{
-  const sec=document.getElementById('cases'),dr=document.getElementById('kvDraw'),lp=document.getElementById('kvLoop');
-  const ua=navigator.userAgent,safari=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Android/.test(ua);
-  if(!sec||!dr||safari||matchMedia('(prefers-reduced-motion:reduce),(max-width:760px)').matches||!dr.canPlayType('video/webm; codecs="vp9"')){dr&&dr.remove();lp&&lp.remove();return}
-  const near=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;near.disconnect();sec.classList.add('kv');[dr,lp].forEach(v=>{v.preload='auto';v.src=v.dataset.src})},{rootMargin:'40% 0px'});near.observe(sec);
-  dr.addEventListener('ended',()=>{lp.currentTime=0;lp.classList.add('show');lp.play().catch(()=>{});dr.classList.remove('show')});
-  new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){lp.pause();lp.classList.remove('show');dr.currentTime=0;dr.classList.add('show');dr.play().catch(()=>{})}
-    else{dr.pause();lp.pause()}
-  }),{threshold:.45}).observe(sec);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const pairs=new Map();
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const k=pairs.get(e.target);
+    if(e.intersectionRatio>=.3){k.classList.remove('pre');k.classList.add('in')}
+    else if(!e.isIntersecting){k.classList.remove('in');k.classList.add('pre')}
+  }),{threshold:[0,.3]});
+  document.querySelectorAll('.kup').forEach(k=>{const t=k.classList.contains('kph')?k:document.getElementById('cases');k.classList.add('pre');pairs.set(t,k);io.observe(t)});
 })();
 </script>
 <script>
