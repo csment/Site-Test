@@ -189,6 +189,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 <style>
 #majors.wide{position:relative;padding-top:16px;padding-bottom:16px}
 .mjs{position:relative;width:100%;height:calc(100svh - 32px);max-height:1080px}
+/* на високому екрані (повний екран, запис відео) композиція та сама, що у вікні браузера, і стоїть по центру, а не розтягується */
+@media (min-width:1600px){.mjs{max-height:min(1080px,43.9vw)}}
 .mjh{position:absolute;left:0;right:0;top:3%;text-align:center;z-index:4}
 .mjh h2{font-size:clamp(32px,2.9vw,54px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .mjv{position:absolute;inset:0}
