@@ -335,7 +335,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-tiles.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
 .kph{display:none}
 @media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg{width:min(100%,clamp(496px,26vw,600px));grid-auto-rows:1fr}.ai-tiles.cg .tile{padding:15px 14px}.ai-tiles.cg .k{line-height:1.35}.ai-tiles.cg .s{font-size:.8rem}}
-@media(min-width:901px) and (max-width:1699px){section#cases .kimg{height:88%;right:-5%}}
 @media(min-width:901px) and (max-height:760px){.ai-tiles.cg .tile{padding:10px 14px;gap:2px}.ai-tiles.cg .v{font-size:1.6rem}}
 .cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
@@ -357,7 +356,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
 /* рука підіймається дугою зліва направо щоразу, коли слайд з'являється: годинник (правий нижній кут) стоїть на місці, ніж описує дугу; низ картинки вже м'яко згасає в самому файлі */
 .kup{clip-path:inset(-2000px -2000px 0 -2000px)}.kup img{display:block;transform-origin:96% 100%}
-#cases .kimg{position:absolute;right:1%;bottom:0;height:98%;z-index:0;pointer-events:none}#cases .kimg img{height:100%;width:auto}
+/* лезо йде діагоналлю впритул до заголовка: позиція рахується від висоти картинки, тож відстань однакова на всіх екранах */
+#cases .cs{position:relative}#cases .kimg{--kh:min(98svh,56vw);position:absolute;left:min(max(-15px,540px - .53*var(--kh)),100% + max(95px,50vw - 950px) - .84*var(--kh));bottom:-28px;height:var(--kh);z-index:-1;pointer-events:none}#cases .kimg img{height:100%;width:auto}
 .kup.pre img{transform:rotate(-86deg)}
 .kup.in img{transform:rotate(0deg);transition:transform 1.5s cubic-bezier(.22,.75,.25,1) var(--kd,.1s)}
 #cases .case{position:relative;z-index:1}
@@ -596,7 +596,7 @@ window.mkReady=(async()=>{
 </script>
 
 <section class="sec wide" id="cases">
-  <div class="kbg"></div><div class="kup kimg" aria-hidden="true"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
+  <div class="kbg"></div>
   <div class="case">
     <div class="cmw rv">
 <div class="cmb"><svg class="cm" role="img" aria-label="Case of the Year: Dreams &amp; Nightmares" viewBox="0 0 1080 1280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -1109,6 +1109,7 @@ window.mkReady=(async()=>{
 
     </div>
     <div class="cs">
+      <div class="kup kimg" aria-hidden="true"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
       <h2 class="rv">Кейс року: <span class="dn">Dreams &amp; Nightmares</span></h2>
       <p class="why rv">Його відкривають заради мрії: <b>Butterfly Knife | Gamma Doppler Emerald</b>.</p>
       <div class="kup kph"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
