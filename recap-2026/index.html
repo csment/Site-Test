@@ -258,7 +258,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .wd-cta:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,235,184,.18)}
 .wd-cta span{display:grid;gap:3px;font-size:.85rem;color:#cfeee6;line-height:1.35}.wd-cta b{font-size:1.05rem;color:#fff}
 .wd-cta i{font-style:normal;font-size:1.6rem;color:#5ff0c8;margin-left:auto}
-#wdrop .ai-tiles .tile.pos{--edge:#22d18b}#wdrop .ai-tiles .tile.pos sup{color:#22d18b}
 #market h2{font-size:clamp(28px,2.9vw,50px)}#market h2 .neg{color:var(--red)}
 .ai-src a{display:block;line-height:0;transition:filter .2s}.ai-src a:hover{filter:brightness(1.8)}
 #market{position:relative}#market>*:not(.mkbg){position:relative;z-index:1}
@@ -268,7 +267,6 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .mkn{opacity:0;font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}.mkn div{position:absolute;top:0;width:88px;text-align:right;animation:mkn var(--t) linear infinite}.mkn b{display:block;height:34px;line-height:34px;font-weight:600}
 @keyframes mkn{from{transform:translateY(calc(var(--h)*-1))}to{transform:none}}
 .mkc{opacity:.62}.mkc g{opacity:0}#market:has(.ai-panel.on) .mkc g{animation:mkc .5s cubic-bezier(.3,1.4,.5,1) calc(.4s + var(--i)*.11s) both}@keyframes mkc{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}#market:has(.ai-panel.on) .mkn{animation:mknf 1.4s ease 3.4s both}@keyframes mknf{from{opacity:0}to{opacity:.3}}
-.ai-tiles .tile.mf{box-shadow:none;align-content:start}.mf.neg .v{color:#ff5d5d}.mf.pos .v{color:#22d18b}.ai-tiles .mf .s{font-size:.86rem}
 .mk-plot{position:relative;height:clamp(240px,calc(52vh - 76px),520px);margin:8px 22px 14px}.mk-plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ai-panel .mk-line{clip-path:inset(0 100% 0 0);}.ai-panel.on .mk-line{animation:mkl 2s cubic-bezier(.45,.05,.35,1) .4s both}@keyframes mkl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .ai-panel .mk-lab{opacity:0}.ai-panel.on .mk-lab{animation:mkf .6s 2.1s both}@keyframes mkf{from{opacity:0}to{opacity:1}}
@@ -297,7 +295,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-x{display:flex;gap:8px;padding:10px 26px 18px 74px}
 .ai-x span{flex:1;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#1f2022;color:#c9cccd;font-size:.82rem;white-space:nowrap}
 .ai-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
-.ai-tiles .tile{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;position:relative;overflow:hidden;box-shadow:inset 0 -3px 0 var(--edge,#22d18b)}
+.ai-tiles .tile{background:#1d1d1f;border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;gap:4px;position:relative;overflow:hidden;align-content:space-between;box-shadow:inset 0 -3px 0 var(--edge,#22d18b)}
 .ai-tiles .tile.neg{--edge:#f0838a}.ai-tiles .tile.neg sup{color:#ff5d5d}.ai-tiles .tile.pos sup{color:#22d18b}
 .ai-tiles .k{color:#c3c7cc;font-size:.92rem}
 .ai-tiles .v{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap;color:#fff}
@@ -305,6 +303,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-tiles .s{color:var(--mut);font-size:.8rem}
 .ai-tiles .gar{position:absolute;right:14px;top:50%;width:62px;height:62px;margin-top:-31px;fill:none;stroke:rgba(255,255,255,.045);stroke-width:5;pointer-events:none}.ai-tiles .gar.up{transform:rotate(180deg)}
 .ai-tiles .ghost{position:absolute;right:10px;top:-10px;font-weight:800;font-size:4.4rem;color:rgba(255,255,255,.035);pointer-events:none;line-height:1.2}
+@media(max-width:1100px){.ai-tiles .wide{display:none}.ai-tiles .tile{padding:16px}.ai-tiles .v{font-size:1.65rem}.ai-tiles .v sup{font-size:.8rem;margin-left:4px}}
 .mjt{position:absolute;bottom:48px;width:37.5%;z-index:3;background:rgba(27,28,30,.86);border:1px solid var(--line);border-radius:14px;padding:20px 28px 14px}
 .mjt.l{left:-.5%}.mjt.r{right:-.5%}
 .mjt h3{font-family:Unbounded,sans-serif;font-size:clamp(20px,1.5vw,28px);margin:0 0 6px;color:var(--gold)}
@@ -332,10 +331,10 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cs h2 .dn{color:#e3907d}
 .why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
 .why b{color:#7ff0d4;font-weight:500}
-.ai-tiles.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
+.ai-tiles.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto}
 .kph{display:none}
-@media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg{width:min(100%,clamp(496px,26vw,600px));grid-auto-rows:1fr}.ai-tiles.cg .tile{padding:15px 14px}.ai-tiles.cg .k{line-height:1.35}.ai-tiles.cg .s{font-size:.8rem}}
-@media(min-width:901px) and (max-height:760px){.ai-tiles.cg .tile{padding:10px 14px;gap:2px}.ai-tiles.cg .v{font-size:1.6rem}}
+@media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg{width:min(100%,clamp(536px,28vw,640px))}}
+@media(min-width:901px) and (max-height:760px){.ai-tiles.cg .tile{padding:12px 18px}.ai-tiles.cg .v{font-size:1.75rem}}
 .cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
@@ -479,10 +478,10 @@ html .rec{display:none}
 .ai-x{padding:10px 14px 16px;gap:6px}.ai-x span:nth-child(even){display:none}
 .ai-tiles{grid-template-columns:1fr 1fr;gap:10px}
 .ai-tiles .tile{padding:13px 14px}.ai-tiles .k{font-size:.82rem;line-height:1.3}
-.ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.78rem;margin-left:4px;vertical-align:.7em}
+.ai-tiles .v{font-size:1.4rem}.ai-tiles .v sup{font-size:.72rem;margin-left:3px;vertical-align:.7em}
 .ai-tiles .ghost{font-size:3.2rem;top:-6px}.ai-tiles .gar{width:46px;height:46px;margin-top:-23px;right:10px}
 @media (max-width:375px){#wdTiles .v{font-size:1.3rem}#wdTiles .v sup{font-size:.66rem;margin-left:3px}}
-#cases .kimg{display:none}.kph{display:block;width:88%;margin:-6px -4px 0 auto}.kph img{width:100%;height:auto}.cs .ai-tiles.cg{margin-top:-46px;position:relative}.ai-tiles.cg{grid-template-columns:1fr 1fr;gap:10px}.ai-tiles.cg .tile{padding:13px 14px}.ai-tiles.cg .k{font-size:.86rem}.ai-tiles.cg .v{font-size:1.55rem}.ai-tiles.cg .s{font-size:.82rem}
+#cases .kimg{display:none}.kph{display:block;width:88%;margin:-6px -4px 0 auto}.kph img{width:100%;height:auto}.cs .ai-tiles.cg{margin-top:-46px;position:relative}.ai-tiles.cg{gap:10px}
 /* предмети навколо: на телефоні лишається один у кутку */
 .aitk img{display:none}
 .aitk .t1,#wdrop .wdtk .m5{display:block;left:auto;right:-3vw;top:14px;width:31vw}
@@ -536,6 +535,8 @@ html .rec{display:none}
   <div class="ai-tiles rv" id="mkTiles"></div>
 </section>
 <script>
+// єдиний формат блоку з числом для всіх слайдів: tileHTML('pos'|'neg', 'u'|'d'|знак, підпис, число, дрібна примітка)
+const tileHTML=(cls,g,k,v,sup)=>`<div class="tile ${cls}">${g==='u'||g==='d'?`<svg class="gar${g==='u'?' up':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg>`:`<span class="ghost" aria-hidden="true">${g}</span>`}<span class="k">${k}</span><span class="v">${v}${sup?`<sup>${sup}</sup>`:''}</span></div>`;
 // підказка графіка не виходить за його краї: зсувається вбік, а високу ставимо поруч із лінією
 function tipFit(t,x,y){const W=t.parentNode.clientWidth,w=t.offsetWidth,h=t.offsetHeight;
   if(y-1.18*h<0){y=1.18*h;x+=(x>W/2?-1:1)*(w/2+14)}
@@ -552,8 +553,8 @@ window.mkReady=(async()=>{
   const r2=v=>+v.toFixed(2),df=(a,c)=>r2(c)-r2(a);$('mkH').textContent=b(-df(V[0],V[L1]));$('mkSub').textContent='· 1 січ – '+dd(L1)+' 2026';
   // факти по днях: рахуються з того самого ряду
   const ch=V.slice(1).map((v,i)=>Math.round((v-V[i])*1000)),wd=ch.indexOf(Math.min(...ch))+1,bd=ch.indexOf(Math.max(...ch))+1,av=(V[L1]-V[0])*1000/L1;
-  const MG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],dg=i=>dt(i).getUTCDate()+' '+MG[dt(i).getUTCMonth()],sm=(v,n=0)=>(v<0?'−':'+')+'$'+Math.abs(v).toFixed(n)+'M';
-  $('mkTiles').innerHTML=[['В середньому за день',sm(av,2),'з 1 січня по '+dg(L1),av<0],['Днів у мінусі',ch.filter(x=>x<0).length,'із '+L1,true],['Найгірший день',sm(ch[wd-1]),dg(wd),true],['Найкращий день',sm(ch[bd-1]),dg(bd),false]].map(x=>`<div class="tile mf ${x[3]?'neg':'pos'}"><span class="k">${x[0]}</span><span class="v">${x[1]}</span><span class="s">${x[2]}</span></div>`).join('');
+  const sm=(v,n=0)=>(v<0?'−':'+')+'$'+Math.abs(v).toFixed(n)+'M';
+  $('mkTiles').innerHTML=tileHTML(av<0?'neg':'pos',av<0?'d':'u','У середньому за день',sm(av,2))+tileHTML('neg','d','Днів у мінусі',ch.filter(x=>x<0).length,'із '+L1)+tileHTML('neg','d','Найгірший день',sm(ch[wd-1]),dd(wd))+tileHTML('pos','u','Найкращий день',sm(ch[bd-1]),dd(bd));
   const svg=$('mkSvg'),plot=$('mkPlot'),tip=$('mkTip');let G=null;
   // боки: зміни по днях, свічки по 5 днів
   const bg=$('mkBg'),wk=[];const w0=L1%5;for(let i=w0;i<=L1-5;i+=5)wk.push(V.slice(i,i+6));
@@ -1114,12 +1115,12 @@ window.mkReady=(async()=>{
       <p class="why rv">Його відкривають заради мрії: <b>Butterfly Knife | Gamma Doppler Emerald</b>.</p>
       <div class="kup kph"><img src="img/dn-butterfly-hd.webp" alt="" width="1173" height="1396" decoding="async" loading="lazy"></div>
       <div class="ai-tiles cg rv">
-        <div class="tile mf dnv"><span class="k">Valve заробила на ключах</span><span class="v">≈$124M</span><span class="s">49.9M відкриттів, ключ $2.49</span></div>
-        <div class="tile mf"><span class="k">Щохвилини відкривали</span><span class="v">104 кейси</span><span class="s">цілодобово, з січня по листопад</span></div>
-        <div class="tile mf"><span class="k">Мало випасти ножів</span><span class="v">≈130K</span><span class="s">шанс 0.26%</span></div>
-        <div class="tile mf"><span class="k">Частка серед усіх кейсів</span><span class="v">15%</span><span class="s">49.9M із 336M відкриттів</span></div>
+        <div class="tile pos"><span class="ghost" aria-hidden="true">$</span><span class="k">Valve заробила на ключах</span><span class="v">≈$124M<sup class="wide">ключ $2.49</sup></span></div>
+        <div class="tile pos"><svg class="gar up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Щохвилини відкривали</span><span class="v">104 кейси</span></div>
+        <div class="tile pos"><span class="ghost" aria-hidden="true">★</span><span class="k">Мало випасти ножів</span><span class="v">≈130K<sup>шанс 0.26%</sup></span></div>
+        <div class="tile pos"><span class="ghost" aria-hidden="true">%</span><span class="k">Частка серед усіх кейсів</span><span class="v">15%<sup>із 336M</sup></span></div>
       </div>
-      <div class="ai-src cg-src rv"><span>Джерело даних про відкриття</span><a href="https://csgocasetracker.com/" target="_blank" rel="noopener">CS2 Case Tracker</a></div>
+      <div class="ai-src cg-src rv"><span>Січень–листопад 2026, дані</span><a href="https://csgocasetracker.com/" target="_blank" rel="noopener">CS2 Case Tracker</a></div>
     </div>
   </div>
 </section>
@@ -1272,10 +1273,10 @@ document.querySelector('.sl').addEventListener('click',e=>{const b=e.target.clos
     </div>
   </div>
   <div class="ai-tiles rv">
-    <div class="tile mf neg"><span class="k">З лютого по листопад</span><span class="v">−30%</span><span class="s">з 1.08M до 759K гравців</span></div>
-    <div class="tile mf neg"><span class="k">Найслабший місяць</span><span class="v">759K</span><span class="s">листопад, найменше за три роки</span></div>
-    <div class="tile mf pos"><span class="k">Найвищий пік року</span><span class="v">1.72M</span><span class="s">березень, рекорд гри 1.86M</span></div>
-    <div class="tile mf pos"><span class="k">Боти, забанені за день</span><span class="v">960,000</span><span class="s">26 березня, у квітні онлайн −94K</span></div>
+    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">З лютого по листопад</span><span class="v">−30%<sup>до 759K</sup></span></div>
+    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найслабший місяць за три роки</span><span class="v">759K<sup>листопад</sup></span></div>
+    <div class="tile pos"><svg class="gar up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найвищий пік року</span><span class="v">1.72M<sup>березень</sup></span></div>
+    <div class="tile pos"><span class="ghost" aria-hidden="true">×</span><span class="k">Боти, забанені за день</span><span class="v">960,000<sup>26 бер</sup></span></div>
   </div>
 </section>
 
@@ -1451,7 +1452,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   const A=D.v.all,y26=pct(A[i26],A[N-1]),tot=A[N-1]-100;
   const best=CATS.slice(1).map(([k,n])=>{const v=D.v[k];return [n,pct(v[i26],v[v.length-1])]}).sort((a,b)=>b[1]-a[1]);
   $('aiYearH').textContent=Math.round(Math.abs(y26))+'%';
-  const T=(g,k,v,sup,sub)=>`<div class="tile neg"><svg class="gar${g==='u'?' up':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">${k}</span><span class="v">${v}<sup>${sup}</sup></span></div>`;
+  const T=(g,k,v,sup)=>tileHTML('neg',g,k,v,sup);
   const lo=best[best.length-1];
   // відскок від дна року
   let lw=i26;for(let i=i26;i<N;i++)if(A[i]<A[lw])lw=i;
@@ -1528,11 +1529,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
   $('wdEv').innerHTML=row('22 січ','Harlequin і Achroma','Дві нові колекції замість чотирьох старих','../assets/img/set_set_timed_drops_exuberant.svg','../assets/img/set_set_timed_drops_achroma.svg')
     +row('12 бер','Dead Hand Terminal','Новий термінал замість Recoil Case','img/wd-deadhand.webp')
     +row('23 вер','Курячі предмети','У наборі з’явились яйця та корм','img/wd-chicken-item.webp');
-  const T=(cls,g,k,v,sup)=>`<div class="tile ${cls}">${g==='u'||g==='d'?`<svg class="gar${g==='u'?' up':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg>`:`<span class="ghost" aria-hidden="true">${g}</span>`}<span class="k">${k}</span><span class="v">${v}${sup?`<sup>${sup}</sup>`:''}</span></div>`;
-  $('wdTiles').innerHTML=T('pos','u','Найвигідніший день фарму',m(peak.ev),dd(peak.d))
-    +T('neg','0','Без нових кейсів',days+' '+pl(days),'з 12 бер')
-    +T('neg','d','Дроп зараз',m(now.ev),sg((now.ev/peak.ev-1)*100)+' від піку')
-    +T('pos','$','Продавав щотижня у 2026',m(s),'');
+  $('wdTiles').innerHTML=tileHTML('pos','u','Найвигідніший день фарму',m(peak.ev),dd(peak.d))
+    +tileHTML('neg','0','Без нових кейсів',days+' '+pl(days),'з 12 бер')
+    +tileHTML('neg','d','Дроп зараз',m(now.ev),sg((now.ev/peak.ev-1)*100)+' від піку')
+    +tileHTML('pos','$','Продавав щотижня у 2026',m(s),'');
   const svg=$('wdSvg'),tip=$('wdTip');let G=null;
   function draw(){const W=svg.clientWidth,Hh=svg.clientHeight;if(!W)return;const sm=W<560,L=sm?28:46,R=sm?56:84,T0=10,B=28,PW=W-L-R,PH=Hh-T0-B;
     const t0=Date.parse(A[0].d),t1=Date.parse(last),X=d=>L+PW*(Date.parse(d)-t0)/(t1-t0);
