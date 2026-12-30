@@ -293,6 +293,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .ai-ranges{display:inline-flex;gap:4px;background:#111214;border-radius:12px;padding:4px}
 .ai-ranges button{border:0;background:transparent;color:var(--ink);font:600 .9rem Inter,sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
 .ai-ranges button[aria-pressed="true"]{background:#14564b;color:#5ff0c8}
+.ai-pick{display:flex;align-items:center;gap:8px}.ai-only{border:1px solid rgba(95,240,200,.45);background:transparent;color:#5ff0c8;font:600 .82rem Inter,sans-serif;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.ai-only:hover{background:#12332a}.ai-only[hidden]{display:none}
 .ai-leg{display:flex;gap:6px;flex-wrap:wrap}
 .ai-leg button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#141517;color:var(--mut);font:500 .82rem Inter,sans-serif;padding:6px 10px;border-radius:9px;cursor:pointer}
 .ai-leg button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
@@ -1224,7 +1225,7 @@ document.getElementById('prDays').textContent=Math.floor((Date.now()-Date.UTC(20
       <div class="ai-src"><span data-en="Data <br>source">Джерело <br>даних</span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</b></div>
     </div>
     <div class="ai-tools">
-      <div class="ai-ranges" role="group" aria-label="Період" data-en-aria="Period"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all" data-en="All">Все</button></div>
+      <div class="ai-pick"><div class="ai-ranges" role="group" aria-label="Період" data-en-aria="Period"><button type="button" data-r="2026" aria-pressed="true">2026</button><button type="button" data-r="all" data-en="All">Все</button></div><button type="button" class="ai-only" id="aiOnly" hidden></button></div>
       <div class="ai-leg" id="aiLeg"></div>
     </div>
     <div class="ai-plot" id="aiPlot"><div class="ai-wm" aria-hidden="true">CSMENTGG</div><svg id="aiSvg" role="img" aria-label="Графік індексу Armory" data-en-aria="Armory Index chart"></svg><div class="ai-tip" id="aiTip" hidden></div></div>
@@ -1461,6 +1462,9 @@ addEventListener('wheel',e=>{
   const leg=$('aiLeg');
   leg.innerHTML=CATS.map(([k,n,c])=>`<button type="button" data-k="${k}" style="--c:${c}" aria-pressed="${!!on[k]}"><i></i>${n}</button>`).join('');
   leg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=!on[k];if(!Object.values(on).some(Boolean))on.all=true;leg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!!on[x.dataset.k]));draw()};
+  // «Лише загальний»: зʼявляється, коли на графіку є щось крім лінії всіх предметів, і прибирає решту одним кліком
+  const only=$('aiOnly');only.textContent=_t('Лише загальний','Overall only');
+  only.onclick=()=>{on={all:true};leg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',!!on[x.dataset.k]));draw()};
   document.querySelector('.ai-ranges').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;document.querySelectorAll('.ai-ranges button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
   // tiles
   const A=D.v.all,y26=pct(A[i26],A[N-1]),tot=A[N-1]-100;
@@ -1481,7 +1485,7 @@ addEventListener('wheel',e=>{
   function draw(){
     const svg=$('aiSvg'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
     const a=range==='2026'?i26:0,b=N-1,L=48,T=10,B=8,PW=W-L-4,PH=H-T-B;
-    const ks=CATS.filter(([k])=>on[k]);let mx=0,mn=1e9;
+    const ks=CATS.filter(([k])=>on[k]);only.hidden=ks.length===1&&ks[0][0]==='all';let mx=0,mn=1e9;
     // показуємо не бали індексу, а % зміни від початку вибраного періоду
     const pv={};CATS.forEach(([k])=>pv[k]=D.v[k].map(x=>(x/D.v[k][a]-1)*100));
     $('aiSub').textContent=_t('Як змінились ціни всіх ','How prices of all ')+D.items.all+_t(' предметів ',' items changed since ')+(range==='2026'?_t('з початку 2026 року','the start of 2026'):_t('від запуску Armory 2 жовтня 2024','the Armory launched on 2 Oct 2024'));
