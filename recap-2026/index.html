@@ -405,10 +405,29 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @media (prefers-reduced-motion:reduce){.rp .st{opacity:1;transform:none;transition:none}}
 </style>
 <style>
-.end{text-align:center;align-items:center}
-.end h2{font-size:clamp(44px,8vw,110px)}
-.end h2 span{color:var(--teal)}
-.end a{display:inline-block;margin-top:28px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}
+/* Що вирішить 2027: чотири питання */
+#next{max-width:1560px}#next h2{font-size:clamp(28px,2.8vw,54px);margin:0;max-width:none}#next h2 span{color:var(--teal)}
+.nx{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,.85vw,16px);margin-top:clamp(16px,3.2svh,30px)}
+.nx>div{background:#17191a;border-radius:14px;padding:clamp(16px,2.6svh,24px) clamp(16px,1.25vw,24px) clamp(18px,3svh,28px)}
+.nx img{display:block;width:100%;height:clamp(110px,22svh,240px);object-fit:contain;margin-bottom:clamp(14px,2.5svh,24px)}
+.nx small{display:block;color:var(--teal);font-size:clamp(14px,.94vw,18px);font-weight:600}
+.nx b{display:block;margin:6px 0 10px;font:700 clamp(17px,1.2vw,23px)/1.25 Unbounded,sans-serif;color:#fff}
+.nx p{margin:0;color:#b4bdbb;font-size:clamp(14.5px,.89vw,17px);line-height:1.4}
+.nxf{display:flex;align-items:center;gap:26px;margin-top:clamp(16px,3.2svh,28px)}.nxf p{margin:0;font-size:clamp(17px,1.15vw,22px);font-weight:600}
+.btn{display:inline-block;padding:14px 26px;border-radius:40px;background:var(--teal);color:#062a22;font-weight:700;text-decoration:none;font-size:18px}.btn.g{background:#22282b;color:#f1f3f4}
+/* Аутро: графік обкладинки, але з відскоком у 2027 (малює скрипт з market-cap.json) */
+#end{max-width:none;width:100%;padding:0;position:relative;display:block;overflow:hidden}
+#end svg{position:absolute;inset:0;width:100%;height:100%}#end path{fill:none;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#end .r{stroke:#ff4d4d}#end .t{stroke:var(--teal)}#end .ar{fill:url(#ea);stroke:none}#end .q{stroke:var(--teal);stroke-width:3;stroke-dasharray:3 13;stroke-linecap:round;opacity:.55}
+#end .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff}
+#end .yy{position:absolute;right:6vw;top:14%;font:800 7.4vw/1 Unbounded,sans-serif;color:var(--teal);white-space:nowrap}#end .yy i{font-style:normal;color:#f3f5f4}
+#end .tx{position:absolute;left:7vw;right:7vw;bottom:8%}#end h2{margin:0;max-width:none;font-size:clamp(28px,2.6vw,64px);line-height:1.18}#end h2 span{color:var(--teal)}
+#end .tx p{margin:.8em 0 1.2em;font-size:clamp(16px,1.1vw,26px);color:#c3cbc9}#end .ct{display:flex;flex-wrap:wrap;gap:12px}
+#end .cl{clip-path:inset(0 100% 0 0)}#end .cq{clip-path:inset(0 100% 0 0)}#end .dot,#end .yy,#end .tx>*{opacity:0}
+#end.go .cl{clip-path:inset(0 0 0 0);transition:clip-path 2.8s cubic-bezier(.45,.05,.45,1) .3s}#end.go .cq{clip-path:inset(0 0 0 0);transition:clip-path 1.6s ease-out 2.5s}
+#end.go .dot{opacity:1;transition:opacity .4s ease 2.2s}#end.go .yy{opacity:1;transition:opacity 1.2s ease 3.1s}
+#end.go .tx>*{opacity:1;transition:opacity .9s ease 1s}#end.go .tx h2 span{animation:enn 1s ease 2.4s both}#end.go .tx p{transition-delay:3.4s}#end.go .tx .ct{transition-delay:3.7s}@keyframes enn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#end *{transition:none!important;animation:none!important}}
 /* ---- телефони ---- */
 html{overflow-x:clip}
 @media (max-width:760px){
@@ -469,7 +488,9 @@ html .rec{display:none}
 .sl .v{writing-mode:horizontal-tb;left:14px;bottom:auto;top:50%;transform:translateY(-50%);font-size:15.5px}.sl .t{left:16px;bottom:16px;width:calc(100cqw - 32px)}.sl button:not(.a):after{height:100%;background:rgba(8,12,13,.25)}
 .rp::after{display:none}
 .rp .st{flex:none;width:72vw;scroll-snap-align:center}
-.end h2{font-size:12vw}
+/* 2027 і аутро */
+.nx{grid-template-columns:1fr}.nx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:14px 16px}.nx img{grid-row:1/4;height:84px;margin:0;align-self:center}.nx b{margin:3px 0 5px;font-size:16.5px}.nxf{flex-wrap:wrap;gap:14px}
+#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:6%}#end h2{font-size:7.4vw}#end path{stroke-width:3}#end .q{stroke-width:2.5;stroke-dasharray:2 10}
 }
 </style>
 
@@ -1227,11 +1248,37 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 }).catch(()=>{});
 </script>
 
-<section class="sec end" id="end">
-  <h2 class="rv">До зустрічі в <span>2027</span></h2>
-  <p class="rv" style="color:var(--mut);max-width:30em">Дякуємо, що були з CSMENT цього року. Підписуйтесь, далі буде ще цікавіше.</p>
-  <a class="rv" href="https://t.me/csmentgg">t.me/csmentgg</a>
+<section class="sec" id="next">
+  <h2 class="rv">Що вирішить <span>2027 рік</span></h2>
+  <div class="nx">
+    <div class="rv"><img src="img/armory-pass-ticket.webp" alt=""><small>11 січня</small><b>Кінець сезону Premier</b><p>Чи оновлять Armory зі стартом нового сезону, як минулого разу?</p></div>
+    <div class="rv" style="transition-delay:.12s"><img src="img/next-fever.webp" alt=""><small>Будь-коли</small><b>Перший кейс після Fever</b><p>Останній вийшов 31 березня 2025. Чи буде новий узагалі?</p></div>
+    <div class="rv" style="transition-delay:.24s"><img src="img/wd-deadhand.webp" alt=""><small>Протягом року</small><b>Рішення судів у США</b><p>Нью-Йорк і Сіетл: чи залишаться кейси такими, як зараз?</p></div>
+    <div class="rv" style="transition-delay:.36s"><img src="img/mj-coin-singapore.webp" alt=""><small>31 травня та 22 листопада</small><b>Два мейджори</b><p>Буенос-Айрес і Шанхай. Чи повернуться капсули?</p></div>
+  </div>
+  <div class="nxf rv"><p>А як думаєш ти? Пиши в коментарях.</p><a class="btn" href="https://t.me/csmentgg">t.me/csmentgg</a></div>
 </section>
+
+<section class="sec" id="end">
+  <div id="endG" aria-hidden="true"></div>
+  <b class="yy" aria-hidden="true">2027<i>?</i></b>
+  <div class="tx"><h2>Рік намагався зламати ринок.<br><span>Не зламав.</span></h2><p>Далі буде цікавіше. До зустрічі у 2027!</p><div class="ct"><a class="btn" href="https://t.me/csmentgg">t.me/csmentgg</a><a class="btn g" href="https://csmentgg.com/">csmentgg.com</a></div></div>
+</section>
+<script>
+fetch('../data/history/market-cap.json').then(r=>r.json()).then(({v:V})=>{
+  const n=V.length,EX=1180,X=i=>i/(n-1)*EX,Y=v=>520-(v-5)/4.6*330,lo=V.indexOf(Math.min(...V));
+  const pt=(a,b)=>V.slice(a,b+1).map((v,i)=>(i?'L':'M')+X(i+a).toFixed(1)+' '+Y(v).toFixed(1)).join(''),y=Y(V[n-1]);
+  const q=(a,b,c)=>`<path class="q" d="M${EX} ${y}C${EX+190} ${y+a} ${EX+420} ${y+b} 1916 ${y+c}"/>`,sv=(c,h)=>`<svg class="${c}" viewBox="0 0 1916 864" preserveAspectRatio="none">${h}</svg>`;
+  const lg=(id,a,o)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${a}>${o.map(([k,c,p])=>`<stop offset="${k}" stop-color="${c}" stop-opacity="${p}"/>`).join('')}</linearGradient>`;
+  const mk=(id,g)=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1916" height="864"><rect width="1916" height="864" fill="url(#${g})"/></mask>`;
+  document.getElementById('endG').innerHTML=sv('cl','<defs>'+lg('ea',`x1="0" x2="${EX}" y1="0" y2="0"`,[[0,'#ff3b3b',.34],[.86,'#ff3b3b',.3],[.97,'#2dd4a7',.3],[1,'#2dd4a7',.25]])
+    +lg('ev','x1="0" x2="0" y1="150" y2="800"',[[0,'#fff',1],[1,'#000',1]])+lg('eh',`x1="${EX-150}" x2="${EX}" y1="0" y2="0"`,[[0,'#fff',1],[1,'#000',1]])+mk('emv','ev')+mk('emh','eh')+'</defs>'
+    +`<g mask="url(#emv)"><path class="ar" mask="url(#emh)" d="${pt(0,n-1)}L${EX} 864L0 864Z"/></g><path class="r" d="${pt(0,lo)}"/><path class="t" d="${pt(lo,n-1)}"/>`)
+    +sv('cq',q(-70,-30,-250)+q(10,-40,-40)+q(70,60,170))+`<i class="dot" style="left:${EX/19.16}%;top:${y/8.64}%"></i>`;
+}).catch(()=>{});
+// анімація щоразу, як слайд з'являється
+{const e=document.getElementById('end');new IntersectionObserver(([x])=>e.classList.toggle('go',x.isIntersecting),{threshold:.3}).observe(e)}
+</script>
 
 <div class="ft-wrap" style="max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 32px;scroll-snap-align:end"><footer data-site-footer></footer></div>
 
