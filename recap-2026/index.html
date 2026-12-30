@@ -336,7 +336,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 @media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg{width:min(100%,clamp(536px,28vw,640px))}.cg-src{margin-bottom:15svh}}
 .ai-tiles.cg .tile{background:rgba(24,25,27,.8)}.ai-tiles.cg .k{color:#dfe2e5}
 @media(min-width:901px) and (max-height:760px){.cg-src{margin-bottom:7svh}.ai-tiles.cg .tile{padding:12px 18px}.ai-tiles.cg .v{font-size:1.75rem}}
-.cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
+.cs{gap:12px}.cg-src img{width:126px;height:auto;opacity:.5}.cg-src a:hover img{opacity:.9}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .cmw:not(.on) .a-hdr{opacity:0;transform:translateY(-40px)}
@@ -357,7 +357,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 /* рука підіймається дугою зліва направо щоразу, коли слайд з'являється: годинник (правий нижній кут) стоїть на місці, ніж описує дугу; низ картинки вже м'яко згасає в самому файлі */
 .kup{clip-path:inset(-2000px -2000px 0 -2000px)}.kup img{display:block;transform-origin:96% 100%}
 /* лезо йде діагоналлю впритул до заголовка: позиція рахується від висоти картинки, тож відстань однакова на всіх екранах */
-#cases .cs{position:relative}#cases .kimg{--kh:min(98svh,56vw);position:absolute;left:min(max(-15px,520px - .53*var(--kh)),100% + max(95px,50vw - 950px) - .84*var(--kh));bottom:-28px;height:calc(.95*var(--kh));z-index:-1;pointer-events:none}#cases .kimg img{height:100%;width:auto}
+#cases .cs{position:relative}#cases .kimg{--kh:min(98svh,56vw);position:absolute;left:min(max(5px,540px - .53*var(--kh)),100% + max(95px,50vw - 950px) - .84*var(--kh));bottom:-28px;height:calc(.95*var(--kh));z-index:-1;pointer-events:none}#cases .kimg img{height:100%;width:auto}
 .kup.pre img{transform:rotate(-86deg)}
 .kup.in img{transform:rotate(0deg);transition:transform 1.5s cubic-bezier(.22,.75,.25,1) var(--kd,.1s)}
 #cases .case{position:relative;z-index:1}
@@ -1121,7 +1121,7 @@ window.mkReady=(async()=>{
         <div class="tile pos"><span class="ghost" aria-hidden="true">★</span><span class="k">Мало випасти ножів</span><span class="v">≈130K<sup>шанс 0.26%</sup></span></div>
         <div class="tile pos"><span class="ghost" aria-hidden="true">%</span><span class="k">Частка серед усіх кейсів</span><span class="v">15%<sup>із 336M</sup></span></div>
       </div>
-      <div class="ai-src cg-src rv"><span>Джерело <br>даних</span><a href="https://csgocasetracker.com/" target="_blank" rel="noopener">CS2 Case Tracker</a></div>
+      <div class="ai-src cg-src rv"><span>Джерело <br>даних</span><a href="https://csgocasetracker.com/" target="_blank" rel="noopener"><img src="img/case-tracker.webp" alt="CS2 Case Tracker" width="126" height="30" loading="lazy"></a></div>
     </div>
   </div>
 </section>
