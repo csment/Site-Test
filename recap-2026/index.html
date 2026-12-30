@@ -332,10 +332,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cs h2 .dn{color:#e3907d}
 .why{margin:0;font-size:18px;line-height:1.5;color:var(--ink);max-width:36em}
 .why b{color:#7ff0d4;font-weight:500}
-.ai-tiles.cg{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
+.ai-tiles.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto}.ai-tiles.cg .tile{padding:15px 16px;background:rgba(27,28,30,.94)}.ai-tiles.cg .k{font-size:.92rem}.ai-tiles.cg .v{font-size:1.9rem}.ai-tiles .dnv .v{color:#e3907d}
 .kph{display:none}
-@media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg .k{min-height:2.7em;line-height:1.35;display:flex;align-items:flex-end}}
-@media(min-width:901px) and (max-width:1699px){.ai-tiles.cg{grid-template-columns:1fr 1fr}.ai-tiles.cg .k{min-height:0}section#cases .kimg{height:88%;right:-5%}}
+@media(min-width:901px){.case{align-items:stretch}.cs{display:flex;flex-direction:column;align-items:stretch;padding-top:14px}#cases .why{max-width:330px;margin-top:6px}.cs h2{max-width:560px}.ai-tiles.cg{width:min(100%,clamp(496px,26vw,600px));grid-auto-rows:1fr}.ai-tiles.cg .tile{padding:15px 14px}.ai-tiles.cg .k{line-height:1.35}.ai-tiles.cg .s{font-size:.8rem}}
+@media(min-width:901px) and (max-width:1699px){section#cases .kimg{height:88%;right:-5%}}
+@media(min-width:901px) and (max-height:760px){.ai-tiles.cg .tile{padding:10px 14px;gap:2px}.ai-tiles.cg .v{font-size:1.6rem}}
 .cs{gap:12px}.cg-src a{text-decoration:none;font-size:1rem;font-weight:700;line-height:1.2;color:rgba(255,255,255,.42)}
 @media(max-width:900px){.case{grid-template-columns:1fr}}
 .cmw [class^="a-"]{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
