@@ -370,6 +370,8 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #cases .cs{position:relative}#cases .kimg{--kh:min(98svh,56vw);position:absolute;left:min(max(5px,540px - .53*var(--kh)),100% + max(95px,50vw - 950px) - .84*var(--kh));bottom:-28px;height:calc(.95*var(--kh));z-index:-1;pointer-events:none}#cases .kimg img{height:100%;width:auto}
 .kup.pre img{transform:rotate(-86deg)}
 .kup.in img{transform:rotate(0deg);transition:transform 1.5s cubic-bezier(.22,.75,.25,1) var(--kd,.1s)}
+/* після появи рука злегка хитається, як ніж на обкладинці; рух від заголовка, щоб лезо його не торкалось */
+.kup.in img{animation:kidl 3.2s ease-in-out calc(var(--kd,.1s) + 1.45s) infinite}@keyframes kidl{50%{translate:5px -5px;rotate:1.2deg}}
 #cases .case{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
