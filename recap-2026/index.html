@@ -1156,6 +1156,35 @@ window.mkReady=(async()=>{
 document.getElementById('prDays').textContent=Math.floor((Date.now()-Date.UTC(2025,2,31))/864e5);
 </script>
 
+<section class="sec" id="online">
+  <!-- Steam Charts, середній онлайн за місяць; грудень = останні 30 днів на 29.12.2026, оновити перед релізом -->
+  <h2 class="rv">Онлайн CS2 падав <span class="neg">девʼять місяців поспіль</span></h2>
+  <div class="ai-panel rv">
+    <div class="ai-head"><div class="ai-title">Середній онлайн за місяць <span>· 2026 рік, грудень за останні 30 днів</span></div><div class="on-src">Дані Steam: <a href="https://steamcharts.com/app/730" target="_blank" rel="noopener">Steam Charts</a></div></div>
+    <div class="onl"><span><i style="background:#22d18b"></i>більше, ніж місяцем раніше</span><span><i></i>менше</span><span><u></u>той самий місяць 2025 року</span></div>
+    <div class="onp">
+      <div class="m up" style="--i:0;--h:97.3%;--w:97.3%;--lw:83.1%" title="Пік: 1,654,355"><div class="pl"><i></i><b>1.07M</b><u style="bottom:83.1%"></u></div><span>січ</span></div>
+      <div class="m up" style="--i:1;--h:98.5%;--w:98.5%;--lw:91.2%" title="Пік: 1,627,561"><div class="pl"><i></i><b>1.08M</b><u style="bottom:91.2%"></u></div><span>лют</span></div>
+      <div class="m" style="--i:2;--h:97.2%;--w:97.2%;--lw:94.5%" title="Пік: 1,717,624"><div class="pl"><i></i><b>1.07M</b><u style="bottom:94.5%"></u></div><span>бер</span></div>
+      <div class="m" style="--i:3;--h:88.6%;--w:88.6%;--lw:95.0%" title="Пік: 1,564,830"><div class="pl"><i></i><b>975K</b><u style="bottom:95.0%"></u></div><span>кві</span></div>
+      <div class="m" style="--i:4;--h:84.8%;--w:84.8%;--lw:94.4%" title="Пік: 1,489,217"><div class="pl"><i></i><b>933K</b><u style="bottom:94.4%"></u></div><span>тра</span></div>
+      <div class="m" style="--i:5;--h:83.3%;--w:83.3%;--lw:91.9%" title="Пік: 1,573,727"><div class="pl"><i></i><b>917K</b><u style="bottom:91.9%"></u></div><span>чер</span></div>
+      <div class="m" style="--i:6;--h:77.6%;--w:77.6%;--lw:83.7%" title="Пік: 1,420,896"><div class="pl"><i></i><b>853K</b><u style="bottom:83.7%"></u></div><span>лип</span></div>
+      <div class="m" style="--i:7;--h:75.1%;--w:75.1%;--lw:84.4%" title="Пік: 1,331,274"><div class="pl"><i></i><b>825K</b><u style="bottom:84.4%"></u></div><span>сер</span></div>
+      <div class="m" style="--i:8;--h:73.2%;--w:73.2%;--lw:84.2%" title="Пік: 1,450,705"><div class="pl"><i></i><b>806K</b><u style="bottom:84.2%"></u></div><span>вер</span></div>
+      <div class="m" style="--i:9;--h:72.4%;--w:72.4%;--lw:86.2%" title="Пік: 1,402,441"><div class="pl"><i></i><b>797K</b><u style="bottom:86.2%"></u></div><span>жов</span></div>
+      <div class="m" style="--i:10;--h:68.9%;--w:68.9%;--lw:89.2%" title="Пік: 1,300,237"><div class="pl"><i></i><b>759K</b><u style="bottom:89.2%"></u></div><span>лис</span></div>
+      <div class="m up" style="--i:11;--h:72.9%;--w:72.9%;--lw:90.1%" title="Пік: 1,365,652"><div class="pl"><i></i><b>801K</b><u style="bottom:90.1%"></u></div><span>гру</span></div>
+    </div>
+  </div>
+  <div class="ai-tiles rv">
+    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">З лютого по листопад</span><span class="v">−30%<sup>до 759K</sup></span></div>
+    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найслабший місяць за три роки</span><span class="v">759K<sup>листопад</sup></span></div>
+    <div class="tile pos"><svg class="gar up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найвищий пік року</span><span class="v">1.72M<sup>березень</sup></span></div>
+    <div class="tile pos"><span class="ghost" aria-hidden="true">×</span><span class="k">Боти, забанені за день</span><span class="v">960,000<sup>26 бер</sup></span></div>
+  </div>
+</section>
+
 <section class="sec wide" id="majors">
   <div class="mjs">
     <div class="mjh rv"><h2>Капсул більше нема, <br>тепер є Major Shop</h2></div>
@@ -1251,35 +1280,6 @@ document.getElementById('prDays').textContent=Math.floor((Date.now()-Date.UTC(20
 <script>
 document.querySelector('.sl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.parentNode.querySelectorAll('button').forEach(x=>{const o=x===b;x.classList.toggle('a',o);x.setAttribute('aria-expanded',o)})});
 </script>
-
-<section class="sec" id="online">
-  <!-- Steam Charts, середній онлайн за місяць; грудень = останні 30 днів на 29.12.2026, оновити перед релізом -->
-  <h2 class="rv">Онлайн CS2 падав <span class="neg">девʼять місяців поспіль</span></h2>
-  <div class="ai-panel rv">
-    <div class="ai-head"><div class="ai-title">Середній онлайн за місяць <span>· 2026 рік, грудень за останні 30 днів</span></div><div class="on-src">Дані Steam: <a href="https://steamcharts.com/app/730" target="_blank" rel="noopener">Steam Charts</a></div></div>
-    <div class="onl"><span><i style="background:#22d18b"></i>більше, ніж місяцем раніше</span><span><i></i>менше</span><span><u></u>той самий місяць 2025 року</span></div>
-    <div class="onp">
-      <div class="m up" style="--i:0;--h:97.3%;--w:97.3%;--lw:83.1%" title="Пік: 1,654,355"><div class="pl"><i></i><b>1.07M</b><u style="bottom:83.1%"></u></div><span>січ</span></div>
-      <div class="m up" style="--i:1;--h:98.5%;--w:98.5%;--lw:91.2%" title="Пік: 1,627,561"><div class="pl"><i></i><b>1.08M</b><u style="bottom:91.2%"></u></div><span>лют</span></div>
-      <div class="m" style="--i:2;--h:97.2%;--w:97.2%;--lw:94.5%" title="Пік: 1,717,624"><div class="pl"><i></i><b>1.07M</b><u style="bottom:94.5%"></u></div><span>бер</span></div>
-      <div class="m" style="--i:3;--h:88.6%;--w:88.6%;--lw:95.0%" title="Пік: 1,564,830"><div class="pl"><i></i><b>975K</b><u style="bottom:95.0%"></u></div><span>кві</span></div>
-      <div class="m" style="--i:4;--h:84.8%;--w:84.8%;--lw:94.4%" title="Пік: 1,489,217"><div class="pl"><i></i><b>933K</b><u style="bottom:94.4%"></u></div><span>тра</span></div>
-      <div class="m" style="--i:5;--h:83.3%;--w:83.3%;--lw:91.9%" title="Пік: 1,573,727"><div class="pl"><i></i><b>917K</b><u style="bottom:91.9%"></u></div><span>чер</span></div>
-      <div class="m" style="--i:6;--h:77.6%;--w:77.6%;--lw:83.7%" title="Пік: 1,420,896"><div class="pl"><i></i><b>853K</b><u style="bottom:83.7%"></u></div><span>лип</span></div>
-      <div class="m" style="--i:7;--h:75.1%;--w:75.1%;--lw:84.4%" title="Пік: 1,331,274"><div class="pl"><i></i><b>825K</b><u style="bottom:84.4%"></u></div><span>сер</span></div>
-      <div class="m" style="--i:8;--h:73.2%;--w:73.2%;--lw:84.2%" title="Пік: 1,450,705"><div class="pl"><i></i><b>806K</b><u style="bottom:84.2%"></u></div><span>вер</span></div>
-      <div class="m" style="--i:9;--h:72.4%;--w:72.4%;--lw:86.2%" title="Пік: 1,402,441"><div class="pl"><i></i><b>797K</b><u style="bottom:86.2%"></u></div><span>жов</span></div>
-      <div class="m" style="--i:10;--h:68.9%;--w:68.9%;--lw:89.2%" title="Пік: 1,300,237"><div class="pl"><i></i><b>759K</b><u style="bottom:89.2%"></u></div><span>лис</span></div>
-      <div class="m up" style="--i:11;--h:72.9%;--w:72.9%;--lw:90.1%" title="Пік: 1,365,652"><div class="pl"><i></i><b>801K</b><u style="bottom:90.1%"></u></div><span>гру</span></div>
-    </div>
-  </div>
-  <div class="ai-tiles rv">
-    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">З лютого по листопад</span><span class="v">−30%<sup>до 759K</sup></span></div>
-    <div class="tile neg"><svg class="gar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найслабший місяць за три роки</span><span class="v">759K<sup>листопад</sup></span></div>
-    <div class="tile pos"><svg class="gar up" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4 12.5l8 8 8-8"/></svg><span class="k">Найвищий пік року</span><span class="v">1.72M<sup>березень</sup></span></div>
-    <div class="tile pos"><span class="ghost" aria-hidden="true">×</span><span class="k">Боти, забанені за день</span><span class="v">960,000<sup>26 бер</sup></span></div>
-  </div>
-</section>
 
 <section class="sec" id="rip">
   <h2 class="rv">Організації, які пішли зі сцени</h2>
