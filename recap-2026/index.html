@@ -26,7 +26,7 @@ gtag('js',new Date());</script>
 <link rel="canonical" href="https://csmentgg.com/recap-2026/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CS2 Recap 2026</title>
-<meta name="claude:search" content="Підсумки 2026 року на ринку скінів CS2 від CSMENT у форматі довгої стрічки. Слайди по черзі: капіталізація ринку, кейс року, Weekly Drop, тиск на кейси, онлайн, мейджори, індекс Armory, Armory Pass, Armory у 2027, оновлення, організації, що пішли, питання 2027 року і фінал. Темний фон із топографічними лініями, великі цифри, анімації при прокрутці та режим автоскролу для запису відео.">
+<meta name="claude:search" content="Підсумки 2026 року на ринку скінів CS2 від CSMENT у форматі довгої стрічки. Слайди по черзі: капіталізація ринку, кейс року, Weekly Drop, тиск на кейси, онлайн, мейджори, індекс Armory, Armory Pass, Armory у 2027, оновлення, організації, що пішли, питання 2027 року і фінал. Темний фон із топографічними лініями, великі цифри й анімації при прокрутці.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Bebas+Neue&family=Inter:wght@400;600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ gtag('js',new Date());</script>
    IDEA: довга стрічка Recap, кожен екран як окремий шаблон CSMENT
    PICTURE: величезні числа і плашки предметів на топографічному фоні
    COLOUR and TYPE: графіт, бірюза CSMENT, кейсовий жовтий, червоний для мінусів; Unbounded + Rubik
-   LAYOUT: секції по 100vh у 16:9, контент до 1240px, автоскрол для запису */
+   LAYOUT: секції по 100vh у 16:9, контент до 1240px */
 :root{color-scheme:dark;--bg:#111315;--bg2:#181b1e;--card:#1d2226;--ink:#eef2f1;--mut:#9aa6a3;--teal:#2fc9a0;--teal2:#14564b;--gold:#f2b632;--red:#ff4d4d;--line:rgba(255,255,255,.08)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
@@ -461,7 +461,6 @@ html{overflow-x:clip}
 @media (max-width:760px){
 html{scroll-snap-type:none}
 .sec,.sec.wide{overflow:clip;padding-top:44px;padding-bottom:44px}
-html .rec{display:none}
 /* обкладинка */
 .hero .dg{font-size:17.5vw}
 .hero .kn{--kw:31vw}
@@ -1352,12 +1351,7 @@ fetch('../data/history/market-cap.json').then(r=>r.json()).then(({v:V})=>{
 <style>
 /* банер cookie не закриває обкладинку: зʼявляється, щойно її прогорнули */
 body:not(.past) .cs-consent{visibility:hidden}
-.rec{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:8px}
-.rec button{font:500 14px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:30px;border:1px solid var(--line);background:#1d2226e6;color:var(--ink);cursor:pointer}
-.rec button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-body.recording .rec{opacity:0;pointer-events:none}
 </style>
-<div class="rec"><button id="play" title="Показати всі екрани по черзі для запису">▶ Автоскрол</button></div>
 
 <script>
 {
@@ -1381,16 +1375,7 @@ mkReady.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
 })));
 document.querySelectorAll('.aitk').forEach(el=>io.observe(el));
 
-let raf=null;const btn=document.getElementById('play');
 const secs=[...document.querySelectorAll('.sec')];
-const stop=()=>{clearTimeout(raf);raf=null;document.body.classList.remove('recording');btn.textContent='▶ Автоскрол'};
-btn.addEventListener('click',()=>{
-  if(raf){stop();return}
-  document.body.classList.add('recording');btn.textContent='■ Стоп';
-  let i=0;secs[0].scrollIntoView({behavior:'smooth'});
-  const next=()=>{i++;if(i>=secs.length){stop();return}secs[i].scrollIntoView({behavior:'smooth'});raf=setTimeout(next,i===1||secs[i].id==='cases'?6000:4500)};
-  raf=setTimeout(next,2500);
-});
 // один рух колеса = один екран
 let lock=0;
 const cur=()=>secs.reduce((best,s,i)=>Math.abs(s.offsetTop-scrollY)<Math.abs(secs[best].offsetTop-scrollY)?i:best,0);
@@ -1404,7 +1389,6 @@ addEventListener('wheel',e=>{
   const j=Math.max(0,Math.min(secs.length-1,i+(e.deltaY>0?1:-1)));
   if(j!==i){secs[j].scrollIntoView({behavior:'smooth'});lock=now+900}
 },{passive:false});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 }
 </script>
 <script>
