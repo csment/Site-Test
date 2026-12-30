@@ -354,11 +354,11 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 .cmw .k8{transition-delay:2.35s}.cmw .k9a{transition-delay:2.55s}.cmw .k9b{transition-delay:2.65s}.cmw .k9c{transition-delay:2.75s}
 #cases{position:relative;overflow:hidden}
 #cases .kbg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(0,235,140,.12),transparent 50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
-/* ніж виїжджає знизу вгору щоразу, коли слайд з'являється; низ картинки вже м'яко згасає в самому файлі */
-.kup{overflow:hidden}.kup img{display:block}
+/* рука підіймається дугою зліва направо щоразу, коли слайд з'являється: годинник (правий нижній кут) стоїть на місці, ніж описує дугу; низ картинки вже м'яко згасає в самому файлі */
+.kup{clip-path:inset(-2000px -2000px 0 -2000px)}.kup img{display:block;transform-origin:96% 100%}
 #cases .kimg{position:absolute;right:1%;bottom:0;height:98%;z-index:0;pointer-events:none}#cases .kimg img{height:100%;width:auto}
-.kup.pre img{transform:translateY(102%)}
-.kup.in img{transform:none;transition:transform 1.3s cubic-bezier(.16,.84,.3,1) .15s}
+.kup.pre img{transform:rotate(-86deg)}
+.kup.in img{transform:rotate(0deg);transition:transform 1.5s cubic-bezier(.22,.75,.25,1) .1s}
 #cases .case{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.cmw *{opacity:1!important;transform:none!important;animation:none!important}}
 </style>
@@ -1417,7 +1417,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&raf)stop()});
 </script>
 <script src="../assets/site.js" data-root="../" defer></script>
 <script>
-// Кейс року: картинка ножа виїжджає знизу вгору при кожному вході на слайд
+// Кейс року: рука з ножем підіймається дугою від годинника при кожному вході на слайд
 (()=>{
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const pairs=new Map();
