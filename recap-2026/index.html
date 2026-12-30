@@ -418,15 +418,15 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 /* Аутро: графік обкладинки, але з відскоком у 2027 (малює скрипт з market-cap.json) */
 #end{max-width:none;width:100%;padding:0;position:relative;display:block;overflow:hidden}
 #end svg{position:absolute;inset:0;width:100%;height:100%}#end path{fill:none;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-#end .r{stroke:#ff4d4d}#end .t{stroke:var(--teal)}#end .ar{fill:url(#ea);stroke:none}#end .q{stroke:var(--teal);stroke-width:3;stroke-dasharray:3 13;stroke-linecap:round;opacity:.55}
+#end .r{stroke:#ff4d4d}#end .t{stroke:var(--teal)}#end .ar{fill:url(#ea);stroke:none}#end .cq g g{opacity:0}
 #end .dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff}
-#end .yy{position:absolute;right:6vw;top:14%;font:800 7.4vw/1 Unbounded,sans-serif;color:var(--teal);white-space:nowrap}#end .yy i{font-style:normal;color:#f3f5f4}
+#end .yy{position:absolute;right:6vw;top:9%;font:800 7.4vw/1 Unbounded,sans-serif;color:var(--teal);white-space:nowrap}#end .yy i{font-style:normal;color:#f3f5f4}
 #end .tx{position:absolute;left:7vw;right:7vw;bottom:14%}#end h2{margin:0;max-width:none;font-size:clamp(28px,2.6vw,64px);line-height:1.18}#end h2 span{color:var(--teal)}
-#end .cl{clip-path:inset(0 100% 0 0)}#end .cq{clip-path:inset(0 100% 0 0)}#end .dot,#end .yy,#end .tx>*{opacity:0}
-#end.go .cl{clip-path:inset(0 0 0 0);transition:clip-path 2.8s cubic-bezier(.45,.05,.45,1) .3s}#end.go .cq{clip-path:inset(0 0 0 0);transition:clip-path 1.6s ease-out 2.5s}
+#end .cl{clip-path:inset(0 100% 0 0)}#end .dot,#end .yy,#end .tx>*{opacity:0}
+#end.go .cl{clip-path:inset(0 0 0 0);transition:clip-path 2.8s cubic-bezier(.45,.05,.45,1) .3s}#end.go .cq g g{animation:enq .45s cubic-bezier(.3,1.4,.5,1) calc(2.4s + var(--i)*.09s) both}@keyframes enq{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 #end.go .dot{opacity:1;transition:opacity .4s ease 2.2s}#end.go .yy{opacity:1;transition:opacity 1.2s ease 3.1s}
 #end.go .tx>*{opacity:1;transition:opacity .9s ease 1s}#end.go .tx h2 span{animation:enn 1s ease 2.4s both}@keyframes enn{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){#end *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){#end *{transition:none!important;animation:none!important}#end .cq g g{opacity:1}}
 /* ---- телефони ---- */
 html{overflow-x:clip}
 @media (max-width:760px){
@@ -489,7 +489,7 @@ html .rec{display:none}
 .rp .st{flex:none;width:72vw;scroll-snap-align:center}
 /* 2027 і аутро */
 .nx{grid-template-columns:1fr}.nx>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;padding:14px 16px}.nx img{grid-row:1/4;height:84px;margin:0;align-self:center}.nx b{margin:3px 0 5px;font-size:16.5px}.nxf{flex-wrap:wrap;gap:14px}
-#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end path{stroke-width:3}#end .q{stroke-width:2.5;stroke-dasharray:2 10}
+#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end path{stroke-width:3}
 }
 </style>
 
@@ -1267,13 +1267,17 @@ fetch('../data/history/departed-teams.json').then(r=>r.json()).then(D=>{
 fetch('../data/history/market-cap.json').then(r=>r.json()).then(({v:V})=>{
   const n=V.length,EX=1180,X=i=>i/(n-1)*EX,Y=v=>520-(v-5)/4.6*330,lo=V.indexOf(Math.min(...V));
   const pt=(a,b)=>V.slice(a,b+1).map((v,i)=>(i?'L':'M')+X(i+a).toFixed(1)+' '+Y(v).toFixed(1)).join(''),y=Y(V[n-1]);
-  const q=(a,b,c)=>`<path class="q" d="M${EX} ${y}C${EX+190} ${y+a} ${EX+420} ${y+b} 1916 ${y+c}"/>`,sv=(c,h)=>`<svg class="${c}" viewBox="0 0 1916 864" preserveAspectRatio="none">${h}</svg>`;
+  // три сценарії свічками, як на слайді ринку: вгору, вбік, вниз. Хвилі задані вручну, це не прогноз
+  const sm=innerWidth<=760,N=sm?10:18,q=(sg,end,W)=>{let p=y+sg*14,h='';for(let k=1;k<=N;k++){
+    const x=EX+(sm?24:4)+k*(1916-EX-(sm?40:0))/N,z=Math.min(1,.35+k*.075),c=y+sg*(14+14*z)+end*Math.pow(k/N,1.12)+W[k-1]*z,up=c<p,a=Math.min(p,c),b=Math.max(p,c),w=(sm?46:21)*(.65+.35*z);
+    const t=a-(5+k*37%13)*z,d=b+(5+k*53%14)*z,o=(1-.6*k/N).toFixed(2);
+    h+=`<g style="--i:${k}" opacity="${o}"><g fill="${up?'#22d18b':'#ff4d4d'}"><rect x="${(x-(sm?4:1.2)).toFixed(1)}" y="${t.toFixed(1)}" width="${sm?8:2.4}" height="${(d-t).toFixed(1)}"/><rect x="${(x-w/2).toFixed(1)}" y="${a.toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(4,b-a).toFixed(1)}" rx="2"/></g></g>`;p=c}return h},sv=(c,h)=>`<svg class="${c}" viewBox="0 0 1916 864" preserveAspectRatio="none">${h}</svg>`;
   const lg=(id,a,o)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${a}>${o.map(([k,c,p])=>`<stop offset="${k}" stop-color="${c}" stop-opacity="${p}"/>`).join('')}</linearGradient>`;
   const mk=(id,g)=>`<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="1916" height="864"><rect width="1916" height="864" fill="url(#${g})"/></mask>`;
   document.getElementById('endG').innerHTML=sv('cl','<defs>'+lg('ea',`x1="0" x2="${EX}" y1="0" y2="0"`,[[0,'#ff3b3b',.34],[.86,'#ff3b3b',.3],[.97,'#2dd4a7',.3],[1,'#2dd4a7',.25]])
     +lg('ev','x1="0" x2="0" y1="150" y2="800"',[[0,'#fff',1],[1,'#000',1]])+lg('eh',`x1="${EX-150}" x2="${EX}" y1="0" y2="0"`,[[0,'#fff',1],[1,'#000',1]])+mk('emv','ev')+mk('emh','eh')+'</defs>'
     +`<g mask="url(#emv)"><path class="ar" mask="url(#emh)" d="${pt(0,n-1)}L${EX} 864L0 864Z"/></g><path class="r" d="${pt(0,lo)}"/><path class="t" d="${pt(lo,n-1)}"/>`)
-    +sv('cq',q(-70,-30,-250)+q(10,-40,-40)+q(70,60,170))+`<i class="dot" style="left:${EX/19.16}%;top:${y/8.64}%"></i>`;
+    +sv('cq',q(-1,-165,[-14,-30,-8,-26,-40,-14,-30,-52,-20,-4,-34,-50,-18,-40,-8,-26,-44,-20])+q(0,75,[4,-12,14,-6,18,-10,-28,6,24,-2,-24,8,26,2,-20,10,-14,6])+q(1,sm?120:270,[14,34,6,24,48,20,36,8,30,54,24,6,34,14,40,12,28,2]))+`<i class="dot" style="left:${EX/19.16}%;top:${y/8.64}%"></i>`;
 }).catch(()=>{});
 // анімація щоразу, як слайд з'являється
 {const e=document.getElementById('end');new IntersectionObserver(([x])=>e.classList.toggle('go',x.isIntersecting),{threshold:.3}).observe(e)}
