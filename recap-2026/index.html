@@ -486,6 +486,7 @@ h2{font-size:clamp(30px,4.4vw,52px)}
 #end.go .cl{clip-path:inset(0 0 0 0);transition:clip-path 3s cubic-bezier(.4,.1,.45,1)}#end.go .cq g g{animation:enq .45s cubic-bezier(.3,1.4,.5,1) calc(2.4s + var(--i)*.09s) both}@keyframes enq{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 #end.go .dot{opacity:1;transition:opacity .4s ease 2.2s}#end.go .yy{opacity:1;transition:opacity 1.2s ease 3.1s}
 #end.go .tx h2 span{animation:enn 1s ease 2.4s both}@keyframes enn{from{opacity:0}}
+#end .hm{display:inline-flex;align-items:center;gap:14px;margin-top:clamp(18px,1.6vw,34px);padding:clamp(12px,.85vw,18px) clamp(20px,1.35vw,30px);border-radius:12px;background:linear-gradient(120deg,#1d7a62,#14564b);color:#fff;text-decoration:none;font:600 clamp(15px,.95vw,22px)/1.2 Rubik,sans-serif;transition:filter .2s}#end .hm i{font-style:normal;transition:transform .2s}#end .hm:hover{filter:brightness(1.18)}#end .hm:hover i{transform:translateX(4px)}#end .hm:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#end *{transition:none!important;animation:none!important}#end .cq g g{opacity:1}}
 /* ---- телефони ---- */
 html{overflow-x:clip}
@@ -550,7 +551,7 @@ html{scroll-snap-type:none}
 /* 2027 і аутро */
 .nx{grid-template-columns:1fr}.nx .g{height:112px}.nx>div{padding:16px}.nx p{font-size:15px}#next .nxh{display:contents}#next .nx{order:1}#next .nxs{order:2}#next .nxf{order:3;flex-wrap:wrap;gap:12px;margin-top:18px}
 .onp{height:auto;margin:16px;grid-template-columns:1fr;gap:7px}.onp .m{grid-template-rows:none;grid-template-columns:44px 1fr;align-items:center;text-align:left}.onp .m>span{grid-column:1;grid-row:1;padding:0}.onp .pl{height:22px;grid-column:2;grid-row:1}.onp .pl i{top:0;right:auto;width:0;height:auto;border-radius:3px 6px 6px 3px;transition-property:width}.ai-panel.on .onp .pl i{height:auto;width:calc(var(--w)*.84)}.onp .pl b{inset:0 auto 0 10px;font-size:13px;line-height:22px;color:#14100f}.onp .pl u{border-top:0;border-left:2px dashed rgba(255,255,255,.6);inset:-3px auto -3px calc(var(--lw)*.84)!important}.onl{padding:12px 16px 0;gap:8px 20px}.on-src{text-align:left}
-#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end path{stroke-width:3}
+#end .yy{font-size:15vw;top:9%}#end .tx{left:5vw;right:5vw;bottom:14%}#end h2{font-size:5.8vw}#end .tx{bottom:11%}#end path{stroke-width:3}
 }
 </style>
 
@@ -1390,7 +1391,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const STEP=4000,sec=d
 <section class="sec" id="end">
   <div id="endG" aria-hidden="true"></div>
   <b class="yy" aria-hidden="true">2027<i>?</i></b>
-  <div class="tx"><h2 data-en="The year that shook<br>even the untouchables,<br><span>but didn’t break them</span>">Рік, який похитнув<br>навіть недоторканних,<br><span>але точно не зламав</span></h2></div>
+  <div class="tx"><h2 data-en="The year that shook<br>even the untouchables,<br><span>but didn’t break them</span>">Рік, який похитнув<br>навіть недоторканних,<br><span>але точно не зламав</span></h2>
+    <a class="hm" href="../"><x-t data-en="Back to homepage">На головну</x-t><i aria-hidden="true">→</i></a></div>
 </section>
 <script>tr()</script>
 <script>
