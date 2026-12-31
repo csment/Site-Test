@@ -1580,8 +1580,9 @@ addEventListener('wheel',e=>{
   const plot=$('aiPlot'),tip=$('aiTip');
   plot.addEventListener('mousemove',e=>{if(!geo)return;const r=plot.getBoundingClientRect();const {a,b,X,Y,L,PW,ks,pv}=geo;
     let i=Math.round(a+(e.clientX-r.left-L)/PW*(b-a));i=Math.max(a,Math.min(b,i));
-    let hv=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${r.height}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>`;let rows='';
-    ks.forEach(([k,n,c])=>{const v=pv[k][i];if(v==null)return;hv+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`;rows+=`<div class="r"><span style="color:${c}">${n}</span><em>${sg(v)}</em></div>`});
+    let hv=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${r.height}" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>`;let rows=[];
+    ks.forEach(([k,n,c])=>{const v=pv[k][i];if(v==null)return;hv+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#1b1c1e" stroke-width="2"/>`;rows.push([v,`<div class="r"><span style="color:${c}">${n}</span><em>${sg(v)}</em></div>`])});
+    rows=rows.sort((p,q)=>q[0]-p[0]).map(r=>r[1]).join(''); // порядок рядків як у ліній на графіку: зверху вища
     $('aiHv').innerHTML=hv;const top=ks.length===1;
     tip.innerHTML=top?`<b>${sg(pv[ks[0][0]][i])}</b><span>${fmt(i,1)}</span>`:`<span>${fmt(i,1)}</span>${rows}`;
     tip.hidden=false;tipFit(tip,X(i),Y(pv[ks[0][0]][i]))});
